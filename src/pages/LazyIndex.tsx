@@ -12,6 +12,8 @@ import SEODevLogger from "@/components/seo/SEODevLogger";
 import ComprehensiveSEO from "@/components/seo/ComprehensiveSEO";
 
 // Critical above-the-fold components (loaded immediately)
+import lotus from '@/assets/sunshine-lotus.png.asset.json';
+import { Briefcase, Shield, Zap, Heart, ArrowRight } from 'lucide-react';
 import HomepageOpportunities from "@/components/home/HomepageOpportunities";
 
 // Keep only the approved below-the-fold homepage sections mounted.
@@ -59,25 +61,25 @@ const LazyIndex = () => {
       <div className="pearl-homepage">
       <Hero />
       
+      <section className="premium-sunshine-banner" aria-labelledby="sunshine-introduction">
+        <img className="premium-lotus" src={lotus.url} alt={vi ? 'Hoa sen vàng trong cầu pha lê của Little Sunshine' : 'Little Sunshine golden lotus in a crystal sphere'} width={142} height={142} />
+        <div><h2 id="sunshine-introduction">{vi ? 'Gặp gỡ' : 'Meet'} <em>Little Sunshine</em></h2><strong>{vi ? 'Người bạn đồng hành trong ngành làm đẹp.' : 'Your beauty industry companion.'}</strong><p>{vi ? 'Trò chuyện về bước tiếp theo của bạn bằng tiếng Anh hoặc tiếng Việt.' : 'Ask questions about your next move in English or Vietnamese.'}</p></div>
+        <Button variant="outline" aria-label={vi ? 'Trò chuyện với Sunshine' : 'Ask Sunshine'} onClick={() => document.querySelector<HTMLButtonElement>('.sunshine-launcher')?.click()}><span>{vi ? 'Trò chuyện với Little Sunshine' : 'Chat with Little Sunshine'}</span><ArrowRight aria-hidden="true" /></Button>
+      </section>
+      <section className="premium-trust" aria-label={vi ? 'Cách EmviApp đồng hành' : 'Our approach'}>
+        {[{ icon: Briefcase, en: 'Built for the Beauty Industry', vi: 'Dành cho ngành làm đẹp', text: vi ? 'Việc làm, đội ngũ và cơ hội làm chủ.' : 'Jobs, teams and salon ownership.' }, { icon: Shield, en: 'Privacy and Trust', vi: 'Riêng tư & Tin cậy', text: vi ? 'Giữ thông tin riêng khỏi phần xem trước công khai.' : 'Keep private details out of public previews.' }, { icon: Zap, en: 'Simple and Fast', vi: 'Đơn giản & Nhanh gọn', text: vi ? 'Bốn lối vào rõ ràng để bắt đầu.' : 'Four clear ways to get started.' }, { icon: Heart, en: 'Growing Together', vi: 'Cùng nhau phát triển', text: vi ? 'Vì tay nghề và chặng đường mới của bạn.' : 'For your talent and your next chapter.' }].map(item => <div key={item.en}><item.icon aria-hidden="true" strokeWidth={1.75} /><div><strong>{vi ? item.vi : item.en}</strong><p>{item.text}</p></div></div>)}
+      </section>
       <HomepageOpportunities />
 
       <section className="pearl-refined" aria-label={vi ? "Ước tính giá trị tiệm" : "Salon valuation"}>
         <div className="container mx-auto px-4 max-w-4xl">
-          <div className="pearl-card p-6 sm:p-8">
-            <h2>{vi ? "Tiệm của bạn đáng giá bao nhiêu?" : "How much is your salon worth?"}</h2>
+          <div className="pearl-card premium-valuation p-6 sm:p-8">
+            <h2>{vi ? "Tiệm của bạn đáng giá bao nhiêu?" : "What is your salon worth?"}</h2>
             <p className="mt-3 text-ink-secondary">{vi ? "Ước tính giá trị tiệm của bạn." : "Explore an estimated value for your salon."}</p>
             <Button asChild className="mt-5"><Link to="/salon-worth">{vi ? "Ước tính giá trị tiệm" : "Explore salon valuation"}</Link></Button>
           </div>
         </div>
       </section>
-      <section className="pearl-refined bg-soft-gold" aria-labelledby="sunshine-introduction">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <h2 id="sunshine-introduction">{vi ? "Bạn cần giúp gì? Hỏi Sunshine nhé!" : "Need a little help? Ask Sunshine."}</h2>
-          <p className="mt-3 text-ink-secondary">{vi ? "Bạn có câu hỏi? Little Sunshine luôn sẵn sàng trò chuyện." : "Have a question? Little Sunshine is here to chat."}</p>
-          <Button className="mt-5" onClick={() => document.querySelector<HTMLButtonElement>('.sunshine-launcher')?.click()}>{vi ? "Trò chuyện với Sunshine" : "Ask Sunshine"}</Button>
-        </div>
-      </section>
-
       <FallbackBoundary errorMessage={vi ? "Chưa tải được lời nhắn từ người sáng lập." : "Unable to load founder message."}>
         <Suspense fallback={<LoadingSpinner />}>
           <FounderMessage />

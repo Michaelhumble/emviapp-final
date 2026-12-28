@@ -61,13 +61,13 @@ const PremiumSalonHero = () => {
   }, [recentVerifications.length]);
 
   return (
-    <div className="relative w-full h-[100dvh] min-h-[100svh] overflow-hidden" style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+    <div className="premium-salon-hero relative w-full h-[100dvh] min-h-[100svh] overflow-hidden" style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
       
       {/* Cinematic Background Layer */}
       <div className="absolute inset-0">
         {/* New luxury salon hero image */}
         <img 
-          src={salonHeroLuxury}
+          src="/lovable-uploads/c288ca24-3a79-470f-8bc8-c3abf5371fc1.png"
           alt="America's most beautiful salon interior with stylists and clients" 
           className="w-full h-full object-cover object-center"
         />

@@ -25,6 +25,9 @@ module.exports = {
         playfair: ['Playfair Display', 'serif'],
       },
       colors: {
+        'champagne': 'hsl(var(--premium-gold))',
+        'champagne-ink': 'hsl(var(--premium-gold-ink))',
+        'royal-purple': 'hsl(var(--premium-purple))',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

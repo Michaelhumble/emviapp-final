@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
@@ -8,6 +9,8 @@ import { HomepageJob, selectHomepageJobs } from './homepageInventory';
 
 export default function HomepageOpportunities() {
   const vi = useLanguagePreference() === 'vi';
+  const [params, setParams] = useSearchParams();
+  const selected = params.get('marketplace') === 'salons' ? 'salons' : 'jobs';
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['homepage-public-current-jobs'],
     queryFn: async () => {
@@ -24,7 +27,9 @@ export default function HomepageOpportunities() {
     retry: 1,
   });
   const jobs = selectHomepageJobs(data || []);
-  return <>
+  return <Tabs id="homepage-marketplace" className="premium-marketplace" value={selected} onValueChange={value => setParams(previous => { const next = new URLSearchParams(previous); if (value === 'jobs') next.delete('marketplace'); else next.set('marketplace', value); return next; }, { replace: true, preventScrollReset: true })}>
+    <div className="premium-marketplace-heading"><h2>{vi ? 'Cơ hội tiếp theo của bạn' : 'Your next opportunity'}</h2><TabsList aria-label={vi ? 'Cơ hội' : 'Marketplace'} className="premium-marketplace-tabs"><TabsTrigger value="jobs">{vi ? 'Việc làm mới' : 'Latest Jobs'}</TabsTrigger><TabsTrigger value="salons">{vi ? 'Tiệm sang nhượng' : 'Salons for Sale'}</TabsTrigger></TabsList></div>
+    <TabsContent value="jobs" forceMount hidden={selected !== 'jobs'}>
     <section className="pearl-refined" aria-labelledby="latest-jobs-heading">
       <div className="container mx-auto max-w-6xl px-4">
         <h2 id="latest-jobs-heading">{vi ? 'Việc làm mới nhất' : 'Latest job opportunities'}</h2>
@@ -38,11 +43,11 @@ export default function HomepageOpportunities() {
         <div className="mt-6 flex flex-wrap gap-3"><Button asChild><Link to="/jobs">{vi ? 'Xem tất cả việc làm' : 'View All Jobs'}</Link></Button><Button asChild variant="outline"><Link to="/post-job">{vi ? 'Đăng tin tuyển thợ' : 'Post a Job'}</Link></Button></div>
       </div>
     </section>
-    <section className="pearl-refined bg-card" aria-labelledby="salons-for-sale-heading">
+    </TabsContent><TabsContent value="salons" forceMount hidden={selected !== 'salons'}><section className="pearl-refined bg-card" aria-labelledby="salons-for-sale-heading">
       <div className="container mx-auto max-w-6xl px-4">
         <h2 id="salons-for-sale-heading">{vi ? 'Tiệm đang sang nhượng' : 'Salons for sale'}</h2>
         <div className="pearl-card mt-6 p-6 sm:p-8"><h3 className="font-inter text-xl font-semibold text-foreground">{vi ? 'Bạn đang tính sang tiệm?' : 'Ready for your salon’s next chapter?'}</h3><p className="mt-3 max-w-2xl text-ink-secondary">{vi ? 'Giới thiệu tiệm của bạn đến người đang tìm cơ hội kinh doanh. Hoặc khám phá các tin sang tiệm trên EmviApp.' : 'Introduce your salon to people exploring business opportunities, or browse salon listings on EmviApp.'}</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild><Link to="/salons">{vi ? 'Xem tất cả tiệm' : 'View All Salons'}</Link></Button><Button asChild variant="outline"><Link to="/sell-salon">{vi ? 'Đăng tin sang tiệm' : 'Sell Your Salon'}</Link></Button></div></div>
       </div>
     </section>
-  </>;
+  </TabsContent></Tabs>;
 }

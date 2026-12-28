@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Drawer, DrawerContent, DrawerTrigger, DrawerClose } from '@/components/ui/drawer';
 import { Globe, Check, X } from 'lucide-react';
@@ -11,6 +12,7 @@ interface LanguageToggleProps {
 }
 
 const LanguageToggle: React.FC<LanguageToggleProps> = ({ className, minimal = false }) => {
+  const premium = ['/', '/jobs', '/salons', '/post-job', '/sell-salon'].includes(useLocation().pathname);
   const [language, setLanguage] = useState<"en" | "vi">(getLanguagePreference());
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -80,6 +82,8 @@ const LanguageToggle: React.FC<LanguageToggleProps> = ({ className, minimal = fa
       </DrawerContent>
     </Drawer>
   );
+
+  if (premium) return <div className="premium-language" role="group" aria-label="Language">{(['en', 'vi'] as const).map(value => <button key={value} onClick={() => handleLanguageChange(value)} aria-pressed={language === value}>{value.toUpperCase()}</button>)}</div>;
 
   return (
     <div className={`flex items-center ${className}`}>

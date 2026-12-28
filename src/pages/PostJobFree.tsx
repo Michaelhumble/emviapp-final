@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
+import PremiumServiceIntro from '@/components/layout/PremiumServiceIntro';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -201,7 +202,8 @@ const PostJobFree: React.FC = () => {
         />
       </Helmet>
 
-      <div className="container max-w-2xl mx-auto py-10 px-4">
+      <PremiumServiceIntro service="hire" />
+      <div id="premium-post-job-form" className="container max-w-2xl mx-auto py-10 px-4 scroll-mt-20">
         <div className="mb-8">
           <div className="inline-flex items-center gap-2 text-sm font-medium text-primary mb-3">
             <Sparkles className="h-4 w-4" /> Free during our growth stage

@@ -10,7 +10,7 @@ interface HeroContentProps {
 }
 
 const HEADLINE = {
-  en: { lead: "Where beauty meets ", accent: "ambition." },
+  en: { lead: "Where beauty ", accent: "meets ambition." },
   vi: { lead: "Nơi đam mê làm đẹp ", accent: "chắp cánh ước mơ." },
 };
 
@@ -31,32 +31,26 @@ const HeroContent = ({ language }: HeroContentProps) => {
 
   return (
     <div className="text-left">
+      <p className="premium-eyebrow">{language === 'vi' ? 'KỶ NGUYÊN MỚI CỦA NGÀNH LÀM ĐẸP' : 'THE NEXT ERA OF BEAUTY'}</p>
       <motion.h1
         {...rise(0.08)}
         lang={language}
-        className="pearl-display text-[2rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4.25rem]"
+        className="pearl-display premium-headline"
       >
         {headline.lead}
         <span className="text-ambition">{language === "vi" ? <>chắp cánh <span className="whitespace-nowrap">ước mơ.</span></> : headline.accent}</span>
       </motion.h1>
 
-      <motion.p
-        {...rise(0.16)}
-        lang={language}
-        className="mt-4 font-inter text-lg font-medium text-foreground sm:text-2xl"
-      >
-        {SUPPORTING[language]}
+      <motion.p {...rise(0.16)} className="premium-description premium-description-desktop" lang={language}>
+        {language === 'vi' ? 'Cách thông minh hơn để thợ làm đẹp, chủ tiệm và người muốn làm chủ tìm cơ hội tiếp theo.' : 'A smarter way for beauty professionals, salon owners, and future entrepreneurs to discover their next opportunity.'}
       </motion.p>
-
-      <motion.p
-        {...rise(0.24)}
-        lang={language}
-        className="mt-3 max-w-xl font-inter text-base leading-relaxed text-ink-secondary sm:text-lg"
-      >
-        {language === "vi"
-          ? "Tìm việc làm, tuyển thợ, mua tiệm hoặc sang tiệm — tất cả trong cùng một nơi."
-          : "Find your next job, hire talented professionals, or buy and sell beauty salons in one place."}
+      <motion.p {...rise(0.16)} className="premium-description premium-description-mobile" lang={language}>
+        {language === 'vi' ? 'Tìm việc làm, xây dựng đội ngũ, mua tiệm hoặc sang tiệm — tất cả trong cùng một nơi.' : 'Find work, build your team, or buy and sell a salon — all in one place.'}
       </motion.p>
+      <div className="premium-hero-actions">
+        <Button onClick={() => document.getElementById('homepage-marketplace')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>{language === 'vi' ? 'Khám phá cơ hội' : 'Explore Opportunities'}<ArrowRight aria-hidden="true" /></Button>
+        <Button variant="outline" onClick={() => document.getElementById('homepage-faq-heading')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>{language === 'vi' ? 'Tìm hiểu cách bắt đầu' : 'See How It Works'}</Button>
+      </div>
     </div>
   );
 };

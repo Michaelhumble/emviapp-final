@@ -22,11 +22,12 @@ const Layout: React.FC<LayoutProps> = ({ children, hideNavbar = false, hideFoote
   const location = useLocation();
   
   // Show mobile bottom navbar only if not explicitly hidden
+  const premium = ['/', '/jobs', '/salons', '/post-job', '/sell-salon'].includes(location.pathname);
   const showMobileNav = isMobile && !hideMobileNav;
 
   return (
     <PerformanceProvider>
-      <div className="min-h-screen flex flex-col w-full max-w-full overflow-x-hidden">
+      <div data-premium={premium ? "true" : undefined} className={`${premium ? "premium-experience " : ""}min-h-screen flex flex-col w-full max-w-full overflow-x-hidden`}>
         {!hideNavbar && <Navbar />}
         
         <main className={`flex-grow w-full max-w-full ${!hideNavbar ? 'pt-16' : ''} ${showMobileNav ? 'pb-16' : ''}`}>

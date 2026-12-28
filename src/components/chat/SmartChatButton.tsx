@@ -5,6 +5,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { useKeyboardVisible, useScrollDirection, MOBILE_LAYOUT, MobileOverlayManager } from '@/utils/mobileLayoutManager';
 import { Sun } from 'lucide-react';
 import { useLanguagePreference } from '@/hooks/useLanguagePreference';
+import lotus from '@/assets/sunshine-lotus.png.asset.json';
 
 interface SmartChatButtonProps {
   onClick: () => void;
@@ -247,7 +248,7 @@ export const SmartChatButton: React.FC<SmartChatButtonProps> = ({
             role="button"
             tabIndex={0}
           >
-            <Sun aria-hidden="true" size={26} strokeWidth={1.75} />
+            {['/', '/jobs', '/salons', '/post-job', '/sell-salon'].includes(location.pathname) ? <img className="h-full w-full rounded-full object-cover" src={lotus.url} alt="" /> : <Sun aria-hidden="true" size={26} strokeWidth={1.75} />}
 
             {/* Tooltip */}
             <div
