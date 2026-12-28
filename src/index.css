@@ -212,7 +212,7 @@
     --gradient-pearl-atmosphere:
       radial-gradient(60% 55% at 88% 0%, hsl(var(--ultraviolet) / 0.10), transparent 70%),
       radial-gradient(45% 45% at 0% 100%, hsl(var(--aurora-rose) / 0.07), transparent 70%);
-    --gradient-sunshine: linear-gradient(135deg, hsl(43 100% 80%), hsl(var(--sunshine)) 55%, hsl(37 91% 58%));
+    --gradient-sunshine: linear-gradient(135deg, hsl(43 96% 56%), hsl(38 92% 50%) 30%, hsl(21 90% 48%) 70%, hsl(0 72% 51%));
     --shadow-pearl: 0 1px 2px hsl(var(--obsidian) / 0.04), 0 12px 32px -16px hsl(var(--obsidian) / 0.14);
     --shadow-pearl-lift: 0 2px 4px hsl(var(--obsidian) / 0.05), 0 22px 44px -18px hsl(var(--primary) / 0.28);
     --shadow-sunshine: 0 0 0 1px hsl(var(--sunshine) / 0.55), 0 8px 26px -4px hsl(var(--sunshine) / 0.55);
@@ -733,7 +733,7 @@
   }
 
   /* Little Sunshine launcher — appearance only */
-  .sunshine-launcher {
+  .sunshine-mark, .sunshine-launcher {
     background: var(--gradient-sunshine);
     box-shadow: var(--shadow-sunshine);
     color: hsl(var(--obsidian));
@@ -966,7 +966,7 @@ body:has(.premium-experience) .footer-obsidian { padding-right: 0; background-im
 .premium-service-photo { width:100%; height:142px; object-fit:cover; }
 .premium-service-arrow { position:absolute; right:14px; bottom:13px; width:30px; height:30px; padding:6px; border-radius:50%; background:hsl(var(--card)/.9); color:hsl(var(--primary)); }
 .premium-sunshine-banner { max-width:calc(1320px - 8vw); margin:26px auto; padding:18px 30px; display:flex; align-items:center; gap:26px; border:1px solid hsl(var(--premium-cosmic)/.45); border-radius:20px; background:linear-gradient(110deg,hsl(var(--premium-lavender)),hsl(var(--background)),hsl(var(--premium-lavender))); }
-.premium-lotus { width:142px; height:142px; object-fit:cover; border-radius:50%; flex:none; box-shadow:0 8px 26px hsl(var(--primary)/.14); animation:premium-lotus-float 5s ease-in-out infinite; }
+.premium-sun { width:142px; height:142px; display:grid; place-items:center; font-size:clamp(28px,5vw,70px); line-height:1; background:var(--gradient-sunshine); border-radius:50%; flex:none; box-shadow:var(--shadow-sunshine); animation:premium-sun-float 5s ease-in-out infinite; }
 .premium-sunshine-banner > div { flex:1; }
 .premium-sunshine-banner h2 { font-family:Inter,sans-serif; font-size:27px; color:hsl(var(--primary)); font-weight:600; line-height:1.2; }
 .premium-sunshine-banner h2 em { font-family:'Playfair Display',Georgia,serif; }
@@ -1035,12 +1035,12 @@ body:has(.premium-experience) .footer-obsidian { padding-right: 0; background-im
 .premium-salon-hero > .relative > .flex > .flex > div span { color:hsl(var(--foreground)); }
 body:has(.premium-experience) .emvi-consent { right:88px; }
 body:has(.premium-experience) .sunshine-launcher-wrap { right:12px!important; }
-@keyframes premium-lotus-float { 50% { transform:translateY(-5px); } }
+@keyframes premium-sun-float { 50% { transform:translateY(-5px); } }
 @media(max-width:1000px) {
   .premium-service-text { padding:17px; min-height:173px; }
   .premium-service-text .text-foreground { font-size:18px; }
   .premium-sunshine-banner { margin-inline:4vw; gap:18px; padding:18px; }
-  .premium-lotus { width:110px; height:110px; }
+  .premium-sun { width:110px; height:110px; }
 }
 @media(max-width:767px) {
   .premium-hero { min-height:0; }
@@ -1065,7 +1065,7 @@ body:has(.premium-experience) .sunshine-launcher-wrap { right:12px!important; }
   .premium-service-description,.premium-service-photo { display:none; }
   .premium-service-arrow { width:16px; height:16px; right:6px; bottom:10px; padding:0; background:none; }
   .premium-sunshine-banner { margin:16px 15px; max-width:none; padding:12px; gap:12px; border-radius:15px; }
-  .premium-lotus { width:71px; height:71px; }
+  .premium-sun { width:71px; height:71px; }
   .premium-sunshine-banner h2 { font-size:18px; }
   .premium-sunshine-banner strong { font-size:12px; line-height:1.4; }
   .premium-sunshine-banner p { font-size:12px; line-height:1.5; }
@@ -1105,7 +1105,7 @@ body:has(.premium-experience) .sunshine-launcher-wrap { right:12px!important; }
   .premium-headline { font-size:30px; }
   .premium-service-text { padding:12px 18px 12px 12px; gap:4px 6px; grid-template-columns:23px 1fr; }
   .premium-service-text .text-foreground { font-size:12px; }
-  .premium-lotus { width:55px; height:55px; }
+  .premium-sun { width:55px; height:55px; }
   .premium-sunshine-banner h2 { font-size:16px; }
   .premium-sunshine-banner { gap:8px; padding:10px; }
 }
