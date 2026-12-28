@@ -104,7 +104,7 @@ const UnifiedMobileNavigation = () => {
         "relative flex items-center justify-around px-2",
         isJobsPage ? "h-20" : "h-16"
       )}>
-        {navTabs.map((tab) => {
+        {navTabs.map((tab, index) => {
           const IconComponent = tab.icon;
           const active = isActive(tab.path);
           
@@ -115,7 +115,8 @@ const UnifiedMobileNavigation = () => {
               className={cn(
                 "flex flex-col items-center justify-center flex-1 h-full relative transition-colors duration-200",
                 // Ensure minimum 44x44px touch target
-                "min-w-[44px] min-h-[44px] touch-manipulation"
+                "min-w-[44px] min-h-[44px] touch-manipulation",
+                !isJobsPage && index === 1 && "mr-12"
               )}
               aria-current={active ? "page" : undefined}
             >
@@ -189,8 +190,8 @@ const UnifiedMobileNavigation = () => {
             className="absolute bg-primary hover:bg-primary-hover text-primary-foreground rounded-full p-3 ring-4 ring-card shadow-pearl-lift transition-colors duration-200 min-w-[44px] min-h-[44px] touch-manipulation"
             style={{ 
               top: 'max(-24px, calc(-1.5rem + env(safe-area-inset-top)))',
-              right: '50%',
-              transform: 'translateX(50%)'
+              left: 'calc((100% - 72px) / 2)',
+              transform: 'translateX(-50%)'
             }}
             aria-label={t("Post a job")}
           >

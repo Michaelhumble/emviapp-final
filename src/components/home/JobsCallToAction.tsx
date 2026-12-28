@@ -51,7 +51,7 @@ const JobsCallToAction = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Don't let another opportunity slip by. Browse hundreds of <em className="text-primary font-semibold">beauty industry jobs</em> 
+            Don't let another opportunity slip by. Browse <em className="text-primary font-semibold">beauty industry jobs</em>{" "}
             and take the next step in your career today.
           </motion.p>
           
@@ -75,7 +75,7 @@ const JobsCallToAction = () => {
                   aria-label="Browse all available jobs"
                 >
                   <span className="relative z-10 flex items-center">
-                    <span className="mr-3">🚀 Browse 1,000+ Dream Jobs</span>
+                    <span className="mr-3">🚀 Browse Jobs</span>
                     <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" strokeWidth={1.75} />
                   </span>
                 </Button>

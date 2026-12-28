@@ -1,4 +1,7 @@
 import React, { lazy, Suspense } from "react";
+import { Link } from "react-router-dom";
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
+import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
 import Hero from "@/components/home/Hero";
 import { useAuth } from "@/context/auth";
@@ -31,16 +34,8 @@ const JobsFooterCTA = lazy(() => import("@/components/home/JobsFooterCTA"));
 const MissingPieceSection = lazy(() => import("@/components/home/missing-piece"));
 const ArtistsForHireSection = lazy(() => import("@/components/home/ArtistsForHire"));
 
-// Trust components
-const LiveStatsBar = lazy(() => import("@/components/home/trust/LiveStatsBar"));
-const TrustBadges = lazy(() => import("@/components/home/trust/TrustBadges"));
-const RealTimeActivity = lazy(() => import("@/components/home/trust/RealTimeActivity"));
-const TrustBadgeRow = lazy(() => import("@/components/home/TrustBadgeRow"));
-
 const HomepageFAQ = lazy(() => import("@/components/home/HomepageFAQ"));
 
-import CredibilityRibbon from "@/components/home/CredibilityRibbon";
-import { isFeatureEnabled } from "@/config/premiumFeatures";
 
 const LoadingSpinner = () => (
   <div className="py-8 animate-pulse">
@@ -53,6 +48,7 @@ const LoadingSpinner = () => (
 
 const LazyIndex = () => {
   const { user, loading } = useAuth();
+  const vi = useLanguagePreference() === "vi";
   
   const { 
     isRoleModalOpen, 
@@ -87,24 +83,6 @@ const LazyIndex = () => {
       {/* Critical CTA */}
       <JobsCallToAction />
       
-      {/* Trust badges below hero */}
-      <Suspense fallback={null}>
-        <TrustBadgeRow />
-      </Suspense>
-      
-      <div className="px-4">
-        <CredibilityRibbon />
-      </div>
-      
-      {/* LAZY: Everything below the fold */}
-      {isFeatureEnabled('SHOW_HOME_METRICS') && (
-        <FallbackBoundary errorMessage="Unable to load stats. Please refresh the page.">
-          <Suspense fallback={<LoadingSpinner />}>
-            <LiveStatsBar />
-          </Suspense>
-        </FallbackBoundary>
-      )}
-
       {/* Popular in your area section */}
       <section className="py-12 bg-background">
         <div className="container mx-auto px-4">
@@ -133,22 +111,6 @@ const LazyIndex = () => {
         </div>
       </section>
 
-      {/* Social Media Proof - Simple, no lazy loading needed */}
-      <section className="py-8 bg-background">
-        <div className="container mx-auto px-4 text-center">
-          <h3 className="text-lg md:text-xl font-medium text-ink-secondary mb-4">
-            Thousands of beauty professionals are growing with EmviApp every day.
-          </h3>
-        </div>
-      </section>
-      
-      <FallbackBoundary errorMessage="Unable to load activity feed.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <RealTimeActivity />
-        </Suspense>
-      </FallbackBoundary>
-      
-      
       <FallbackBoundary errorMessage="Unable to load nail listings.">
         <Suspense fallback={<LoadingSpinner />}>
           <div className="pearl-listing-surroundings"><NailListingsSection /></div>
@@ -204,12 +166,6 @@ const LazyIndex = () => {
         </Suspense>
       </FallbackBoundary>
       
-      <FallbackBoundary errorMessage="Unable to load trust badges.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <TrustBadges />
-        </Suspense>
-      </FallbackBoundary>
-      
       <FallbackBoundary errorMessage="Unable to load trust section.">
         <Suspense fallback={<LoadingSpinner />}>
           <WhyTrustSection />
@@ -240,6 +196,20 @@ const LazyIndex = () => {
         </Suspense>
       </FallbackBoundary>
       
+      <section className="pearl-refined" aria-label={vi ? "Ước tính giá trị tiệm" : "Salon valuation"}>
+        <div className="container mx-auto px-4 max-w-4xl">
+          <div className="pearl-card p-6 sm:p-8">
+            <h2>{vi ? "Tiệm của bạn đáng giá bao nhiêu?" : "What is your salon worth?"}</h2>
+            <p className="mt-3 text-ink-secondary">{vi ? "Ước tính giá trị tiệm của bạn." : "Explore an estimated value for your salon."}</p>
+            <Button asChild className="mt-5"><Link to="/salon-worth">{vi ? "Ước tính giá trị tiệm" : "Explore salon valuation"}</Link></Button>
+          </div>
+          <div className="mt-8">
+            <h2>Little Sunshine</h2>
+            <p className="mt-3 text-ink-secondary">{vi ? "Bạn có câu hỏi? Mở Little Sunshine bằng nút mặt trời vàng để trò chuyện." : "Have a question? Open Little Sunshine with the golden sun button to chat."}</p>
+          </div>
+        </div>
+      </section>
+
       <FallbackBoundary errorMessage="Unable to load founder message.">
         <Suspense fallback={<LoadingSpinner />}>
           <FounderMessage />

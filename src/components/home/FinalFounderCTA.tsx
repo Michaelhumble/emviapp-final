@@ -109,30 +109,6 @@ const FinalFounderCTA = () => {
                 </motion.div>
               </motion.div>
 
-              {/* Additional trust signals */}
-              <motion.div 
-                className="mt-12 pt-8 border-t border-border"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.6 }}
-              >
-                <div className="flex flex-wrap items-center justify-center gap-8 text-ink-secondary">
-                  <div className="flex items-center gap-2">
-                    <span className="text-primary">✓</span>
-                    <span>100% Free to Start</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-primary">✓</span>
-                    <span>No Credit Card Required</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-primary">✓</span>
-                    <span>Trusted by 50,000+ Professionals</span>
-                  </div>
-                </div>
-              </motion.div>
-              
               {/* Decorative elements */}
               <div className="absolute top-8 left-8 w-4 h-4 bg-soft-violet rounded-full opacity-60"></div>
               <div className="absolute top-8 right-8 w-3 h-3 bg-soft-violet rounded-full opacity-60"></div>

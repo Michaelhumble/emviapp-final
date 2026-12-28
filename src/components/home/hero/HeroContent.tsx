@@ -37,7 +37,7 @@ const HeroContent = ({ language }: HeroContentProps) => {
         className="pearl-display text-[2rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4.25rem]"
       >
         {headline.lead}
-        <span className="text-ambition">{headline.accent}</span>
+        <span className="text-ambition">{language === "vi" ? <>chắp cánh <span className="whitespace-nowrap">ước mơ.</span></> : headline.accent}</span>
       </motion.h1>
 
       <motion.p

@@ -33,12 +33,11 @@ const HeroCarousel = ({ images, activeIndex, setActiveIndex }: HeroCarouselProps
     return Array.from({ length: MAX_DOTS }, (_, i) => i + start);
   };
 
-  const activeImage = images[activeIndex];
 
   return (
     <div className="w-full">
       <div className="pearl-frame">
-        <div className="pearl-frame__inner aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] lg:max-h-[600px] w-full">
+        <div className="pearl-frame__inner aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] lg:max-h-[440px] w-full">
           {images.map((image, index) => (
             <motion.div
               key={index}
@@ -62,12 +61,7 @@ const HeroCarousel = ({ images, activeIndex, setActiveIndex }: HeroCarouselProps
             </motion.div>
           ))}
 
-          {/* Industry label for the current photograph */}
-          {activeImage?.industry && (
-            <span className="absolute bottom-4 left-4 z-10 inline-flex items-center rounded-full border border-border bg-card/95 px-3.5 py-1.5 font-inter text-xs font-semibold text-foreground shadow-pearl">
-              ✨ {activeImage.industry}
-            </span>
-          )}
+
         </div>
       </div>
 
