@@ -1,8 +1,11 @@
-# Final Pearl Phase 1
-- [x] Compact founder excerpt and remove repetitive hero launch presentation.
-- [x] Founder approved coordinated three-question FAQ/search-data exception.
-- [x] Founder approved homepage-only protected showcase omission; protected components, records and dedicated pages remain unchanged.
-- [ ] Finish eight-section bilingual homepage, public inventory/empty states, Sunshine entrance and compact footer.
-- [ ] Verify six widths, journeys, inventory, consent, tests and locked metadata; deliver actual draft screenshots/review package.
+# EmviApp design review
+- [x] Previous shortened homepage completed and checked before the new directive; preserve this working draft.
+- [x] Both limited FAQ and homepage-showcase exceptions recorded; protected source/records untouched.
+- [x] Delivered previous implementation evidence, measurements and unchanged baseline test comparison.
+- [x] Review-only fictional photography approved and generated; production photo replacement remains required.
+- [x] Prepared NEW separate high-fidelity bilingual visual proposal from the uploaded reference; original logo unchanged.
+- [x] Included four service-page proposals, Sunshine lotus, bilingual design system, comparisons, twelve responsive checks and downloadable package.
 
-No acceptance, merge, publish, deploy or live data writes authorized. Salon authenticity confirmation, existing test failures, real devices and photo rights remain review items.
+New directive: no further working-app changes, acceptance, merge, publish, deploy or live writes. New imagery is review-only pending licensing/replacement. Existing 64 test failures and salon authenticity remain review blockers.
+
+Release remains on hold for Michael’s review. Production photography/licensing, confirmed salon inventory, baseline test failures and independent recovery/real-device/screen-reader checks remain unresolved; no release actions authorized.
