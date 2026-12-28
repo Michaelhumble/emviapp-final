@@ -2,6 +2,8 @@
 // Admin-only. Creates DRAFTS from real EmviApp data. Never publishes anything.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
+import { selectDraftBatch } from "./sampleBatch.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -278,6 +280,7 @@ Deno.serve(async (req) => {
     });
 
   try {
+    if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
@@ -299,6 +302,11 @@ Deno.serve(async (req) => {
       _role: "admin",
     });
     if (!isAdmin) return json({ error: "Forbidden: admin only" }, 403);
+
+    const parsed = z.object({ mode: z.enum(["sample"]).optional() }).strict()
+      .safeParse(await req.json().catch(() => null));
+    if (!parsed.success) return json({ error: "Invalid generation request" }, 400);
+    const sample = parsed.data.mode === "sample";
 
     // --- daily cost cap --------------------------------------------------
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
@@ -326,10 +334,19 @@ Deno.serve(async (req) => {
     );
 
     const today = nowIso.slice(0, 10);
-    const opportunities = [
+    const candidates = sample ? evergreenOpportunities(today) : [
       ...jobOpportunities(eligibleJobs, today),
       ...evergreenOpportunities(today),
-    ].slice(0, Math.max(0, DAILY_DRAFT_CAP - (recent ?? 0)));
+    ];
+    // Exclude today's existing drafts before selecting a small sample batch.
+    const { data: existing, error: existingError } = await admin
+      .from("social_content_queue")
+      .select("dedupe_key")
+      .in("dedupe_key", candidates.map((op) => op.dedupe_key));
+    if (existingError) throw existingError;
+    const opportunities = selectDraftBatch(candidates,
+      (existing ?? []).map((row: any) => row.dedupe_key),
+      sample, DAILY_DRAFT_CAP - (recent ?? 0));
 
     const created: any[] = [];
     const skipped: string[] = [];
@@ -390,7 +407,9 @@ Deno.serve(async (req) => {
       ok: true,
       eligible_real_jobs: eligibleJobs.length,
       active_jobs_scanned: (allActive ?? []).length,
-      note: eligibleJobs.length === 0
+      note: sample
+        ? "Sample batch: up to 3 evergreen drafts, for human review only. Existing samples are skipped; nothing is published."
+        : eligibleJobs.length === 0
         ? "No real, active, non-expired, non-seed jobs available. No job promotions were generated; evergreen content only."
         : undefined,
       created_count: created.length,

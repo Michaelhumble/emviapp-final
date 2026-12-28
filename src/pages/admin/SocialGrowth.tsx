@@ -95,10 +95,13 @@ const SocialGrowth = () => {
     return c;
   }, [items]);
 
-  const generate = async () => {
+  const generate = async (sample = false) => {
+    if (!isAdmin || generating) return;
     setGenerating(true);
     try {
-      const { data, error } = await supabase.functions.invoke('social-generate', { body: {} });
+      const { data, error } = await supabase.functions.invoke('social-generate', {
+        body: sample ? { mode: 'sample' } : {},
+      });
       if (error) throw error;
       if ((data as any)?.error) throw new Error((data as any).error);
       const res = data as any;
@@ -267,7 +270,10 @@ const SocialGrowth = () => {
           <Button variant="outline" size="sm" onClick={load} disabled={loading}>
             <RefreshCw className="h-4 w-4 mr-1" /> Refresh
           </Button>
-          <Button size="sm" onClick={generate} disabled={generating}>
+          <Button variant="outline" size="sm" onClick={() => generate(true)} disabled={generating}>
+            Generate sample drafts
+          </Button>
+          <Button size="sm" onClick={() => generate()} disabled={generating}>
             {generating ? (
               <Loader2 className="h-4 w-4 mr-1 animate-spin" />
             ) : (
@@ -277,6 +283,11 @@ const SocialGrowth = () => {
           </Button>
         </div>
       </div>
+
+      <p className="text-xs text-muted-foreground mb-6">
+        Sample batches create up to 3 evergreen drafts, without promoting jobs or exposing contact
+        details. Review and approve each draft before publishing. Existing samples are not duplicated today.
+      </p>
 
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-6">
         {STATUSES.map((s) => (
