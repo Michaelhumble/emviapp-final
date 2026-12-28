@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { Home, Search, Briefcase, Store, User, Scissors, Crown, PlusCircle, Sun } from 'lucide-react';
+import { Home, Search, Briefcase, Store, User, Scissors, Crown, PlusCircle } from 'lucide-react';
 import { navigationLabel } from '@/config/primaryJourneys';
 import { getLanguagePreference } from '@/utils/languagePreference';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -40,7 +40,7 @@ const UnifiedMobileNavigation = () => {
 
   if (premium) return <nav aria-label={language === 'vi' ? 'Điều hướng chính' : 'Primary'} className="premium-mobile-nav fixed bottom-0 left-0 right-0 z-50 border-t border-border md:hidden" style={{ paddingBottom: 'calc(8px + env(safe-area-inset-bottom))' }}>
     {[{ path: '/', icon: Home, label: t('Home') }, { path: '/jobs', icon: Briefcase, label: t('Jobs') }, { path: '/salons', icon: Store, label: t('Salons') }].map(tab => <button key={tab.path} onClick={() => navigate(tab.path)} aria-current={isActive(tab.path) ? 'page' : undefined}><tab.icon aria-hidden="true" strokeWidth={1.75} />{tab.label}</button>)}
-    <button data-sunshine onClick={() => document.querySelector<HTMLButtonElement>('.sunshine-launcher')?.click()}><Sun aria-hidden="true" strokeWidth={1.75} />Sunshine</button>
+    <button data-sunshine onClick={() => document.querySelector<HTMLButtonElement>('.sunshine-launcher')?.click()}><span aria-hidden="true" className="grid h-6 w-6 text-base place-items-center rounded-full sunshine-mark">☀️</span>Sunshine</button>
     <button onClick={() => navigate('/dashboard')}><User aria-hidden="true" strokeWidth={1.75} />{language === 'vi' ? 'Tài khoản' : 'Account'}</button>
   </nav>;
 

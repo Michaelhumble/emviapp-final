@@ -12,7 +12,6 @@ import SEODevLogger from "@/components/seo/SEODevLogger";
 import ComprehensiveSEO from "@/components/seo/ComprehensiveSEO";
 
 // Critical above-the-fold components (loaded immediately)
-import lotus from '@/assets/sunshine-lotus.png.asset.json';
 import { Briefcase, Shield, Zap, Heart, ArrowRight } from 'lucide-react';
 import HomepageOpportunities from "@/components/home/HomepageOpportunities";
 
@@ -62,7 +61,7 @@ const LazyIndex = () => {
       <Hero />
       
       <section className="premium-sunshine-banner" aria-labelledby="sunshine-introduction">
-        <img className="premium-lotus" src={lotus.url} alt={vi ? 'Hoa sen vàng trong cầu pha lê của Little Sunshine' : 'Little Sunshine golden lotus in a crystal sphere'} width={142} height={142} />
+        <span className="premium-sun" aria-hidden="true">☀️</span>
         <div><h2 id="sunshine-introduction">{vi ? 'Gặp gỡ' : 'Meet'} <em>Little Sunshine</em></h2><strong>{vi ? 'Người bạn đồng hành trong ngành làm đẹp.' : 'Your beauty industry companion.'}</strong><p>{vi ? 'Trò chuyện về bước tiếp theo của bạn bằng tiếng Anh hoặc tiếng Việt.' : 'Ask questions about your next move in English or Vietnamese.'}</p></div>
         <Button variant="outline" aria-label={vi ? 'Trò chuyện với Sunshine' : 'Ask Sunshine'} onClick={() => document.querySelector<HTMLButtonElement>('.sunshine-launcher')?.click()}><span>{vi ? 'Trò chuyện với Little Sunshine' : 'Chat with Little Sunshine'}</span><ArrowRight aria-hidden="true" /></Button>
       </section>

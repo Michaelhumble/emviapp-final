@@ -5,7 +5,7 @@
 
 export function isAuthPage(): boolean {
   if (typeof window === 'undefined') return false;
-  return window.location.pathname.startsWith('/auth');
+  return /^\/(auth|signin|signup|forgot-password|reset-password)(\/|$)/.test(window.location.pathname);
 }
 
 export function disableServiceWorkerOnAuth(): void {
@@ -18,17 +18,17 @@ export function disableServiceWorkerOnAuth(): void {
     // Unregister service worker on auth pages
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then((registrations) => {
-        registrations.forEach((registration) => {
+        registrations.filter(r => r.scope === window.location.origin + "/" && [r.active, r.installing, r.waiting].some(worker => worker?.scriptURL === window.location.origin + "/sw.js")).forEach((registration) => {
           registration.unregister();
           console.log('[SW] Unregistered service worker on auth page');
         });
       });
       
-      // Clear all caches
+      // Clear only EmviApp caches
       if ('caches' in window) {
         caches.keys().then((cacheNames) => {
           Promise.all(
-            cacheNames.map((cacheName) => {
+            cacheNames.filter(name => /^emviapp-(?:(?:static|images|api)-)?v/.test(name)).map((cacheName) => {
               console.log('[SW] Clearing cache:', cacheName);
               return caches.delete(cacheName);
             })
@@ -39,7 +39,7 @@ export function disableServiceWorkerOnAuth(): void {
   } else {
     // Register service worker on non-auth pages
     if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' })
+      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' })
         .then((registration) => {
           console.log('[SW] Registered successfully:', registration);
         })
@@ -52,7 +52,5 @@ export function disableServiceWorkerOnAuth(): void {
 
 // Auto-run on page load
 if (typeof window !== 'undefined') {
-  document.addEventListener('DOMContentLoaded', disableServiceWorkerOnAuth);
-  // Also run immediately in case DOMContentLoaded already fired
   disableServiceWorkerOnAuth();
 }
