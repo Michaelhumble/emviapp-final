@@ -12,42 +12,21 @@ import SEODevLogger from "@/components/seo/SEODevLogger";
 import ComprehensiveSEO from "@/components/seo/ComprehensiveSEO";
 
 // Critical above-the-fold components (loaded immediately)
-import JobsCallToAction from "@/components/home/JobsCallToAction";
+import HomepageOpportunities from "@/components/home/HomepageOpportunities";
 
-// Lazy load everything below the fold
-const ClientSuccessStories = lazy(() => import("@/components/home/ClientSuccessStories"));
-const NailListingsSection = lazy(() => import("@/components/home/NailListingsSection"));
-const HairListingsSection = lazy(() => import("@/components/home/HairListingsSection"));
-const BarberPremiumListingsSection = lazy(() => import("@/components/home/BarberPremiumListingsSection"));
-const TattooListingsSection = lazy(() => import("@/components/home/TattooListingsSection"));
-const MakeupListingsSection = lazy(() => import("@/components/home/MakeupListingsSection"));
-const SkincareListingsSection = lazy(() => import("@/components/home/SkincareListingsSection"));
-const EyebrowLashListingsSection = lazy(() => import("@/components/home/EyebrowLashListingsSection"));
-const MassageListingsSection = lazy(() => import("@/components/home/MassageListingsSection"));
-const AIMatchmakerSection = lazy(() => import("@/components/home/ai-matchmaker"));
-const WhyTrustSection = lazy(() => import("@/components/home/sections/WhyTrustSection"));
-const SalonClientGrowthSystem = lazy(() => import("@/components/home/SalonClientGrowthSystem"));
+// Keep only the approved below-the-fold homepage sections mounted.
 const FounderMessage = lazy(() => import("@/components/home/FounderMessage"));
-const FinalFounderCTA = lazy(() => import("@/components/home/FinalFounderCTA"));
-const EmviQASection = lazy(() => import("@/components/home/EmviQASection"));
-const JobsFooterCTA = lazy(() => import("@/components/home/JobsFooterCTA"));
-const MissingPieceSection = lazy(() => import("@/components/home/missing-piece"));
-const ArtistsForHireSection = lazy(() => import("@/components/home/ArtistsForHire"));
-
 const HomepageFAQ = lazy(() => import("@/components/home/HomepageFAQ"));
 
-
-const LoadingSpinner = () => (
-  <div className="py-8 animate-pulse">
-    <div className="container mx-auto px-4">
-      <div className="h-4 bg-muted rounded w-1/3 mx-auto mb-4"></div>
-      <div className="h-32 bg-muted rounded"></div>
-    </div>
-  </div>
-);
+const LoadingSpinner = () => {
+  const vi = useLanguagePreference() === "vi";
+  return <div className="container mx-auto px-4 py-8" role="status">
+    <p className="text-ink-secondary">{vi ? "Đang tải nội dung…" : "Loading content…"}</p>
+  </div>;
+};
 
 const LazyIndex = () => {
-  const { user, loading } = useAuth();
+  const { user } = useAuth();
   const vi = useLanguagePreference() === "vi";
   
   const { 
@@ -80,166 +59,38 @@ const LazyIndex = () => {
       <div className="pearl-homepage">
       <Hero />
       
-      {/* Critical CTA */}
-      <JobsCallToAction />
-      
-      {/* Popular in your area section */}
-      <section className="py-12 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-8">
-            <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-4">
-              Popular in Your Area
-            </h3>
-            <p className="text-ink-secondary max-w-2xl mx-auto">
-              Discover top beauty professionals and opportunities in major cities
-            </p>
-          </div>
-          <div className="flex flex-wrap justify-center gap-3">
-            <a href="/artists/nails/los-angeles-ca" className="inline-flex min-h-[44px] items-center px-4 py-2 rounded-full bg-card border border-border text-sm font-medium text-foreground hover:border-ultraviolet/60 hover:text-primary transition-colors">
-              Nail Artists in Los Angeles, CA
-            </a>
-            <a href="/artists/hair/houston-tx" className="inline-flex min-h-[44px] items-center px-4 py-2 rounded-full bg-card border border-border text-sm font-medium text-foreground hover:border-ultraviolet/60 hover:text-primary transition-colors">
-              Hair Stylists in Houston, TX
-            </a>
-            <a href="/artists/lashes/orlando-fl" className="inline-flex min-h-[44px] items-center px-4 py-2 rounded-full bg-card border border-border text-sm font-medium text-foreground hover:border-ultraviolet/60 hover:text-primary transition-colors">
-              Lash Artists in Orlando, FL
-            </a>
-            <a href="/blog/how-to-find-the-best-beauty-professionals" className="inline-flex min-h-[44px] items-center px-4 py-2 rounded-full bg-soft-violet border border-primary/20 text-sm font-medium text-primary hover:bg-primary/15 transition-colors">
-              Complete Beauty Professional Guide
-            </a>
-          </div>
-        </div>
-      </section>
+      <HomepageOpportunities />
 
-      <FallbackBoundary errorMessage="Unable to load nail listings.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <div className="pearl-listing-surroundings"><NailListingsSection /></div>
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load hair listings.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <div className="pearl-listing-surroundings"><HairListingsSection /></div>
-        </Suspense>
-      </FallbackBoundary>
-      
-      
-      <FallbackBoundary errorMessage="Unable to load barber listings.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <div className="pearl-listing-surroundings"><BarberPremiumListingsSection /></div>
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load tattoo listings.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <div className="pearl-listing-surroundings"><TattooListingsSection /></div>
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load makeup listings.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <div className="pearl-listing-surroundings"><MakeupListingsSection /></div>
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load skincare listings.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <div className="pearl-listing-surroundings"><SkincareListingsSection /></div>
-        </Suspense>
-      </FallbackBoundary>
-
-      <FallbackBoundary errorMessage="Unable to load artists for hire.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <ArtistsForHireSection />
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load eyebrow lash listings.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <div className="pearl-listing-surroundings"><EyebrowLashListingsSection /></div>
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load massage listings.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <div className="pearl-listing-surroundings"><MassageListingsSection /></div>
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load trust section.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <WhyTrustSection />
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load AI matchmaker.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <AIMatchmakerSection />
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load growth system.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <SalonClientGrowthSystem />
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load success stories.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <ClientSuccessStories />
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load section.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <MissingPieceSection />
-        </Suspense>
-      </FallbackBoundary>
-      
       <section className="pearl-refined" aria-label={vi ? "Ước tính giá trị tiệm" : "Salon valuation"}>
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="pearl-card p-6 sm:p-8">
-            <h2>{vi ? "Tiệm của bạn đáng giá bao nhiêu?" : "What is your salon worth?"}</h2>
+            <h2>{vi ? "Tiệm của bạn đáng giá bao nhiêu?" : "How much is your salon worth?"}</h2>
             <p className="mt-3 text-ink-secondary">{vi ? "Ước tính giá trị tiệm của bạn." : "Explore an estimated value for your salon."}</p>
             <Button asChild className="mt-5"><Link to="/salon-worth">{vi ? "Ước tính giá trị tiệm" : "Explore salon valuation"}</Link></Button>
           </div>
-          <div className="mt-8">
-            <h2>Little Sunshine</h2>
-            <p className="mt-3 text-ink-secondary">{vi ? "Bạn có câu hỏi? Mở Little Sunshine bằng nút mặt trời vàng để trò chuyện." : "Have a question? Open Little Sunshine with the golden sun button to chat."}</p>
-          </div>
+        </div>
+      </section>
+      <section className="pearl-refined bg-soft-gold" aria-labelledby="sunshine-introduction">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 id="sunshine-introduction">{vi ? "Bạn cần giúp gì? Hỏi Sunshine nhé!" : "Need a little help? Ask Sunshine."}</h2>
+          <p className="mt-3 text-ink-secondary">{vi ? "Bạn có câu hỏi? Little Sunshine luôn sẵn sàng trò chuyện." : "Have a question? Little Sunshine is here to chat."}</p>
+          <Button className="mt-5" onClick={() => document.querySelector<HTMLButtonElement>('.sunshine-launcher')?.click()}>{vi ? "Trò chuyện với Sunshine" : "Ask Sunshine"}</Button>
         </div>
       </section>
 
-      <FallbackBoundary errorMessage="Unable to load founder message.">
+      <FallbackBoundary errorMessage={vi ? "Chưa tải được lời nhắn từ người sáng lập." : "Unable to load founder message."}>
         <Suspense fallback={<LoadingSpinner />}>
           <FounderMessage />
         </Suspense>
       </FallbackBoundary>
       
-      <FallbackBoundary errorMessage="Unable to load call-to-action.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <FinalFounderCTA />
-        </Suspense>
-      </FallbackBoundary>
-      
-      <FallbackBoundary errorMessage="Unable to load Q&A section.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <EmviQASection />
-        </Suspense>
-      </FallbackBoundary>
-      
       {/* Homepage FAQ with structured data */}
-      <FallbackBoundary errorMessage="Unable to load FAQ section.">
+      <FallbackBoundary errorMessage={vi ? "Chưa tải được câu hỏi thường gặp." : "Unable to load FAQ section."}>
         <Suspense fallback={<LoadingSpinner />}>
           <HomepageFAQ />
         </Suspense>
       </FallbackBoundary>
       
-      <FallbackBoundary errorMessage="Unable to load footer CTA.">
-        <Suspense fallback={<LoadingSpinner />}>
-          <JobsFooterCTA />
-        </Suspense>
-      </FallbackBoundary>
 
       </div>
 

@@ -1,8 +1,8 @@
 # Final Pearl Phase 1
-- [x] Compact founder excerpt with full original message under Read More; remove repetitive hero launch presentation.
-- [ ] Founder approval needed: coordinated three-question FAQ and matching structured-data exception.
-- [ ] Founder approval needed: homepage-only omission of protected Vietnamese/Magic Nails showcase.
-- [ ] After those decisions, finish the eight-section bilingual homepage, genuine inventory/empty states, Sunshine entrance and compact footer.
-- [ ] Verify all six widths, journeys, inventory, consent, tests, metadata and deliver actual draft screenshots/review package.
+- [x] Compact founder excerpt and remove repetitive hero launch presentation.
+- [x] Founder approved coordinated three-question FAQ/search-data exception.
+- [x] Founder approved homepage-only protected showcase omission; protected components, records and dedicated pages remain unchanged.
+- [ ] Finish eight-section bilingual homepage, public inventory/empty states, Sunshine entrance and compact footer.
+- [ ] Verify six widths, journeys, inventory, consent, tests and locked metadata; deliver actual draft screenshots/review package.
 
-No acceptance, merge, publish, deploy or live data writes authorized. Existing test failures and real-device/photo-rights checks remain release blockers.
+No acceptance, merge, publish, deploy or live data writes authorized. Salon authenticity confirmation, existing test failures, real devices and photo rights remain review items.

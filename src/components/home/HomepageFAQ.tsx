@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import {
   Accordion,
   AccordionContent,
@@ -9,30 +10,34 @@ import {
 } from "@/components/ui/accordion";
 
 const HomepageFAQ = () => {
-  const faqs = [
+  const language = useLanguagePreference();
+  const vi = language === 'vi';
+  const reduceMotion = useReducedMotion();
+  const faqs = vi ? [
     {
-      question: "How does EmviApp help beauty professionals find jobs?",
-      answer: "EmviApp uses AI-powered matching to connect beauty professionals with the right opportunities. Our platform analyzes your skills, experience, and preferences to show you relevant job openings at salons and spas. You can also showcase your portfolio and get discovered by employers actively seeking talent."
+      question: "Làm sao để tìm việc làm?",
+      answer: "Chọn Tìm việc làm để xem tin tuyển dụng. Mở tin bạn quan tâm để xem chi tiết và các bước liên hệ hoặc ứng tuyển."
     },
     {
-      question: "Is EmviApp free to use for artists and professionals?",
-      answer: "Yes! Creating a profile, browsing jobs, and applying to positions is completely free for beauty professionals. We also offer premium features to help boost your visibility and access to exclusive opportunities. Salons pay to post jobs and access our premium talent pool."
+      question: "Làm sao để đăng tin tuyển thợ?",
+      answer: "Chọn Tuyển thợ rồi điền thông tin công việc. Bạn cần đăng nhập hoặc tạo tài khoản trước khi đăng tin."
     },
     {
-      question: "What types of beauty professionals can use EmviApp?",
-      answer: "EmviApp serves all beauty industry professionals including nail technicians, hair stylists, barbers, estheticians, massage therapists, makeup artists, lash technicians, and salon owners. Whether you're just starting out or are an experienced professional, there's a place for you on our platform."
+      question: "Làm sao để ước tính giá trị tiệm?",
+      answer: "Mở công cụ ước tính giá trị tiệm và nhập thông tin kinh doanh của bạn. Kết quả chỉ là ước tính tham khảo, không phải thẩm định chính thức hay giá bán được bảo đảm."
+    }
+  ] : [
+    {
+      question: "How do I find a job?",
+      answer: "Choose Find a Job to browse job listings. Open a listing that interests you to see its details and the available contact or application steps."
     },
     {
-      question: "How do I get started on EmviApp?",
-      answer: "Getting started is simple! Create your free profile, add your skills and experience, upload portfolio photos, and start browsing opportunities. Our AI will begin matching you with relevant jobs immediately. You can also set up job alerts to get notified of new opportunities that match your criteria."
+      question: "How do I post a job?",
+      answer: "Choose Hire Talent and fill in the job details. You need to sign in or create an account before publishing your listing."
     },
     {
-      question: "Can salon owners post jobs and find talent?",
-      answer: "Absolutely! Salon owners can post job listings, browse our talent database, and connect with qualified professionals. Our platform makes it easy to find the right fit for your team, whether you're looking for experienced stylists or entry-level talent ready to grow with your business."
-    },
-    {
-      question: "How does the AI matching system work?",
-      answer: "Our AI analyzes multiple factors including your skills, experience level, location preferences, specialty areas, and career goals. It then matches you with relevant opportunities and helps salons find professionals who meet their specific needs. The system learns from your interactions to provide better matches over time."
+      question: "How can I estimate my salon's value?",
+      answer: "Open the salon valuation tool and enter your business details. The result is an estimate for guidance, not a formal appraisal or a guaranteed sale price."
     }
   ];
 
@@ -50,7 +55,7 @@ const HomepageFAQ = () => {
   };
 
   return (
-    <section className="pearl-refined py-16 bg-card  ">
+    <section className="pearl-refined bg-card" lang={language} aria-labelledby="homepage-faq-heading">
       <Helmet>
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}
@@ -59,32 +64,32 @@ const HomepageFAQ = () => {
       
       <div className="container mx-auto px-4 max-w-4xl">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-6"
         >
-          <h2 className="text-3xl md:text-4xl font-bold font-playfair mb-4">
-            Frequently Asked Questions
+          <h2 id="homepage-faq-heading" className="text-3xl md:text-4xl font-bold font-playfair mb-4">
+            {vi ? "Câu hỏi thường gặp" : "Frequently Asked Questions"}
           </h2>
           <p className="text-lg text-muted-foreground">
-            Everything you need to know about getting started with EmviApp
+            {vi ? "Bắt đầu với EmviApp thật đơn giản." : "Simple answers to help you get started."}
           </p>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <Accordion type="single" collapsible className="space-y-4">
             {faqs.map((faq, index) => (
               <AccordionItem 
-                key={index} 
+                key={`${language}-${index}`} 
                 value={`item-${index}`}
                 className="bg-card rounded-xl border border-border px-6 shadow-sm hover:shadow-md transition-shadow duration-300"
               >
-                <AccordionTrigger className="text-left font-semibold text-foreground py-6 hover:no-underline">
+                <AccordionTrigger className="text-left font-semibold text-foreground min-h-[44px] py-5 hover:no-underline">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground pb-6 leading-relaxed">

@@ -895,3 +895,12 @@ body:has([role="dialog"][aria-modal="true"]) .sunshine-launcher-wrap { visibilit
 @media (min-width: 768px) {
   body:has(.pearl-homepage) .emvi-consent { right: 88px; }
 }
+
+/* Homepage overlays temporarily cover the notice, never dismiss or grant consent. */
+body:has(.pearl-homepage):has(:is([role="dialog"][aria-modal="true"], [data-vaul-drawer][data-state="open"])) .emvi-consent {
+  visibility: hidden;
+}
+.pearl-homepage .pearl-refined.bg-soft-gold { background: hsl(var(--soft-gold)); }
+.pearl-homepage .pearl-refined.bg-card { background: hsl(var(--card)); }
+
+body:has(.pearl-homepage):has([data-vaul-drawer][data-state="open"]) .sunshine-launcher-wrap { visibility: hidden; }

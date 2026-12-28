@@ -18,20 +18,21 @@ const POPULAR_LINKS = [
   { label: 'Nail Salons Vegas', href: '/salons/las-vegas-nv' }
 ];
 
-export default function PopularLinks() {
+export default function PopularLinks({ language = 'en', compact = false }: { language?: 'en' | 'vi'; compact?: boolean }) {
+  const translations = ['Thợ nail Houston', 'Thợ tóc LA', 'Thợ tóc nam NYC', 'Việc nail Miami', 'Tiệm Dallas', 'Thợ tóc Phoenix', 'Thợ nail Chicago', 'Thợ tóc nam Atlanta', 'Thợ trang điểm LA', 'Chăm sóc da NYC', 'Thợ mi Miami', 'Tiệm nail Vegas'];
   return (
-    <div className="border-t border-platinum/20 pt-6 mt-6">
-      <h3 className="font-inter text-xs font-semibold text-footer-muted uppercase tracking-wider mb-3">
-        Popular Cities & Roles
-      </h3>
+    <div className={compact ? "py-2" : "border-t border-platinum/20 pt-6 mt-6"}>
+      {!compact && <h3 className="font-inter text-xs font-semibold text-footer-muted uppercase tracking-wider mb-3">
+        {language === 'vi' ? 'Thành phố & Nghề phổ biến' : 'Popular Cities & Roles'}
+      </h3>}
       <div className="flex flex-wrap gap-x-4 gap-y-2">
-        {POPULAR_LINKS.map(link => (
+        {POPULAR_LINKS.map((link, index) => (
           <a
             key={link.href}
             href={link.href}
-            className="inline-flex min-h-[28px] items-center text-xs text-footer-muted hover:text-pearl transition-colors"
+            className={`inline-flex ${compact ? "min-h-[44px]" : "min-h-[28px]"} items-center text-xs text-footer-muted hover:text-pearl transition-colors`}
           >
-            {link.label}
+            {language === 'vi' ? translations[index] : link.label}
           </a>
         ))}
       </div>
