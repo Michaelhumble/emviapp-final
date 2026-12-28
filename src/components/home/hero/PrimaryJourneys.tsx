@@ -29,11 +29,11 @@ const PrimaryJourneys = ({ language }: PrimaryJourneysProps) => {
               <Icon size={22} strokeWidth={JOURNEY_ICON_STROKE} />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="font-inter text-base font-semibold leading-snug text-foreground">
+              <span className="font-inter text-sm sm:text-base font-semibold leading-snug text-foreground">
                 {lead}
               </span>
               <span
-                className="font-inter text-sm leading-snug text-ink-secondary"
+                className="font-inter text-xs sm:text-sm leading-snug text-ink-secondary"
                 lang={language === "vi" ? "en" : "vi"}
               >
                 {other}
@@ -43,7 +43,7 @@ const PrimaryJourneys = ({ language }: PrimaryJourneysProps) => {
               aria-hidden="true"
               size={18}
               strokeWidth={JOURNEY_ICON_STROKE}
-              className="absolute right-4 top-4 text-muted-foreground transition-colors group-hover:text-primary sm:static sm:flex-none"
+              className="absolute right-3 top-3 text-muted-foreground transition-colors group-hover:text-primary sm:static sm:flex-none"
             />
           </Link>
         );

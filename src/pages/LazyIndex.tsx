@@ -81,6 +81,7 @@ const LazyIndex = () => {
       />
       <SEODevLogger />
       {/* CRITICAL: Above-the-fold content loads immediately */}
+      <div className="pearl-homepage">
       <Hero />
       
       {/* Critical CTA */}
@@ -150,38 +151,38 @@ const LazyIndex = () => {
       
       <FallbackBoundary errorMessage="Unable to load nail listings.">
         <Suspense fallback={<LoadingSpinner />}>
-          <NailListingsSection />
+          <div className="pearl-listing-surroundings"><NailListingsSection /></div>
         </Suspense>
       </FallbackBoundary>
       
       <FallbackBoundary errorMessage="Unable to load hair listings.">
         <Suspense fallback={<LoadingSpinner />}>
-          <HairListingsSection />
+          <div className="pearl-listing-surroundings"><HairListingsSection /></div>
         </Suspense>
       </FallbackBoundary>
       
       
       <FallbackBoundary errorMessage="Unable to load barber listings.">
         <Suspense fallback={<LoadingSpinner />}>
-          <BarberPremiumListingsSection />
+          <div className="pearl-listing-surroundings"><BarberPremiumListingsSection /></div>
         </Suspense>
       </FallbackBoundary>
       
       <FallbackBoundary errorMessage="Unable to load tattoo listings.">
         <Suspense fallback={<LoadingSpinner />}>
-          <TattooListingsSection />
+          <div className="pearl-listing-surroundings"><TattooListingsSection /></div>
         </Suspense>
       </FallbackBoundary>
       
       <FallbackBoundary errorMessage="Unable to load makeup listings.">
         <Suspense fallback={<LoadingSpinner />}>
-          <MakeupListingsSection />
+          <div className="pearl-listing-surroundings"><MakeupListingsSection /></div>
         </Suspense>
       </FallbackBoundary>
       
       <FallbackBoundary errorMessage="Unable to load skincare listings.">
         <Suspense fallback={<LoadingSpinner />}>
-          <SkincareListingsSection />
+          <div className="pearl-listing-surroundings"><SkincareListingsSection /></div>
         </Suspense>
       </FallbackBoundary>
 
@@ -193,13 +194,13 @@ const LazyIndex = () => {
       
       <FallbackBoundary errorMessage="Unable to load eyebrow lash listings.">
         <Suspense fallback={<LoadingSpinner />}>
-          <EyebrowLashListingsSection />
+          <div className="pearl-listing-surroundings"><EyebrowLashListingsSection /></div>
         </Suspense>
       </FallbackBoundary>
       
       <FallbackBoundary errorMessage="Unable to load massage listings.">
         <Suspense fallback={<LoadingSpinner />}>
-          <MassageListingsSection />
+          <div className="pearl-listing-surroundings"><MassageListingsSection /></div>
         </Suspense>
       </FallbackBoundary>
       
@@ -269,6 +270,8 @@ const LazyIndex = () => {
           <JobsFooterCTA />
         </Suspense>
       </FallbackBoundary>
+
+      </div>
 
       {user && userId && (
         <RoleSelectionModal 

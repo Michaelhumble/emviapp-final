@@ -24,7 +24,7 @@ import AuthButtons from './navbar/AuthButtons';
 import { useAuth } from '@/context/auth';
 import { ChevronDown } from 'lucide-react';
 import { NAV_ITEMS } from '@/config/nav.config';
-import { PRIMARY_JOURNEYS, JOURNEY_ICON_STROKE } from '@/config/primaryJourneys';
+import { PRIMARY_JOURNEYS, JOURNEY_ICON_STROKE, navigationLabel } from '@/config/primaryJourneys';
 import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import { cn } from '@/lib/utils';
 
@@ -72,7 +72,7 @@ const Navbar = () => {
                 aria-haspopup="true"
                 className="inline-flex h-11 items-center gap-1 rounded-lg px-3 font-inter text-sm font-medium text-ink-secondary hover:bg-muted hover:text-foreground transition-colors"
               >
-                More
+                {navigationLabel("More", language)}
                 <ChevronDown className="w-4 h-4" strokeWidth={JOURNEY_ICON_STROKE} aria-hidden="true" />
               </button>
               <div className="absolute top-full right-0 pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
@@ -83,14 +83,14 @@ const Navbar = () => {
                       to={item.path}
                       className="flex min-h-[40px] items-center rounded-lg px-3 font-inter text-sm text-foreground hover:bg-muted"
                     >
-                      {item.label}
+                      {navigationLabel(item.label, language)}
                     </Link>
                   ))}
                   <Link
                     to="/press"
                     className="flex min-h-[40px] items-center rounded-lg px-3 font-inter text-sm text-foreground hover:bg-muted"
                   >
-                    Press
+                    {navigationLabel("Press", language)}
                   </Link>
                 </div>
               </div>
@@ -109,7 +109,7 @@ const Navbar = () => {
                   to="/dashboard" 
                   className="inline-flex h-11 items-center rounded-lg px-3 font-inter text-sm font-medium text-ink-secondary hover:bg-muted hover:text-foreground transition-colors"
                 >
-                  Dashboard
+                  {navigationLabel("Dashboard", language)}
                 </Link>
               </div>
             )}

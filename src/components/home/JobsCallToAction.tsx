@@ -7,7 +7,7 @@ import { Briefcase, ArrowRight } from 'lucide-react';
 const JobsCallToAction = () => {
   return (
     <motion.section 
-      className="py-16 md:py-20 bg-card border-y border-border relative overflow-hidden"
+      className="py-8 md:py-12 bg-card border-y border-border relative overflow-hidden"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -45,7 +45,7 @@ const JobsCallToAction = () => {
           </motion.div>
           
           <motion.p 
-            className="text-lg md:text-xl text-muted-foreground mb-10 max-w-3xl mx-auto font-inter leading-relaxed"
+            className="text-lg md:text-xl text-muted-foreground mb-6 max-w-3xl mx-auto font-inter leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

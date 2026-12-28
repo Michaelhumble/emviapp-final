@@ -11,7 +11,7 @@ const ArtistsForHire = () => {
   const { artists, loading } = useOptimizedArtistsData({ isSignedIn, limit: 6 });
 
   return (
-    <section className="py-12 bg-background">
+    <section className="pearl-refined py-12 bg-background">
       <Container>
         <div className="text-center mb-10">
           <h2 className="font-playfair text-3xl font-bold mb-2">Available Artists</h2>

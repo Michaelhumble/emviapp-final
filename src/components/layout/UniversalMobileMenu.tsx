@@ -10,7 +10,7 @@ import Logo from '@/components/ui/Logo';
 import { getAuthUIState } from './navbar/AuthButtons';
 import { NAV_ITEMS } from '@/config/nav.config';
 import { MOBILE_LAYOUT } from '@/utils/mobileLayoutManager';
-import { PRIMARY_JOURNEYS, JOURNEY_ICON_STROKE } from '@/config/primaryJourneys';
+import { PRIMARY_JOURNEYS, JOURNEY_ICON_STROKE, navigationLabel } from '@/config/primaryJourneys';
 import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 
 const UniversalMobileMenu = () => {
@@ -92,7 +92,7 @@ const UniversalMobileMenu = () => {
         size="icon"
         className="lg:hidden min-w-[44px] min-h-[44px] touch-manipulation text-foreground hover:bg-muted hover:text-foreground"
         onClick={() => setIsOpen(true)}
-        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-label={language === "vi" ? (isOpen ? "Đóng trình đơn" : "Mở trình đơn") : (isOpen ? "Close menu" : "Open menu")}
       >
         <Menu className="h-5 w-5" strokeWidth={JOURNEY_ICON_STROKE} />
       </Button>
@@ -209,30 +209,30 @@ const UniversalMobileMenu = () => {
                       onClick={handleClose}
                       className="flex min-h-[44px] w-full items-center justify-center text-sm text-primary hover:text-primary-hover font-medium px-4 rounded-lg hover:bg-soft-violet transition-colors"
                     >
-                      View Dashboard →
+                      {navigationLabel("View Dashboard →", language)}
                     </Link>
                     <Button
                       onClick={() => handleAuthAction('signOut')}
                       variant="outline"
-                      className="w-full border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      className="w-full min-h-[44px] border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
                     >
-                      Sign Out
+                      {navigationLabel("Sign Out", language)}
                     </Button>
                   </div>
                 ) : (
                   <div className="space-y-2">
                     <Button
                       onClick={() => handleAuthAction('signin')}
-                      className="w-full"
+                      className="w-full min-h-[44px]"
                     >
-                      Sign In
+                      {navigationLabel("Sign In", language)}
                     </Button>
                     <Button
                       onClick={() => handleAuthAction('signup')}
                       variant="outline"
-                      className="w-full border-input bg-card text-foreground hover:bg-muted hover:text-foreground"
+                      className="w-full min-h-[44px] border-input bg-card text-foreground hover:bg-muted hover:text-foreground"
                     >
-                      Sign Up
+                      {navigationLabel("Sign Up", language)}
                     </Button>
                   </div>
                 )}
@@ -249,7 +249,7 @@ const UniversalMobileMenu = () => {
                         onClick={handleClose}
                         className="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-muted transition-colors duration-200 text-foreground min-h-[44px] touch-manipulation"
                       >
-                        <span className="font-medium">{item.label}</span>
+                        <span className="font-medium">{navigationLabel(item.label, language)}</span>
                       </Link>
                     ))}
                   </div>

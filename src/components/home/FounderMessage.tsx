@@ -95,15 +95,15 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
   };
 
   return (
-    <section className="relative py-20 bg-gradient-to-br from-rose-50 via-white to-purple-50/30 overflow-hidden">
+    <section className="pearl-refined relative py-20 bg-card    overflow-hidden">
       {/* Decorative background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-gradient-to-br from-rose-100/30 to-pink-100/20 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-32 -left-32 w-[600px] h-[600px] bg-gradient-to-br from-purple-100/30 to-indigo-100/20 rounded-full blur-3xl"></div>
+      <div aria-hidden="true" className="pearl-decoration absolute inset-0 overflow-hidden">
+        <div className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-card   rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-32 -left-32 w-[600px] h-[600px] bg-card   rounded-full blur-3xl"></div>
         
         {/* Floating decorative elements */}
         <motion.div
-          className="absolute top-20 left-10 text-rose-300"
+          className="absolute top-20 left-10 text-primary"
           variants={floatingAnimation}
           animate="animate"
         >
@@ -111,7 +111,7 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
         </motion.div>
         
         <motion.div
-          className="absolute top-32 right-20 text-purple-300"
+          className="absolute top-32 right-20 text-primary"
           animate={{
             y: [10, -10, 10],
             rotate: [0, -5, 5, 0],
@@ -127,7 +127,7 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
         </motion.div>
 
         <motion.div
-          className="absolute bottom-20 left-20 text-rose-400"
+          className="absolute bottom-20 left-20 text-primary"
           animate={{
             y: [-5, 15, -5],
             x: [-5, 5, -5],
@@ -156,11 +156,11 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
             variants={itemVariants}
             className="flex justify-center mb-8"
           >
-            <div className="inline-flex items-center gap-3 bg-gradient-to-r from-rose-50 to-purple-50 border border-rose-200/60 rounded-full px-6 py-3 shadow-sm">
-              <span className="w-8 h-8 bg-gradient-to-r from-rose-600 to-purple-600 text-white text-sm font-bold rounded-full flex items-center justify-center">
+            <div className="inline-flex items-center gap-3 bg-card   border border-border rounded-full px-6 py-3 shadow-sm">
+              <span className="w-8 h-8 bg-card   text-foreground text-sm font-bold rounded-full flex items-center justify-center">
                 7
               </span>
-              <span className="text-rose-700 font-semibold text-sm font-primary tracking-wide">
+              <span className="text-primary font-semibold text-sm font-primary tracking-wide">
                 {currentContent.badge}
               </span>
             </div>
@@ -169,25 +169,25 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
           {/* Main Content Card */}
           <motion.div
             variants={itemVariants}
-            className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl border border-rose-100/60 overflow-hidden"
+            className="bg-card  rounded-3xl shadow-pearl border border-border overflow-hidden"
           >
             {/* Header with gradient */}
-            <div className="bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 p-8 md:p-12 text-white relative">
-              <div className="absolute inset-0 bg-black/10"></div>
+            <div className="bg-card    p-8 md:p-12 text-foreground relative">
+              <div className="absolute inset-0 bg-card"></div>
               <div className="relative z-10">
                 <motion.div
                   variants={heartbeat}
                   animate="animate"
                   className="flex justify-center mb-6"
                 >
-                  <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                    <Heart className="h-8 w-8 text-white fill-current" />
+                  <div className="w-16 h-16 bg-card rounded-full flex items-center justify-center ">
+                    <Heart className="h-8 w-8 text-foreground fill-current" />
                   </div>
                 </motion.div>
                 
                 <motion.h2 
                   variants={itemVariants}
-                  className="text-3xl md:text-5xl font-display font-bold text-center mb-4 leading-tight text-primary-foreground"
+                  className="text-3xl md:text-5xl font-display font-bold text-center mb-4 leading-tight text-foreground"
                 >
                   {currentContent.title}
                 </motion.h2>
@@ -204,11 +204,11 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
             {/* Quote Section */}
             <motion.div 
               variants={quoteVariants}
-              className="px-8 md:px-12 py-8 bg-gradient-to-br from-rose-50/50 to-purple-50/50 border-b border-rose-100/30"
+              className="px-8 md:px-12 py-8 bg-card   border-b border-border"
             >
               <div className="flex items-start gap-4">
-                <Quote className="h-8 w-8 text-rose-400 flex-shrink-0 mt-1" />
-                <blockquote className="text-xl md:text-2xl font-display font-medium text-slate-800 italic leading-relaxed">
+                <Quote className="h-8 w-8 text-primary flex-shrink-0 mt-1" />
+                <blockquote className="text-xl md:text-2xl font-display font-medium text-foreground italic leading-relaxed">
                   "{currentContent.quote}"
                 </blockquote>
               </div>
@@ -225,13 +225,13 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
                 className="space-y-6"
               >
                 {/* Message paragraphs */}
-                <div className="text-lg md:text-xl leading-relaxed text-slate-700 space-y-6 font-primary">
+                <div className="text-lg md:text-xl leading-relaxed text-ink-secondary space-y-6 font-primary">
                   {currentContent.message.split('\n\n').map((paragraph, index) => (
                     <motion.p 
                       key={index} 
                       className={`leading-relaxed ${
                         index === 0 
-                          ? "text-2xl font-semibold text-rose-700 mb-8 text-center" 
+                          ? "text-2xl font-semibold text-primary mb-8 text-center"
                           : "text-center"
                       }`}
                       initial={{ opacity: 0, y: 20 }}
@@ -246,18 +246,18 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
 
                 {/* Signature */}
                 <motion.div 
-                  className="mt-12 pt-8 border-t border-rose-100/60"
+                  className="mt-12 pt-8 border-t border-border"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.5 }}
                 >
-                  <p className="text-lg font-primary text-slate-600 mb-4 text-center">
+                  <p className="text-lg font-primary text-ink-secondary mb-4 text-center">
                     {currentContent.signature}
                   </p>
                   
                   <div className="flex items-center justify-center gap-4">
-                    <div className="w-16 h-16 bg-gradient-to-br from-rose-100 to-purple-100 rounded-full flex items-center justify-center p-2">
+                    <div className="w-16 h-16 bg-card   rounded-full flex items-center justify-center p-2">
                       <img 
                         src="https://wwhqbjrhbajpabfdwnip.supabase.co/storage/v1/object/public/emvilogo/emvi-logo-transparent.png"
                         alt="EmviApp Logo"
@@ -265,10 +265,10 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
                       />
                     </div>
                     <div>
-                      <p className="text-xl font-display font-bold text-slate-900">
+                      <p className="text-xl font-display font-bold text-foreground">
                         EmviApp {language === 'vi' ? 'Người Sáng Lập' : 'Founder'}
                       </p>
-                      <p className="text-sm text-slate-500 font-primary">
+                      <p className="text-sm text-ink-secondary font-primary">
                         {language === 'vi' ? 'Người xây dựng cộng đồng làm đẹp' : 'Building the beauty community'}
                       </p>
                     </div>
@@ -283,11 +283,11 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
             variants={itemVariants}
             className="mt-12 text-center"
           >
-            <div className="bg-gradient-to-br from-white to-rose-50/50 p-8 md:p-12 rounded-3xl shadow-xl border border-rose-100/60 max-w-2xl mx-auto">
-              <h3 className="text-2xl md:text-3xl font-display font-bold text-slate-900 mb-4">
+            <div className="bg-card   p-8 md:p-12 rounded-3xl shadow-pearl border border-border max-w-2xl mx-auto">
+              <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-4">
                 {language === 'vi' ? 'Sẵn sàng tham gia?' : 'Ready to join us?'}
               </h3>
-              <p className="text-lg text-slate-600 mb-8 font-primary leading-relaxed">
+              <p className="text-lg text-ink-secondary mb-8 font-primary leading-relaxed">
                 {language === 'vi' 
                   ? 'Tham gia cộng đồng làm đẹp đang phát triển và kết nối với những chuyên gia thực thụ'
                   : 'Join our growing beauty community and connect with real professionals'
@@ -305,7 +305,7 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
                 >
                   <Button
                     size="lg" 
-                    className="font-primary font-bold px-10 py-5 text-lg bg-gradient-to-r from-rose-600 to-purple-600 hover:from-rose-700 hover:to-purple-700 text-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
+                    className="font-primary font-bold px-10 py-5 text-lg bg-card     text-foreground rounded-2xl shadow-pearl hover:shadow-pearl transition-all duration-300"
                   >
                     <span className="flex items-center gap-3">
                       <span>{currentContent.cta}</span>
@@ -320,7 +320,7 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
           {/* Bottom decorative hearts */}
           <motion.div
             variants={itemVariants}
-            className="flex justify-center mt-8"
+            aria-hidden="true" className="pearl-decoration flex justify-center mt-8"
           >
             <div className="flex items-center gap-2">
               {[...Array(5)].map((_, i) => (
@@ -336,7 +336,7 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
                     delay: i * 0.2,
                   }}
                 >
-                  <Heart className="h-4 w-4 text-rose-400 fill-current" />
+                  <Heart className="h-4 w-4 text-primary fill-current" />
                 </motion.div>
               ))}
             </div>

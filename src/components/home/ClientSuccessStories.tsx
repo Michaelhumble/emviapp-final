@@ -16,48 +16,48 @@ import {
 const professionStyles = {
   "Nail Technician": { 
     icon: "Brush", 
-    borderColor: "border-pink-400",
-    iconBgColor: "bg-pink-100" 
+    borderColor: "border-border",
+    iconBgColor: "bg-soft-violet"
   },
   "Barber": { 
     icon: "Scissors", 
-    borderColor: "border-blue-400",
-    iconBgColor: "bg-blue-100" 
+    borderColor: "border-border",
+    iconBgColor: "bg-soft-violet"
   },
   "Makeup Artist": { 
     icon: "Palette", 
-    borderColor: "border-purple-400",
-    iconBgColor: "bg-purple-100" 
+    borderColor: "border-border",
+    iconBgColor: "bg-soft-violet"
   },
   "Tattoo Artist": { 
     icon: "Pen", 
-    borderColor: "border-amber-400",
-    iconBgColor: "bg-amber-100" 
+    borderColor: "border-border",
+    iconBgColor: "bg-soft-violet"
   },
   "Massage Therapist": { 
     icon: "Hand", 
-    borderColor: "border-green-400",
-    iconBgColor: "bg-green-100" 
+    borderColor: "border-border",
+    iconBgColor: "bg-soft-violet"
   },
   "Lash Specialist": { 
     icon: "Eye", 
-    borderColor: "border-teal-400",
-    iconBgColor: "bg-teal-100" 
+    borderColor: "border-border",
+    iconBgColor: "bg-soft-violet"
   },
   "Brow Artist": { 
     icon: "Sparkles", 
-    borderColor: "border-rose-400",
-    iconBgColor: "bg-rose-100"
+    borderColor: "border-border",
+    iconBgColor: "bg-soft-violet"
   },
   "Hairstylist": { 
     icon: "Scissors", 
-    borderColor: "border-violet-400",
-    iconBgColor: "bg-violet-100" 
+    borderColor: "border-border",
+    iconBgColor: "bg-soft-violet"
   },
   "Freelancer": { 
     icon: "Sparkles", 
-    borderColor: "border-indigo-400",
-    iconBgColor: "bg-indigo-100" 
+    borderColor: "border-border",
+    iconBgColor: "bg-soft-violet"
   },
 };
 
@@ -131,15 +131,15 @@ const testimonials = [
 // Icon component helper
 const getIconComponent = (iconName: string) => {
   const iconMap = {
-    Brush: <Brush className="h-5 w-5 text-pink-600" />,
-    Scissors: <Scissors className="h-5 w-5 text-blue-600" />,
-    Palette: <Palette className="h-5 w-5 text-purple-600" />,
-    Pen: <Pen className="h-5 w-5 text-amber-600" />,
-    Hand: <Hand className="h-5 w-5 text-green-600" />,
-    Eye: <Eye className="h-5 w-5 text-teal-600" />,
-    Sparkles: <Sparkles className="h-5 w-5 text-indigo-600" />
+    Brush: <Brush className="h-5 w-5 text-primary" />,
+    Scissors: <Scissors className="h-5 w-5 text-primary" />,
+    Palette: <Palette className="h-5 w-5 text-primary" />,
+    Pen: <Pen className="h-5 w-5 text-primary" />,
+    Hand: <Hand className="h-5 w-5 text-primary" />,
+    Eye: <Eye className="h-5 w-5 text-primary" />,
+    Sparkles: <Sparkles className="h-5 w-5 text-primary" />
   };
-  return iconMap[iconName as keyof typeof iconMap] || <Sparkles className="h-5 w-5 text-gray-600" />;
+  return iconMap[iconName as keyof typeof iconMap] || <Sparkles className="h-5 w-5 text-ink-secondary" />;
 };
 
 const ClientSuccessStories = () => {
@@ -188,11 +188,11 @@ const ClientSuccessStories = () => {
   }, [emblaApi, onSelect]);
 
   return (
-    <section className="py-24 bg-gradient-to-b from-gray-50/30 via-purple-50/20 to-pink-50/30 relative overflow-hidden">
+    <section className="pearl-refined py-24 bg-card    relative overflow-hidden">
       {/* Background decoration */}
-      <div className="absolute inset-0 bg-gradient-to-r from-purple-100/30 via-transparent to-pink-100/30"></div>
-      <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-purple-400/10 to-pink-400/10 rounded-full filter blur-3xl"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-tl from-blue-400/10 to-purple-400/10 rounded-full filter blur-3xl"></div>
+      <div className="absolute inset-0 bg-card   "></div>
+      <div className="absolute top-20 left-10 w-72 h-72 bg-card   rounded-full filter blur-3xl"></div>
+      <div className="absolute bottom-20 right-10 w-96 h-96 bg-card   rounded-full filter blur-3xl"></div>
 
       <div className="container mx-auto px-4 relative">
         {/* Enhanced section header */}
@@ -204,9 +204,9 @@ const ClientSuccessStories = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <div className="flex items-center justify-center gap-4 mb-8">
-            <Sparkles className="w-10 h-10 text-purple-500" />
+            <Sparkles aria-hidden="true" className="pearl-decoration w-10 h-10 text-primary" />
             <motion.h2 
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight leading-tight"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight leading-tight"
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -214,17 +214,17 @@ const ClientSuccessStories = () => {
             >
               No Matter Your Craft — We Know the Struggle
             </motion.h2>
-            <Sparkles className="w-10 h-10 text-pink-500" />
+            <Sparkles aria-hidden="true" className="pearl-decoration w-10 h-10 text-primary" />
           </div>
           <motion.p 
-            className="text-xl md:text-2xl text-gray-600 leading-relaxed"
+            className="text-xl md:text-2xl text-ink-secondary leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             Real stories from Nail Techs, Barbers, Tattoo Artists, Makeup Artists, Massage Therapists, and more — 
-            finally, a platform built for <span className="text-purple-600 font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">all of us</span>.
+            finally, a platform built for <span className="text-primary font-bold bg-card    text-primary">all of us</span>.
           </motion.p>
         </motion.div>
         
@@ -234,7 +234,7 @@ const ClientSuccessStories = () => {
             <div className="flex max-w-full">
               {testimonials.map((testimonial, idx) => {
                 const professionStyle = professionStyles[testimonial.profession] || 
-                                        { icon: "Sparkles", borderColor: "border-gray-400", iconBgColor: "bg-gray-100" };
+                                        { icon: "Sparkles", borderColor: "border-border", iconBgColor: "bg-soft-violet" };
                 
                 return (
                   <div 
@@ -251,20 +251,20 @@ const ClientSuccessStories = () => {
                         scale: 1.03,
                         transition: { duration: 0.3, ease: "easeOut" }
                       }}
-                      className="h-full bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border-l-4 border-purple-400 overflow-hidden group cursor-pointer transform"
+                      className="h-full bg-card rounded-3xl shadow-pearl hover:shadow-pearl transition-all duration-300 border-l-4 border-border overflow-hidden group cursor-pointer transform"
                     >
                       <div className="p-8 h-full flex flex-col">
                         {/* Professional Header */}
                         <div className="flex items-center mb-6">
-                          <div className={`w-14 h-14 rounded-full flex items-center justify-center mr-4 bg-gradient-to-r from-purple-500 to-pink-500 shadow-lg`}>
-                            <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                          <div className={`w-14 h-14 rounded-full flex items-center justify-center mr-4 bg-card   shadow-pearl`}>
+                            <div className="w-8 h-8 bg-card rounded-full flex items-center justify-center">
                               {getIconComponent(professionStyle.icon)}
                             </div>
                           </div>
                           <div>
-                            <h3 className="text-xl font-bold text-gray-900 mb-1">{testimonial.name}</h3>
-                            <p className="text-sm font-semibold text-purple-600 mb-1">{testimonial.profession}</p>
-                            <p className="text-sm text-gray-500">{testimonial.location}</p>
+                            <h3 className="text-xl font-bold text-foreground mb-1">{testimonial.name}</h3>
+                            <p className="text-sm font-semibold text-primary mb-1">{testimonial.profession}</p>
+                            <p className="text-sm text-ink-secondary">{testimonial.location}</p>
                           </div>
                         </div>
                         
@@ -276,28 +276,28 @@ const ClientSuccessStories = () => {
                               alt={testimonial.name} 
                               className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div className="absolute inset-0 bg-card   opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                           </div>
                         </div>
                         
                         {/* Quote */}
-                        <blockquote className="text-gray-700 italic text-base leading-relaxed mb-4 flex-grow">
-                          <span className="text-4xl text-purple-400 leading-none">"</span>
+                        <blockquote className="text-ink-secondary italic text-base leading-relaxed mb-4 flex-grow">
+                          <span className="text-4xl text-primary leading-none">"</span>
                           {testimonial.quote}
-                          <span className="text-4xl text-purple-400 leading-none">"</span>
+                          <span className="text-4xl text-primary leading-none">"</span>
                         </blockquote>
 
                         {/* Bottom decoration */}
-                        <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                        <div className="flex items-center justify-between pt-4 border-t border-border">
                           <div className="flex items-center">
                             <div className="flex space-x-1">
                               {[...Array(5)].map((_, i) => (
-                                <div key={i} className="w-2 h-2 bg-yellow-400 rounded-full"></div>
+                                <div key={i} className="w-2 h-2 bg-soft-violet rounded-full"></div>
                               ))}
                             </div>
-                            <span className="text-xs text-gray-500 ml-2">Verified Story</span>
+                            <span className="text-xs text-ink-secondary ml-2">Verified Story</span>
                           </div>
-                          <div className="text-xs text-purple-600 font-semibold">
+                          <div className="text-xs text-primary font-semibold">
                             EmviApp Success
                           </div>
                         </div>
@@ -312,23 +312,23 @@ const ClientSuccessStories = () => {
           {/* Enhanced Navigation arrows */}
           <button 
             className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 
-                      bg-white/90 backdrop-blur-sm rounded-full shadow-xl p-4
-                      hover:bg-white hover:shadow-2xl transition-all duration-300
-                      border border-purple-100 hover:border-purple-200"
+                      bg-card  rounded-full shadow-pearl p-4
+                      hover:bg-card hover:shadow-pearl transition-all duration-300
+                      border border-border hover:border-border"
             onClick={() => emblaApi?.scrollPrev()}
             aria-label="Previous testimonial"
           >
-            <ArrowLeft className="h-6 w-6 text-purple-600" />
+            <ArrowLeft className="h-6 w-6 text-primary" />
           </button>
           <button 
             className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 
-                      bg-white/90 backdrop-blur-sm rounded-full shadow-xl p-4
-                      hover:bg-white hover:shadow-2xl transition-all duration-300
-                      border border-purple-100 hover:border-purple-200"
+                      bg-card  rounded-full shadow-pearl p-4
+                      hover:bg-card hover:shadow-pearl transition-all duration-300
+                      border border-border hover:border-border"
             onClick={() => emblaApi?.scrollNext()}
             aria-label="Next testimonial"
           >
-            <ArrowRight className="h-6 w-6 text-purple-600" />
+            <ArrowRight className="h-6 w-6 text-primary" />
           </button>
           
           {/* Enhanced dots indicator */}
@@ -338,8 +338,8 @@ const ClientSuccessStories = () => {
                 key={idx}
                 className={`h-3 rounded-full transition-all duration-300 ${
                   idx === currentIndex 
-                    ? "w-8 bg-gradient-to-r from-purple-500 to-pink-500 shadow-lg" 
-                    : "w-3 bg-gray-300 hover:bg-gray-400"
+                    ? "w-8 bg-card   shadow-pearl"
+                    : "w-3 bg-soft-violet hover:bg-soft-violet"
                 }`}
                 onClick={() => emblaApi?.scrollTo(idx)}
                 aria-label={`Go to testimonial ${idx + 1}`}
@@ -356,11 +356,11 @@ const ClientSuccessStories = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          <div className="bg-gradient-to-br from-purple-600 to-pink-600 p-12 rounded-3xl shadow-2xl max-w-4xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
+          <div className="bg-card   p-12 rounded-3xl shadow-pearl max-w-4xl mx-auto">
+            <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
               Ready to Transform Your Career?
             </h3>
-            <p className="text-xl text-purple-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-xl text-primary mb-8 max-w-2xl mx-auto">
               Join 50,000+ beauty professionals who've taken control of their success story.
             </p>
             <motion.div
@@ -370,7 +370,7 @@ const ClientSuccessStories = () => {
             >
               <Button 
                 size="lg" 
-                className="bg-white text-purple-600 hover:bg-gray-50 font-bold px-12 py-6 rounded-2xl text-xl shadow-lg hover:shadow-xl transition-all duration-300 group"
+                className="bg-card text-primary hover:bg-soft-violet font-bold px-12 py-6 rounded-2xl text-xl shadow-pearl hover:shadow-pearl transition-all duration-300 group"
                 aria-label="Join EmviApp community"
               >
                 <span className="flex items-center">

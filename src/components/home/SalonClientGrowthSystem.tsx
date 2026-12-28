@@ -5,7 +5,10 @@ import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
+
 const SalonClientGrowthSystem = () => {
+  const vi = useLanguagePreference() === "vi";
   // State to track which question has been answered
   const [answeredQuestion, setAnsweredQuestion] = useState<number | null>(null);
 
@@ -52,11 +55,11 @@ const SalonClientGrowthSystem = () => {
   };
 
   return (
-    <section className="py-24 bg-gradient-to-b from-white via-blue-50/20 to-purple-50/30 relative overflow-hidden">
+    <section className="pearl-refined py-24 bg-card    relative overflow-hidden">
       {/* Background decoration */}
-      <div className="absolute inset-0 bg-gradient-to-r from-blue-100/20 via-transparent to-purple-100/20"></div>
-      <div className="absolute top-10 left-20 w-64 h-64 bg-gradient-to-br from-blue-400/10 to-purple-400/10 rounded-full filter blur-3xl"></div>
-      <div className="absolute bottom-10 right-20 w-80 h-80 bg-gradient-to-tl from-purple-400/10 to-pink-400/10 rounded-full filter blur-3xl"></div>
+      <div className="absolute inset-0 bg-card   "></div>
+      <div className="absolute top-10 left-20 w-64 h-64 bg-card   rounded-full filter blur-3xl"></div>
+      <div className="absolute bottom-10 right-20 w-80 h-80 bg-card   rounded-full filter blur-3xl"></div>
 
       <div className="container mx-auto px-4 relative">
         <motion.div 
@@ -67,17 +70,17 @@ const SalonClientGrowthSystem = () => {
           transition={{ duration: 0.8 }}
         >
           <div className="flex items-center justify-center gap-3 mb-8">
-            <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+            <div className="w-12 h-12 bg-card   rounded-full flex items-center justify-center">
               <span className="text-2xl">💙</span>
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight leading-tight">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight leading-tight">
               We See You. We Know the Real Struggles.
             </h2>
-            <div className="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-500 rounded-full flex items-center justify-center">
+            <div className="w-12 h-12 bg-card   rounded-full flex items-center justify-center">
               <span className="text-2xl">💜</span>
             </div>
           </div>
-          <p className="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-4xl mx-auto">
+          <p className="text-xl md:text-2xl text-ink-secondary leading-relaxed max-w-4xl mx-auto">
             Behind every empty chair, there's a story—let's talk about yours.
           </p>
         </motion.div>
@@ -86,22 +89,22 @@ const SalonClientGrowthSystem = () => {
           {questions.map((q, index) => {
             const gradients = [
               {
-                border: "border-blue-400",
-                bg: "from-blue-50 to-cyan-50",
-                iconBg: "from-blue-500 to-cyan-600",
-                buttonBg: "from-blue-600 to-cyan-700"
+                border: "border-border",
+                bg: " ",
+                iconBg: " ",
+                buttonBg: " "
               },
               {
-                border: "border-purple-400", 
-                bg: "from-purple-50 to-violet-50",
-                iconBg: "from-purple-500 to-violet-600",
-                buttonBg: "from-purple-600 to-violet-700"
+                border: "border-border",
+                bg: " ",
+                iconBg: " ",
+                buttonBg: " "
               },
               {
-                border: "border-pink-400",
-                bg: "from-pink-50 to-rose-50", 
-                iconBg: "from-pink-500 to-rose-600",
-                buttonBg: "from-pink-600 to-rose-700"
+                border: "border-border",
+                bg: " ",
+                iconBg: " ",
+                buttonBg: " "
               }
             ];
             
@@ -120,18 +123,18 @@ const SalonClientGrowthSystem = () => {
                   transition: { duration: 0.3 }
                 }}
                 className={`
-                  bg-gradient-to-br ${currentGradient.bg} 
-                  rounded-3xl shadow-lg hover:shadow-2xl 
+                  bg-card ${currentGradient.bg}
+                  rounded-3xl shadow-pearl hover:shadow-pearl
                   transition-all duration-300 border-l-4 ${currentGradient.border}
-                  ${answeredQuestion === index ? "ring-2 ring-purple-300 shadow-2xl transform scale-105" : ""}
+                  ${answeredQuestion === index ? "ring-2 ring-purple-300 shadow-pearl transform scale-105" : ""}
                   overflow-hidden group cursor-pointer
                 `}
               >
                 <div className="p-8 h-full flex flex-col">
                   {/* Icon header */}
                   <div className="flex items-center justify-center mb-6">
-                    <div className={`w-16 h-16 bg-gradient-to-r ${currentGradient.iconBg} rounded-full flex items-center justify-center shadow-lg`}>
-                      <span className="text-2xl text-white">
+                    <div className={`w-16 h-16 bg-card ${currentGradient.iconBg} rounded-full flex items-center justify-center shadow-pearl`}>
+                      <span className="text-2xl text-foreground">
                         {index === 0 ? "🏪" : index === 1 ? "✨" : "💕"}
                       </span>
                     </div>
@@ -139,7 +142,7 @@ const SalonClientGrowthSystem = () => {
 
                   {/* Question text */}
                   <div className="flex-grow mb-6">
-                    <p className="text-lg text-gray-800 leading-relaxed font-medium">
+                    <p className="text-lg text-foreground leading-relaxed font-medium">
                       {q.question}
                     </p>
                   </div>
@@ -154,13 +157,13 @@ const SalonClientGrowthSystem = () => {
                       {/* Answer section */}
                       <motion.div 
                         variants={itemVariants} 
-                        className="bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-white/50"
+                        className="bg-card  p-6 rounded-2xl border border-border"
                       >
                         <div className="flex items-start gap-3 mb-4">
-                          <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                            <Check className="w-4 h-4 text-white" />
+                          <div className="w-8 h-8 bg-soft-violet rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <Check className="w-4 h-4 text-foreground" />
                           </div>
-                          <p className="text-gray-800 leading-relaxed font-medium">
+                          <p className="text-foreground leading-relaxed font-medium">
                             {q.answer}
                           </p>
                         </div>
@@ -176,9 +179,9 @@ const SalonClientGrowthSystem = () => {
                           <Button 
                             className={`
                               w-full py-4 px-6 rounded-2xl text-lg font-bold 
-                              bg-gradient-to-r ${currentGradient.buttonBg}
-                              hover:shadow-xl transition-all duration-300
-                              text-white border-0 group
+                              bg-card ${currentGradient.buttonBg}
+                              hover:shadow-pearl transition-all duration-300
+                              text-foreground border-0 group
                             `}
                           >
                             <span className="flex items-center justify-center">
@@ -195,14 +198,14 @@ const SalonClientGrowthSystem = () => {
                       className={`
                         w-full py-4 px-6 rounded-2xl text-lg font-semibold
                         border-2 ${currentGradient.border} 
-                        hover:bg-white hover:shadow-lg 
+                        hover:bg-card hover:shadow-pearl
                         transition-all duration-300 group
-                        text-gray-700 hover:text-gray-900
+                        text-ink-secondary hover:text-foreground
                       `}
                       onClick={() => setAnsweredQuestion(index)}
                     >
                       <span className="flex items-center justify-center">
-                        <span className="mr-2">Select This Question</span>
+                        <span className="mr-2">{vi ? "Xem câu trả lời" : "Select This Question"}</span>
                         <span className="text-xl group-hover:scale-110 transition-transform duration-300">
                           {index === 0 ? "🤔" : index === 1 ? "💭" : "❓"}
                         </span>
@@ -223,11 +226,11 @@ const SalonClientGrowthSystem = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.5 }}
         >
-          <div className="bg-gradient-to-br from-gray-900 to-purple-900 p-12 rounded-3xl shadow-2xl max-w-4xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
+          <div className="bg-card   p-12 rounded-3xl shadow-pearl max-w-4xl mx-auto">
+            <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
               Your Struggles End Here
             </h3>
-            <p className="text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
+            <p className="text-xl text-ink-secondary mb-8 max-w-2xl mx-auto">
               Every successful artist started exactly where you are now. The only difference? They found the right platform.
             </p>
             <motion.div
@@ -241,7 +244,7 @@ const SalonClientGrowthSystem = () => {
               >
                 <Button 
                   size="lg" 
-                  className="bg-white text-purple-900 hover:bg-gray-50 font-bold px-12 py-6 rounded-2xl text-xl shadow-lg hover:shadow-xl transition-all duration-300 group"
+                  className="bg-card text-foreground hover:bg-soft-violet font-bold px-12 py-6 rounded-2xl text-xl shadow-pearl hover:shadow-pearl transition-all duration-300 group"
                 >
                   <span className="flex items-center">
                     <span className="mr-3">🚀 Break Free Today</span>

@@ -12,7 +12,10 @@ import {
 } from "@/components/ui/accordion";
 import { ArrowRight, Search, MessageCircleQuestion, Star, TrendingUp, Building2, Users, Heart } from "lucide-react";
 
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
+
 const EmviQASection = () => {
+  const vi = useLanguagePreference() === "vi";
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
 
@@ -235,11 +238,11 @@ const EmviQASection = () => {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-br from-slate-50 via-white to-orange-50/20 relative overflow-hidden">
+    <section className="pearl-refined py-16 bg-card    relative overflow-hidden">
       {/* Decorative background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-gradient-to-br from-orange-100/20 to-amber-100/20 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-gradient-to-br from-purple-100/20 to-pink-100/20 rounded-full blur-3xl"></div>
+      <div aria-hidden="true" className="pearl-decoration absolute inset-0 overflow-hidden">
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-card   rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-card   rounded-full blur-3xl"></div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -251,11 +254,11 @@ const EmviQASection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-flex items-center gap-3 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200/60 rounded-full px-6 py-3 shadow-sm">
-            <span className="w-8 h-8 bg-gradient-to-r from-orange-600 to-amber-600 text-white text-sm font-bold rounded-full flex items-center justify-center">
+          <div className="inline-flex items-center gap-3 bg-card   border border-border rounded-full px-6 py-3 shadow-sm">
+            <span className="w-8 h-8 bg-card   text-foreground text-sm font-bold rounded-full flex items-center justify-center">
               6
             </span>
-            <span className="text-orange-700 font-semibold text-sm font-primary tracking-wide">
+            <span className="text-primary font-semibold text-sm font-primary tracking-wide">
               Community Q&A
             </span>
           </div>
@@ -269,25 +272,26 @@ const EmviQASection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl md:text-6xl font-display font-bold text-slate-900 mb-6 leading-tight tracking-tight">
+          <h2 className="text-4xl md:text-6xl font-display font-bold text-foreground mb-6 leading-tight tracking-tight">
             EmviApp{" "}
-            <span className="bg-gradient-to-r from-orange-600 via-amber-600 to-yellow-600 bg-clip-text text-transparent">
+            <span className="bg-card     text-primary">
               Community Q&A
             </span>
           </h2>
-          <p className="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed font-primary mb-8">
+          <p className="text-xl md:text-2xl text-ink-secondary max-w-4xl mx-auto leading-relaxed font-primary mb-8">
             Real questions from our community members, answered by industry experts and successful professionals.
           </p>
 
           {/* Search Bar */}
           <div className="max-w-xl mx-auto relative">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 h-5 w-5" />
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-ink-secondary h-5 w-5" />
             <Input
               type="text"
-              placeholder="Search questions..."
+              placeholder={vi ? "Tìm câu hỏi..." : "Search questions..."}
+              aria-label={vi ? "Tìm câu hỏi" : "Search questions"}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-12 py-4 text-lg rounded-xl border-slate-200 bg-white/80 backdrop-blur-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-300"
+              className="pl-12 py-4 text-lg rounded-xl border-border bg-card  focus:ring-2 focus:ring-orange-500/20 focus:border-border"
             />
           </div>
         </motion.div>
@@ -302,8 +306,8 @@ const EmviQASection = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <div className="flex items-center gap-3 mb-8">
-              <Star className="h-6 w-6 text-amber-500" />
-              <h3 className="text-2xl font-display font-bold text-slate-900">
+              <Star className="h-6 w-6 text-primary" />
+              <h3 className="text-2xl font-display font-bold text-foreground">
                 Most Popular Questions
               </h3>
             </div>
@@ -314,17 +318,17 @@ const EmviQASection = () => {
                   key={`popular-${index}`}
                   variants={itemVariants}
                   whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                  className="bg-gradient-to-br from-white to-orange-50/30 p-6 rounded-2xl shadow-sm border border-orange-100/60 hover:shadow-lg transition-all duration-300 group cursor-pointer"
+                  className="bg-card   p-6 rounded-2xl shadow-sm border border-border hover:shadow-pearl transition-all duration-300 group cursor-pointer"
                 >
                   <div className="flex items-start gap-3 mb-4">
-                    <div className="w-8 h-8 bg-gradient-to-br from-amber-100 to-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Heart className="h-4 w-4 text-orange-600" />
+                    <div className="w-8 h-8 bg-card   rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Heart className="h-4 w-4 text-primary" />
                     </div>
-                    <h4 className="font-display font-semibold text-slate-900 text-sm leading-relaxed group-hover:text-orange-700 transition-colors duration-300">
+                    <h4 className="font-display font-semibold text-foreground text-sm leading-relaxed group-hover:text-primary transition-colors duration-300">
                       {qa.question}
                     </h4>
                   </div>
-                  <p className="text-slate-600 text-xs leading-relaxed font-primary line-clamp-3">
+                  <p className="text-ink-secondary text-xs leading-relaxed font-primary line-clamp-3">
                     {qa.answer}
                   </p>
                 </motion.div>
@@ -345,42 +349,21 @@ const EmviQASection = () => {
             const Icon = category.icon;
             const isActive = selectedCategory === category.id;
             
-            const getButtonStyles = () => {
-              if (isActive) {
-                switch (category.color) {
-                  case "purple":
-                    return "bg-gradient-to-r from-purple-600 to-purple-700 text-white shadow-lg";
-                  case "blue":
-                    return "bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg";
-                  case "emerald":
-                    return "bg-gradient-to-r from-emerald-600 to-emerald-700 text-white shadow-lg";
-                  default:
-                    return "bg-gradient-to-r from-slate-600 to-slate-700 text-white shadow-lg";
-                }
-              }
-              
-              switch (category.color) {
-                case "purple":
-                  return "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-purple-300";
-                case "blue":
-                  return "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-blue-300";
-                case "emerald":
-                  return "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-emerald-300";
-                default:
-                  return "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300";
-              }
-            };
-            
+            const getButtonStyles = () => isActive
+              ? "bg-primary text-primary-foreground border border-primary"
+              : "bg-card border border-border text-ink-secondary hover:bg-soft-violet";
+
             return (
               <motion.button
                 key={category.id}
+                aria-pressed={isActive}
                 onClick={() => setSelectedCategory(category.id)}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className={`inline-flex items-center gap-3 px-6 py-3 rounded-xl font-primary font-medium text-sm transition-all duration-300 ${getButtonStyles()}`}
               >
                 <Icon className="h-4 w-4" />
-                {category.name}
+                {vi ? ({ all: "Tất cả câu hỏi", platform: "Nền tảng & tính năng", business: "Phát triển kinh doanh", community: "Cộng đồng & kết nối" }[category.id]) : category.name}
               </motion.button>
             );
           })}
@@ -405,28 +388,28 @@ const EmviQASection = () => {
                   value={`item-${index}`}
                   className="border-0"
                 >
-                  <div className="bg-white rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-xl hover:border-slate-300/80 transition-all duration-500 overflow-hidden">
-                    <AccordionTrigger className="px-8 py-6 hover:no-underline text-left group-hover:bg-slate-50/50 transition-all duration-300">
+                  <div className="bg-card rounded-2xl shadow-sm border border-border hover:shadow-pearl hover:border-border transition-all duration-500 overflow-hidden">
+                    <AccordionTrigger className="px-8 py-6 hover:no-underline text-left group-hover:bg-soft-violet transition-all duration-300">
                       <div className="flex items-start gap-6 w-full">
-                        <div className="w-12 h-12 bg-gradient-to-br from-orange-100 to-amber-100 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-orange-200 group-hover:to-amber-200 transition-all duration-300">
-                          <span className="text-lg font-bold text-orange-600">{index + 1}</span>
+                        <div className="w-12 h-12 bg-card   rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:bg-card   transition-all duration-300">
+                          <span className="text-lg font-bold text-primary">{index + 1}</span>
                         </div>
                         <div className="flex-1 min-w-0">
-                          <span className="text-lg font-display font-bold text-slate-900 leading-relaxed pr-6 group-hover:text-orange-700 transition-colors duration-300 block">
+                          <span className="text-lg font-display font-bold text-foreground leading-relaxed pr-6 group-hover:text-primary transition-colors duration-300 block">
                             {qa.question}
                           </span>
                           {qa.popular && (
                             <div className="flex items-center gap-2 mt-2">
-                              <Star className="h-4 w-4 text-amber-500" />
-                              <span className="text-xs font-primary font-medium text-amber-600">Popular</span>
+                              <Star className="h-4 w-4 text-primary" />
+                              <span className="text-xs font-primary font-medium text-primary">Popular</span>
                             </div>
                           )}
                         </div>
                       </div>
                     </AccordionTrigger>
                     <AccordionContent className="px-8 pb-6">
-                      <div className="ml-18 bg-gradient-to-br from-slate-50/80 to-orange-50/30 p-6 rounded-xl border border-slate-100">
-                        <p className="text-slate-700 leading-relaxed font-primary text-base">
+                      <div className="ml-18 bg-card   p-6 rounded-xl border border-border">
+                        <p className="text-ink-secondary leading-relaxed font-primary text-base">
                           {qa.answer}
                         </p>
                       </div>
@@ -444,11 +427,11 @@ const EmviQASection = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5 }}
             >
-              <MessageCircleQuestion className="h-16 w-16 text-slate-300 mx-auto mb-4" />
-              <h3 className="text-xl font-display font-semibold text-slate-600 mb-2">
+              <MessageCircleQuestion className="h-16 w-16 text-ink-secondary mx-auto mb-4" />
+              <h3 className="text-xl font-display font-semibold text-ink-secondary mb-2">
                 No questions found
               </h3>
-              <p className="text-slate-500 font-primary">
+              <p className="text-ink-secondary font-primary">
                 Try adjusting your search or browse different categories
               </p>
             </motion.div>
@@ -463,11 +446,11 @@ const EmviQASection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
-          <div className="bg-gradient-to-br from-white to-orange-50/50 p-8 md:p-12 rounded-3xl shadow-xl border border-orange-100/60 max-w-2xl mx-auto">
-            <h3 className="text-2xl md:text-3xl font-display font-bold text-slate-900 mb-4">
+          <div className="bg-card   p-8 md:p-12 rounded-3xl shadow-pearl border border-border max-w-2xl mx-auto">
+            <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-4">
               Still have questions?
             </h3>
-            <p className="text-lg text-slate-600 mb-8 font-primary leading-relaxed">
+            <p className="text-lg text-ink-secondary mb-8 font-primary leading-relaxed">
               Join our growing community and get answers from real beauty professionals
             </p>
             
@@ -479,7 +462,7 @@ const EmviQASection = () => {
                <a href="/signup?redirect=%2F">
                 <Button 
                   size="lg"
-                  className="font-primary font-bold px-10 py-5 text-lg bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="font-primary font-bold px-10 py-5 text-lg bg-card     text-foreground rounded-2xl shadow-pearl hover:shadow-pearl transition-all duration-300"
                 >
                   <span className="flex items-center gap-3">
                     <span>✨ Join Our Community</span>

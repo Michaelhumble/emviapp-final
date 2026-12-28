@@ -11,12 +11,12 @@ interface HeroContentProps {
 
 const HEADLINE = {
   en: { lead: "Where beauty meets ", accent: "ambition." },
-  vi: { lead: "Nơi nghề làm đẹp gặp ", accent: "khát vọng." },
+  vi: { lead: "Nơi đam mê làm đẹp ", accent: "chắp cánh ước mơ." },
 };
 
 const SUPPORTING = {
   en: "Your talent. Your business. Your future.",
-  vi: "Tay nghề của bạn. Tiệm của bạn. Tương lai của bạn.",
+  vi: "Tay nghề của bạn. Sự nghiệp của bạn. Tương lai của bạn.",
 };
 
 const HeroContent = ({ language }: HeroContentProps) => {
@@ -31,19 +31,10 @@ const HeroContent = ({ language }: HeroContentProps) => {
 
   return (
     <div className="text-left">
-      {/* Existing positioning line, kept word for word */}
-      <motion.p
-        {...rise(0)}
-        className="mb-5 flex items-center gap-3 font-inter text-sm font-medium text-ink-secondary"
-      >
-        <span aria-hidden="true" className="h-px w-8 flex-none bg-ultraviolet" />
-        The Beauty Industry's Missing Piece — We Just Built It.
-      </motion.p>
-
       <motion.h1
         {...rise(0.08)}
         lang={language}
-        className="pearl-display text-[2.375rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4.25rem]"
+        className="pearl-display text-[2rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4.25rem]"
       >
         {headline.lead}
         <span className="text-ambition">{headline.accent}</span>
@@ -52,23 +43,46 @@ const HeroContent = ({ language }: HeroContentProps) => {
       <motion.p
         {...rise(0.16)}
         lang={language}
-        className="mt-5 font-inter text-xl font-medium text-foreground sm:text-2xl"
+        className="mt-4 font-inter text-lg font-medium text-foreground sm:text-2xl"
       >
         {SUPPORTING[language]}
       </motion.p>
 
       <motion.p
         {...rise(0.24)}
-        className="mt-4 max-w-xl font-inter text-base leading-relaxed text-ink-secondary sm:text-lg"
+        lang={language}
+        className="mt-3 max-w-xl font-inter text-base leading-relaxed text-ink-secondary sm:text-lg"
+      >
+        {language === "vi"
+          ? "Tìm việc làm, tuyển thợ, mua tiệm hoặc sang tiệm — tất cả trong cùng một nơi."
+          : "Find your next job, hire talented professionals, or buy and sell beauty salons in one place."}
+      </motion.p>
+    </div>
+  );
+};
+
+/** Existing launch and community references, retained below the primary services. */
+export const HeroSecondary = ({ language }: HeroContentProps) => (
+  <div className="border-t border-border pt-5 font-inter">
+      {/* Existing positioning line, kept word for word */}
+      <p
+        className="mb-2 flex items-center gap-3 font-inter text-sm font-medium text-ink-secondary"
+      >
+        <span aria-hidden="true" className="h-px w-8 flex-none bg-ultraviolet" />
+        The Beauty Industry's Missing Piece — We Just Built It.
+      </p>
+
+      <p
+        className="mt-2 max-w-3xl font-inter text-base leading-relaxed text-ink-secondary sm:text-base"
       >
         A community where talent, dreams, and opportunity meet—for every beauty professional, everywhere.
-      </motion.p>
+      </p>
 
-      <motion.div {...rise(0.32)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3">
         <Button
           asChild
           size="lg"
-          className="h-12 rounded-xl px-8 font-inter text-base font-semibold shadow-pearl-lift"
+          className="h-11 rounded-xl px-5 font-inter text-base font-semibold "
         >
           <Link
             to="/jobs"
@@ -83,7 +97,7 @@ const HeroContent = ({ language }: HeroContentProps) => {
               }
             }}
           >
-            Browse Jobs
+            {language === "vi" ? "Xem việc làm" : "Browse Jobs"}
             <ArrowRight aria-hidden="true" strokeWidth={1.75} />
           </Link>
         </Button>
@@ -106,18 +120,16 @@ const HeroContent = ({ language }: HeroContentProps) => {
         >
           Read the launch on AP News →
         </a>
-      </motion.div>
+      </div>
 
       {/* Existing Vietnamese line, kept word for word */}
-      <motion.p
-        {...rise(0.4)}
+      <p
         lang="vi"
-        className="mt-5 font-inter text-sm leading-relaxed text-muted-foreground sm:text-base"
+        className="mt-3 font-inter text-sm leading-relaxed text-muted-foreground sm:text-base"
       >
         Mảnh ghép còn thiếu của ngành làm đẹp — Nay đã có EmviApp.
-      </motion.p>
-    </div>
-  );
-};
+      </p>
+  </div>
+);
 
 export default HeroContent;

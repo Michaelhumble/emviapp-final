@@ -4,7 +4,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 import { heroImages, lazyHeroImages } from "./hero/heroData";
 import HeroCarousel from "./hero/HeroCarousel";
-import HeroContent from "./hero/HeroContent";
+import HeroContent, { HeroSecondary } from "./hero/HeroContent";
 import PrimaryJourneys from "./hero/PrimaryJourneys";
 
 const Hero = () => {
@@ -55,8 +55,8 @@ const Hero = () => {
 
   return (
     <section className="pearl-atmosphere relative w-full max-w-full overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pb-20 lg:pt-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-x-14 lg:gap-y-12">
+      <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-6 sm:px-6 sm:pt-10 lg:px-8 lg:pb-12 lg:pt-12">
+        <div className="grid items-center gap-5 sm:gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-x-12 lg:gap-y-8">
           <div className="order-1">
             <HeroContent language={language} />
           </div>
@@ -73,6 +73,9 @@ const Hero = () => {
               setActiveIndex={handleDotClick}
               isMobile={isMobile}
             />
+          </div>
+          <div className="order-4 lg:col-span-2">
+            <HeroSecondary language={language} />
           </div>
         </div>
       </div>

@@ -38,7 +38,11 @@ const getAuthUIState = (authState: any) => {
   };
 };
 
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
+import { navigationLabel } from "@/config/primaryJourneys";
+
 const AuthButtons = () => {
+  const language = useLanguagePreference();
   const location = useLocation();
   const currentPath = encodeURIComponent(location.pathname + location.search);
   const authState = useAuth();
@@ -93,16 +97,16 @@ const AuthButtons = () => {
           <div className="absolute top-full right-0 mt-1 w-48 bg-white rounded-md shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
             <Link to="/dashboard" className="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50">
               <User className="w-4 h-4 mr-3" />
-              {userRole === 'artist' ? 'Artist Dashboard' : 'Dashboard'}
+              {navigationLabel(userRole === 'artist' ? 'Artist Dashboard' : 'Dashboard', language)}
             </Link>
             <hr className="border-gray-100" />
             <Link to="/about" className="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50">
               <Info className="w-4 h-4 mr-3" />
-              About Us
+              {navigationLabel("About Us", language)}
             </Link>
             <Link to="/contact" className="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50">
               <Phone className="w-4 h-4 mr-3" />
-              Contact
+              {navigationLabel("Contact", language)}
             </Link>
             <hr className="border-gray-100" />
             <button 
@@ -110,7 +114,7 @@ const AuthButtons = () => {
               className="flex items-center w-full px-4 py-3 text-sm text-red-600 hover:bg-red-50"
             >
               <LogOut className="w-4 h-4 mr-3" />
-              Sign Out
+              {navigationLabel("Sign Out", language)}
             </button>
           </div>
         </div>
@@ -118,10 +122,10 @@ const AuthButtons = () => {
         // ❌ UNAUTHENTICATED STATE: Show Sign In and Sign Up buttons
         <>
           <Link to={`/signin?redirect=${currentPath}`}>
-            <Button variant="ghost">Sign In</Button>
+            <Button variant="ghost" className="min-h-[44px]">{navigationLabel("Sign In", language)}</Button>
           </Link>
           <Link to={`/auth/signup?redirect=${currentPath}`}>
-            <Button>Sign Up</Button>
+            <Button className="min-h-[44px]">{navigationLabel("Sign Up", language)}</Button>
           </Link>
         </>
       )}

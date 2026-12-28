@@ -34,7 +34,7 @@ const SectionTitle = ({ language, itemVariants }: SectionTitleProps) => {
             </>
           )}
           <motion.span 
-            className="inline-block ml-3 text-2xl md:text-3xl lg:text-4xl"
+            className="pearl-decoration inline-block ml-3 text-2xl md:text-3xl lg:text-4xl"
             animate={{ 
               scale: [1, 1.2, 1],
               rotate: [0, 5, -5, 0]
@@ -54,8 +54,8 @@ const SectionTitle = ({ language, itemVariants }: SectionTitleProps) => {
           className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 h-1 rounded-full"
           style={{
             width: "75%",
-            background: "linear-gradient(90deg, #8B5CF6 0%, #EC4899 50%, #F59E0B 100%)",
-            boxShadow: "0 4px 12px rgba(139, 92, 246, 0.4)"
+            background: "hsl(var(--card))",
+            boxShadow: "var(--shadow-pearl)"
           }}
           initial={{ width: "0%" }}
           whileInView={{ width: "75%" }}

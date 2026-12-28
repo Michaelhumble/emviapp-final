@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { trackConsent } from '@/lib/analytics';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 
 // Mobile-optimized cookie consent banner
 // - Safe area support for iOS/Android
@@ -42,6 +43,8 @@ const trackConsentToHubSpot = (action: string, analytics: boolean, marketing: bo
 };
 
 const ConsentBanner: React.FC = () => {
+  const language = useLanguagePreference();
+  const vi = language === "vi";
   const [consent, setConsent] = useState<ConsentState>(null);
   const [visible, setVisible] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -141,20 +144,20 @@ const ConsentBanner: React.FC = () => {
               id="consent-title" 
               className="text-sm md:text-base font-medium text-foreground mb-1"
             >
-              Cookie Preferences
+              {vi ? "Tùy chọn cookie" : "Cookie Preferences"}
             </p>
             <p 
               id="consent-description" 
               className="text-sm text-ink-secondary"
             >
-              We use cookies to improve your experience and analyze traffic. We only load analytics after you consent.
+              {vi ? "Chúng tôi dùng cookie để cải thiện trải nghiệm và phân tích lượt truy cập. Công cụ phân tích chỉ được tải khi bạn đồng ý." : "We use cookies to improve your experience and analyze traffic. We only load analytics after you consent."}
               {' '}
               <a 
                 href="/privacy" 
                 className="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors"
                 tabIndex={0}
               >
-                Privacy Policy
+                {vi ? "Chính sách bảo mật" : "Privacy Policy"}
               </a>
             </p>
           </div>
@@ -164,17 +167,17 @@ const ConsentBanner: React.FC = () => {
               size="sm" 
               onClick={() => handleConsent(false)}
               className="min-h-[44px] px-4 border-input bg-card text-foreground hover:bg-muted hover:text-foreground"
-              aria-label="Decline analytics cookies"
+              aria-label={vi ? "Từ chối cookie phân tích" : "Decline analytics cookies"}
             >
-              Decline
+              {vi ? "Từ chối" : "Decline"}
             </Button>
             <Button 
               size="sm" 
               onClick={() => handleConsent(true)}
               className="min-h-[44px] px-4"
-              aria-label="Accept all cookies"
+              aria-label={vi ? "Chấp nhận tất cả cookie" : "Accept all cookies"}
             >
-              Accept All
+              {vi ? "Chấp nhận tất cả" : "Accept All"}
             </Button>
           </div>
         </div>

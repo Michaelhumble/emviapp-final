@@ -51,18 +51,18 @@ const LanguageToggle: React.FC<LanguageToggleProps> = ({ className, minimal = fa
       </DrawerTrigger>
       <DrawerContent className="px-4 pb-4 pt-2 max-h-48">
         <div className="flex justify-between items-center mb-2 pt-2">
-          <h3 className="text-base font-medium text-center flex-1">Choose Language</h3>
+          <h3 className="text-base font-medium text-center flex-1">{language === "vi" ? "Chọn ngôn ngữ" : "Choose Language"}</h3>
           <DrawerClose asChild>
-            <Button variant="ghost" size="sm" className="rounded-full w-8 h-8 p-0">
+            <Button variant="ghost" size="sm" className="rounded-full w-11 h-11 p-0">
               <X className="h-4 w-4" />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">{language === "vi" ? "Đóng" : "Close"}</span>
             </Button>
           </DrawerClose>
         </div>
         <div className="flex flex-col space-y-2">
           <Button
             variant={language === 'en' ? 'default' : 'outline'}
-            className="w-full h-10 justify-start text-base font-medium"
+            className="w-full h-11 justify-start text-base font-medium"
             onClick={() => handleLanguageChange('en')}
           >
             <Globe className="mr-2 h-4 w-4" /> English
@@ -70,7 +70,7 @@ const LanguageToggle: React.FC<LanguageToggleProps> = ({ className, minimal = fa
           </Button>
           <Button
             variant={language === 'vi' ? 'default' : 'outline'}
-            className="w-full h-10 justify-start text-base font-medium"
+            className="w-full h-11 justify-start text-base font-medium"
             onClick={() => handleLanguageChange('vi')}
           >
             <Globe className="mr-2 h-4 w-4" /> Tiếng Việt

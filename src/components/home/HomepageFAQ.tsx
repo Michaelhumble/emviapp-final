@@ -50,7 +50,7 @@ const HomepageFAQ = () => {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-b from-slate-50 to-white">
+    <section className="pearl-refined py-16 bg-card  ">
       <Helmet>
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}
@@ -82,7 +82,7 @@ const HomepageFAQ = () => {
               <AccordionItem 
                 key={index} 
                 value={`item-${index}`}
-                className="bg-white rounded-xl border border-gray-100 px-6 shadow-sm hover:shadow-md transition-shadow duration-300"
+                className="bg-card rounded-xl border border-border px-6 shadow-sm hover:shadow-md transition-shadow duration-300"
               >
                 <AccordionTrigger className="text-left font-semibold text-foreground py-6 hover:no-underline">
                   {faq.question}

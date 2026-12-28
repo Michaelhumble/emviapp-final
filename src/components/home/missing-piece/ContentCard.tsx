@@ -47,15 +47,15 @@ const ContentCard = ({ language, itemVariants }: ContentCardProps) => {
           <Button
             size="lg"
             onClick={handleCTAClick}
-            className="relative px-10 py-5 text-lg font-bold text-white rounded-2xl overflow-hidden group transition-all duration-500 border-0 shadow-2xl hover:shadow-purple-500/30"
+            className="relative px-10 py-5 text-lg font-bold text-primary-foreground rounded-2xl overflow-hidden group transition-all duration-500 border-0 shadow-pearl hover:shadow-pearl"
             style={{
-              background: "linear-gradient(135deg, #8B5CF6 0%, #EC4899 50%, #F59E0B 100%)",
-              boxShadow: "0 20px 40px rgba(139, 92, 246, 0.3), 0 8px 16px rgba(139, 92, 246, 0.2), 0 0 0 1px rgba(255,255,255,0.1)"
+              background: "hsl(var(--primary))",
+              boxShadow: "var(--shadow-pearl)"
             }}
             aria-label="Try EmviApp now"
           >
             {/* Enhanced shimmer effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 transform -skew-x-12 group-hover:animate-shimmer" />
+            <div className="absolute inset-0 bg-card    opacity-0 group-hover:opacity-100 transition-opacity duration-700 transform -skew-x-12 group-hover:animate-shimmer" />
             
             {/* Button text with icon */}
             <span className="relative z-10 flex items-center">
@@ -75,7 +75,7 @@ const ContentCard = ({ language, itemVariants }: ContentCardProps) => {
             </span>
             
             {/* Enhanced glow effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-400/40 via-pink-400/40 to-amber-400/40 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
+            <div className="absolute inset-0 bg-card    blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
           </Button>
         </motion.div>
       </motion.div>

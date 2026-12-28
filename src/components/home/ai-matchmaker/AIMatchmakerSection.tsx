@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 import { useTranslation } from "@/hooks/useTranslation";
 import LanguageToggleButton from "../missing-piece/LanguageToggleButton";
 import AIMatchmakerContent from "./AIMatchmakerContent";
@@ -9,7 +10,8 @@ import AIMatchmakerTitle from "./AIMatchmakerTitle";
 import { sparkle, tSlow, sparkleTransition } from "@/lib/motion";
 
 const AIMatchmakerSection = () => {
-  const { isVietnamese, toggleLanguage } = useTranslation();
+  const { toggleLanguage } = useTranslation();
+  const isVietnamese = useLanguagePreference() === "vi";
   
   // Enhanced motion variants for luxury animations
   const itemVariants: Variants = {
@@ -18,17 +20,17 @@ const AIMatchmakerSection = () => {
   };
 
   return (
-    <section className="py-20 relative overflow-hidden bg-gradient-to-br from-slate-50 via-purple-50/30 to-indigo-50/50">
+    <section className="pearl-refined py-20 relative overflow-hidden bg-card   ">
       {/* Modern gradient orbs */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-10 w-96 h-96 bg-gradient-to-br from-purple-300/20 to-pink-300/15 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-gradient-to-tl from-indigo-300/15 to-blue-300/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-amber-200/15 to-orange-200/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
+      <div aria-hidden="true" className="pearl-decoration absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/4 left-10 w-96 h-96 bg-card   rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-card   rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-card   rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
       </div>
       
       {/* Floating sparkles */}
       <motion.div
-        className="absolute top-20 left-1/4 text-purple-400 text-2xl opacity-70"
+        className="absolute top-20 left-1/4 text-primary text-2xl opacity-70"
         variants={sparkle}
         animate="animate"
         transition={sparkleTransition}
@@ -36,7 +38,7 @@ const AIMatchmakerSection = () => {
         ✨
       </motion.div>
       <motion.div
-        className="absolute top-40 right-1/3 text-amber-400 text-xl opacity-70"
+        className="absolute top-40 right-1/3 text-primary text-xl opacity-70"
         variants={sparkle}
         animate="animate"
         transition={{ ...sparkleTransition, delay: 2 }}
@@ -44,7 +46,7 @@ const AIMatchmakerSection = () => {
         ✨
       </motion.div>
       <motion.div
-        className="absolute bottom-32 left-1/6 text-pink-400 text-2xl opacity-70"
+        className="absolute bottom-32 left-1/6 text-primary text-2xl opacity-70"
         variants={sparkle}
         animate="animate"
         transition={{ ...sparkleTransition, delay: 4 }}
@@ -74,7 +76,7 @@ const AIMatchmakerSection = () => {
           <LanguageToggleButton
             isVietnamese={isVietnamese}
             toggleLanguage={toggleLanguage}
-            className="shadow-lg backdrop-blur-sm border border-white/40 hover:shadow-purple-500/20 transition-all duration-300"
+            className="shadow-pearl  border border-border hover:shadow-pearl transition-all duration-300"
           />
         </motion.div>
       </div>

@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Home, Search, Briefcase, Store, User, Scissors, Crown, PlusCircle } from 'lucide-react';
-import { useTranslation } from '@/hooks/useTranslation';
+import { navigationLabel } from '@/config/primaryJourneys';
 import { getLanguagePreference } from '@/utils/languagePreference';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAuth } from '@/context/auth';
@@ -11,10 +11,11 @@ import { useAuth } from '@/context/auth';
 const UnifiedMobileNavigation = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+
   const { userRole, loading } = useAuth();
   const [language, setLanguage] = useState(getLanguagePreference());
   const isMobile = useIsMobile();
+  const t = (label: string) => navigationLabel(label, language);
 
   // Update language when it changes
   useEffect(() => {
@@ -91,7 +92,7 @@ const UnifiedMobileNavigation = () => {
   return (
     <nav 
       aria-label={language === "vi" ? "Điều hướng chính" : "Primary"}
-      className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border shadow-[0_-8px_24px_-16px_hsl(var(--obsidian)/0.25)] md:hidden w-full max-w-full"
+      className={`${location.pathname === "/" ? "pearl-home-bottom-nav " : ""}fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border shadow-[0_-8px_24px_-16px_hsl(var(--obsidian)/0.25)] md:hidden w-full max-w-full`}
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       {/* Premium gradient overlay for jobs page */}
@@ -191,7 +192,7 @@ const UnifiedMobileNavigation = () => {
               right: '50%',
               transform: 'translateX(50%)'
             }}
-            aria-label="Post a job"
+            aria-label={t("Post a job")}
           >
             <PlusCircle className="h-6 w-6" strokeWidth={1.75} />
           </button>

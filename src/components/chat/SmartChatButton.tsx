@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useKeyboardVisible, useScrollDirection, MOBILE_LAYOUT, MobileOverlayManager } from '@/utils/mobileLayoutManager';
 import { Sun } from 'lucide-react';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 
 interface SmartChatButtonProps {
   onClick: () => void;
@@ -16,6 +17,7 @@ export const SmartChatButton: React.FC<SmartChatButtonProps> = ({
   isOpen,
   userPreferredSide = 'auto'
 }) => {
+  const language = useLanguagePreference();
   const location = useLocation();
   const isMobile = useIsMobile();
   const isKeyboardVisible = useKeyboardVisible();
@@ -240,7 +242,7 @@ export const SmartChatButton: React.FC<SmartChatButtonProps> = ({
               width: MOBILE_LAYOUT.TOUCH_TARGETS.COMFORTABLE_SIZE,
               height: MOBILE_LAYOUT.TOUCH_TARGETS.COMFORTABLE_SIZE,
             }}
-            aria-label="Chat with Little Sunshine - AI Assistant"
+            aria-label={language === "vi" ? "Trò chuyện với Little Sunshine - Trợ lý AI" : "Chat with Little Sunshine - AI Assistant"}
             aria-describedby="chat-button-description"
             role="button"
             tabIndex={0}
@@ -251,7 +253,7 @@ export const SmartChatButton: React.FC<SmartChatButtonProps> = ({
             <div
               className={`absolute ${position === 'bottom-right' ? 'right-0' : 'left-0'} -top-12 rounded-lg bg-obsidian px-3 py-2 font-inter text-sm font-medium text-pearl whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 shadow-pearl pointer-events-none`}
             >
-              Meet Little Sunshine!
+              {language === "vi" ? "Gặp Little Sunshine!" : "Meet Little Sunshine!"}
             </div>
           </motion.button>
 

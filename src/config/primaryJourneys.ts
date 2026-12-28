@@ -21,3 +21,19 @@ export const PRIMARY_JOURNEYS: PrimaryJourney[] = [
 
 /** Shared line-icon stroke weight so every navigation icon matches. */
 export const JOURNEY_ICON_STROKE = 1.75;
+
+/** Functional navigation wording; destinations and access rules are unchanged. */
+export const navigationLabel = (english: string, language: 'en' | 'vi'): string => {
+  if (language === 'en') return english;
+  const vietnamese: Record<string, string> = {
+    'Home': 'Trang chủ', 'Jobs': 'Việc làm', 'Salons': 'Tiệm', 'Artists': 'Thợ',
+    'Book Services': 'Đặt dịch vụ', 'Community': 'Cộng đồng', 'Blog': 'Bài viết',
+    'About': 'Giới thiệu', 'About Us': 'Về EmviApp', 'Contact': 'Liên hệ',
+    'More': 'Thêm', 'Press': 'Báo chí', 'Dashboard': 'Trang quản lý',
+    'Artist Dashboard': 'Trang quản lý của thợ', 'View Dashboard →': 'Xem trang quản lý →',
+    'Sign In': 'Đăng nhập', 'Sign Up': 'Đăng ký', 'Sign Out': 'Đăng xuất',
+    'Post a Job': 'Tuyển thợ', 'Post a job': 'Tuyển thợ', 'Post Your Salon': 'Sang tiệm',
+    'Search': 'Tìm kiếm', 'Profile': 'Hồ sơ', 'Browse Jobs': 'Xem việc làm',
+  };
+  return vietnamese[english] || english;
+};
