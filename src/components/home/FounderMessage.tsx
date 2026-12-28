@@ -1,9 +1,5 @@
 
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
-import { Heart, Sparkles, Quote, Star, ArrowRight } from "lucide-react";
 import { getLanguagePreference, addLanguageChangeListener } from "@/utils/languagePreference";
 
 const FounderMessage = () => {
@@ -61,287 +57,29 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
 
   const currentContent = content[language];
 
-  // Enhanced animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0 }
-  };
-
-  const quoteVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: { opacity: 1, scale: 1 }
-  };
-
-  const heartbeat = {
-    animate: { scale: [1, 1.1, 1] }
-  };
-
-  const floatingAnimation = {
-    animate: {
-      y: [-10, 10, -10],
-      rotate: [0, 5, -5, 0]
-    }
-  };
+  const excerpt = language === "vi"
+    ? "EmviApp ra đời để bạn không còn phải tự mình cố gắng—ở đây, bạn được lắng nghe, tôn trọng và nâng đỡ."
+    : "EmviApp exists because you deserve more: more recognition, more respect, more real opportunity.";
 
   return (
-    <section className="pearl-refined relative py-20 bg-card    overflow-hidden">
-      {/* Decorative background elements */}
-      <div aria-hidden="true" className="pearl-decoration absolute inset-0 overflow-hidden">
-        <div className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-card   rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-32 -left-32 w-[600px] h-[600px] bg-card   rounded-full blur-3xl"></div>
-        
-        {/* Floating decorative elements */}
-        <motion.div
-          className="absolute top-20 left-10 text-primary"
-          variants={floatingAnimation}
-          animate="animate"
-        >
-          <Heart className="h-6 w-6" />
-        </motion.div>
-        
-        <motion.div
-          className="absolute top-32 right-20 text-primary"
-          animate={{
-            y: [10, -10, 10],
-            rotate: [0, -5, 5, 0],
-          }}
-          transition={{
-            duration: 5,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1
-          }}
-        >
-          <Star className="h-8 w-8" />
-        </motion.div>
-
-        <motion.div
-          className="absolute bottom-20 left-20 text-primary"
-          animate={{
-            y: [-5, 15, -5],
-            x: [-5, 5, -5],
-          }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2
-          }}
-        >
-          <Sparkles className="h-7 w-7" />
-        </motion.div>
-      </div>
-
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="max-w-4xl mx-auto"
-        >
-          {/* Section Badge */}
-          <motion.div 
-            variants={itemVariants}
-            className="flex justify-center mb-8"
-          >
-            <div className="inline-flex items-center gap-3 bg-card   border border-border rounded-full px-6 py-3 shadow-sm">
-              <span className="w-8 h-8 bg-card   text-foreground text-sm font-bold rounded-full flex items-center justify-center">
-                7
-              </span>
-              <span className="text-primary font-semibold text-sm font-primary tracking-wide">
-                {currentContent.badge}
-              </span>
+    <section className="pearl-refined" lang={language}>
+      <div className="container mx-auto max-w-4xl px-4">
+        <h2>{currentContent.title}</h2>
+        <p className="mt-4 text-ink-secondary">{excerpt}</p>
+        <details key={language} className="mt-4">
+          <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-inter font-semibold text-primary rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2">
+            {language === "vi" ? "Đọc thêm" : "Read More"}
+          </summary>
+          <div className="pearl-card mt-4 p-6 sm:p-8">
+            <p className="font-medium text-foreground">{currentContent.subtitle}</p>
+            <blockquote className="my-5 font-playfair text-lg text-foreground">“{currentContent.quote}”</blockquote>
+            <div className="space-y-4 text-ink-secondary">
+              {currentContent.message.split('\n\n').map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </div>
-          </motion.div>
-
-          {/* Main Content Card */}
-          <motion.div
-            variants={itemVariants}
-            className="bg-card  rounded-3xl shadow-pearl border border-border overflow-hidden"
-          >
-            {/* Header with gradient */}
-            <div className="bg-card    p-8 md:p-12 text-foreground relative">
-              <div className="absolute inset-0 bg-card"></div>
-              <div className="relative z-10">
-                <motion.div
-                  variants={heartbeat}
-                  animate="animate"
-                  className="flex justify-center mb-6"
-                >
-                  <div className="w-16 h-16 bg-card rounded-full flex items-center justify-center ">
-                    <Heart className="h-8 w-8 text-foreground fill-current" />
-                  </div>
-                </motion.div>
-                
-                <motion.h2 
-                  variants={itemVariants}
-                  className="text-3xl md:text-5xl font-display font-bold text-center mb-4 leading-tight text-foreground"
-                >
-                  {currentContent.title}
-                </motion.h2>
-                
-                <motion.p 
-                  variants={itemVariants}
-                  className="text-xl text-center font-primary opacity-90"
-                >
-                  {currentContent.subtitle}
-                </motion.p>
-              </div>
-            </div>
-
-            {/* Quote Section */}
-            <motion.div 
-              variants={quoteVariants}
-              className="px-8 md:px-12 py-8 bg-card   border-b border-border"
-            >
-              <div className="flex items-start gap-4">
-                <Quote className="h-8 w-8 text-primary flex-shrink-0 mt-1" />
-                <blockquote className="text-xl md:text-2xl font-display font-medium text-foreground italic leading-relaxed">
-                  "{currentContent.quote}"
-                </blockquote>
-              </div>
-            </motion.div>
-
-            {/* Message Content */}
-            <div className="p-8 md:p-12">
-              <motion.div 
-                key={language}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className="space-y-6"
-              >
-                {/* Message paragraphs */}
-                <div className="text-lg md:text-xl leading-relaxed text-ink-secondary space-y-6 font-primary">
-                  {currentContent.message.split('\n\n').map((paragraph, index) => (
-                    <motion.p 
-                      key={index} 
-                      className={`leading-relaxed ${
-                        index === 0 
-                          ? "text-2xl font-semibold text-primary mb-8 text-center"
-                          : "text-center"
-                      }`}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.6, delay: index * 0.1 }}
-                    >
-                      {paragraph}
-                    </motion.p>
-                  ))}
-                </div>
-
-                {/* Signature */}
-                <motion.div 
-                  className="mt-12 pt-8 border-t border-border"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.5 }}
-                >
-                  <p className="text-lg font-primary text-ink-secondary mb-4 text-center">
-                    {currentContent.signature}
-                  </p>
-                  
-                  <div className="flex items-center justify-center gap-4">
-                    <div className="w-16 h-16 bg-card   rounded-full flex items-center justify-center p-2">
-                      <img 
-                        src="https://wwhqbjrhbajpabfdwnip.supabase.co/storage/v1/object/public/emvilogo/emvi-logo-transparent.png"
-                        alt="EmviApp Logo"
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                    <div>
-                      <p className="text-xl font-display font-bold text-foreground">
-                        EmviApp {language === 'vi' ? 'Người Sáng Lập' : 'Founder'}
-                      </p>
-                      <p className="text-sm text-ink-secondary font-primary">
-                        {language === 'vi' ? 'Người xây dựng cộng đồng làm đẹp' : 'Building the beauty community'}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* Enhanced CTA Section */}
-          <motion.div 
-            variants={itemVariants}
-            className="mt-12 text-center"
-          >
-            <div className="bg-card   p-8 md:p-12 rounded-3xl shadow-pearl border border-border max-w-2xl mx-auto">
-              <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-4">
-                {language === 'vi' ? 'Sẵn sàng tham gia?' : 'Ready to join us?'}
-              </h3>
-              <p className="text-lg text-ink-secondary mb-8 font-primary leading-relaxed">
-                {language === 'vi' 
-                  ? 'Tham gia cộng đồng làm đẹp đang phát triển và kết nối với những chuyên gia thực thụ'
-                  : 'Join our growing beauty community and connect with real professionals'
-                }
-              </p>
-              
-              <motion.div
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2 }}
-              >
-                <Link 
-                  to="/auth/signup"
-                  className="inline-block"
-                >
-                  <Button
-                    size="lg" 
-                    className="font-primary font-bold px-10 py-5 text-lg bg-card     text-foreground rounded-2xl shadow-pearl hover:shadow-pearl transition-all duration-300"
-                  >
-                    <span className="flex items-center gap-3">
-                      <span>{currentContent.cta}</span>
-                      <ArrowRight className="h-6 w-6" />
-                    </span>
-                  </Button>
-                </Link>
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* Bottom decorative hearts */}
-          <motion.div
-            variants={itemVariants}
-            aria-hidden="true" className="pearl-decoration flex justify-center mt-8"
-          >
-            <div className="flex items-center gap-2">
-              {[...Array(5)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  animate={{
-                    scale: [1, 1.2, 1],
-                    opacity: [0.4, 1, 0.4],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    delay: i * 0.2,
-                  }}
-                >
-                  <Heart className="h-4 w-4 text-primary fill-current" />
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </motion.div>
+            <p className="mt-6 text-ink-secondary">{currentContent.signature}</p>
+            <p className="mt-2 font-semibold text-foreground">{language === "vi" ? "Người Sáng Lập EmviApp" : "EmviApp Founder"}</p>
+          </div>
+        </details>
       </div>
     </section>
   );

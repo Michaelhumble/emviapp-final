@@ -1,8 +1,8 @@
-# Final homepage consolidation
-- [x] Safe standalone trust cleanup, compact hero, Vietnamese wrapping and separated mobile Post controls.
-- [x] Existing valuation entrance and brief Sunshine introduction; no underlying behaviour changes.
-- [x] Balanced offline proposal for restructuring that conflicts with the SEO/protected-content hold.
-- [x] Bilingual desktop/mobile verification, unchanged metadata/protected cards and review package.
-- [ ] Full consolidation waits on founder approval for locked sections/FAQ/schema and protected-content conflicts, plus authorized current public inventory verification.
+# Final Pearl Phase 1
+- [x] Compact founder excerpt with full original message under Read More; remove repetitive hero launch presentation.
+- [ ] Founder approval needed: coordinated three-question FAQ and matching structured-data exception.
+- [ ] Founder approval needed: homepage-only omission of protected Vietnamese/Magic Nails showcase.
+- [ ] After those decisions, finish the eight-section bilingual homepage, genuine inventory/empty states, Sunshine entrance and compact footer.
+- [ ] Verify all six widths, journeys, inventory, consent, tests, metadata and deliver actual draft screenshots/review package.
 
-Release remains on hold: founder approval, 64 pre-existing failing tests, real devices, screen readers and photo rights. No acceptance or deployment authorized.
+No acceptance, merge, publish, deploy or live data writes authorized. Existing test failures and real-device/photo-rights checks remain release blockers.

@@ -4,7 +4,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 import { heroImages, lazyHeroImages } from "./hero/heroData";
 import HeroCarousel from "./hero/HeroCarousel";
-import HeroContent, { HeroSecondary } from "./hero/HeroContent";
+import HeroContent from "./hero/HeroContent";
 import PrimaryJourneys from "./hero/PrimaryJourneys";
 
 const Hero = () => {
@@ -73,9 +73,6 @@ const Hero = () => {
               setActiveIndex={handleDotClick}
               isMobile={isMobile}
             />
-          </div>
-          <div className="order-4 lg:col-span-2">
-            <HeroSecondary language={language} />
           </div>
         </div>
       </div>
