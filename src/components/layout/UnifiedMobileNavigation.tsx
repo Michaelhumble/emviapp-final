@@ -90,12 +90,13 @@ const UnifiedMobileNavigation = () => {
 
   return (
     <nav 
-      className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-lg border-t border-gray-200 shadow-2xl md:hidden w-full max-w-full"
+      aria-label={language === "vi" ? "Điều hướng chính" : "Primary"}
+      className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border shadow-[0_-8px_24px_-16px_hsl(var(--obsidian)/0.25)] md:hidden w-full max-w-full"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       {/* Premium gradient overlay for jobs page */}
       {isJobsPage && (
-        <div className="absolute inset-0 bg-gradient-to-t from-purple-50/20 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-soft-violet/40 to-transparent pointer-events-none" />
       )}
 
       <div className={cn(
@@ -111,8 +112,7 @@ const UnifiedMobileNavigation = () => {
               key={tab.path}
               onClick={() => navigate(tab.path)}
               className={cn(
-                "flex flex-col items-center justify-center flex-1 h-full relative transition-all duration-300",
-                "hover:scale-105 active:scale-95",
+                "flex flex-col items-center justify-center flex-1 h-full relative transition-colors duration-200",
                 // Ensure minimum 44x44px touch target
                 "min-w-[44px] min-h-[44px] touch-manipulation"
               )}
@@ -125,45 +125,41 @@ const UnifiedMobileNavigation = () => {
                   <div className={cn(
                     "absolute inset-0 rounded-full transition-all duration-300",
                     active 
-                      ? "bg-gradient-to-r from-purple-500 to-pink-500 shadow-lg shadow-purple-500/30 scale-110" 
-                      : "bg-gradient-to-r from-purple-400 to-pink-400 shadow-md scale-100"
+                      ? "bg-primary shadow-pearl-lift" 
+                      : "bg-primary/90 shadow-pearl"
                   )} />
                   
                   {/* Icon container - minimum 44x44px */}
-                  <div className="relative w-14 h-14 flex items-center justify-center min-w-[44px] min-h-[44px]">
+                  <div className="relative w-12 h-12 flex items-center justify-center min-w-[44px] min-h-[44px]">
                     <IconComponent 
                       strokeWidth={1.75} 
-                      size={language === "en" ? 30 : 28} 
-                      className="text-white drop-shadow-sm"
+                      size={24} 
+                      className="text-primary-foreground"
                     />
                     
                     {/* Special badge for jobs */}
                     {tab.hasSpecialBadge && (
-                      <div className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-amber-400 to-yellow-500 rounded-full flex items-center justify-center shadow-sm">
-                        <Crown className="h-3 w-3 text-white" />
+                      <div className="absolute -top-1 -right-1 w-5 h-5 bg-soft-gold border border-card rounded-full flex items-center justify-center">
+                        <Crown className="h-3 w-3 text-warning" strokeWidth={1.75} />
                       </div>
                     )}
                   </div>
                 </div>
               ) : (
                 /* Regular items with 44x44px minimum touch target */
-                <div className="flex flex-col items-center gap-1 p-2 min-w-[44px] min-h-[44px]">
+                <div className="flex flex-col items-center min-w-[44px]">
                   <div className={cn(
-                    "p-2 rounded-xl transition-all duration-300 min-w-[32px] min-h-[32px] flex items-center justify-center",
-                    active 
-                      ? isJobsPage 
-                        ? "bg-gradient-to-r from-purple-100 to-pink-100 shadow-sm"
-                        : "bg-purple-100 shadow-sm"
-                      : "hover:bg-gray-50"
+                    "px-4 py-1 rounded-full transition-colors duration-200 flex items-center justify-center",
+                    active ? "bg-soft-violet" : ""
                   )}>
                     <IconComponent
                       strokeWidth={1.75} 
                       size={24} 
                       className={cn(
-                        "transition-all duration-300",
+                        "transition-colors duration-200",
                         active 
-                          ? "text-purple-600 drop-shadow-sm" 
-                          : "text-gray-500"
+                          ? "text-primary" 
+                          : "text-ink-secondary"
                       )}
                     />
                   </div>
@@ -173,12 +169,10 @@ const UnifiedMobileNavigation = () => {
               {/* Label */}
               <span 
                 className={cn(
-                  "text-xs font-medium transition-all duration-300 mt-1",
-                  isJobsPage && tab.isCenter 
-                    ? "text-white drop-shadow-sm" 
-                    : active 
-                      ? "text-purple-600 font-semibold" 
-                      : "text-gray-500"
+                  "font-inter text-xs font-medium transition-colors duration-200 mt-1",
+                  (isJobsPage && tab.isCenter) || active
+                    ? "text-primary font-semibold" 
+                    : "text-ink-secondary"
                 )}
               >
                 {tab.label}
@@ -191,7 +185,7 @@ const UnifiedMobileNavigation = () => {
         {!isJobsPage && (
           <button 
             onClick={() => navigate('/post-job')}
-            className="absolute bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-full p-3 shadow-lg hover:shadow-xl transition-all duration-200 min-w-[44px] min-h-[44px] touch-manipulation"
+            className="absolute bg-primary hover:bg-primary-hover text-primary-foreground rounded-full p-3 ring-4 ring-card shadow-pearl-lift transition-colors duration-200 min-w-[44px] min-h-[44px] touch-manipulation"
             style={{ 
               top: 'max(-24px, calc(-1.5rem + env(safe-area-inset-top)))',
               right: '50%',
@@ -199,7 +193,7 @@ const UnifiedMobileNavigation = () => {
             }}
             aria-label="Post a job"
           >
-            <PlusCircle className="h-6 w-6" />
+            <PlusCircle className="h-6 w-6" strokeWidth={1.75} />
           </button>
         )}
       </div>

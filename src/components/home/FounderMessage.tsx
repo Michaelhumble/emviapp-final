@@ -187,7 +187,7 @@ Chúng ta cùng nhau thay đổi ngành làm đẹp, bắt đầu từ sự yêu
                 
                 <motion.h2 
                   variants={itemVariants}
-                  className="text-3xl md:text-5xl font-display font-bold text-center mb-4 leading-tight"
+                  className="text-3xl md:text-5xl font-display font-bold text-center mb-4 leading-tight text-primary-foreground"
                 >
                   {currentContent.title}
                 </motion.h2>

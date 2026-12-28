@@ -258,7 +258,7 @@ const WhyTrustSection: React.FC = () => {
                 <Sparkles className="w-8 h-8 text-yellow-300 animate-pulse" />
               </div>
               
-              <h3 className="text-4xl md:text-6xl font-bold mb-8 leading-tight">
+              <h3 className="text-4xl md:text-6xl font-bold mb-8 leading-tight text-primary-foreground">
                 {isVietnamese ? "Trải Nghiệm AI Ghép Đôi Hoàn Hảo" : "AI Matchmaking Experience"}
               </h3>
               
@@ -304,7 +304,7 @@ const WhyTrustSection: React.FC = () => {
                     <div className={`w-16 h-16 bg-gradient-to-r ${feature.color} rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
                       {feature.icon}
                     </div>
-                    <h4 className="text-xl font-bold mb-4 group-hover:text-yellow-300 transition-colors duration-300">
+                    <h4 className="text-xl font-bold mb-4 text-primary-foreground group-hover:text-sunshine transition-colors duration-300">
                       {feature.title}
                     </h4>
                     <p className="text-purple-100 leading-relaxed group-hover:text-white transition-colors duration-300">

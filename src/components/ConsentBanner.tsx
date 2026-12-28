@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { trackConsent } from '@/lib/analytics';
 
@@ -45,6 +45,26 @@ const ConsentBanner: React.FC = () => {
   const [consent, setConsent] = useState<ConsentState>(null);
   const [visible, setVisible] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
+
+  // Layout only: tell the page how tall the banner is so the Little Sunshine
+  // launcher can sit above it instead of underneath it. No consent logic here.
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = bannerRef.current;
+    if (!visible || !el) {
+      root.style.removeProperty('--emvi-consent-lift');
+      return;
+    }
+    const update = () => root.style.setProperty('--emvi-consent-lift', `${el.offsetHeight + 36}px`);
+    update();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    observer?.observe(el);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty('--emvi-consent-lift');
+    };
+  }, [visible]);
 
   useEffect(() => {
     try {
@@ -107,13 +127,14 @@ const ConsentBanner: React.FC = () => {
 
   return (
     <div 
+      ref={bannerRef}
       className={`emvi-consent pointer-events-none ${isAnimating ? 'visible' : ''}`}
       role="dialog" 
       aria-labelledby="consent-title"
       aria-describedby="consent-description"
       aria-modal="false"
     >
-      <div className="mx-auto max-w-4xl bg-background/95 border border-border/20 pointer-events-auto">
+      <div className="mx-auto max-w-4xl rounded-2xl bg-card border border-border shadow-pearl-lift pointer-events-auto">
         <div className="p-4 md:p-5 flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
           <div className="flex-1">
             <p 
@@ -124,13 +145,13 @@ const ConsentBanner: React.FC = () => {
             </p>
             <p 
               id="consent-description" 
-              className="text-sm text-foreground/75"
+              className="text-sm text-ink-secondary"
             >
               We use cookies to improve your experience and analyze traffic. We only load analytics after you consent.
               {' '}
               <a 
                 href="/privacy" 
-                className="underline underline-offset-2 hover:text-foreground transition-colors"
+                className="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors"
                 tabIndex={0}
               >
                 Privacy Policy
@@ -142,7 +163,7 @@ const ConsentBanner: React.FC = () => {
               variant="outline" 
               size="sm" 
               onClick={() => handleConsent(false)}
-              className="min-h-[44px] px-4"
+              className="min-h-[44px] px-4 border-input bg-card text-foreground hover:bg-muted hover:text-foreground"
               aria-label="Decline analytics cookies"
             >
               Decline

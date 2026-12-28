@@ -37,10 +37,14 @@ const LanguageToggle: React.FC<LanguageToggleProps> = ({ className, minimal = fa
         <Button 
           variant="outline" 
           size="sm" 
-          className="flex items-center gap-2 border border-gray-200 rounded-full px-3 py-1 h-9"
+          className="flex items-center gap-2 border border-border bg-card rounded-full px-3 py-1 h-11 text-foreground"
+          aria-label={language === "en" ? "Language: English" : "Ngôn ngữ: Tiếng Việt"}
         >
-          <Globe className="h-4 w-4 text-gray-500" />
-          <span className="text-sm font-medium">
+          <Globe className="h-4 w-4 text-ink-secondary" strokeWidth={1.75} />
+          <span className="text-sm font-medium xl:hidden" aria-hidden="true">
+            {language === "en" ? "EN" : "VI"}
+          </span>
+          <span className="hidden text-sm font-medium xl:inline">
             {language === "en" ? "English" : "Tiếng Việt"}
           </span>
         </Button>

@@ -45,8 +45,8 @@ import { isFeatureEnabled } from "@/config/premiumFeatures";
 const LoadingSpinner = () => (
   <div className="py-8 animate-pulse">
     <div className="container mx-auto px-4">
-      <div className="h-4 bg-gray-200 rounded w-1/3 mx-auto mb-4"></div>
-      <div className="h-32 bg-gray-200 rounded"></div>
+      <div className="h-4 bg-muted rounded w-1/3 mx-auto mb-4"></div>
+      <div className="h-32 bg-muted rounded"></div>
     </div>
   </div>
 );
@@ -105,27 +105,27 @@ const LazyIndex = () => {
       )}
 
       {/* Popular in your area section */}
-      <section className="py-12 bg-gradient-to-br from-purple-50/50 to-pink-50/30">
+      <section className="py-12 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
-            <h3 className="text-xl md:text-2xl font-semibold text-gray-800 mb-4">
+            <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-4">
               Popular in Your Area
             </h3>
-            <p className="text-gray-600 max-w-2xl mx-auto">
+            <p className="text-ink-secondary max-w-2xl mx-auto">
               Discover top beauty professionals and opportunities in major cities
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="/artists/nails/los-angeles-ca" className="inline-flex items-center px-4 py-2 rounded-full bg-white shadow-sm hover:shadow-md border text-sm font-medium text-gray-700 hover:text-primary transition-all">
+            <a href="/artists/nails/los-angeles-ca" className="inline-flex min-h-[44px] items-center px-4 py-2 rounded-full bg-card border border-border text-sm font-medium text-foreground hover:border-ultraviolet/60 hover:text-primary transition-colors">
               Nail Artists in Los Angeles, CA
             </a>
-            <a href="/artists/hair/houston-tx" className="inline-flex items-center px-4 py-2 rounded-full bg-white shadow-sm hover:shadow-md border text-sm font-medium text-gray-700 hover:text-primary transition-all">
+            <a href="/artists/hair/houston-tx" className="inline-flex min-h-[44px] items-center px-4 py-2 rounded-full bg-card border border-border text-sm font-medium text-foreground hover:border-ultraviolet/60 hover:text-primary transition-colors">
               Hair Stylists in Houston, TX
             </a>
-            <a href="/artists/lashes/orlando-fl" className="inline-flex items-center px-4 py-2 rounded-full bg-white shadow-sm hover:shadow-md border text-sm font-medium text-gray-700 hover:text-primary transition-all">
+            <a href="/artists/lashes/orlando-fl" className="inline-flex min-h-[44px] items-center px-4 py-2 rounded-full bg-card border border-border text-sm font-medium text-foreground hover:border-ultraviolet/60 hover:text-primary transition-colors">
               Lash Artists in Orlando, FL
             </a>
-            <a href="/blog/how-to-find-the-best-beauty-professionals" className="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 shadow-sm hover:shadow-md border border-primary/20 text-sm font-medium text-primary hover:bg-primary/20 transition-all">
+            <a href="/blog/how-to-find-the-best-beauty-professionals" className="inline-flex min-h-[44px] items-center px-4 py-2 rounded-full bg-soft-violet border border-primary/20 text-sm font-medium text-primary hover:bg-primary/15 transition-colors">
               Complete Beauty Professional Guide
             </a>
           </div>
@@ -133,9 +133,9 @@ const LazyIndex = () => {
       </section>
 
       {/* Social Media Proof - Simple, no lazy loading needed */}
-      <section className="py-8 bg-gradient-to-br from-gray-50/50 to-white">
+      <section className="py-8 bg-background">
         <div className="container mx-auto px-4 text-center">
-          <h3 className="text-lg md:text-xl font-medium text-gray-700 mb-4">
+          <h3 className="text-lg md:text-xl font-medium text-ink-secondary mb-4">
             Thousands of beauty professionals are growing with EmviApp every day.
           </h3>
         </div>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -9,6 +10,8 @@ import Logo from '@/components/ui/Logo';
 import { getAuthUIState } from './navbar/AuthButtons';
 import { NAV_ITEMS } from '@/config/nav.config';
 import { MOBILE_LAYOUT } from '@/utils/mobileLayoutManager';
+import { PRIMARY_JOURNEYS, JOURNEY_ICON_STROKE } from '@/config/primaryJourneys';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 
 const UniversalMobileMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,6 +23,7 @@ const UniversalMobileMenu = () => {
   const menuRef = useRef<HTMLDivElement>(null);
   
   const uiState = getAuthUIState(authState);
+  const language = useLanguagePreference();
 
   // Force close menu on any route change
   useEffect(() => {
@@ -86,14 +90,15 @@ const UniversalMobileMenu = () => {
       <Button
         variant="ghost"
         size="icon"
-        className="md:hidden min-w-[44px] min-h-[44px] touch-manipulation hover:bg-gray-100/80"
+        className="lg:hidden min-w-[44px] min-h-[44px] touch-manipulation text-foreground hover:bg-muted hover:text-foreground"
         onClick={() => setIsOpen(true)}
         aria-label={isOpen ? "Close menu" : "Open menu"}
       >
-        <Menu className="h-5 w-5" />
+        <Menu className="h-5 w-5" strokeWidth={JOURNEY_ICON_STROKE} />
       </Button>
 
-      {/* Menu Overlay & Panel */}
+      {/* Menu Overlay & Panel — rendered at page level so it sits above the bottom navigation and chat launcher */}
+      {createPortal(
       <AnimatePresence mode="wait">
         {isOpen && (
           <>
@@ -104,7 +109,7 @@ const UniversalMobileMenu = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+              className="fixed inset-0 bg-obsidian/60"
               style={{ 
                 zIndex: MOBILE_LAYOUT.Z_INDEX.MOBILE_MENU_BACKDROP,
                 touchAction: 'none'
@@ -124,7 +129,11 @@ const UniversalMobileMenu = () => {
                 duration: 0.25,
                 ease: 'easeOut'
               }}
-              className="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl flex flex-col"
+              className="fixed top-0 right-0 h-full w-80 max-w-[88vw] bg-card shadow-2xl flex flex-col"
+              data-emvi-mobile-menu
+              role="dialog"
+              aria-modal="true"
+              aria-label={language === 'vi' ? 'Trình đơn' : 'Menu'}
               style={{ 
                 zIndex: MOBILE_LAYOUT.Z_INDEX.MOBILE_MENU_PANEL,
                 height: '100dvh',
@@ -133,7 +142,7 @@ const UniversalMobileMenu = () => {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-gradient-to-r from-purple-50 to-pink-50">
+              <div className="flex items-center justify-between p-4 border-b border-border bg-background">
                 <div className="flex items-center space-x-3">
                   <Logo size="small" showText={true} />
                   {uiState.isAuthenticated && userProfile && (
@@ -143,12 +152,12 @@ const UniversalMobileMenu = () => {
                           src={userProfile?.avatar_url || undefined} 
                           alt={userProfile?.full_name || userProfile?.salon_name || 'Profile'} 
                         />
-                        <AvatarFallback className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-semibold">
+                        <AvatarFallback className="bg-primary text-primary-foreground text-xs font-semibold">
                           {(userProfile?.full_name || userProfile?.salon_name || 'U').charAt(0)}
                         </AvatarFallback>
                       </Avatar>
                       <div>
-                        <p className="text-xs font-medium text-gray-900 truncate max-w-24">
+                        <p className="text-xs font-medium text-foreground truncate max-w-24">
                           {userProfile?.full_name || userProfile?.salon_name || 'User'}
                         </p>
                       </div>
@@ -159,57 +168,53 @@ const UniversalMobileMenu = () => {
                   variant="ghost"
                   size="icon"
                   onClick={handleClose}
-                  className="min-w-[44px] min-h-[44px] hover:bg-white/60"
+                  className="min-w-[44px] min-h-[44px] text-foreground hover:bg-muted hover:text-foreground"
+                  aria-label={language === 'vi' ? 'Đóng trình đơn' : 'Close menu'}
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-5 w-5" strokeWidth={JOURNEY_ICON_STROKE} />
                 </Button>
               </div>
 
-              {/* Action Buttons */}
-              <div className="p-4 space-y-3 bg-gradient-to-b from-purple-50/50 to-transparent">
-                <Button
-                  asChild
-                  size="sm"
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg"
-                >
-                  <Link to="/post-job" onClick={handleClose}>
-                    Post a Job
-                  </Link>
-                </Button>
-                
-                <Button
-                  asChild
-                  size="sm"
-                  variant="outline"
-                  className="w-full border-gray-200 hover:bg-gray-50"
-                >
-                  <Link to="/sell-salon" onClick={handleClose}>
-                    Post Your Salon
-                  </Link>
-                </Button>
+              {/* Four primary entrances (same existing destinations) */}
+              <div className="p-4 grid grid-cols-2 gap-2">
+                {PRIMARY_JOURNEYS.map((journey) => {
+                  const Icon = journey.icon;
+                  return (
+                    <Link
+                      key={journey.key}
+                      to={journey.path}
+                      onClick={handleClose}
+                      className="flex min-h-[76px] flex-col justify-between gap-2 rounded-xl border border-border bg-background p-3 text-foreground transition-colors hover:border-ultraviolet/60 touch-manipulation"
+                    >
+                      <Icon size={22} strokeWidth={JOURNEY_ICON_STROKE} className="text-primary" aria-hidden="true" />
+                      <span className="font-inter text-sm font-semibold leading-tight">
+                        {language === 'vi' ? journey.vi : journey.en}
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
 
               {/* Auth Section */}
               <div className="px-4 pb-4">
                 {!uiState.showAuth ? (
                   <div className="space-y-2">
-                    <div className="w-full h-8 bg-gray-200 animate-pulse rounded-md" />
-                    <div className="w-full h-8 bg-gray-200 animate-pulse rounded-md" />
+                    <div className="w-full h-11 bg-muted animate-pulse rounded-md" />
+                    <div className="w-full h-11 bg-muted animate-pulse rounded-md" />
                   </div>
                 ) : uiState.isAuthenticated ? (
                   <div className="space-y-2">
                     <Link 
                       to="/dashboard" 
                       onClick={handleClose}
-                      className="block w-full text-center text-sm text-purple-600 hover:text-purple-700 font-medium py-2 px-4 rounded-lg hover:bg-purple-50 transition-colors"
+                      className="flex min-h-[44px] w-full items-center justify-center text-sm text-primary hover:text-primary-hover font-medium px-4 rounded-lg hover:bg-soft-violet transition-colors"
                     >
                       View Dashboard →
                     </Link>
                     <Button
                       onClick={() => handleAuthAction('signOut')}
                       variant="outline"
-                      size="sm"
-                      className="w-full border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300"
+                      className="w-full border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
                     >
                       Sign Out
                     </Button>
@@ -218,16 +223,14 @@ const UniversalMobileMenu = () => {
                   <div className="space-y-2">
                     <Button
                       onClick={() => handleAuthAction('signin')}
-                      size="sm"
-                      className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                      className="w-full"
                     >
                       Sign In
                     </Button>
                     <Button
                       onClick={() => handleAuthAction('signup')}
                       variant="outline"
-                      size="sm"
-                      className="w-full border-gray-200 hover:bg-gray-50"
+                      className="w-full border-input bg-card text-foreground hover:bg-muted hover:text-foreground"
                     >
                       Sign Up
                     </Button>
@@ -236,7 +239,7 @@ const UniversalMobileMenu = () => {
               </div>
 
               {/* Navigation Items */}
-              <div className="flex-1 overflow-y-auto border-t border-gray-100">
+              <div className="flex-1 overflow-y-auto border-t border-border">
                 <nav className="p-4">
                   <div className="space-y-1">
                     {menuItems.map((item) => (
@@ -244,7 +247,7 @@ const UniversalMobileMenu = () => {
                         key={item.key}
                         to={item.path}
                         onClick={handleClose}
-                        className="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 text-gray-700 hover:text-gray-900 min-h-[44px] touch-manipulation"
+                        className="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-muted transition-colors duration-200 text-foreground min-h-[44px] touch-manipulation"
                       >
                         <span className="font-medium">{item.label}</span>
                       </Link>
@@ -255,7 +258,9 @@ const UniversalMobileMenu = () => {
             </motion.div>
           </>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </>
   );
 };

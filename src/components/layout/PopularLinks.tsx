@@ -20,8 +20,8 @@ const POPULAR_LINKS = [
 
 export default function PopularLinks() {
   return (
-    <div className="border-t border-border/40 pt-6 mt-6">
-      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
+    <div className="border-t border-platinum/20 pt-6 mt-6">
+      <h3 className="font-inter text-xs font-semibold text-footer-muted uppercase tracking-wider mb-3">
         Popular Cities & Roles
       </h3>
       <div className="flex flex-wrap gap-x-4 gap-y-2">
@@ -29,7 +29,7 @@ export default function PopularLinks() {
           <a
             key={link.href}
             href={link.href}
-            className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex min-h-[28px] items-center text-xs text-footer-muted hover:text-pearl transition-colors"
           >
             {link.label}
           </a>

@@ -3,8 +3,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Facebook, Instagram, Linkedin, Heart, Star, Sparkles, Users, Award, Globe } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Heart, Star, Users, Award, Globe } from 'lucide-react';
 import PopularLinks from './PopularLinks';
+import Logo from '@/components/ui/Logo';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -101,39 +102,7 @@ const Footer: React.FC = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessData) }}
       />
       
-      <footer className="relative overflow-hidden">
-        {/* Premium Background with Animations */}
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-          {/* Animated gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 via-pink-500/20 to-blue-600/20 animate-pulse" />
-          
-          {/* Floating elements */}
-          <div className="absolute top-10 left-10 w-32 h-32 bg-gradient-to-r from-purple-400/30 to-pink-400/30 rounded-full blur-2xl animate-bounce" />
-          <div className="absolute top-20 right-20 w-24 h-24 bg-gradient-to-r from-blue-400/30 to-purple-400/30 rounded-full blur-xl animate-pulse delay-1000" />
-          <div className="absolute bottom-20 left-1/3 w-28 h-28 bg-gradient-to-r from-pink-400/30 to-purple-400/30 rounded-full blur-xl animate-bounce delay-2000" />
-          
-          {/* Sparkle particles */}
-          {[...Array(20)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-1 h-1 bg-white rounded-full opacity-60"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                scale: [0, 1, 0],
-                opacity: [0, 1, 0],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                delay: Math.random() * 2,
-              }}
-            />
-          ))}
-        </div>
-
+      <footer className="footer-obsidian relative overflow-hidden">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           {/* Top Stats Section */}
           <motion.div 
@@ -143,36 +112,36 @@ const Footer: React.FC = () => {
             transition={{ duration: 0.8, staggerChildren: 0.1 }}
             viewport={{ once: true }}
           >
-            <motion.div className="text-center" whileHover={{ scale: 1.05 }}>
+            <motion.div className="text-center">
               <div className="flex items-center justify-center mb-2">
-                <Users className="h-6 w-6 text-purple-400 mr-2" />
-                <span className="text-2xl md:text-3xl font-bold text-white">10K+</span>
+                <Users className="h-6 w-6 text-platinum mr-2" strokeWidth={1.75} />
+                <span className="font-inter text-2xl md:text-3xl font-semibold text-pearl">10K+</span>
               </div>
-              <p className="text-purple-200 text-sm">Beauty Professionals</p>
+              <p className="text-footer-muted text-sm">Beauty Professionals</p>
             </motion.div>
             
-            <motion.div className="text-center" whileHover={{ scale: 1.05 }}>
+            <motion.div className="text-center">
               <div className="flex items-center justify-center mb-2">
-                <Star className="h-6 w-6 text-yellow-400 mr-2" />
-                <span className="text-2xl md:text-3xl font-bold text-white">4.9</span>
+                <Star className="h-6 w-6 text-platinum mr-2" strokeWidth={1.75} />
+                <span className="font-inter text-2xl md:text-3xl font-semibold text-pearl">4.9</span>
               </div>
-              <p className="text-purple-200 text-sm">Average Rating</p>
+              <p className="text-footer-muted text-sm">Average Rating</p>
             </motion.div>
             
-            <motion.div className="text-center" whileHover={{ scale: 1.05 }}>
+            <motion.div className="text-center">
               <div className="flex items-center justify-center mb-2">
-                <Globe className="h-6 w-6 text-blue-400 mr-2" />
-                <span className="text-2xl md:text-3xl font-bold text-white">50+</span>
+                <Globe className="h-6 w-6 text-platinum mr-2" strokeWidth={1.75} />
+                <span className="font-inter text-2xl md:text-3xl font-semibold text-pearl">50+</span>
               </div>
-              <p className="text-purple-200 text-sm">Cities Served</p>
+              <p className="text-footer-muted text-sm">Cities Served</p>
             </motion.div>
             
-            <motion.div className="text-center" whileHover={{ scale: 1.05 }}>
+            <motion.div className="text-center">
               <div className="flex items-center justify-center mb-2">
-                <Award className="h-6 w-6 text-pink-400 mr-2" />
-                <span className="text-2xl md:text-3xl font-bold text-white">100K+</span>
+                <Award className="h-6 w-6 text-platinum mr-2" strokeWidth={1.75} />
+                <span className="font-inter text-2xl md:text-3xl font-semibold text-pearl">100K+</span>
               </div>
-              <p className="text-purple-200 text-sm">Happy Customers</p>
+              <p className="text-footer-muted text-sm">Happy Customers</p>
             </motion.div>
           </motion.div>
 
@@ -185,33 +154,27 @@ const Footer: React.FC = () => {
           >
             {/* Brand Section */}
             <motion.div className="col-span-1 lg:col-span-1">
-              <div className="flex items-center space-x-3 mb-6">
-                <motion.div
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.8 }}
-                >
-                  <Sparkles className="h-8 w-8 text-purple-400" />
-                </motion.div>
-                <span className="text-3xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+              <div className="flex items-center gap-2 mb-6">
+                <Logo size="medium" />
+                <span className="font-inter text-2xl font-semibold tracking-tight text-pearl">
                   EmviApp
                 </span>
               </div>
-              <p className="text-purple-100 mb-6 text-sm leading-relaxed">
+              <p className="text-footer-muted mb-6 text-sm leading-relaxed">
                 Empowering Vietnamese and US beauty professionals with cutting-edge AI technology and global connections.
               </p>
               <motion.div 
-                className="flex items-center space-x-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 w-fit"
-                whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.15)" }}
+                className="flex items-center space-x-2 border border-platinum/25 rounded-full px-4 py-2 w-fit"
               >
-                <Heart className="h-4 w-4 text-pink-400" />
-                <span className="text-sm text-purple-100">Inspired by Sunshine ☀️</span>
+                <Heart className="h-4 w-4 text-sunshine" strokeWidth={1.75} />
+                <span className="text-sm text-pearl">Inspired by Sunshine ☀️</span>
               </motion.div>
             </motion.div>
 
             {/* Navigation Links */}
             <motion.div className="col-span-1 md:col-span-1 lg:col-span-1">
-              <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-6 flex items-center">
-                <span className="w-8 h-0.5 bg-gradient-to-r from-purple-400 to-pink-400 mr-3"></span>
+              <h3 className="font-inter text-sm font-semibold text-pearl uppercase tracking-wider mb-6 flex items-center">
+                <span className="w-8 h-px bg-platinum/70 mr-3"></span>
                 Explore
               </h3>
               <ul className="space-y-4">
@@ -227,9 +190,9 @@ const Footer: React.FC = () => {
                   <motion.li key={index} whileHover={{ x: 5 }}>
                     <Link 
                       to={link.to}
-                      className="text-purple-200 hover:text-white transition-all duration-300 text-sm group flex items-center"
+                      className="text-footer-muted hover:text-pearl transition-colors duration-300 text-sm group flex items-center min-h-[28px]"
                     >
-                      <span className="w-0 group-hover:w-4 h-0.5 bg-purple-400 transition-all duration-300 mr-0 group-hover:mr-2"></span>
+                      <span className="w-0 group-hover:w-4 h-px bg-ultraviolet transition-all duration-300 mr-0 group-hover:mr-2"></span>
                       {link.label}
                     </Link>
                   </motion.li>
@@ -239,8 +202,8 @@ const Footer: React.FC = () => {
 
             {/* Company Links */}
             <motion.div className="col-span-1 md:col-span-1 lg:col-span-1">
-              <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-6 flex items-center">
-                <span className="w-8 h-0.5 bg-gradient-to-r from-pink-400 to-blue-400 mr-3"></span>
+              <h3 className="font-inter text-sm font-semibold text-pearl uppercase tracking-wider mb-6 flex items-center">
+                <span className="w-8 h-px bg-platinum/70 mr-3"></span>
                 Company
               </h3>
               <ul className="space-y-4">
@@ -254,19 +217,19 @@ const Footer: React.FC = () => {
                     {link.to ? (
                       <Link 
                         to={link.to}
-                        className="text-purple-200 hover:text-white transition-all duration-300 text-sm group flex items-center"
+                        className="text-footer-muted hover:text-pearl transition-colors duration-300 text-sm group flex items-center min-h-[28px]"
                       >
-                        <span className="w-0 group-hover:w-4 h-0.5 bg-pink-400 transition-all duration-300 mr-0 group-hover:mr-2"></span>
+                        <span className="w-0 group-hover:w-4 h-px bg-ultraviolet transition-all duration-300 mr-0 group-hover:mr-2"></span>
                         {link.label}
                       </Link>
                     ) : (
                       <a 
                         href={link.href}
-                        className="text-purple-200 hover:text-white transition-all duration-300 text-sm group flex items-center"
+                        className="text-footer-muted hover:text-pearl transition-colors duration-300 text-sm group flex items-center min-h-[28px]"
                         target={link.external ? "_blank" : undefined}
                         rel={link.external ? "noopener noreferrer" : undefined}
                       >
-                        <span className="w-0 group-hover:w-4 h-0.5 bg-pink-400 transition-all duration-300 mr-0 group-hover:mr-2"></span>
+                        <span className="w-0 group-hover:w-4 h-px bg-ultraviolet transition-all duration-300 mr-0 group-hover:mr-2"></span>
                         {link.label}
                       </a>
                     )}
@@ -277,30 +240,28 @@ const Footer: React.FC = () => {
 
             {/* Social & Legal */}
             <motion.div className="col-span-1 md:col-span-1 lg:col-span-1">
-              <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-6 flex items-center">
-                <span className="w-8 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 mr-3"></span>
+              <h3 className="font-inter text-sm font-semibold text-pearl uppercase tracking-wider mb-6 flex items-center">
+                <span className="w-8 h-px bg-platinum/70 mr-3"></span>
                 Connect
               </h3>
               
               {/* Social Icons */}
               <div className="flex space-x-4 mb-8">
                 {[
-                  { href: "https://www.facebook.com/emviapp", icon: Facebook, color: "hover:text-blue-400", label: "Facebook" },
-                  { href: "https://www.instagram.com/emviapp", icon: Instagram, color: "hover:text-pink-400", label: "Instagram" },
-                  { href: "https://www.linkedin.com/company/emviapp", icon: Linkedin, color: "hover:text-blue-300", label: "LinkedIn" }
+                  { href: "https://www.facebook.com/emviapp", icon: Facebook, label: "Facebook" },
+                  { href: "https://www.instagram.com/emviapp", icon: Instagram, label: "Instagram" },
+                  { href: "https://www.linkedin.com/company/emviapp", icon: Linkedin, label: "LinkedIn" }
                 ].map((social, index) => (
                   <motion.a
                     key={index}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`text-purple-300 ${social.color} transition-all duration-300 transform`}
+                    className="text-footer-muted hover:text-pearl transition-colors duration-300 rounded-full"
                     aria-label={`Follow EmviApp on ${social.label}`}
-                    whileHover={{ scale: 1.2, y: -2 }}
-                    whileTap={{ scale: 0.9 }}
-                  >
-                    <div className="p-2 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300">
-                      <social.icon size={20} />
+                                      >
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-platinum/25 hover:border-platinum/60 transition-colors duration-300">
+                      <social.icon size={20} strokeWidth={1.75} />
                     </div>
                   </motion.a>
                 ))}
@@ -315,9 +276,9 @@ const Footer: React.FC = () => {
                   <motion.li key={index} whileHover={{ x: 5 }}>
                     <Link 
                       to={link.to}
-                      className="text-purple-200 hover:text-white transition-all duration-300 text-sm group flex items-center"
+                      className="text-footer-muted hover:text-pearl transition-colors duration-300 text-sm group flex items-center min-h-[28px]"
                     >
-                      <span className="w-0 group-hover:w-4 h-0.5 bg-blue-400 transition-all duration-300 mr-0 group-hover:mr-2"></span>
+                      <span className="w-0 group-hover:w-4 h-px bg-ultraviolet transition-all duration-300 mr-0 group-hover:mr-2"></span>
                       {link.label}
                     </Link>
                   </motion.li>
@@ -334,7 +295,7 @@ const Footer: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true }}
           >
-            <p className="text-purple-300 text-xs text-center max-w-4xl mx-auto">
+            <p className="text-footer-muted text-xs text-center max-w-4xl mx-auto">
               All logos are trademarks of their respective owners and are used for editorial purposes only. Press coverage reflects media reporting and does not imply endorsement.
             </p>
           </motion.div>
@@ -347,12 +308,12 @@ const Footer: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             viewport={{ once: true }}
           >
-            <p className="text-sm text-purple-200 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-sm text-footer-muted leading-relaxed max-w-3xl mx-auto">
               💅 Curious what your salon is worth — and how to grow it next?{' '}
               <br className="sm:hidden" />
               <Link 
                 to="/salon-worth" 
-                className="text-pink-400 hover:text-pink-300 hover:underline transition-all duration-300 font-medium"
+                className="text-pearl underline decoration-aurora-rose decoration-2 underline-offset-4 hover:decoration-pearl transition-colors duration-300 font-medium"
               >
                 Try the free Salon Worth Calculator
               </Link>
@@ -365,7 +326,7 @@ const Footer: React.FC = () => {
 
           {/* Bottom Section */}
           <motion.div 
-            className="pt-8 border-t border-white/20"
+            className="pt-8 border-t border-platinum/20"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.5 }}
@@ -373,15 +334,13 @@ const Footer: React.FC = () => {
           >
             <div className="flex flex-col md:flex-row justify-between items-center">
               <motion.p 
-                className="text-purple-200 text-sm flex items-center"
-                whileHover={{ scale: 1.02 }}
+                className="text-footer-muted text-sm flex items-center"
               >
                 <span>© {currentYear} EmviApp. All rights reserved.</span>
-                <Heart className="h-4 w-4 text-pink-400 ml-2 animate-pulse" />
+                <Heart className="h-4 w-4 text-aurora-rose ml-2" strokeWidth={1.75} />
               </motion.p>
               <motion.p 
-                className="text-purple-300 text-xs mt-2 md:mt-0 flex items-center"
-                whileHover={{ scale: 1.02 }}
+                className="text-footer-muted text-xs mt-2 md:mt-0 flex items-center"
               >
                 <Globe className="h-3 w-3 mr-1" />
                 Connecting beauty professionals worldwide

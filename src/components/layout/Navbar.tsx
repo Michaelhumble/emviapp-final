@@ -10,87 +10,104 @@
  * - Real-time auth state updates
  * - Immediate button state changes
  * - No local state conflicts
+ *
+ * Futuristic Pearl (approved 2026-12-28): presentation only. The four primary
+ * entrances lead; every existing destination stays reachable under "More".
  */
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Logo from '@/components/ui/Logo';
 import LanguageToggle from './LanguageToggle';
 import UniversalMobileMenu from './UniversalMobileMenu';
 import AuthButtons from './navbar/AuthButtons';
-import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/auth';
-import { Briefcase, User, Building2, Plus, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { NAV_ITEMS } from '@/config/nav.config';
+import { PRIMARY_JOURNEYS, JOURNEY_ICON_STROKE } from '@/config/primaryJourneys';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
+import { cn } from '@/lib/utils';
 
 const Navbar = () => {
   // 🔐 SINGLE SOURCE OF TRUTH: Use only centralized auth state
   // NO local state needed - AuthProvider handles all auth state management
-  const { isSignedIn, loading } = useAuth();
+  const { isSignedIn } = useAuth();
+  const language = useLanguagePreference();
+  const location = useLocation();
+
+  const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(`${path}/`);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-40 bg-white border-b border-gray-200 shadow-sm w-full max-w-full">
+    <nav className="fixed top-0 left-0 right-0 z-40 bg-card border-b border-border w-full max-w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full max-w-full">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-16 gap-3">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <Link to="/" className="flex items-center">
+            <Link to="/" className="flex items-center rounded-lg">
               <Logo size="small" showText={true} />
             </Link>
           </div>
 
-          {/* Desktop Navigation - Optimized Dropdown Structure */}
-          <div className="hidden md:flex items-center space-x-5">
-            {NAV_ITEMS.filter(i => i.location === 'top').map(item => (
-              <Link 
-                key={item.key}
-                to={item.path}
-                className="text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors"
+          {/* Desktop Navigation - four primary entrances, then everything else */}
+          <div className="hidden lg:flex items-center gap-1">
+            {PRIMARY_JOURNEYS.map(journey => (
+              <Link
+                key={journey.key}
+                to={journey.path}
+                aria-current={isActive(journey.path) ? 'page' : undefined}
+                className={cn(
+                  "inline-flex h-11 items-center rounded-lg px-3 font-inter text-sm font-medium transition-colors whitespace-nowrap",
+                  isActive(journey.path)
+                    ? "bg-soft-violet text-primary"
+                    : "text-foreground hover:bg-muted"
+                )}
               >
-                {item.label}
+                {language === 'vi' ? journey.vi : journey.en}
               </Link>
             ))}
-            <Link 
-              to="/press"
-              className="text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors"
-            >
-              Press
-            </Link>
-          </div>
 
-          {/* Right side items */}
-          <div className="flex items-center space-x-4">
-            {/* Combined Post Button - Desktop Only */}
-            <div className="hidden md:flex items-center">
-              <div className="relative group">
-                <Button 
-                  size="sm"
-                  className="bg-purple-600 hover:bg-purple-700 text-white flex items-center"
-                >
-                  <Plus className="w-4 h-4 mr-1" />
-                  Post
-                  <ChevronDown className="w-4 h-4 ml-1" />
-                </Button>
-                <div className="absolute top-full right-0 mt-1 w-48 bg-white rounded-md shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                  {NAV_ITEMS.filter(i => ['postJob','sellSalon'].includes(i.key)).map(item => (
-                    <Link key={item.key} to={item.path} className="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50">
-                      {item.key === 'postJob' ? <Briefcase className="w-4 h-4 mr-3" /> : <Building2 className="w-4 h-4 mr-3" />}
+            <div className="relative group">
+              <button
+                type="button"
+                aria-haspopup="true"
+                className="inline-flex h-11 items-center gap-1 rounded-lg px-3 font-inter text-sm font-medium text-ink-secondary hover:bg-muted hover:text-foreground transition-colors"
+              >
+                More
+                <ChevronDown className="w-4 h-4" strokeWidth={JOURNEY_ICON_STROKE} aria-hidden="true" />
+              </button>
+              <div className="absolute top-full right-0 pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+                <div className="rounded-xl border border-border bg-popover p-2 shadow-pearl-lift">
+                  {NAV_ITEMS.filter(i => i.location === 'top').map(item => (
+                    <Link
+                      key={item.key}
+                      to={item.path}
+                      className="flex min-h-[40px] items-center rounded-lg px-3 font-inter text-sm text-foreground hover:bg-muted"
+                    >
                       {item.label}
                     </Link>
                   ))}
+                  <Link
+                    to="/press"
+                    className="flex min-h-[40px] items-center rounded-lg px-3 font-inter text-sm text-foreground hover:bg-muted"
+                  >
+                    Press
+                  </Link>
                 </div>
               </div>
             </div>
+          </div>
 
+          {/* Right side items */}
+          <div className="flex items-center gap-2 sm:gap-3">
             {/* Language Toggle */}
             <LanguageToggle />
             
             {/* Dashboard Link for Signed In Users */}
             {isSignedIn && (
-              <div className="hidden md:flex">
+              <div className="hidden lg:flex">
                 <Link 
                   to="/dashboard" 
-                  className="text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors"
+                  className="inline-flex h-11 items-center rounded-lg px-3 font-inter text-sm font-medium text-ink-secondary hover:bg-muted hover:text-foreground transition-colors"
                 >
                   Dashboard
                 </Link>
@@ -98,7 +115,7 @@ const Navbar = () => {
             )}
 
             {/* Auth Buttons */}
-            <div className="hidden md:flex items-center space-x-3">
+            <div className="hidden lg:flex items-center">
               <AuthButtons />
             </div>
 

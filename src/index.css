@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -137,48 +137,65 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 220 9% 5%;  /* Deep luxury black */
+    /* EmviApp Futuristic Pearl — approved identity (2026-12-28) */
+    --pearl: 228 33% 97.1%;            /* #F5F6FA Luminous Pearl */
+    --obsidian: 230 30% 3.9%;          /* #07080D Obsidian */
+    --platinum: 223 15% 81.2%;         /* #C8CCD6 Soft Platinum */
+    --ultraviolet: 251 100% 68%;       /* #7B5CFF Ultraviolet (brand, not small text) */
+    --aurora-rose: 332 100% 72%;       /* #FF70B3 Aurora Rose (decorative) */
+    --sunshine: 40 100% 67.1%;         /* #FFC857 Sunshine Gold (Little Sunshine) */
+    --primary-hover: 252 59% 48.2%;    /* #5032C4 */
+    --soft-violet: 252 91% 95.7%;      /* #EEEAFE */
+    --soft-rose: 332 100% 97.1%;       /* #FFF0F7 */
+    --soft-gold: 43 100% 93.7%;        /* #FFF6DF */
+    --ink-secondary: 222 11% 36.1%;    /* #525866 secondary text */
+    --ink-rose: 328 68% 45.3%;         /* #C2257A readable rose for gradient ink */
+    --success: 142 72% 29.2%;          /* #15803D */
+    --warning: 26 90% 37.1%;           /* #B45309 */
+    --footer-muted: 223 12% 69.8%;     /* #A9AEBB muted text on Obsidian */
+
+    --background: var(--pearl);
+    --foreground: var(--obsidian);
 
     --card: 0 0% 100%;
-    --card-foreground: 220 9% 5%;
+    --card-foreground: var(--obsidian);
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 9% 5%;
+    --popover-foreground: var(--obsidian);
 
-    --primary: 267 100% 69%;  /* Purple primary */
-    --primary-foreground: 210 40% 98%;
+    --primary: 252 67% 56.1%;          /* #6344DA accessible action violet */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 270 60% 95%;  /* Light purple */
-    --secondary-foreground: 220 9% 5%;
+    --secondary: var(--soft-violet);
+    --secondary-foreground: var(--obsidian);
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 225 27% 94.1%;            /* #ECEEF4 */
+    --muted-foreground: 221 9% 43.3%;  /* #656B78 */
 
-    --accent: 278 70% 40%;
-    --accent-foreground: 210 40% 98%;
+    --accent: var(--primary-hover);
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 74% 41.8%;        /* #B91C1C */
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 267 100% 69%;
+    --border: 228 21% 90.6%;           /* #E2E4EC */
+    --input: var(--platinum);
+    --ring: 252 67% 56.1%;
 
     --radius: 0.75rem;
 
     /* EmviApp Brand Palette - Updated to Royal Purple */
-    --emvi-accent: 251 91% 67%;         /* #8A53F8 Royal Purple */
+    --emvi-accent: var(--ultraviolet);
     --emvi-dark: 0 0% 10%;              /* #1A1A1A */
     --emvi-light: 240 3% 55%;           /* #8A898C */
     --emvi-offwhite: 240 6% 96%;        /* #F6F6F7 */
-    --pearl-white: 240 100% 99%;        /* #FDFDFD */
+    --pearl-white: var(--pearl);
 
     /* Premium color palette */
     --luxury-gold: 45 100% 60%;
     --luxury-gold-dark: 38 90% 45%;
-    --premium-purple: 267 100% 69%;
-    --premium-purple-dark: 267 85% 55%;
+    --premium-purple: var(--ultraviolet);
+    --premium-purple-dark: 252 67% 56.1%;
     --diamond-blue: 215 100% 65%;
     --diamond-blue-dark: 215 85% 50%;
     --success-green: 142 71% 45%;
@@ -190,6 +207,15 @@
     --gradient-gold: linear-gradient(135deg, hsl(var(--luxury-gold)), hsl(var(--luxury-gold-dark)));
     --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(0 0% 98%));
     --gradient-hero: linear-gradient(135deg, hsl(var(--premium-purple) / 0.1), hsl(var(--luxury-gold) / 0.05), hsl(var(--diamond-blue) / 0.08));
+    --gradient-aurora: linear-gradient(120deg, hsl(var(--ultraviolet)), hsl(var(--aurora-rose)));
+    --gradient-ambition-ink: linear-gradient(100deg, hsl(var(--primary)) 10%, hsl(var(--ink-rose)) 90%);
+    --gradient-pearl-atmosphere:
+      radial-gradient(60% 55% at 88% 0%, hsl(var(--ultraviolet) / 0.10), transparent 70%),
+      radial-gradient(45% 45% at 0% 100%, hsl(var(--aurora-rose) / 0.07), transparent 70%);
+    --gradient-sunshine: linear-gradient(135deg, hsl(43 100% 80%), hsl(var(--sunshine)) 55%, hsl(37 91% 58%));
+    --shadow-pearl: 0 1px 2px hsl(var(--obsidian) / 0.04), 0 12px 32px -16px hsl(var(--obsidian) / 0.14);
+    --shadow-pearl-lift: 0 2px 4px hsl(var(--obsidian) / 0.05), 0 22px 44px -18px hsl(var(--primary) / 0.28);
+    --shadow-sunshine: 0 0 0 1px hsl(var(--sunshine) / 0.55), 0 8px 26px -4px hsl(var(--sunshine) / 0.55);
     --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05));
     --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
     --gradient-purple-glow: linear-gradient(135deg, hsl(267 100% 69% / 0.3), hsl(267 100% 69% / 0.1));
@@ -254,7 +280,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Manrope', 'Inter', sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-weight: 400;
     color: hsl(var(--foreground));
     line-height: 1.6;
@@ -266,12 +292,13 @@
   
   /* Premium Typography system */
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+    /* Inter for functional headings; Playfair Display is opt-in via .font-playfair */
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-weight: 600;
     color: hsl(var(--foreground));
     line-height: 1.2;
     letter-spacing: -0.02em;
-    font-feature-settings: "kern" 1, "liga" 1, "dlig" 1, "swsh" 1;
+    font-feature-settings: "kern" 1, "liga" 1;
   }
   
   /* Chat premium typography */
@@ -596,12 +623,8 @@
   right: 16px;
   bottom: max(16px, var(--emvi-safe-bottom));
   z-index: 9999;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.18);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   will-change: transform;
-  transform: translateY(100%);
+  transform: translateY(calc(100% + 120px));
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -627,3 +650,145 @@
   }
 }
 
+
+/* ============================================================
+   EmviApp Futuristic Pearl — presentation helpers
+   ============================================================ */
+@layer components {
+  /* Editorial display heading (Playfair Display, EN + VI diacritics) */
+  .pearl-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    color: hsl(var(--foreground));
+  }
+
+  /* AA-readable violet-to-rose gradient ink (5:1+ on Pearl at every stop) */
+  .text-ambition {
+    color: hsl(var(--primary));
+    background-image: var(--gradient-ambition-ink);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-bottom: 0.08em;
+  }
+
+  .pearl-atmosphere {
+    background-color: hsl(var(--background));
+    background-image: var(--gradient-pearl-atmosphere);
+  }
+
+  .pearl-card {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-pearl);
+  }
+
+  /* Primary journey cards */
+  .journey-card {
+    position: relative;
+    display: flex;
+    gap: 0.875rem;
+    min-height: 88px;
+    padding: 1.125rem;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 1.125rem;
+    box-shadow: var(--shadow-pearl);
+    color: hsl(var(--foreground));
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .journey-card:hover {
+    transform: translateY(-2px);
+    border-color: hsl(var(--ultraviolet) / 0.55);
+    box-shadow: var(--shadow-pearl-lift);
+  }
+  .journey-card__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.875rem;
+    background: hsl(var(--soft-violet));
+    color: hsl(var(--primary));
+  }
+
+  /* Framed hero photograph with a thin metallic edge */
+  .pearl-frame {
+    position: relative;
+    border-radius: 1.75rem;
+    padding: 1px;
+    background: linear-gradient(140deg, hsl(var(--platinum)), hsl(var(--ultraviolet) / 0.55) 45%, hsl(var(--aurora-rose) / 0.5));
+    box-shadow: 0 30px 60px -30px hsl(var(--obsidian) / 0.35);
+  }
+  .pearl-frame__inner {
+    position: relative;
+    overflow: hidden;
+    border-radius: calc(1.75rem - 1px);
+    background: hsl(var(--muted));
+  }
+
+  /* Little Sunshine launcher — appearance only */
+  .sunshine-launcher {
+    background: var(--gradient-sunshine);
+    box-shadow: var(--shadow-sunshine);
+    color: hsl(var(--obsidian));
+  }
+  .sunshine-aura {
+    background: radial-gradient(circle, hsl(var(--sunshine) / 0.45) 0%, hsl(var(--sunshine) / 0.16) 50%, transparent 72%);
+    animation: sunshine-breathe 4.5s ease-in-out infinite;
+  }
+  @keyframes sunshine-breathe {
+    0%, 100% { opacity: 0.55; transform: scale(1.45); }
+    50% { opacity: 0.9; transform: scale(1.65); }
+  }
+
+  .footer-obsidian {
+    background-color: hsl(var(--obsidian));
+    background-image:
+      radial-gradient(50% 60% at 100% 0%, hsl(var(--ultraviolet) / 0.16), transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, hsl(var(--aurora-rose) / 0.08), transparent 70%);
+    color: hsl(var(--pearl));
+  }
+}
+
+/* Visible keyboard focus everywhere */
+:where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.footer-obsidian :where(a, button):focus-visible {
+  outline-color: hsl(var(--sunshine));
+}
+
+/* The open phone menu is not covered by the Little Sunshine launcher */
+body:has([data-emvi-mobile-menu]) .sunshine-launcher-wrap {
+  visibility: hidden;
+}
+
+/* Cookie banner must clear the mobile navigation and Little Sunshine */
+@media (max-width: 767px) {
+  .emvi-consent {
+    left: 12px;
+    right: 12px;
+    bottom: calc(100px + var(--emvi-safe-bottom));
+  }
+}
+@media (max-width: 1100px) {
+  /* While the banner is showing, Sunshine sits just above it */
+  .sunshine-launcher-wrap {
+    margin-bottom: var(--emvi-consent-lift, 0px);
+    transition: margin-bottom 0.3s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-card,
+  .sunshine-launcher-wrap { transition: none; }
+  .journey-card:hover { transform: none; }
+  .sunshine-aura { animation: none; opacity: 0.7; }
+}

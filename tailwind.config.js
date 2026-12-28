@@ -33,7 +33,22 @@ module.exports = {
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
+          hover: 'hsl(var(--primary-hover))',
         },
+        // EmviApp Futuristic Pearl identity
+        pearl: 'hsl(var(--pearl))',
+        obsidian: 'hsl(var(--obsidian))',
+        platinum: 'hsl(var(--platinum))',
+        ultraviolet: 'hsl(var(--ultraviolet))',
+        'aurora-rose': 'hsl(var(--aurora-rose))',
+        sunshine: 'hsl(var(--sunshine))',
+        'soft-violet': 'hsl(var(--soft-violet))',
+        'soft-rose': 'hsl(var(--soft-rose))',
+        'soft-gold': 'hsl(var(--soft-gold))',
+        'ink-secondary': 'hsl(var(--ink-secondary))',
+        'footer-muted': 'hsl(var(--footer-muted))',
+        success: 'hsl(var(--success))',
+        warning: 'hsl(var(--warning))',
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))',
@@ -62,6 +77,11 @@ module.exports = {
         'emvi-offwhite': '#eee',
         'emvi-accent': '#9b87f5',
         'emvi-brown': '#9A7B69',
+      },
+      boxShadow: {
+        pearl: 'var(--shadow-pearl)',
+        'pearl-lift': 'var(--shadow-pearl-lift)',
+        sunshine: 'var(--shadow-sunshine)',
       },
       borderRadius: {
         lg: 'var(--radius)',

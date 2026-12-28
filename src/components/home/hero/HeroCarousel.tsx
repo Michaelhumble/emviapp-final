@@ -1,6 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Badge } from '@/components/ui/badge';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface HeroImage {
   url: string;
@@ -16,124 +15,83 @@ interface HeroImage {
 interface HeroCarouselProps {
   images: HeroImage[];
   activeIndex: number;
+  setActiveIndex: (index: number) => void;
   isMobile?: boolean;
 }
 
-const HeroCarousel = ({ images, activeIndex, isMobile = false }: HeroCarouselProps) => {
-  const getIndustryBadgeColor = (industry?: string) => {
-    switch (industry) {
-      case 'Nail Tech':
-      case 'Nail Artist':
-      case 'Nail Salon':
-        return 'bg-gradient-to-r from-pink-500 to-rose-500 text-white border-0 shadow-lg backdrop-blur-sm';
-      case 'Barber':
-        return 'bg-gradient-to-r from-slate-700 to-gray-800 text-white border-0 shadow-lg backdrop-blur-sm';
-      case 'Hair Stylist':
-      case 'Hair Salon':
-        return 'bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0 shadow-lg backdrop-blur-sm';
-      case 'Makeup Artist':
-        return 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white border-0 shadow-lg backdrop-blur-sm';
-      case 'Esthetician':
-        return 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white border-0 shadow-lg backdrop-blur-sm';
-      case 'Massage Therapist':
-        return 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white border-0 shadow-lg backdrop-blur-sm';
-      case 'Beauty Platform':
-        return 'bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 shadow-lg backdrop-blur-sm';
-      default:
-        return 'bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 shadow-lg backdrop-blur-sm';
-    }
+const MAX_DOTS = 5;
+
+/** Existing EmviApp photography, shown inside a framed panel instead of a full-bleed dark backdrop. */
+const HeroCarousel = ({ images, activeIndex, setActiveIndex }: HeroCarouselProps) => {
+  const reduceMotion = useReducedMotion();
+
+  // Show a small window of indicators with the current one centred
+  const getVisibleDots = () => {
+    if (images.length <= MAX_DOTS) return images.map((_, i) => i);
+    const half = Math.floor(MAX_DOTS / 2);
+    const start = Math.min(Math.max(0, activeIndex - half), images.length - MAX_DOTS);
+    return Array.from({ length: MAX_DOTS }, (_, i) => i + start);
   };
 
+  const activeImage = images[activeIndex];
+
   return (
-    <div className="absolute inset-0 w-full h-full overflow-hidden max-w-full">
-      {images.map((image, index) => (
-        <motion.div 
-          key={index}
-          className="absolute inset-0 w-full h-full"
-          initial={{ opacity: 0, scale: 1.02 }}
-          animate={{ 
-            opacity: index === activeIndex ? 1 : 0,
-            scale: index === activeIndex ? 1 : 1.02
-          }}
-          transition={{ 
-            duration: 1.2,
-            ease: [0.25, 0.46, 0.45, 0.94]
-          }}
-          style={{ zIndex: index === activeIndex ? 2 : 1 }}
-        >
-          {/* Performance-optimized responsive image */}
-          <div className="fixed-image-container absolute inset-0">
-            <picture>
-              <source 
-                srcSet={`${image.url}?format=webp&quality=90&w=1600&h=900`}
-                type="image/webp"
-                media="(min-width: 768px)"
-              />
-              <source 
-                srcSet={`${image.url}?format=webp&quality=85&w=768&h=600`}
-                type="image/webp"
-                media="(max-width: 767px)"
-              />
-              <source 
-                srcSet={`${image.url}?format=avif&quality=85&w=1600&h=900`}
-                type="image/avif"
-                media="(min-width: 768px)"
-              />
-              <source 
-                srcSet={`${image.url}?format=avif&quality=80&w=768&h=600`}
-                type="image/avif"
-                media="(max-width: 767px)"
-              />
+    <div className="w-full">
+      <div className="pearl-frame">
+        <div className="pearl-frame__inner aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] lg:max-h-[600px] w-full">
+          {images.map((image, index) => (
+            <motion.div
+              key={index}
+              className="absolute inset-0"
+              initial={false}
+              animate={{ opacity: index === activeIndex ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+              style={{ zIndex: index === activeIndex ? 2 : 1 }}
+              aria-hidden={index === activeIndex ? undefined : true}
+            >
               <img
                 src={`${image.url}?quality=85&w=1600&h=900`}
                 alt={image.alt}
-                className="w-screen h-screen object-cover"
+                className="absolute inset-0 h-full w-full object-cover"
                 loading={index === 0 ? "eager" : "lazy"}
                 decoding="async"
                 fetchPriority={index === 0 ? "high" : "low"}
                 width={1600}
                 height={900}
-                style={{ 
-                  objectPosition: "center",
-                  width: "100vw",
-                  height: "100dvh",
-                  minHeight: "100svh",
-                  maxWidth: "100vw",
-                  maxHeight: "100dvh",
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                  right: 0,
-                  bottom: 0,
-                  filter: 'brightness(0.85) contrast(1.1) saturate(1.2)',
-                  transform: 'translate3d(0,0,0)',
-                  backfaceVisibility: 'hidden',
-                  willChange: index === activeIndex ? 'opacity' : 'auto'
-                }}
               />
-            </picture>
-            
-            {/* Softer glass overlay for perfect text readability */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/18 to-black/48 pointer-events-none" />
-            
-            {/* Industry badge - positioned beautifully with animation */}
-            {image.industry && index === activeIndex && (
-              <motion.div
-                initial={{ opacity: 0, y: 20, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
-                className="absolute top-8 left-8 z-10"
-              >
-                <Badge 
-                  className={`${getIndustryBadgeColor(image.industry)} px-5 py-2.5 text-sm font-bold`}
-                >
-                  ✨ {image.industry}
-                </Badge>
-              </motion.div>
-            )}
-          </div>
-        </motion.div>
-      ))}
+            </motion.div>
+          ))}
+
+          {/* Industry label for the current photograph */}
+          {activeImage?.industry && (
+            <span className="absolute bottom-4 left-4 z-10 inline-flex items-center rounded-full border border-border bg-card/95 px-3.5 py-1.5 font-inter text-xs font-semibold text-foreground shadow-pearl">
+              ✨ {activeImage.industry}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Photo indicators */}
+      {images.length > 1 && (
+        <div className="mt-2 flex items-center justify-center">
+          {getVisibleDots().map((index) => (
+            <button
+              key={index}
+              type="button"
+              onClick={() => setActiveIndex(index)}
+              className="flex h-11 w-11 items-center justify-center rounded-full"
+              aria-label={`View slide ${index + 1}`}
+              aria-current={activeIndex === index ? "true" : undefined}
+            >
+              <span
+                className={`block h-2 rounded-full transition-all duration-300 ${
+                  activeIndex === index ? "w-6 bg-primary" : "w-2 bg-platinum"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

@@ -1,32 +1,18 @@
 
 import React, { useState, useEffect } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { motion } from "framer-motion";
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 import { heroImages, lazyHeroImages } from "./hero/heroData";
 import HeroCarousel from "./hero/HeroCarousel";
 import HeroContent from "./hero/HeroContent";
+import PrimaryJourneys from "./hero/PrimaryJourneys";
 
 const Hero = () => {
   const isMobile = useIsMobile();
+  const language = useLanguagePreference();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [isChanging, setIsChanging] = useState(false);
-  const [viewportHeight, setViewportHeight] = useState<number>(window.innerHeight);
   const [allImages, setAllImages] = useState(heroImages); // Start with just 1 image
-  
-  // Update viewport height when it changes
-  useEffect(() => {
-    const handleResize = () => {
-      setViewportHeight(window.innerHeight);
-    };
-    
-    window.addEventListener('resize', handleResize);
-    
-    // Initial calculation
-    handleResize();
-    
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-  
+
   // Load additional images after 2 seconds for performance
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -36,9 +22,10 @@ const Hero = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Rotate background images every 6.5 seconds with smooth transitions
+  // Rotate photographs every 7 seconds, unless the visitor prefers reduced motion
   useEffect(() => {
     if (allImages.length <= 1) return; // Don't rotate if only 1 image
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     
     const interval = setInterval(() => {
       setCurrentImageIndex((prevIndex) => 
@@ -67,37 +54,27 @@ const Hero = () => {
   }, [currentImageIndex, allImages]);
 
   return (
-    <section 
-      className="relative overflow-hidden w-full max-w-full"
-      style={{
-        width: '100%',
-        height: isMobile ? '85vh' : '90vh', // Reduced height for better above-fold CTA visibility
-        minHeight: isMobile ? '600px' : '700px', // Ensure minimum usable height
-        maxWidth: '100vw',
-        maxHeight: isMobile ? '85vh' : '90vh',
-        position: 'relative',
-        margin: 0,
-        padding: 0,
-        border: 'none',
-        paddingTop: 'env(safe-area-inset-top)', // Safe area for notches
-        paddingBottom: 'env(safe-area-inset-bottom)'
-      }}
-    >
-      {/* Background image carousel - starts with 1 image, loads more after 2s */}
-      <HeroCarousel 
-        images={allImages} 
-        activeIndex={currentImageIndex} 
-        isMobile={isMobile}
-      />
-      
-      {/* Main hero content - locked title and subtitle */}
-      <div className="relative z-10 w-full h-full flex items-center justify-center">
-        <HeroContent 
-          activeIndex={currentImageIndex}
-          setActiveIndex={handleDotClick}
-          heroImages={allImages}
-          isMobile={isMobile}
-        />
+    <section className="pearl-atmosphere relative w-full max-w-full overflow-hidden">
+      <div className="mx-auto w-full max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pb-20 lg:pt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-x-14 lg:gap-y-12">
+          <div className="order-1">
+            <HeroContent language={language} />
+          </div>
+
+          {/* On phones the four entrances come before the photograph */}
+          <div className="order-2 lg:order-3 lg:col-span-2">
+            <PrimaryJourneys language={language} />
+          </div>
+
+          <div className="order-3 lg:order-2">
+            <HeroCarousel
+              images={allImages}
+              activeIndex={currentImageIndex}
+              setActiveIndex={handleDotClick}
+              isMobile={isMobile}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
