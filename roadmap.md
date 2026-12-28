@@ -9,3 +9,8 @@
 New directive: no further working-app changes, acceptance, merge, publish, deploy or live writes. New imagery is review-only pending licensing/replacement. Existing 64 test failures and salon authenticity remain review blockers.
 
 Release remains on hold for Michael’s review. Production photography/licensing, confirmed salon inventory, baseline test failures and independent recovery/real-device/screen-reader checks remain unresolved; no release actions authorized.
+
+Photography revision: Michael rejected the new generated photos as too AI.
+- [x] Replaced new generated photographic people/scenes with existing EmviApp images in a separate proposal version; Sunshine artwork and working application unchanged.
+- [x] Rechecked EN/VI at six widths and all view-only controls.
+- [x] Delivered revised preview, rendered screenshots and review package.
