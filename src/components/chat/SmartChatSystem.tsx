@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Loader2, Settings } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import sunshinePortrait from '@/assets/little-sunshine-ponytails.webp';
 import { SmartChatButton } from './SmartChatButton';
 import { MobileChatInput } from './MobileChatInput';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -277,7 +278,7 @@ const SmartChatSystem: React.FC = () => {
                 <div className="flex items-center space-x-3">
                   {/* Animated Avatar */}
                   <motion.div
-                    className="w-12 h-12 rounded-full flex items-center justify-center relative"
+                    className="w-12 h-12 shrink-0 rounded-full flex items-center justify-center relative"
                     style={{
                       background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)',
                       boxShadow: '0 4px 12px rgba(251, 191, 36, 0.4)',
@@ -288,7 +289,10 @@ const SmartChatSystem: React.FC = () => {
                     }}
                     transition={{ duration: 4, repeat: Infinity }}
                   >
-                    <span className="text-2xl">☀️</span>
+                    <span aria-hidden="true" className="text-2xl">☀️</span>
+                    <img src={sunshinePortrait} alt="" width={48} height={48}
+                      className="absolute inset-0 rounded-full ring-2 ring-white/80"
+                      onError={event => { event.currentTarget.hidden = true; }} />
                   </motion.div>
 
                   <div>
@@ -402,6 +406,16 @@ const SmartChatSystem: React.FC = () => {
                       backdropFilter: 'blur(10px)',
                     }}
                   >
+                    {message.id === '1' && !message.isUser && (
+                      <img
+                        src={sunshinePortrait}
+                        alt=""
+                        width={104}
+                        height={104}
+                        className="mb-3 rounded-2xl"
+                        onError={event => { event.currentTarget.hidden = true; }}
+                      />
+                    )}
                     <p className="text-sm leading-relaxed font-medium">{message.text}</p>
                     
                     {/* Smart Suggestions with Cute CTA Buttons */}
