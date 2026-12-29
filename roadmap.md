@@ -6,3 +6,9 @@
 - [x] Verify EN/VI, six widths, destinations, metadata/schema, protected files, tests and build.
 - [x] Deliver rendered screenshots and implementation notes for founder review.
 No acceptance, merge into main, publish, deploy or live data writes. Existing test/rights/inventory/recovery blockers remain release-only review items.
+
+- [x] Report: why founder account sees "Admins only" on /admin/sunshine2-beta (read-only)
+- [x] Report: root cause of existing chatbot "technical moment" reply (no changes)
+- [x] Update rollback docs: set SUNSHINE2_BETA_ENABLED to false, never delete
+- [ ] Waiting on Michael: which account to use, then switch beta on for his first request
+- [ ] Waiting on Michael: approval to fix retired AI model in existing chatbot
