@@ -11,4 +11,5 @@ No acceptance, merge into main, publish, deploy or live data writes. Existing te
 - [x] Report: root cause of existing chatbot "technical moment" reply (no changes)
 - [x] Update rollback docs: set SUNSHINE2_BETA_ENABLED to false, never delete
 - [ ] Waiting on Michael: which account to use, then switch beta on for his first request
-- [ ] Waiting on Michael: approval to fix retired AI model in existing chatbot
+- [x] Replace retired AI model in existing chatbot (gpt-5.4-mini, deployed)
+- [ ] Waiting on Michael: OpenAI account has no credits — add credits or approve Lovable AI; then rerun EN/VI chatbot tests
