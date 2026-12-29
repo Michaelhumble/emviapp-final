@@ -97,6 +97,7 @@ const SalonSuccessPage = lazy(() => import("@/pages/salon-success"));
 const AdminAgentConsole = lazy(() => import("@/pages/admin/agent"));
 const SEOHealth = lazy(() => import("@/pages/admin/SEOHealth"));
 const AdminSocialGrowth = lazy(() => import("@/pages/admin/SocialGrowth"));
+const AdminSunshine2Beta = lazy(() => import("@/pages/admin/Sunshine2Beta"));
 
 // Blog Pages
 const BlogIndex = lazy(() => import("@/pages/blog/BlogIndex"));
@@ -399,6 +400,7 @@ function App() {
                      <Route path="/admin/agent" element={<Suspense fallback={<SimpleLoadingFallback />}><AdminAgentConsole /></Suspense>} />
                      <Route path="/admin/seo-health" element={<Suspense fallback={<SimpleLoadingFallback />}><SEOHealth /></Suspense>} />
                      <Route path="/admin/social" element={<Suspense fallback={<SimpleLoadingFallback />}><AdminSocialGrowth /></Suspense>} />
+                     <Route path="/admin/sunshine2-beta" element={<Suspense fallback={<SimpleLoadingFallback />}><AdminSunshine2Beta /></Suspense>} />
                     
                      {/* Homepage route - critical performance optimization */}
                       {/* Affiliate Program Routes */}
