@@ -175,10 +175,10 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
           if(error) throw Error('Listing sample unavailable.')
           show({...research(data),briefs:researchBrief(data)})
         },'research')}>{sandbox?'Check sample hiring topics':'Check local hiring topics'}</Button>
-        {sample&&<><p>{jobs.length} Bay Area matches among up to 100 recent active listings. Title mentions · {sample.signals.map(([n,v])=>n+' '+v).join(' · ')||'None found'}</p>
+        {sample&&<><p>{jobs.length} {sandbox?'fictional San Jose listings.':'Bay Area matches among up to 100 recent active listings.'} Title mentions · {sample.signals.map(([n,v])=>n+' '+v).join(' · ')||'None found'}</p>
         {jobs.map(j=><button className="block text-left text-primary underline" key={j.id} onClick={()=>choose(promote(j).id)}>Review {j.title} · {j.location}</button>)}</>}
       </section>
-      <StoryStudio key={sample?.briefs[0].asOf||'national'} briefs={sample?.briefs||researchBrief([])} run={run} addStory={addStory}/>
+      <StoryStudio sandbox={sandbox} key={sample?.briefs[0].asOf||'national'} briefs={sample?.briefs||researchBrief([])} run={run} addStory={addStory}/>
       <div className="grid gap-5 md:grid-cols-[17rem_1fr]">
         <aside className={box}>
           <select aria-label="Filter drafts" className={input} value={filter} onChange={e=>filterBy(e.target.value)}>
@@ -287,3 +287,4 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
     {(busy||notice)&&<p role="status" className="sticky bottom-4 rounded-xl border bg-card p-3 text-card-foreground shadow-sm">{busy?'Working…':notice}</p>}
   </div>
 }
+

@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {researchBrief} from '../src/marketing/research.mjs'
 import {simulation} from '../src/marketing/lab/simulation.mjs'
 import {control,authorizeCopy} from '../src/marketing/control.mjs'
 import {promote,review,research} from '../src/marketing/engine.mjs'
@@ -52,4 +53,13 @@ test('founder stop requires a second consistent database read',async()=>{
     assert.throws(()=>client.rpc('marketing_worker',{}))
     assert.throws(()=>client.from('Signups'))
   }
+})
+
+
+test('both San Jose samples qualify as nail listings for storytelling',()=>{
+  const {data}=simulation().from('jobs').select().abortSignal(signal)
+  const briefs=researchBrief(data)
+  assert.ok(briefs.every(b=>b.sample===2))
+  assert.equal(briefs.find(b=>b.key==='weekend').count,1)
+  assert.equal(briefs.find(b=>b.key==='parttime').count,1)
 })

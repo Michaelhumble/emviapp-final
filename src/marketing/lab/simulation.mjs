@@ -6,7 +6,7 @@ export function simulation(){
   const events=[],active=new Map()
   const now=new Date().toISOString()
   const jobs=['Weekend gel technician','Part-time nail art technician'].map(title=>({
-    title:'Sample · '+title,id:crypto.randomUUID(),status:'active',location:'San Jose',
+    title:'Sample · '+title,category:'Nails',id:crypto.randomUUID(),status:'active',location:'San Jose',
     updated_at:now,created_at:now,seed_tag:null
   }))
   return {
@@ -51,3 +51,4 @@ export function simulation(){
     }
   }
 }
+

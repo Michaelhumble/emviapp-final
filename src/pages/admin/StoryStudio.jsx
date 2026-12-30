@@ -2,7 +2,7 @@ import React,{useState} from 'react'
 import {Button} from '@/components/ui/button'
 import {recommend,topics,writeStory} from '../../marketing/research.mjs'
 
-export default function StoryStudio({briefs,run,addStory}){
+export default function StoryStudio({briefs,run,addStory,sandbox=false}){
   const [key,choose]=useState(briefs[0].key)
   const [owner,target]=useState(true)
   const brief=briefs.find(b=>b.key===key)
@@ -16,7 +16,7 @@ export default function StoryStudio({briefs,run,addStory}){
   }
   return <section className="space-y-4 rounded-2xl border bg-card p-5 shadow-sm">
     <h2 className="font-semibold">Research & storytelling</h2>
-    <p className="text-sm text-muted-foreground">Use “Check local hiring topics” above to refresh. Title mentions cover eligible Bay Area nail listings from the last 30 days within the sample. They don’t establish a trend.</p>
+    <p className="text-sm text-muted-foreground">{sandbox?'Use “Check sample hiring topics” above to refresh. Counts come from fictional listings and do not represent local demand.':'Use “Check local hiring topics” above to refresh. Title mentions cover eligible Bay Area nail listings from the last 30 days within the sample. They don’t establish a trend.'}</p>
     <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
       {briefs.map(b=><button key={b.key} aria-pressed={key===b.key} onClick={()=>choose(b.key)}
         className={'rounded-xl border p-3 text-left '+(key===b.key?'border-primary bg-muted':'')}>
@@ -37,3 +37,4 @@ export default function StoryStudio({briefs,run,addStory}){
     <p className="text-xs text-muted-foreground">Guided drafts use prepared examples. AI requires an installed browser model. Only topic names, counts and editorial guidance go to the model. Check both languages before approval.</p>
   </section>
 }
+
