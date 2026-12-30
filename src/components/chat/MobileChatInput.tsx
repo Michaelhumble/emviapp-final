@@ -6,6 +6,7 @@ import { useKeyboardVisible } from '@/utils/mobileLayoutManager';
 import { MOBILE_LAYOUT } from '@/utils/mobileLayoutManager';
 
 interface MobileChatInputProps {
+  language?: 'en' | 'vi';
   inputMessage: string;
   setInputMessage: (message: string) => void;
   onSendMessage: () => void;
@@ -14,12 +15,14 @@ interface MobileChatInputProps {
 }
 
 export const MobileChatInput: React.FC<MobileChatInputProps> = ({
+  language = 'en',
   inputMessage,
   setInputMessage,
   onSendMessage,
   isLoading,
   isMobile
 }) => {
+  const prompt = language === 'vi' ? 'Hỏi Little Sunshine…' : 'Ask Little Sunshine…';
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const isKeyboardVisible = useKeyboardVisible();
 
@@ -32,7 +35,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
   }, [isKeyboardVisible]);
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       onSendMessage();
     }
@@ -41,15 +44,15 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
   if (!isMobile) {
     // Desktop input (original design)
     return (
-      <div className="p-6 border-t border-gray-100">
+      <div className="shrink-0 p-3 border-t border-gray-100">
         <div className="flex space-x-3">
           <input
             type="text"
             value={inputMessage}
             onChange={(e) => setInputMessage(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && onSendMessage()}
-            placeholder="Ask Little Sunshine anything..."
-            className="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm bg-white"
+            onKeyDown={handleKeyPress}
+            placeholder={prompt} aria-label={prompt} maxLength={1000}
+            className="min-w-0 flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm bg-white"
             disabled={isLoading}
             style={{
               minHeight: MOBILE_LAYOUT.TOUCH_TARGETS.MIN_SIZE + 'px'
@@ -65,7 +68,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
               minWidth: MOBILE_LAYOUT.TOUCH_TARGETS.MIN_SIZE + 'px',
               minHeight: MOBILE_LAYOUT.TOUCH_TARGETS.MIN_SIZE + 'px'
             }}
-            aria-label="Send message"
+            aria-label={language === 'vi' ? 'Gửi tin nhắn' : 'Send message'}
           >
             <Send className="w-5 h-5" />
           </motion.button>
@@ -77,9 +80,9 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
   // Mobile input with keyboard-aware positioning
   return (
     <motion.div
-      className="fixed left-0 right-0 z-[60] bg-white border-t border-gray-100"
+      className="relative shrink-0 bg-white border-t border-gray-100"
       style={{
-        bottom: isKeyboardVisible ? '0px' : `${MOBILE_LAYOUT.SAFE_AREAS.BOTTOM_SAFE_AREA}px`,
+
         paddingBottom: isKeyboardVisible ? 'env(safe-area-inset-bottom)' : '0px',
         boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.1)',
       }}
@@ -102,13 +105,13 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
       <div className="relative z-10 p-4">
         <div className="flex items-end space-x-3">
           {/* Textarea with auto-resize */}
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <TextareaAutosize
               ref={textareaRef}
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
               onKeyDown={handleKeyPress}
-              placeholder="Ask Little Sunshine anything..."
+              placeholder={prompt} aria-label={prompt} maxLength={1000}
               disabled={isLoading}
               maxRows={4}
               minRows={1}
@@ -144,7 +147,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
-            aria-label="Send message"
+            aria-label={language === 'vi' ? 'Gửi tin nhắn' : 'Send message'}
           >
             <Send className="w-6 h-6" />
           </motion.button>

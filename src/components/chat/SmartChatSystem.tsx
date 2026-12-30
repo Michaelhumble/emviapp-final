@@ -1,12 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { X, Loader2, Settings } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { SmartChatButton } from './SmartChatButton';
 import { MobileChatInput } from './MobileChatInput';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { useKeyboardVisible } from '@/utils/mobileLayoutManager';
-import { MOBILE_LAYOUT } from '@/utils/mobileLayoutManager';
+import { getAnswer, languageFor, starterButtons } from './sunshineHelp';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
+import { SunshineDraft } from './SunshineDraft';
+import { guidedAnswer } from './sunshineHiring';
+import { fields, freshness, type Preferences } from './sunshineSearch';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/auth';
 interface Message {
@@ -14,6 +17,8 @@ interface Message {
   text: string;
   isUser: boolean;
   timestamp: Date;
+  draft?: string;
+  suggestions?: string[];
   ctaButtons?: Array<{
     label: string;
     route: string;
@@ -22,16 +27,22 @@ interface Message {
   }>;
 }
 
+// Remount on an account change so late answers cannot enter another visitor's chat.
 const SmartChatSystem: React.FC = () => {
+  const { user } = useAuth();
+  return <SunshineSession key={user?.id ?? 'guest'} />;
+};
+
+const SunshineSession: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: '1',
-      text: 'Hi, I am Sunshine, what\'s your name? Em biết nói tiếng Việt nữa đó!',
-      isUser: false,
-      timestamp: new Date(),
-    }
-  ]);
+  const siteLanguage = useLanguagePreference();
+  const [language, setLanguage] = useState(siteLanguage);
+  useEffect(() => setLanguage(siteLanguage), [siteLanguage]);
+  const prefs = useRef<Preferences | undefined>(undefined);
+  const vi = language === 'vi';
+  const [messages, setMessages] = useState<Message[]>([]);
+  const pending = useRef(false);
+  const session = useRef(0);
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [chatPreference, setChatPreference] = useState<'left' | 'right' | 'auto'>(() => {
@@ -108,7 +119,7 @@ const SmartChatSystem: React.FC = () => {
 
     if (role === 'owner') {
       prependIfMissing({ label: '📝 Post a Job', route: '/post-job', variant: 'primary' });
-      prependIfMissing({ label: 'Upgrade Plan', route: '/pricing', variant: 'secondary' });
+
     } else if (role === 'artist') {
       prependIfMissing({ label: 'Find Jobs', route: '/jobs', variant: 'primary' });
       prependIfMissing({ label: 'Build Portfolio', route: '/profile', variant: 'secondary' });
@@ -117,114 +128,77 @@ const SmartChatSystem: React.FC = () => {
     return ctas;
   };
 
-  // Inject route-aware CTAs into the first assistant message
-  useEffect(() => {
-    const routeCTAs = getInitialCTAs(location.pathname, isSignedIn, userRole as any);
-    if (routeCTAs.length === 0) return;
-    setMessages(prev => {
-      if (prev.length > 0 && !prev[0].isUser) {
-        const first = prev[0];
-        const updated = { ...first, ctaButtons: first.ctaButtons && first.ctaButtons.length ? first.ctaButtons : routeCTAs };
-        return [updated, ...prev.slice(1)];
-      }
-      return prev;
-    });
-  }, [location.pathname, isSignedIn, userRole]);
+  const pageButtons = getInitialCTAs(location.pathname, isSignedIn, userRole ?? undefined);
+  const greeting: Message = {
+    id: 'welcome', isUser: false, timestamp: new Date(),
+    text: vi ? 'Dạ, Sunshine đây! Mình đang tìm việc hay cần tuyển thợ?'
+      : 'Hi, I’m Little Sunshine! Looking for work or hiring?',
+    suggestions: vi ? ['Tìm việc', 'Tuyển thợ'] : ['Find work', 'Hire staff'],
+    ctaButtons: !vi && pageButtons.length ? pageButtons : starterButtons(language).slice(2),
+  };
 
   // Auto-scroll to bottom
   useEffect(() => {
-    if (chatContainerRef.current) {
+    if (chatContainerRef.current && messages.length) {
       chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages.length, isOpen]);
 
   // Save preference changes
   useEffect(() => {
     localStorage.setItem('chat-button-preference', chatPreference);
   }, [chatPreference]);
-  const handleSendMessage = async () => {
-    if (!inputMessage.trim() || isLoading) return;
+  const reset = () => {
+    session.current++;
+    prefs.current = undefined;
+    setLanguage(siteLanguage);
+    setMessages([]);
+    setInputMessage('');
+    setShowSettings(false);
+  };
 
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      text: inputMessage,
-      isUser: true,
-      timestamp: new Date(),
-    };
-
-    setMessages(prev => [...prev, userMessage]);
-    const currentInput = inputMessage;
+  const handleSendMessage = async (input: string) => {
+    const text = input.trim();
+    if (!text || pending.current) return;
+    const lang = languageFor(text, language);
+    const turn = session.current;
+    const id = String(messages.length + 1);
+    if (text.length > 1000) return;
+    pending.current = true;
+    setLanguage(lang);
+    setMessages(prev => [...prev, { id, text, isUser: true, timestamp: new Date() }]);
     setInputMessage('');
     setIsLoading(true);
-
     try {
-      console.log('🤖 [SUNSHINE] Sending message to Little Sunshine:', currentInput);
-      
-      // Check if we're in PWA mode and handle accordingly
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
-                          (window.navigator as any).standalone;
-      
-      if (isStandalone && !window.isSecureContext) {
-        throw new Error('Chat temporarily unavailable in PWA mode. Please use the web version.');
-      }
-      
-      // Call the unified Little Sunshine API
-      const { data, error } = await supabase.functions.invoke('sunshine-api', {
-        body: { 
-          message: currentInput,
-          platform: 'website',
-          userId: isSignedIn ? 'authenticated' : 'anonymous'
-        }
+      const guided = await guidedAnswer(text, lang, prefs.current, async city => {
+        // The existing visitor client enforces grants and RLS. Never escalate a failed read.
+        const { data, error } = await supabase.from('jobs').select(fields)
+          .eq('status', 'active').is('seed_tag', null).or(freshness(Date.now()))
+          .ilike('location', '%' + city + '%').order('created_at', { ascending: false }).limit(100);
+        if (error || !data) throw new Error('jobs_unavailable');
+        return data;
       });
-
-      if (error) {
-        console.error('❌ [SUNSHINE] Error calling edge function:', error);
-        throw error;
+      if (turn !== session.current) return;
+      prefs.current = guided?.prefs;
+      const answer = guided ?? await getAnswer(text, lang, async () => {
+        if (!window.isSecureContext && (window.matchMedia('(display-mode: standalone)').matches ||
+            ('standalone' in navigator && navigator.standalone))) return null;
+        const { data, error } = await supabase.functions.invoke('sunshine-api', {
+          body: { message: text, platform: 'website' },
+        });
+        return error ? null : data;
+      });
+      if (turn === session.current) {
+        setMessages(prev => [...prev, { id: id + '-reply', ...answer, isUser: false, timestamp: new Date() }]);
       }
-
-      console.log('✅ [SUNSHINE] Response from Little Sunshine:', data);
-      
-      // Create AI response with the actual trained response
-      const aiResponse = data.reply || "Hi! I'm Little Sunshine ☀️ I'm having a moment, but I'm here to help! Try asking me about beauty tips or salon services!";
-      
-      // Smart CTA buttons from Little Sunshine API
-      const ctaButtons = data.ctaButtons || [];
-
-      const aiMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        text: aiResponse,
-        isUser: false,
-        timestamp: new Date(),
-        ctaButtons
-      };
-
-      setMessages(prev => [...prev, aiMessage]);
-    } catch (error: any) {
-      console.error('❌ [SUNSHINE] Chat error:', error);
-      
-      // Provide user-friendly error message for PWA issues
-      let fallbackText = "Hi! I'm Little Sunshine ☀️ I'm having a moment, but I'm here to help! Try asking me about beauty tips or salon services!";
-      
-      if (error.message?.includes('WebSocket') || error.message?.includes('insecure') || error.message?.includes('PWA')) {
-        fallbackText = "Hi! I'm Little Sunshine ☀️ Chat is temporarily unavailable in app mode. Please visit emvi.app in your browser for full chat features!";
-      }
-      
-      // Fallback message that maintains Little Sunshine's personality
-      const fallbackMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        text: fallbackText,
-        isUser: false,
-        timestamp: new Date(),
-      };
-      
-      setMessages(prev => [...prev, fallbackMessage]);
     } finally {
+      pending.current = false;
       setIsLoading(false);
     }
   };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {/* Smart Chat Button */}
       <SmartChatButton
         onClick={() => setIsOpen(true)}
@@ -236,11 +210,13 @@ const SmartChatSystem: React.FC = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            onKeyDown={event => { if (event.key === 'Escape') setIsOpen(false); }}
             initial={{ scale: 0.8, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.8, opacity: 0, y: 20 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className={`fixed ${isMobile ? 'inset-4' : 'bottom-6 right-6'} z-[10000] ${isMobile ? 'w-auto h-auto' : 'w-96 h-[600px]'} max-w-[calc(100vw-2rem)] max-h-[calc(100vh-2rem)]`}
+            role="dialog" aria-label="Little Sunshine"
+            className={`fixed flex flex-col overflow-hidden ${isMobile ? 'inset-x-2 top-2 h-[calc(100dvh-1rem)]' : 'bottom-6 right-6'} z-[10000] ${isMobile ? 'w-auto h-auto' : 'w-96 h-[600px]'} max-h-[calc(100dvh-1rem)]`}
             style={{
               background: 'linear-gradient(145deg, #ffffff 0%, #fefefe 100%)',
               borderRadius: '28px',
@@ -254,143 +230,51 @@ const SmartChatSystem: React.FC = () => {
               backdropFilter: 'blur(20px)',
             }}
           >
-            {/* Header */}
-            <motion.div
-              initial={{ y: -20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.1 }}
-              className="relative overflow-hidden"
-              style={{
-                background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #ea580c 100%)',
-                borderRadius: '28px 28px 0 0',
-                padding: '24px',
-                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.2)',
-              }}
-            >
-              {/* Animated background patterns */}
-              <div className="absolute inset-0 opacity-10">
-                <div className="absolute top-0 left-0 w-32 h-32 bg-white rounded-full mix-blend-overlay transform -translate-x-16 -translate-y-16" />
-                <div className="absolute bottom-0 right-0 w-24 h-24 bg-white rounded-full mix-blend-overlay transform translate-x-12 translate-y-12" />
-              </div>
-
-              <div className="relative z-10 flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  {/* Animated Avatar */}
-                  <motion.div
-                    className="w-12 h-12 rounded-full flex items-center justify-center relative"
-                    style={{
-                      background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)',
-                      boxShadow: '0 4px 12px rgba(251, 191, 36, 0.4)',
-                    }}
-                    animate={{
-                      rotate: [0, 5, -5, 0],
-                      scale: [1, 1.05, 1],
-                    }}
-                    transition={{ duration: 4, repeat: Infinity }}
-                  >
-                    <span className="text-2xl">☀️</span>
-                  </motion.div>
-
-                  <div>
-                    <h3 className="text-white font-bold text-lg tracking-wide drop-shadow-sm">Little Sunshine</h3>
-                    <div className="flex items-center space-x-2">
-                      <motion.div
-                        className="w-2 h-2 bg-green-300 rounded-full"
-                        animate={{ scale: [1, 1.2, 1] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                      />
-                      <motion.p 
-                        className="text-white/95 text-sm font-medium tracking-wide drop-shadow-sm"
-                        initial={{ opacity: 0.8 }}
-                        animate={{ opacity: [0.8, 1, 0.8] }}
-                        transition={{ duration: 3, repeat: Infinity }}
-                      >
-                        Always here for you ✨
-                      </motion.p>
-                    </div>
-                  </div>
+            <header className="shrink-0 border-b border-platinum bg-soft-gold px-3 py-3 text-obsidian">
+              <div className="flex items-center gap-2">
+                <img className="h-12 w-12 shrink-0 rounded-full object-contain" alt="" src="/images/little-sunshine-2.png" />
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-base font-bold leading-tight">Little Sunshine</h3>
+                  <button type="button" disabled={isLoading} onClick={() => setLanguage(vi ? 'en' : 'vi')}
+                    className="text-sm underline underline-offset-2">{vi ? 'English' : 'Tiếng Việt'}</button>
                 </div>
-
-                <div className="flex items-center gap-2">
-                  {/* Settings Button */}
-                  <motion.button
-                    onClick={() => setShowSettings(!showSettings)}
-                    className="text-white/80 hover:text-white hover:bg-white/20 p-2 rounded-full transition-all duration-200"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                    aria-label="Chat settings"
-                  >
-                    <Settings className="w-4 h-4" />
-                  </motion.button>
-
-                  {/* Close Button */}
-                  <motion.button
-                    onClick={() => setIsOpen(false)}
-                    className="text-white/80 hover:text-white hover:bg-white/20 p-2 rounded-full transition-all duration-200"
-                    whileHover={{ scale: 1.1, rotate: 90 }}
-                    whileTap={{ scale: 0.9 }}
-                    aria-label="Close chat"
-                  >
-                    <X className="w-5 h-5" />
-                  </motion.button>
-                </div>
+                <button type="button" aria-expanded={showSettings} onClick={() => setShowSettings(!showSettings)}
+                  className="p-2" aria-label={vi ? 'Cài đặt' : 'Chat settings'}><Settings size={18} /></button>
+                <button type="button" onClick={() => setIsOpen(false)} className="p-2"
+                  aria-label={vi ? 'Đóng' : 'Close chat'}><X size={20} /></button>
               </div>
-
-              {/* Settings Panel */}
-              <AnimatePresence>
-                {showSettings && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="mt-4 pt-4 border-t border-white/20"
-                  >
-                    <div className="text-white">
-                      <p className="text-sm font-medium mb-3">Button Position Preference:</p>
-                      <div className="flex gap-2">
-                        {(['auto', 'left', 'right'] as const).map((option) => (
-                          <button
-                            key={option}
-                            onClick={() => setChatPreference(option)}
-                            className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-                              chatPreference === option
-                                ? 'bg-white text-orange-600'
-                                : 'bg-white/20 text-white hover:bg-white/30'
-                            }`}
-                          >
-                            {option === 'auto' ? 'Auto' : option === 'left' ? 'Left-handed' : 'Right-handed'}
-                          </button>
-                        ))}
-                      </div>
-                      <p className="text-xs text-white/75 mt-2">
-                        Auto detects your usage pattern for optimal positioning
-                      </p>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
+              {showSettings && <div className="mt-2 space-y-2 text-sm">
+                <p>{vi ? 'Vị trí nút chat' : 'Chat button position'}</p>
+                <div className="flex flex-wrap gap-2">
+                  {(['auto','left','right'] as const).map(option => (
+                    <button key={option} type="button" onClick={() => setChatPreference(option)}
+                      aria-pressed={chatPreference === option}
+                      className="rounded-full border border-platinum px-3 py-1 aria-pressed:bg-sunshine">
+                      {vi ? { auto: 'Tự động', left: 'Trái', right: 'Phải' }[option] : option}
+                    </button>
+                  ))}
+                </div>
+                <button type="button" onClick={reset} className="underline">
+                  {vi ? 'Xóa cuộc trò chuyện' : 'Clear conversation'}
+                </button>
+              </div>}
+            </header>
 
             {/* Messages Container */}
             <div
-              ref={chatContainerRef}
-              className="flex-1 p-6 overflow-y-auto space-y-4"
-              style={{
-                height: isMobile ? 'calc(100vh - 320px)' : 'calc(100% - 140px)',
-                background: 'linear-gradient(to bottom, #fafafa 0%, #ffffff 100%)',
-                paddingBottom: isMobile ? '120px' : '24px', // Extra space for mobile input
-              }}
+              ref={chatContainerRef} role="log" aria-live="polite"
+              className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-pearl p-3"
             >
-              {messages.map((message, index) => (
+              {[greeting, ...messages].map(message => (
                 <motion.div
                   key={message.id}
                   initial={{ opacity: 0, y: 20, scale: 0.9 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.3, delay: index * 0.1 }}
+                  transition={{ duration: 0.2 }}
                   className={`flex ${message.isUser ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl px-5 py-4 relative ${
+                    className={`min-w-0 max-w-[90%] rounded-2xl px-5 py-4 relative ${
                       message.isUser
                         ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg'
                         : 'bg-white border border-gray-100 text-gray-800 shadow-lg'
@@ -402,27 +286,25 @@ const SmartChatSystem: React.FC = () => {
                       backdropFilter: 'blur(10px)',
                     }}
                   >
-                    <p className="text-sm leading-relaxed font-medium">{message.text}</p>
+                    <p className="text-sm leading-relaxed font-medium whitespace-pre-wrap break-words">{message.text}</p>
                     
-                    {/* Smart Suggestions with Cute CTA Buttons */}
+                    {message.draft !== undefined && <SunshineDraft draft={message.draft} vi={vi}
+                      onEdit={draft => setMessages(prev => prev.map(item => item.id === message.id ? { ...item, draft } : item))} />}
+                    {message.suggestions && (message.id === 'welcome' || messages[messages.length-1]?.id === message.id) &&
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {message.suggestions.map(choice => (
+                          <button key={choice} type="button" disabled={isLoading || !!inputMessage.trim()}
+                            className="rounded-xl bg-sunshine px-3 py-2 text-sm font-semibold text-obsidian disabled:opacity-50"
+                            onClick={() => handleSendMessage(choice)}>{choice}</button>
+                        ))}
+                      </div>}
                     {message.ctaButtons && message.ctaButtons.length > 0 && (
                       <motion.div
                         initial={{ opacity: 0, y: 15, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ delay: 0.7, type: "spring", stiffness: 200 }}
+                        transition={{ type: "spring", stiffness: 200 }}
                         className="mt-4 space-y-3"
                       >
-                        <motion.div 
-                          className="flex items-center gap-2 text-xs text-amber-600 font-medium"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ delay: 0.9 }}
-                        >
-                          <span className="animate-bounce">✨</span>
-                          <span>I can help you with this!</span>
-                          <span className="animate-bounce delay-75">✨</span>
-                        </motion.div>
-                        
                         <div className="flex flex-wrap gap-2">
                           {message.ctaButtons.map((button, buttonIndex) => (
                             <motion.a
@@ -430,10 +312,10 @@ const SmartChatSystem: React.FC = () => {
                               href={button.route}
                               initial={{ opacity: 0, scale: 0.8 }}
                               animate={{ opacity: 1, scale: 1 }}
-                              transition={{ delay: 1 + buttonIndex * 0.1 }}
+                              transition={{ delay: buttonIndex * 0.04 }}
                               whileHover={{ scale: 1.05 }}
                               whileTap={{ scale: 0.95 }}
-                              className={`inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 ${
+                              className={`inline-flex max-w-full break-words items-center px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 ${
                                 button.variant === 'primary'
                                   ? 'bg-gradient-to-r from-purple-500 to-pink-600 text-white shadow-lg hover:shadow-xl'
                                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -444,7 +326,7 @@ const SmartChatSystem: React.FC = () => {
                                   : 'none'
                               }}
                             >
-                              <span>{button.label}</span>
+                              <span className="min-w-0">{button.label}</span>
                             </motion.a>
                           ))}
                         </div>
@@ -464,7 +346,7 @@ const SmartChatSystem: React.FC = () => {
                   <div className="bg-white border border-gray-100 rounded-2xl px-5 py-4 shadow-lg">
                     <div className="flex items-center space-x-2">
                       <Loader2 className="h-4 w-4 animate-spin text-orange-500" />
-                      <span className="text-sm text-gray-600">Sunshine is thinking...</span>
+                      <span className="text-sm text-gray-600">{vi ? 'Sunshine đang suy nghĩ…' : 'Sunshine is thinking…'}</span>
                     </div>
                   </div>
                 </motion.div>
@@ -473,16 +355,17 @@ const SmartChatSystem: React.FC = () => {
 
             {/* Mobile-optimized Input Section */}
             <MobileChatInput
+              language={language}
               inputMessage={inputMessage}
               setInputMessage={setInputMessage}
-              onSendMessage={handleSendMessage}
+              onSendMessage={() => handleSendMessage(inputMessage)}
               isLoading={isLoading}
               isMobile={isMobile}
             />
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </MotionConfig>
   );
 };
 
