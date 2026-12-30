@@ -237,7 +237,7 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
             <p>Illustrative scenario · {item.day?<a className="underline" href={item.evidence.url} target="_blank" rel="noreferrer">Check original source</a>:'Local only, excluded from backups'}</p>
           </div>}
           {founder&&item.day&&!paused&&policy.permissions.includes('review')&&
-            <DraftPreview key={JSON.stringify([item.id,r.en,r.vi,policy.epoch])} copy={r} owner={item.owner}/>}
+            <DraftPreview client={supabase} story={item.id} key={JSON.stringify([item.id,r.en,r.vi,policy.epoch])} copy={r} owner={item.owner}/>}
           {job&&!sandbox&&<a href={'/jobs/'+job.id} target="_blank" rel="noreferrer" className="underline">{job.title} · {job.location}</a>}
           <label className="block">Channel<select className={input} value={r.platform} onChange={e=>update({platform:e.target.value,permission:false})}>{channels.map(x=><option key={x}>{x}</option>)}</select></label>
           {['vi','en'].map(lang=><label className="block" key={lang}>{lang==='vi'?'Tiếng Việt':'English'}

@@ -19,3 +19,15 @@ test('preview never selects a remote or non-English voice',()=>{
   assert.equal(englishVoice([remote,other]),null)
   assert.equal(englishVoice([remote,other,local]),local)
 })
+import {vietnameseVoices,matchingAudio} from '../src/marketing/preview.mjs'
+test('local Vietnamese voices only, prioritizing explicitly labeled Southern voices',()=>{
+  const vi={lang:'vi-VN',name:'Vietnamese',localService:true}
+  const south={...vi,name:'Miền Nam'}
+  assert.deepEqual(vietnameseVoices([vi,{...vi,localService:false},{...vi,lang:'en'},south]),[south,vi])
+})
+test('recorded previews cannot read stale copy',()=>{
+  const audio='a'.repeat(1024)
+  assert.equal(matchingAudio({text:'Chào',audio},'Edited'),null)
+  assert.equal(matchingAudio({text:'Chào',audio},'Chào'),audio)
+  assert.equal(matchingAudio({text:'Chào',audio:'bad'},'Chào'),null)
+})

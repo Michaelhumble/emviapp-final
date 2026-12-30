@@ -8,7 +8,7 @@ export function founderClient(db){
   return {
     from(table){return sample.from(table)},
     rpc(name,args){
-      if(name!=='marketing_control'&&name!=='marketing_daily_inbox')throw Error('Unavailable')
+      if(name!=='marketing_control'&&name!=='marketing_daily_inbox'&&name!=='marketing_vi_sample')throw Error('Unavailable')
       return db.rpc(name,args)
     }
   }
