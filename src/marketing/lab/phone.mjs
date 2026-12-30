@@ -1,9 +1,13 @@
 // Rehearsal only. No remote calls, real numbers, sessions or founder credentials.
 export const samples=['4085550101','4085550102']
 export function sampleId(value){
-  if(!/^[+\d ()-]+$/.test(value))return null
+  if(!/^(?:\+1)?[\d ().-]+$/.test(value.trim()))return null
   const digits=value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'')
   return samples.includes(digits)?digits:null
+}
+export function displaySample(value){
+  const id=sampleId(value)
+  return id?'('+id.slice(0,3)+') '+id.slice(3,6)+'-'+id.slice(6):''
 }
 export function practicePhone(now=Date.now){
   const known=new Set([samples[1]])

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {practicePhone,sampleId} from '../src/marketing/lab/phone.mjs'
+import {practicePhone,sampleId,displaySample} from '../src/marketing/lab/phone.mjs'
 test('only two fictional numbers are accepted',()=>{
   for(const value of ['','4085550103','+84 4085550101','a4085550101','1111111111'])
     assert.equal(sampleId(value),null)
@@ -49,4 +49,12 @@ test('founder needs a password, verified factor and second-level session',async(
   await assert.rejects(founderLogin(auth,'test@example.com','test','000000'),/Verification/)
   assert.equal(credential.email,'test@example.com')
   assert.equal(await login(),'mock')
+})
+
+test('US practice accepts ten digits or a pasted prefix and shows the local format',()=>{
+  for(const input of ['4085550101','408.555.0101','(408) 555-0101','1-408-555-0101','+1 (408) 555-0101']){
+    assert.equal(displaySample(input),'(408) 555-0101')
+    assert.ok(practicePhone().request(input))
+  }
+  assert.equal(displaySample('+4085550101'),'')
 })

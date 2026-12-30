@@ -2,7 +2,7 @@ import React,{useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import '../../index.css'
 import {Button} from '@/components/ui/button'
-import {practicePhone} from './phone.mjs'
+import {practicePhone,displaySample} from './phone.mjs'
 
 function Phone(){
   const [demo]=useState(()=>practicePhone())
@@ -20,7 +20,7 @@ function Phone(){
     if(!code){
       const next=demo.request(number)
       if(!next){show('number');return}
-      setCode(next);return
+      setNumber(displaySample(number));setCode(next);return
     }
     const status=demo.verify(new FormData(event.currentTarget).get('code'))
     event.currentTarget.reset()
@@ -45,13 +45,13 @@ function Phone(){
         </div>:<form onSubmit={submit} className="space-y-5" autoComplete="off">
           <h1 className="text-2xl font-semibold">{code?t('Enter the practice code','Nhập mã dùng thử'):t('Continue with your phone','Dùng số điện thoại')}</h1>
           {code?<div key="code" className="space-y-4">
-            <p>+1 {number.replace(/^\+?1\s*/,'')}</p>
+            <p>{number}</p>
             <p className="rounded-xl bg-muted p-4">{t('Practice code · 2 minutes','Mã dùng thử · 2 phút')} <strong className="block text-2xl tracking-widest">{code}</strong></p>
             <label className="block">{t('Six digits','6 chữ số')}<input autoFocus required name="code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} className={input}/></label>
             <Button type="button" variant="outline" onClick={()=>reset(number)}>{t('Change number or restart','Đổi số hoặc thử lại')}</Button>
           </div>:<div key="phone" className="space-y-4">
             <div className="flex flex-wrap gap-2">{['(408) 555-0101','(408) 555-0102'].map((value,i)=><Button type="button" variant={number===value?'default':'outline'} key={value} onClick={()=>reset(value)}>{i?t('Returning · 0102','Đã có · 0102'):t('Try · 0101','Thử · 0101')}</Button>)}</div>
-            <label className="block">{t('Sample US phone (+1)','Số mẫu ở Mỹ (+1)')}<input type="tel" autoComplete="off" required value={number} onChange={e=>setNumber(e.target.value)} maxLength={20} className={input}/></label>
+            <label className="block">{t('US phone number · 10 digits','Số điện thoại Mỹ · 10 chữ số')}<input type="tel" inputMode="numeric" placeholder="(408) 555-0101" autoComplete="off" required value={number} onChange={e=>{show('');setNumber(e.target.value)}} maxLength={20} className={input}/></label>
           </div>}
           {error&&<p role="alert" className="text-destructive">{error==='wrong'?t('Try the code shown above.','Nhập lại mã bên trên nha.'):error==='expired'?t('Request a new practice code.','Lấy mã dùng thử mới nha.'):t('Choose a fictional number above.','Chọn số mẫu bên trên nha.')}</p>}
           <Button type="submit" className="w-full">{code?t('Verify','Xác nhận'):t('Get practice code','Lấy mã dùng thử')}</Button>
