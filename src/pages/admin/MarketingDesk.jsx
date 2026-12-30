@@ -1,3 +1,4 @@
+import {inboxStories} from '../../marketing/inbox.mjs'
 import {preparePair} from '../../marketing/pair.mjs'
 import {ControlCenter,useControl} from './ControlCenter'
 import {authorizeCopy,control} from '../../marketing/control.mjs'
@@ -36,6 +37,30 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
   const controls=useControl(supabase,controller)
   const policy=controls.policy
   const paused=localPaused||!policy||policy.paused
+  const [inbox,setInbox]=useState([])
+  const [inboxMessage,note]=useState('')
+  const [reload,refresh]=useState(0)
+  const ready=!!policy&&founder
+  useEffect(()=>{
+    if(!ready){setInbox([]);return}
+    const request=new AbortController()
+    async function read(){
+      note('Checking for new pairs…')
+      try{
+        const {data,error}=await supabase.rpc('marketing_daily_inbox',{}).abortSignal(
+          AbortSignal.any([request.signal,AbortSignal.timeout(8000)]))
+        if(error)throw error
+        if(request.signal.aborted)return
+        const drafts=inboxStories(data)
+        setInbox(drafts)
+        note(drafts.length?'':'No pairs saved yet.')
+      }catch{
+        if(!request.signal.aborted){setInbox([]);note('Inbox unavailable. Try again.')}
+      }
+    }
+    read()
+    return ()=>request.abort()
+  },[ready,supabase,reload,day])
   const records=Object.fromEntries(Object.entries(state.records).map(([id,x])=>
     [id,x.receipt&&x.epoch===policy?.epoch&&Date.parse(x.approved)>Date.now()-86400000
       ?x:{...x,approved:null,receipt:null}]))
@@ -62,7 +87,7 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
   const picks=plan[0].items
   const jobs=(sample?.local||[]).filter(j=>eligible(j))
   const stories=state.stories||[]
-  const originals=[...stories,...ideas]
+  const originals=[...inbox,...stories,...ideas]
   const list=[...originals,...jobs.map(j=>({id:'j'+j.id,topic:'Listing promotion',owner:false}))]
   const job=jobs.find(j=>'j'+j.id===selected)
   const item=originals.find(x=>x.id===selected)||(job?promote(job):ideas[0])
@@ -146,6 +171,21 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
     </header>
     <ControlCenter practice={sandbox&&!founder} founder={founder} controls={controls} localStop={()=>{controller.current?.abort();save({...state,paused:true})}}/>
     {localPaused&&<p role="status">This browser is paused independently. Resume locally after checking founder controls.</p>}
+    {founder&&<section className={box}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-lg font-semibold">Daily AI inbox</h2>
+        <Button variant="outline" disabled={!ready||busy} onClick={()=>refresh(n=>n+1)}>Refresh inbox</Button>
+      </div>
+      <p className="text-sm">{!ready?'Locked':policy.paused?'Stopped':!['research','write','review','daily'].every(x=>policy.permissions.includes(x))?'Waiting for all four permissions':'Ready for the morning check'} · Private drafts only</p>
+      <p className="text-sm text-muted-foreground">The morning task checks your permissions around 8 AM Pacific. Enable all four boxes and resume to allow research and writing. The last seven pairs stay here. Edits stay in this tab.</p>
+      <p role="status">{inboxMessage}</p>
+      {inbox.map(x=><button key={x.id} disabled={paused||busy} className="block w-full rounded-lg border p-3 text-left disabled:opacity-60" onClick={()=>{
+        filterBy('All');choose(x.id);document.getElementById('hq-editor')?.scrollIntoView({block:'center'})
+      }}>
+        <strong>{x.day} · {x.owner?'Owner':'Technician'} · {x.topic}</strong>
+        <span className="block">{records[x.id]?.approved?'Approved for test':'Needs review'}</span>
+      </button>)}
+    </section>}
     <fieldset disabled={paused||busy} className="space-y-5 min-w-0">
       <section className={box}>
         <h2 className="text-lg font-semibold">Today’s bilingual drafts · {day} Pacific</h2>
@@ -187,13 +227,13 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
           <div className="max-h-52 overflow-auto md:max-h-[38rem]">{shown.map(x=><button key={x.id} aria-pressed={item.id===x.id} className={'block text-left w-full p-3 text-sm rounded-lg '+(item.id===x.id?'bg-primary text-primary-foreground':'hover:bg-muted')} onClick={()=>choose(x.id)}>
             {records[x.id]?.approved?'✓ ':''}{x.evidence?(x.owner?'Owner':'Tech'):x.id.slice(0,5)} · {x.topic}</button>)}{!shown.length&&'No drafts here yet.'}</div>
         </aside>
-        <article className={box}>
+        <article id="hq-editor" className={box}>
           <div className="flex justify-between gap-2"><h2 className="text-xl font-semibold">{item.topic}</h2><span>{r.approved?'Approved':'Draft'}</span></div>
           {item.evidence&&<div className="rounded-xl bg-muted p-3 text-sm">
-            <p>{item.method} · {item.owner?'Owner':'Tech'} · {item.evidence.asOf.slice(0,10)} UTC</p>
+            <p>{item.method} · {item.owner?'Owner':'Tech'} · {item.evidence.asOf.slice(0,10)} {item.day?'Pacific':'UTC'}</p>
             <p>{item.evidence.sample?item.evidence.count+' of '+item.evidence.sample+' local titles mentioned this topic.':'No local sample.'} {item.evidence.fact}</p>
             <p>{item.shot}</p>
-            <p>Illustrative scenario · Local only, excluded from backups</p>
+            <p>Illustrative scenario · {item.day?<a className="underline" href={item.evidence.url} target="_blank" rel="noreferrer">Check original source</a>:'Local only, excluded from backups'}</p>
           </div>}
           {job&&!sandbox&&<a href={'/jobs/'+job.id} target="_blank" rel="noreferrer" className="underline">{job.title} · {job.location}</a>}
           <label className="block">Channel<select className={input} value={r.platform} onChange={e=>update({platform:e.target.value,permission:false})}>{channels.map(x=><option key={x}>{x}</option>)}</select></label>

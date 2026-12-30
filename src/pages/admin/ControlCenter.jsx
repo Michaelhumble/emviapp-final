@@ -61,10 +61,10 @@ export function ControlCenter({controls,localStop,practice=false,founder=false})
     {error&&<p role="alert" className="text-destructive">{error}</p>}
     <p className="text-sm text-muted-foreground">{practice?'Only this simulation will stop.':'Stops new HQ actions and blocks the daily job at its next checkpoint. A stop or permission change invalidates earlier approvals. External apps and completed downloads are outside this control.'}</p>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {Object.entries(permissions).filter(([id])=>!(practice||founder)||['research','write','review'].includes(id)).map(([id,name])=>{
+      {Object.entries(permissions).filter(([id])=>!(practice||founder)||(founder&&id==='daily')||['research','write','review'].includes(id)).map(([id,name])=>{
         const enabled=policy?.permissions.includes(id)??false
         return <label key={id} className="rounded-lg border p-3 text-sm">
-          <input type="checkbox" checked={enabled} disabled={!policy||changing} onChange={()=>request(enabled?'disable':'enable',id)}/> {name}
+          <input type="checkbox" checked={enabled} disabled={!policy||changing} onChange={()=>request(enabled?'disable':'enable',id)}/> {founder&&id==='daily'?'Daily AI drafts':name}
         </label>
       })}
     </div>
@@ -83,3 +83,4 @@ export function ControlCenter({controls,localStop,practice=false,founder=false})
     </details>
   </section>
 }
+

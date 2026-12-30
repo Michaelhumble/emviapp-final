@@ -8,7 +8,7 @@ export function founderClient(db){
   return {
     from(table){return sample.from(table)},
     rpc(name,args){
-      if(name!=='marketing_control')throw Error('Unavailable')
+      if(name!=='marketing_control'&&name!=='marketing_daily_inbox')throw Error('Unavailable')
       return db.rpc(name,args)
     }
   }
@@ -41,3 +41,4 @@ export async function founderLogin(auth,identifier,password,code){
   if(level.error||level.data?.currentLevel!=='aal2')throw Error('Authenticator required')
   return session.data.user.id
 }
+
