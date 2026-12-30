@@ -17,7 +17,7 @@ const input='w-full rounded-lg border bg-background p-2 text-sm'
 const fields='id,title,category,location,updated_at,status,created_at,expires_at,seed_tag'
 const metrics=['visits','signups','posts','applications','hires']
 
-export default function Desk({uid,supabase,sandbox=false}){
+export default function Desk({uid,supabase,sandbox=false,founder=false}){
   const storage=sandbox?sessionStorage:localStorage
   const key=(sandbox?'emvi:lab:v1:':'emvi:marketing:v1:')+uid
   const [state,set]=useState(()=>{
@@ -130,7 +130,7 @@ export default function Desk({uid,supabase,sandbox=false}){
       <p className="text-sm text-muted-foreground">{sandbox?'Sandbox · Saved in this tab':'Admin · Saved on this browser'} · $0 external AI budget · Publishing off</p></div>
       <Button className={busy?"fixed right-4 top-4 z-50":""} variant={localPaused?'default':'outline'} onClick={()=>{controller.current?.abort();say('');save({...state,paused:!localPaused})}}>{localPaused?'Resume this browser':'Pause this browser'}</Button>
     </header>
-    <ControlCenter practice={sandbox} controls={controls} localStop={()=>{controller.current?.abort();save({...state,paused:true})}}/>
+    <ControlCenter practice={sandbox&&!founder} founder={founder} controls={controls} localStop={()=>{controller.current?.abort();save({...state,paused:true})}}/>
     {localPaused&&<p role="status">This browser is paused independently. Resume locally after checking founder controls.</p>}
     <fieldset disabled={paused||busy} className="space-y-5 min-w-0">
       <section className={box}>
@@ -187,7 +187,7 @@ export default function Desk({uid,supabase,sandbox=false}){
           {job&&<label className="block"><input type="checkbox" checked={!!r.permission} onChange={e=>update({permission:e.target.checked,version:job.updated_at})}/> I verified current owner permission for this copy and channel.</label>}
           <label className="block"><input type="checkbox" checked={!!r.checked} onChange={e=>update({checked:e.target.checked})}/> I verified both languages, facts and privacy.</label>
           <div className="flex flex-wrap gap-2">
-            <Button disabled={!r.checked||!!job&&!r.permission||!!r.approved} onClick={()=>run(async signal=>update(await verify(signal,true)))}>{sandbox?'Simulate approval':'Approve draft'}</Button>
+            <Button disabled={!r.checked||!!job&&!r.permission||!!r.approved} onClick={()=>run(async signal=>update(await verify(signal,true)))}>{founder?'Approve test draft':sandbox?'Simulate approval':'Approve draft'}</Button>
             {r.approved&&<Button variant="destructive" onClick={()=>run(async signal=>{
               await control(supabase,'revoke',{creative_id:item.id},signal)
               update({receipt:null})

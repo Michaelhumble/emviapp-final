@@ -36,3 +36,20 @@ test('only sample listings are available and consent is required',async()=>{
   assert.throws(()=>review(item,draft,false,job))
   assert.ok(review(item,{...draft,permission:true},false,job).approved)
 })
+
+import {confirmedStop,founderClient} from '../src/marketing/lab/founder-client.mjs'
+test('founder stop requires a second consistent database read',async()=>{
+  const good={ok:true,paused:true,active:[],events:[],permissions:[],epoch:'new'}
+  for(const next of [null,{...good,paused:false},{...good,active:['o01']},{...good,epoch:'other'},good]){
+    const calls=[]
+    const client=founderClient({rpc(name,args){
+      calls.push(args.op)
+      return {abortSignal:async()=>({data:args.op==='pause'?good:next})}
+    }})
+    if(next===good)assert.equal(await confirmedStop(client),good)
+    else await assert.rejects(confirmedStop(client))
+    assert.deepEqual(calls,['pause','status'])
+    assert.throws(()=>client.rpc('marketing_worker',{}))
+    assert.throws(()=>client.from('Signups'))
+  }
+})

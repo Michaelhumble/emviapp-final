@@ -45,7 +45,7 @@ export function useControl(client,controller){
   return {policy,error,changing,request}
 }
 
-export function ControlCenter({controls,localStop,practice=false}){
+export function ControlCenter({controls,localStop,practice=false,founder=false}){
   const {policy,error,request,changing}=controls
   return <section className="space-y-4 rounded-2xl border bg-card p-5 shadow-sm">
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -54,14 +54,14 @@ export function ControlCenter({controls,localStop,practice=false}){
       </div>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" disabled={changing} onClick={()=>request()}>Refresh</Button>
-        {policy?.paused&&<Button disabled={changing} onClick={()=>request('resume')}>Resume permitted work</Button>}
-        <Button variant="destructive" onClick={()=>{localStop();request('pause')}}>Stop marketing</Button>
+        {policy?.paused&&<Button disabled={changing} onClick={()=>{if(!founder||window.confirm('Resume permitted test work?'))request('resume')}}>Resume permitted work</Button>}
+        {!founder&&<Button variant="destructive" onClick={()=>{localStop();request('pause')}}>Stop marketing</Button>}
       </div>
     </div>
     {error&&<p role="alert" className="text-destructive">{error}</p>}
     <p className="text-sm text-muted-foreground">{practice?'Only this simulation will stop.':'Stops new HQ actions and blocks the daily job at its next checkpoint. A stop or permission change invalidates earlier approvals. External apps and completed downloads are outside this control.'}</p>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {Object.entries(permissions).filter(([id])=>!practice||['research','write','review'].includes(id)).map(([id,name])=>{
+      {Object.entries(permissions).filter(([id])=>!(practice||founder)||['research','write','review'].includes(id)).map(([id,name])=>{
         const enabled=policy?.permissions.includes(id)??false
         return <label key={id} className="rounded-lg border p-3 text-sm">
           <input type="checkbox" checked={enabled} disabled={!policy||changing} onChange={()=>request(enabled?'disable':'enable',id)}/> {name}
