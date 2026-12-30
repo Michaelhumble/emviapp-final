@@ -1,3 +1,4 @@
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import React, { useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send } from 'lucide-react';
@@ -20,6 +21,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
   isLoading,
   isMobile
 }) => {
+  const vi = useLanguagePreference() === 'vi';
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const isKeyboardVisible = useKeyboardVisible();
 
@@ -41,15 +43,15 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
   if (!isMobile) {
     // Desktop input (original design)
     return (
-      <div className="p-6 border-t border-gray-100">
+      <div className="shrink-0 p-4 border-t border-gray-100">
         <div className="flex space-x-3">
           <input
             type="text"
             value={inputMessage}
             onChange={(e) => setInputMessage(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && onSendMessage()}
-            placeholder="Ask Little Sunshine anything..."
-            className="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm bg-white"
+            maxLength={2000} placeholder={vi ? 'Hỏi Little Sunshine…' : 'Ask Little Sunshine…'}
+            className="min-w-0 flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm bg-white"
             disabled={isLoading}
             style={{
               minHeight: MOBILE_LAYOUT.TOUCH_TARGETS.MIN_SIZE + 'px'
@@ -65,7 +67,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
               minWidth: MOBILE_LAYOUT.TOUCH_TARGETS.MIN_SIZE + 'px',
               minHeight: MOBILE_LAYOUT.TOUCH_TARGETS.MIN_SIZE + 'px'
             }}
-            aria-label="Send message"
+            aria-label={vi ? 'Gửi tin nhắn' : 'Send message'}
           >
             <Send className="w-5 h-5" />
           </motion.button>
@@ -108,7 +110,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
               onKeyDown={handleKeyPress}
-              placeholder="Ask Little Sunshine anything..."
+              maxLength={2000} placeholder={vi ? 'Hỏi Little Sunshine…' : 'Ask Little Sunshine…'}
               disabled={isLoading}
               maxRows={4}
               minRows={1}
@@ -144,7 +146,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
-            aria-label="Send message"
+            aria-label={vi ? 'Gửi tin nhắn' : 'Send message'}
           >
             <Send className="w-6 h-6" />
           </motion.button>

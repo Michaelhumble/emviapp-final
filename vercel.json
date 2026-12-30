@@ -66,6 +66,7 @@
     { "source": "/get-in-touch", "destination": "/contact", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/api/sunshine", "destination": "/api/sunshine" },
     {
       "source": "/api/csp-report",
       "destination": "https://wwhqbjrhbajpabfdwnip.functions.supabase.co/csp-report"
