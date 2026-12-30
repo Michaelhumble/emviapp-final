@@ -20,6 +20,7 @@ import { CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/context/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { campaign } from '@/marketing/attribution.mjs';
 import { track } from '@/lib/telemetry';
 import {
   JobDraft,
@@ -52,6 +53,10 @@ const EMPLOYMENT_TYPES = [
 const PostJobFree: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const attribution = useMemo(() => campaign(location.search), [location.search]);
+  useEffect(() => {
+    if (attribution) track('marketing_job_landing', attribution);
+  }, [attribution]);
   const { user, isSignedIn, loading: authLoading } = useAuth();
 
   const [draft, setDraft] = useState<JobDraft>(() => loadJobDraft() ?? emptyJobDraft);
@@ -134,7 +139,7 @@ const PostJobFree: React.FC = () => {
 
       if (error) throw error;
 
-      track('free_job_published', { job_id: data.id });
+      track('free_job_published', { job_id: data.id, ...attribution });
       clearJobDraft();
       setPublished({ id: data.id, title: data.title });
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -152,7 +157,7 @@ const PostJobFree: React.FC = () => {
   }, [isSignedIn]);
 
   const authHref = (path: string) =>
-    `${path}?redirect=${encodeURIComponent(location.pathname)}`;
+    `${path}?redirect=${encodeURIComponent(location.pathname + (attribution ? location.search : ""))}`;
 
   if (published) {
     return (
@@ -399,3 +404,4 @@ const PostJobFree: React.FC = () => {
 };
 
 export default PostJobFree;
+

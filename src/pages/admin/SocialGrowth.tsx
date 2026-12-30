@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { supabase } from '@/integrations/supabase/client';
@@ -262,6 +264,7 @@ const SocialGrowth = () => {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-2xl font-semibold">Social Growth Engine</h1>
+          <a className="text-primary underline" href="/admin/social?engine=v1">Open Marketing HQ</a>
           <p className="text-sm text-muted-foreground">
             Internal tool. AI drafts → human approval. Nothing publishes automatically.
           </p>
@@ -342,4 +345,12 @@ const SocialGrowth = () => {
   );
 };
 
-export default SocialGrowth;
+const Marketing = lazy(() => import('./Marketing'));
+
+export default function SocialPage() {
+  const [params] = useSearchParams();
+  return params.get('engine') === 'v1'
+    ? <Suspense fallback={<p>Loading Marketing HQ…</p>}><Marketing /></Suspense>
+    : <SocialGrowth />;
+}
+
