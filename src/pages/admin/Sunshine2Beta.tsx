@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { validId } from '../../../supabase/functions/_shared/sunshineSearch';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Loader2, LockKeyhole, RotateCcw, Send, ShieldCheck } from 'lucide-react';
@@ -9,9 +10,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 
-type ChatTurn = { role: 'user' | 'assistant'; text: string };
+type JobLink = { id: string; title: string; location: string };
+type ChatTurn = { role: 'user' | 'assistant'; text: string; jobs?: JobLink[] };
 type Budget = { limitUsd: number; countedUsd: number | null; reconciled: boolean };
-type BetaResponse = { reply: string; model: string; budget: Budget };
+type BetaResponse = { jobs?: JobLink[]; reply: string; model: string; budget: Budget };
 
 const DEFAULT_MESSAGE = 'Hello Little Sunshine — please introduce yourself briefly and tell me what you can help with.';
 
@@ -41,6 +43,11 @@ async function invokeErrorMessage(error: unknown): Promise<string> {
 }
 
 const Sunshine2Beta = () => {
+  const { user } = useAuth();
+  return <BetaSession key={user?.id ?? 'guest'} />;
+};
+
+const BetaSession = () => {
   const { user, loading: authLoading } = useAuth();
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const [message, setMessage] = useState(DEFAULT_MESSAGE);
@@ -72,7 +79,7 @@ const Sunshine2Beta = () => {
     setError(null);
     try {
       const { data, error: invokeError } = await supabase.functions.invoke('sunshine2-beta', {
-        body: { message: text, history: turns.slice(-12) },
+        body: { message: text, history: turns.slice(-12).map(({ role, text }) => ({ role, text })) },
       });
       if (invokeError) throw new Error(await invokeErrorMessage(invokeError));
       const result = data as BetaResponse;
@@ -80,7 +87,7 @@ const Sunshine2Beta = () => {
       setTurns((current) => [
         ...current,
         { role: 'user', text },
-        { role: 'assistant', text: result.reply },
+        { role: 'assistant', text: result.reply, jobs: result.jobs?.filter(job => validId(job.id)) },
       ]);
       setBudget(result.budget ?? null);
       setModel(result.model ?? null);
@@ -147,7 +154,7 @@ const Sunshine2Beta = () => {
               <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" /> Controlled test
             </CardTitle>
             <CardDescription>
-              One request at a time. AI usage may incur a small cost within the approved US$10 hard stop.
+              Only the last six exchanges are included in each request. AI usage may incur a small cost within the approved US$10 hard stop.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
@@ -157,6 +164,11 @@ const Sunshine2Beta = () => {
                   <div key={`${turn.role}-${index}`} className={turn.role === 'user' ? 'ml-8 rounded-2xl bg-primary px-4 py-3 text-primary-foreground' : 'mr-8 rounded-2xl border bg-card px-4 py-3'}>
                     <p className="mb-1 text-xs font-medium opacity-70">{turn.role === 'user' ? 'You' : 'Little Sunshine'}</p>
                     <p className="whitespace-pre-wrap text-sm leading-6">{turn.text}</p>
+                    {turn.jobs?.map(job => (
+                      <Link key={job.id} className="mt-2 block text-sm underline" to={'/jobs/' + job.id}>
+                        {job.title} · {job.location}
+                      </Link>
+                    ))}
                   </div>
                 ))}
               </div>

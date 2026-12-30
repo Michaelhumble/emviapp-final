@@ -246,7 +246,7 @@ export const SmartChatButton: React.FC<SmartChatButtonProps> = ({
             role="button"
             tabIndex={0}
           >
-            <span aria-hidden="true" className="text-2xl leading-none">☀️</span>
+            <img src="/images/little-sunshine-2.png" alt="" className="h-full w-full rounded-full object-contain" />
 
             {/* Tooltip */}
             <div
@@ -258,7 +258,7 @@ export const SmartChatButton: React.FC<SmartChatButtonProps> = ({
 
           {/* Screen reader description */}
           <div id="chat-button-description" className="sr-only">
-            Chat with Little Sunshine, your AI beauty assistant. Get help with beauty tips, salon recommendations, job searches, and more. Positioned for comfortable {position === 'bottom-right' ? 'right-handed' : 'left-handed'} use.
+            {language === 'vi' ? 'Hỏi Sunshine về việc làm, tuyển thợ hoặc mua bán tiệm.' : 'Ask Sunshine about jobs, hiring or buying and selling salons.'}
           </div>
         </motion.div>
       )}

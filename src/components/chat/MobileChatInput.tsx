@@ -44,7 +44,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
   if (!isMobile) {
     // Desktop input (original design)
     return (
-      <div className="p-6 border-t border-gray-100">
+      <div className="shrink-0 p-3 border-t border-gray-100">
         <div className="flex space-x-3">
           <input
             type="text"
@@ -52,7 +52,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
             onChange={(e) => setInputMessage(e.target.value)}
             onKeyDown={handleKeyPress}
             placeholder={prompt} aria-label={prompt} maxLength={1000}
-            className="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm bg-white"
+            className="min-w-0 flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm bg-white"
             disabled={isLoading}
             style={{
               minHeight: MOBILE_LAYOUT.TOUCH_TARGETS.MIN_SIZE + 'px'
@@ -80,9 +80,9 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
   // Mobile input with keyboard-aware positioning
   return (
     <motion.div
-      className="fixed left-0 right-0 z-[60] bg-white border-t border-gray-100"
+      className="relative shrink-0 bg-white border-t border-gray-100"
       style={{
-        bottom: isKeyboardVisible ? '0px' : `${MOBILE_LAYOUT.SAFE_AREAS.BOTTOM_SAFE_AREA}px`,
+
         paddingBottom: isKeyboardVisible ? 'env(safe-area-inset-bottom)' : '0px',
         boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.1)',
       }}
@@ -105,7 +105,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
       <div className="relative z-10 p-4">
         <div className="flex items-end space-x-3">
           {/* Textarea with auto-resize */}
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <TextareaAutosize
               ref={textareaRef}
               value={inputMessage}

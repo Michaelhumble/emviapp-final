@@ -45,8 +45,8 @@ function normalize(text: string) {
 
 export function languageFor(text: string, current: Language): Language {
   const words = normalize(text);
-  if (/[ăâđêôơưạ-ỹ]/i.test(text) || /\b(xin chao|viec|tiem|tuyen|tim tho|can tho|dinh gia|kiem cho|giup)\b/.test(words)) return 'vi';
-  return /\b(hi|hello|find|job|jobs|work|hire|hiring|buy|sell|how|where|please|can i)\b/.test(words) ? 'en' : current;
+  if (/[ăâđêôơưạ-ỹ]/i.test(text) || /\b(xin chao|viec|tiem|tuyen|tim tho|can tho|can hai tho|tho bot|thu bay|cuoi tuan|dinh gia|kiem cho|giup)\b/.test(words)) return 'vi';
+  return /\b(hi|hello|i need|find|job|jobs|work|hire|hiring|buy|sell|how|where|please|can i)\b/.test(words) ? 'en' : current;
 }
 
 // Only exact navigation requests bypass inference. Keep nuanced questions for the assistant.

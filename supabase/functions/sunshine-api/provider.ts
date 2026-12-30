@@ -30,14 +30,18 @@ export interface ModelAnswer {
   errorCode: string | null;
 }
 
-export async function ask(instructions: string, message: string): Promise<ModelAnswer> {
+export async function ask(instructions: string, message: string,
+  history: Array<{ role: 'user' | 'assistant'; text: string }> = []): Promise<ModelAnswer> {
   let text = "";
   let usage: ReportedUsage | null = null;
   let finished = false;
   let failure: unknown = null;
   try {
     const stream = await streamResponse({
-      model: MODEL, instructions, input: [{ role: "user", content: message }],
+      model: MODEL, instructions, input: [
+        ...history.map(turn => ({ role: turn.role, content: turn.text })),
+        { role: "user" as const, content: message },
+      ],
       max_output_tokens: MAX_OUTPUT_TOKENS, reasoning: { effort: "low" },
     });
     for await (const event of stream) {
