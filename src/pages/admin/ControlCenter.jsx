@@ -45,11 +45,11 @@ export function useControl(client,controller){
   return {policy,error,changing,request}
 }
 
-export function ControlCenter({controls,localStop}){
+export function ControlCenter({controls,localStop,practice=false}){
   const {policy,error,request,changing}=controls
   return <section className="space-y-4 rounded-2xl border bg-card p-5 shadow-sm">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <div><h2 className="text-xl font-semibold">Founder controls</h2>
+      <div><h2 className="text-xl font-semibold">{practice?'Practice controls':'Founder controls'}</h2>
         <p role="status">{policy?(policy.paused?'Stopped':'Review mode'):changing?'Updating…':'Locked'} · Publishing off · Paid generation off</p>
       </div>
       <div className="flex flex-wrap gap-2">
@@ -59,9 +59,9 @@ export function ControlCenter({controls,localStop}){
       </div>
     </div>
     {error&&<p role="alert" className="text-destructive">{error}</p>}
-    <p className="text-sm text-muted-foreground">Stops new HQ actions and blocks the daily job at its next checkpoint. A stop or permission change invalidates earlier approvals. External apps and completed downloads are outside this control.</p>
+    <p className="text-sm text-muted-foreground">{practice?'Only this simulation will stop.':'Stops new HQ actions and blocks the daily job at its next checkpoint. A stop or permission change invalidates earlier approvals. External apps and completed downloads are outside this control.'}</p>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {Object.entries(permissions).map(([id,name])=>{
+      {Object.entries(permissions).filter(([id])=>!practice||['research','write','review'].includes(id)).map(([id,name])=>{
         const enabled=policy?.permissions.includes(id)??false
         return <label key={id} className="rounded-lg border p-3 text-sm">
           <input type="checkbox" checked={enabled} disabled={!policy||changing} onChange={()=>request(enabled?'disable':'enable',id)}/> {name}
@@ -72,7 +72,7 @@ export function ControlCenter({controls,localStop}){
       <summary className="cursor-pointer font-medium">Active approvals · {policy.active.length}</summary>
       {policy.active.map(id=><div key={id} className="flex flex-wrap items-center justify-between gap-2 border-t py-2">
         <span className="break-all text-sm">{id}</span>
-        <Button variant="outline" size="sm" onClick={()=>request('revoke',null,id)}>Revoke on all devices</Button>
+        <Button variant="outline" size="sm" onClick={()=>request('revoke',null,id)}>{practice?'Revoke in this tab':'Revoke on all devices'}</Button>
       </div>)}
     </details>}
     <details><summary className="cursor-pointer font-medium">Recent decisions · last 20</summary>
