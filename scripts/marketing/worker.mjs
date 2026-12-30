@@ -1,10 +1,20 @@
 import {pathToFileURL} from 'node:url'
 import {appendFileSync} from 'node:fs'
 
+// The database target is explicit. No silent fallback to production in CI.
 export async function checkpoint(op,env=process.env,send=fetch){
-  const {EMVI_PUBLISHABLE_KEY:key,EMVI_WORKER_TOKEN:worker,EMVI_RUN_TOKEN:run}=env
-  if(!key||!worker||(op!=='claim'&&!run))throw Error('Marketing controls are not configured.')
-  const response=await send('https://wwhqbjrhbajpabfdwnip.supabase.co/rest/v1/rpc/marketing_worker',{
+  const {EMVI_SUPABASE_URL:baseUrl,EMVI_PUBLISHABLE_KEY:key,EMVI_WORKER_TOKEN:worker,EMVI_RUN_TOKEN:run}=env
+  if(!['claim','checkpoint','finish'].includes(op)||!baseUrl||!key||!worker||(op!=='claim'&&!run))
+    throw Error('Marketing controls are not configured.')
+  let endpoint
+  try{
+    const url=new URL(baseUrl)
+    if(url.protocol!=='https:'||!(/^[a-z0-9]{20}\.supabase\.co$/.test(url.hostname))||
+       url.username||url.password||url.search||url.hash||(url.pathname!==''&&url.pathname!=='/'))
+      throw Error('Invalid project URL')
+    endpoint=url.origin+'/rest/v1/rpc/marketing_worker'
+  }catch{throw Error('Set the exact Supabase project URL for this environment.')}
+  const response=await send(endpoint,{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),
     headers:{'Content-Type':'application/json',apikey:key},
     body:JSON.stringify({op,worker_token:worker,run_token:run??null})

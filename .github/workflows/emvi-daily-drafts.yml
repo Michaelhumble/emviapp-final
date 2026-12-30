@@ -25,6 +25,7 @@ jobs:
       - name: Claim one Pacific day under founder policy
         run: node scripts/marketing/worker.mjs claim
         env:
+          EMVI_SUPABASE_URL: ${{ secrets.EMVI_SUPABASE_URL }}
           EMVI_PUBLISHABLE_KEY: ${{ secrets.EMVI_PUBLISHABLE_KEY }}
           EMVI_WORKER_TOKEN: ${{ secrets.EMVI_WORKER_TOKEN }}
       - name: Install video tools
@@ -34,11 +35,13 @@ jobs:
       - name: Render private review copies
         run: node scripts/marketing/daily.mjs
         env:
+          EMVI_SUPABASE_URL: ${{ secrets.EMVI_SUPABASE_URL }}
           EMVI_PUBLISHABLE_KEY: ${{ secrets.EMVI_PUBLISHABLE_KEY }}
           EMVI_WORKER_TOKEN: ${{ secrets.EMVI_WORKER_TOKEN }}
       - name: Authorize artifact release
         run: node scripts/marketing/worker.mjs finish
         env:
+          EMVI_SUPABASE_URL: ${{ secrets.EMVI_SUPABASE_URL }}
           EMVI_PUBLISHABLE_KEY: ${{ secrets.EMVI_PUBLISHABLE_KEY }}
           EMVI_WORKER_TOKEN: ${{ secrets.EMVI_WORKER_TOKEN }}
       - uses: actions/upload-artifact@v4
