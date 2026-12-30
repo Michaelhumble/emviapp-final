@@ -1,3 +1,4 @@
+import Audition from '../../marketing/lab/Audition'
 import DraftPreview from './DraftPreview'
 import {inboxStories} from '../../marketing/inbox.mjs'
 import {preparePair} from '../../marketing/pair.mjs'
@@ -167,11 +168,12 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
     <header className="flex flex-wrap items-center justify-between gap-4">
       <div><p className="text-primary font-semibold">EmviApp / San Jose pilot</p>
       <h1 className="text-3xl font-semibold tracking-tight">Marketing HQ</h1>
-      <p className="text-sm text-muted-foreground">{sandbox?'Sandbox · Saved in this tab':'Admin · Saved on this browser'} · $0 external AI budget · Publishing off</p></div>
+      <p className="text-sm text-muted-foreground">{sandbox?'Sandbox · Saved in this tab':'Admin · Saved on this browser'} · Daily paid AI off · Publishing off</p></div>
       <Button className={busy?"fixed right-4 top-4 z-50":""} variant={localPaused?'default':'outline'} onClick={()=>{controller.current?.abort();say('');save({...state,paused:!localPaused})}}>{localPaused?'Resume this browser':'Pause this browser'}</Button>
     </header>
     <ControlCenter practice={sandbox&&!founder} founder={founder} controls={controls} localStop={()=>{controller.current?.abort();save({...state,paused:true})}}/>
     {localPaused&&<p role="status">This browser is paused independently. Resume locally after checking founder controls.</p>}
+    {founder&&!paused&&policy.permissions.includes('review')&&<Audition key={policy.epoch} client={supabase} epoch={policy.epoch}/>}
     {founder&&<section className={box}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-semibold">Daily AI inbox</h2>

@@ -9,10 +9,11 @@ import {control} from '../control.mjs'
 import {project,founderClient,confirmedStop,founderLogin} from './founder-client.mjs'
 
 // Anon browser key only. Never load website auth or a privileged key.
-const db=createClient(project,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp1empwZ21tc3p6dGxjc3R1bGdkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDIzMTk4MzQsImV4cCI6MjA1Nzg5NTgzNH0.yWPmLwy_ggWjN5gPFr-DuVM7KS9Dw40QvTfpWvjXpr8',{
+const browserKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp1empwZ21tc3p6dGxjc3R1bGdkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDIzMTk4MzQsImV4cCI6MjA1Nzg5NTgzNH0.yWPmLwy_ggWjN5gPFr-DuVM7KS9Dw40QvTfpWvjXpr8'
+const db=createClient(project,browserKey,{
   auth:{persistSession:false,detectSessionInUrl:false,storageKey:'emvi-prelaunch-founder'}
 })
-const client=founderClient(db)
+const client=founderClient(db,browserKey)
 function Founder(){
   const [setup,start]=useState(false)
   const [uid,setUid]=useState(null)
@@ -74,3 +75,4 @@ function Founder(){
   </main>
 }
 createRoot(document.getElementById('root')).render(<Founder/>)
+

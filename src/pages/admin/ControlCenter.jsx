@@ -50,7 +50,7 @@ export function ControlCenter({controls,localStop,practice=false,founder=false})
   return <section className="space-y-4 rounded-2xl border bg-card p-5 shadow-sm">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div><h2 className="text-xl font-semibold">{practice?'Practice controls':'Founder controls'}</h2>
-        <p role="status">{policy?(policy.paused?'Stopped':'Review mode'):changing?'Updating…':'Locked'} · Publishing off · Paid generation off</p>
+        <p role="status">{policy?(policy.paused?'Stopped':'Review mode'):changing?'Updating…':'Locked'} · Publishing off · Automatic paid generation off</p>
       </div>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" disabled={changing} onClick={()=>request()}>Refresh</Button>

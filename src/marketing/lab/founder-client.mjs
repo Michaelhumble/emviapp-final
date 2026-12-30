@@ -3,9 +3,16 @@ import {control} from '../control.mjs'
 
 // Only use the designated Prelaunch project, even if the main app is reconfigured.
 export const project='https://zuzjpgmmszztlcstulgd.supabase.co'
-export function founderClient(db){
+export function founderClient(db,browserKey){
   const sample=simulation()
   return {
+    async audition(voice,epoch,action,signal){
+      const {data,error}=await db.auth.getSession()
+      if(error||!data?.session?.access_token)throw Error('Sign in required')
+      return fetch('/api/emvi-voice-test',{method:'POST',redirect:'error',signal,
+        headers:{'Content-Type':'application/json',apikey:browserKey,Authorization:'Bearer '+data.session.access_token},
+        body:JSON.stringify({voice,epoch,action})})
+    },
     from(table){return sample.from(table)},
     rpc(name,args){
       if(name!=='marketing_control'&&name!=='marketing_daily_inbox'&&name!=='marketing_vi_sample')throw Error('Unavailable')
