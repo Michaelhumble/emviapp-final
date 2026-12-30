@@ -6,6 +6,7 @@ import { useKeyboardVisible } from '@/utils/mobileLayoutManager';
 import { MOBILE_LAYOUT } from '@/utils/mobileLayoutManager';
 
 interface MobileChatInputProps {
+  language?: 'en' | 'vi';
   inputMessage: string;
   setInputMessage: (message: string) => void;
   onSendMessage: () => void;
@@ -14,12 +15,14 @@ interface MobileChatInputProps {
 }
 
 export const MobileChatInput: React.FC<MobileChatInputProps> = ({
+  language = 'en',
   inputMessage,
   setInputMessage,
   onSendMessage,
   isLoading,
   isMobile
 }) => {
+  const prompt = language === 'vi' ? 'Hỏi Little Sunshine…' : 'Ask Little Sunshine…';
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const isKeyboardVisible = useKeyboardVisible();
 
@@ -32,7 +35,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
   }, [isKeyboardVisible]);
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       onSendMessage();
     }
@@ -47,8 +50,8 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
             type="text"
             value={inputMessage}
             onChange={(e) => setInputMessage(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && onSendMessage()}
-            placeholder="Ask Little Sunshine anything..."
+            onKeyDown={handleKeyPress}
+            placeholder={prompt} aria-label={prompt} maxLength={1000}
             className="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm bg-white"
             disabled={isLoading}
             style={{
@@ -65,7 +68,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
               minWidth: MOBILE_LAYOUT.TOUCH_TARGETS.MIN_SIZE + 'px',
               minHeight: MOBILE_LAYOUT.TOUCH_TARGETS.MIN_SIZE + 'px'
             }}
-            aria-label="Send message"
+            aria-label={language === 'vi' ? 'Gửi tin nhắn' : 'Send message'}
           >
             <Send className="w-5 h-5" />
           </motion.button>
@@ -108,7 +111,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
               onKeyDown={handleKeyPress}
-              placeholder="Ask Little Sunshine anything..."
+              placeholder={prompt} aria-label={prompt} maxLength={1000}
               disabled={isLoading}
               maxRows={4}
               minRows={1}
@@ -144,7 +147,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
-            aria-label="Send message"
+            aria-label={language === 'vi' ? 'Gửi tin nhắn' : 'Send message'}
           >
             <Send className="w-6 h-6" />
           </motion.button>
