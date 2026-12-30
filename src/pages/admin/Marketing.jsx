@@ -1,3 +1,6 @@
+import StoryStudio from './StoryStudio'
+import {researchBrief} from '../../marketing/research.mjs'
+import {createStoryId} from '../../marketing/story-id.mjs'
 import React, {useEffect, useRef, useState} from 'react'
 import EnglishReview from './EnglishReview'
 import {Helmet} from 'react-helmet-async'
@@ -12,7 +15,7 @@ import {scenes,render} from '../../marketing/reel.mjs'
 
 const box='rounded-2xl border bg-card text-card-foreground shadow-sm p-5 space-y-4'
 const input='w-full rounded-lg border bg-background p-2 text-sm'
-const fields='id,title,location,updated_at,status,created_at,expires_at,seed_tag'
+const fields='id,title,category,location,updated_at,status,created_at,expires_at,seed_tag'
 const metrics=['visits','signups','posts','applications','hires']
 
 export default function Marketing(){
@@ -53,9 +56,11 @@ function Desk({uid}){
   const plan=week(day,records)
   const picks=plan[0].items
   const jobs=(sample?.local||[]).filter(j=>eligible(j))
-  const list=[...ideas,...jobs.map(j=>({id:'j'+j.id,topic:'Listing promotion',owner:false}))]
+  const stories=state.stories||[]
+  const originals=[...stories,...ideas]
+  const list=[...originals,...jobs.map(j=>({id:'j'+j.id,topic:'Listing promotion',owner:false}))]
   const job=jobs.find(j=>'j'+j.id===selected)
-  const item=ideas.find(x=>x.id===selected)||(job?promote(job):ideas[0])
+  const item=originals.find(x=>x.id===selected)||(job?promote(job):ideas[0])
   const r=records[item.id]||{en:item.en,vi:item.vi,platform:'facebook',version:job?.updated_at}
   const totals=Object.values(records).reduce((sum,x)=>{
     for(const k of metrics) sum[k]=(sum[k]||0)+(x.metrics?.[k]||0)
@@ -78,6 +83,21 @@ function Desk({uid}){
     if(save({...state,records:result.records}))
       say('Added '+result.added+' drafts. Kept '+result.skipped+' existing local versions. Imported copy needs review.')
   }
+  function addStory(draft){
+    const previous=stories.find(x=>x.en===draft.en&&x.vi===draft.vi&&x.owner===draft.owner)
+    if(previous){
+      filterBy('All')
+      choose(previous.id)
+      say('Opened the existing story. Your edits and original source snapshot are unchanged.')
+      return
+    }
+    const story={...draft,id:createStoryId(draft.owner)}
+    if(save({...state,stories:[story,...stories]})){
+      filterBy('All')
+      choose(story.id)
+      say('New bilingual draft ready for review below. Saved in this browser only.')
+    }
+  }
   function choose(id){select(id);say('')}
   async function run(fn){
     wait(true);say('')
@@ -95,7 +115,7 @@ function Desk({uid}){
     signal.throwIfAborted()
     return review(item,r,paused,fresh)
   }
-  const shown=list.filter(x=>filter==='All'||(filter==='Approved'?records[x.id]?.approved:filter==='Owners'?x.owner:filter==='Techs'?!x.owner&&!x.id.startsWith('j'):!records[x.id]?.approved))
+  const shown=list.filter(x=>filter==='All'||(filter==='Stories'?!!x.evidence:filter==='Approved'?records[x.id]?.approved:filter==='Owners'?x.owner:filter==='Techs'?!x.owner&&!x.id.startsWith('j'):!records[x.id]?.approved))
   return <div className="mx-auto max-w-6xl space-y-6">
     <header className="flex flex-wrap items-center justify-between gap-4">
       <div><p className="text-primary font-semibold">EmviApp / San Jose pilot</p>
@@ -122,26 +142,33 @@ function Desk({uid}){
           const {data,error}=await supabase.from('jobs').select(fields).eq('status','active').is('seed_tag',null).order('created_at',{ascending:false}).limit(100).abortSignal(signal)
           signal.throwIfAborted()
           if(error) throw Error('Listing sample unavailable.')
-          show(research(data));choose('o01');filterBy('All')
+          show({...research(data),briefs:researchBrief(data)})
         })}>Check local hiring topics</Button>
         {sample&&<><p>{jobs.length} Bay Area matches among up to 100 recent active listings. Title mentions · {sample.signals.map(([n,v])=>n+' '+v).join(' · ')||'None found'}</p>
         {jobs.map(j=><button className="block text-left text-primary underline" key={j.id} onClick={()=>choose(promote(j).id)}>Review {j.title} · {j.location}</button>)}</>}
       </section>
+      <StoryStudio key={sample?.briefs[0].asOf||'national'} briefs={sample?.briefs||researchBrief([])} run={run} addStory={addStory}/>
       <div className="grid gap-5 md:grid-cols-[17rem_1fr]">
         <aside className={box}>
           <select aria-label="Filter drafts" className={input} value={filter} onChange={e=>filterBy(e.target.value)}>
-            {['All','Owners','Techs','Pending','Approved'].map(x=><option key={x}>{x}</option>)}
+            {['All','Stories','Owners','Techs','Pending','Approved'].map(x=><option key={x}>{x}</option>)}
           </select>
           <div className="max-h-52 overflow-auto md:max-h-[38rem]">{shown.map(x=><button key={x.id} aria-pressed={item.id===x.id} className={'block text-left w-full p-3 text-sm rounded-lg '+(item.id===x.id?'bg-primary text-primary-foreground':'hover:bg-muted')} onClick={()=>choose(x.id)}>
-            {records[x.id]?.approved?'✓ ':''}{x.id.slice(0,5)} · {x.topic}</button>)}{!shown.length&&'No drafts here yet.'}</div>
+            {records[x.id]?.approved?'✓ ':''}{x.evidence?(x.owner?'Owner':'Tech'):x.id.slice(0,5)} · {x.topic}</button>)}{!shown.length&&'No drafts here yet.'}</div>
         </aside>
         <article className={box}>
           <div className="flex justify-between gap-2"><h2 className="text-xl font-semibold">{item.topic}</h2><span>{r.approved?'Approved':'Draft'}</span></div>
+          {item.evidence&&<div className="rounded-xl bg-muted p-3 text-sm">
+            <p>{item.method} · {item.owner?'Owner':'Tech'} · {item.evidence.asOf.slice(0,10)} UTC</p>
+            <p>{item.evidence.sample?item.evidence.count+' of '+item.evidence.sample+' local titles mentioned this topic.':'No local sample.'} {item.evidence.fact}</p>
+            <p>{item.shot}</p>
+            <p>Illustrative scenario · Local only, excluded from backups</p>
+          </div>}
           {job&&<a href={'/jobs/'+job.id} target="_blank" rel="noreferrer" className="underline">{job.title} · {job.location}</a>}
           <label className="block">Channel<select className={input} value={r.platform} onChange={e=>update({platform:e.target.value,permission:false})}>{channels.map(x=><option key={x}>{x}</option>)}</select></label>
           {['vi','en'].map(lang=><label className="block" key={lang}>{lang==='vi'?'Tiếng Việt':'English'}
             <textarea lang={lang} rows={4} maxLength={500} className={input} value={r[lang]} onChange={e=>update({[lang]:e.target.value,permission:false})}/></label>)}
-          {!job&&<Button variant="outline" onClick={()=>run(async signal=>{
+          {!job&&!item.evidence&&<Button variant="outline" onClick={()=>run(async signal=>{
             const copy=await rewrite(item,window.LanguageModel,signal)
             signal.throwIfAborted();update(copy)
           })}>Rewrite with on-device AI</Button>}

@@ -1,3 +1,4 @@
+import {storyAudience} from './story-id.mjs'
 import { ideas } from './ideas.mjs'
 export const channels = ['facebook','instagram','tiktok','youtube']
 export const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date())
@@ -14,7 +15,7 @@ export function promote(j){
     vi:'Đang kiếm việc ở tiệm nail? Xem tin rồi hỏi lại tiệm về ngày giờ làm nha.'}
 }
 export function link(id,platform,lang){
-  const idea=ideas.find(x=>x.id===id)
+  const idea=ideas.find(x=>x.id===id)||storyAudience(id)
   if(!channels.includes(platform)||!['vi','en'].includes(lang)||(!idea&&!/^j[a-f0-9-]{36}$/i.test(id))) throw Error('Invalid campaign')
   const path=idea?(idea.owner?'post-job':'jobs'):'jobs/'+id.slice(1)
   return 'https://www.emvi.app/'+path+'?utm_source='+platform+'&utm_medium=organic_social&utm_campaign=sj_v1&utm_content='+id+'_'+lang

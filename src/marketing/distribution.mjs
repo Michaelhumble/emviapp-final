@@ -1,9 +1,10 @@
+import {storyAudience} from './story-id.mjs'
 import {ideas} from './ideas.mjs'
 import {channels,link} from './engine.mjs'
 
 // This is a review packet. It never sends or schedules a post.
 export function englishPacket(id, platform, copy, audio) {
-  const idea=ideas.find(i=>i.id===id)
+  const idea=ideas.find(i=>i.id===id)||storyAudience(id)
   if(!idea || !channels.includes(platform)) throw Error('Choose an original and supported channel.')
   if(!audio?.audible) throw Error('Check the English narration first.')
   if(typeof copy!=='string'||!copy.trim()||copy.length>500) throw Error('Check the English caption.')
