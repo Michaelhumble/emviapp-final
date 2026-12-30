@@ -1,3 +1,4 @@
+import {preparePair} from '../../marketing/pair.mjs'
 import {ControlCenter,useControl} from './ControlCenter'
 import {authorizeCopy,control} from '../../marketing/control.mjs'
 import StoryStudio from './StoryStudio'
@@ -87,6 +88,19 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
     if(save({...state,records:result.records}))
       say('Added '+result.added+' drafts. Kept '+result.skipped+' existing local versions. Imported copy needs review.')
   }
+  const pair=state.pair?.day===day?state.pair.ids.map(id=>stories.find(s=>s.id===id)).filter(Boolean):[]
+  function prepare(ai){
+    run(async signal=>{
+      const queue=await preparePair(day,stories,ai?(window.LanguageModel||{}):null,signal,guard)
+      if(day!==today())throw Error('The Pacific date changed. Refresh before preparing drafts.')
+      signal.throwIfAborted()
+      const additions=queue.filter(x=>!stories.includes(x))
+      if(save({...state,stories:[...additions,...stories],pair:{day,ids:queue.map(x=>x.id)}})){
+        filterBy('All');choose(queue[0].id)
+        say('Daily pair ready. '+additions.length+' new drafts. Existing edits are preserved.')
+      }
+    })
+  }
   function addStory(draft){
     const previous=stories.find(x=>x.en===draft.en&&x.vi===draft.vi&&x.owner===draft.owner)
     if(previous){
@@ -134,6 +148,15 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
     {localPaused&&<p role="status">This browser is paused independently. Resume locally after checking founder controls.</p>}
     <fieldset disabled={paused||busy} className="space-y-5 min-w-0">
       <section className={box}>
+        <h2 className="text-lg font-semibold">Today’s bilingual drafts · {day} Pacific</h2>
+        <p className="text-sm">One owner story and one technician story. Each uses a different hiring topic. Review both languages before approving.</p>
+        <div className="flex flex-wrap gap-2">
+          {pair.length===2?pair.map(x=><Button key={x.id} variant="outline" onClick={()=>{filterBy('All');choose(x.id)}}>{x.owner?'Owner':'Tech'} · {x.topic} · {records[x.id]?.approved?'Approved':'Review'}</Button>):<>
+            <Button onClick={()=>prepare(false)}>Prepare guided pair</Button>
+            <Button variant="outline" onClick={()=>prepare(true)}>Prepare with on-device AI</Button>
+          </>}
+        </div>
+        <p className="text-sm text-muted-foreground">Guided copy rotates through prepared examples. AI requires a compatible installed model. Matching stories reopen with previous edits. Nothing is scheduled.</p>
         <h2 className="font-semibold">Daily shortlist · {day} Pacific</h2>
         <div className="flex flex-wrap gap-2">{picks.map(x=><Button key={x.id} variant="secondary" onClick={()=>{filterBy('All');choose(x.id)}}>{x.owner?'Owner':'Tech'} · {x.topic}</Button>)}
         {!picks.length&&'All originals reviewed.'}</div>

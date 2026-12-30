@@ -1,3 +1,4 @@
+import Setup from './Setup'
 import React,{useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {createClient} from '@supabase/supabase-js'
@@ -13,6 +14,7 @@ const db=createClient(project,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJz
 })
 const client=founderClient(db)
 function Founder(){
+  const [setup,start]=useState(false)
   const [uid,setUid]=useState(null)
   const [busy,wait]=useState(false)
   const [message,report]=useState('')
@@ -58,7 +60,7 @@ function Founder(){
       <p className="text-sm">Test decisions only · Sample listings · No publishing. Live EmviApp and Muse are separate.</p>
       {message&&<p className="mt-2 font-semibold" role="alert">{message}</p>}
     </header>
-    {uid?(!busy&&<Desk key={version} uid={uid} supabase={client} sandbox founder/>):
+    {setup?<Setup auth={db.auth} done={()=>{start(false);report('Authenticator verified. Founder assignment must be confirmed separately.')}}/>:uid?(!busy&&<Desk key={version} uid={uid} supabase={client} sandbox founder/>):
       <form onSubmit={signIn} className="mx-auto mt-12 max-w-md space-y-5 rounded-2xl border bg-card p-6 shadow-sm">
         <h2 className="text-2xl font-semibold">Founder sign-in</h2>
         <p>Use only your dedicated Prelaunch account. Closing or refreshing this tab ends the session.</p>
@@ -67,6 +69,7 @@ function Founder(){
         <label className="block">Authenticator app code<input required name="factor" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} className="mt-1 w-full rounded-lg border bg-background p-3"/></label>
         <p className="text-sm">Requires a pre-enrolled authenticator. Phone practice codes cannot grant access.</p>
         <Button disabled={busy} type="submit">{busy?'Checking access…':'Sign in'}</Button>
+        <Button type="button" variant="outline" disabled={busy} onClick={()=>{report('');start(true)}}>Set up authenticator</Button>
       </form>}
   </main>
 }
