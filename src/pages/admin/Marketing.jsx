@@ -1,4 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react'
+import EnglishReview from './EnglishReview'
 import {Helmet} from 'react-helmet-async'
 import {useAuth} from '@/context/auth'
 import {supabase} from '@/integrations/supabase/client'
@@ -166,6 +167,7 @@ function Desk({uid}){
               say('Video rendered locally. Review the download before sharing.')
             })}>{lang==='vi'?'Export Tiếng Việt':'Export English'}</Button>)}</div>
           </div>}
+          {!job&&<EnglishReview key={item.id+'-'+r.platform+'-'+r.approved} item={item} record={r} run={run} verify={verify} say={say}/>}
         </article>
       </div>
       <section className={box}>
