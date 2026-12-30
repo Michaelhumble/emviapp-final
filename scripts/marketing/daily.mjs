@@ -1,3 +1,4 @@
+import {checkpoint} from './worker.mjs'
 import {pick, channels, link, today} from '../../src/marketing/engine.mjs'
 import {portable} from '../../src/marketing/planner.mjs'
 import {mkdirSync,writeFileSync,renameSync,rmSync,mkdtempSync} from 'node:fs'
@@ -16,7 +17,8 @@ export function brief(day){
   }))
 }
 
-export function build(day,root){
+export async function build(day,root,gate=async()=>{}){
+  await gate()
   const items=brief(day)
   mkdirSync(root,{recursive:true})
   const dir=mkdtempSync(join(root,'.draft-'))
@@ -25,6 +27,7 @@ export function build(day,root){
     const entries=items.map(x=>[x.id,{...x,platform:'facebook'}])
     writeFileSync(join(dir,'import.json'),JSON.stringify(portable(Object.fromEntries(entries)),null,2))
     for(const item of items) for(const lang of ['vi','en']){
+      await gate()
       const {script,seconds}=storyboard(item,lang)
       writeFileSync(join(dir,'story.ass'),script)
       const file=day+'-'+item.id+'-'+lang+'.mp4'
@@ -38,9 +41,12 @@ export function build(day,root){
         !Number.isFinite(+v.duration)||Math.abs(+v.duration-seconds)>.1) throw Error('Unexpected video format')
     }
     rmSync(join(dir,'story.ass'))
+    await gate()
     renameSync(dir,join(root,day)) // never overwrite an existing nonempty day's packet
   }finally{rmSync(dir,{recursive:true,force:true})}
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href)
-  build(process.argv[2]||today(),resolve(process.argv[3]||'marketing-output'))
+  await build(process.env.GITHUB_ACTIONS==='true'?process.env.EMVI_RUN_DAY:process.argv[2]||today(),
+    resolve(process.argv[3]||'marketing-output'),
+    process.env.GITHUB_ACTIONS==='true'?()=>checkpoint('checkpoint'):undefined)

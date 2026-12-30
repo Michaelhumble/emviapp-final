@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, RefreshCw, Sparkles, ExternalLink, ShieldAlert } from 'lucide-react';
+import { Loader2, RefreshCw, ExternalLink, ShieldAlert } from 'lucide-react';
 
 type Status = 'draft' | 'approved' | 'scheduled' | 'published' | 'failed' | 'rejected';
 
@@ -58,7 +58,6 @@ const SocialGrowth = () => {
   const [items, setItems] = useState<QueueItem[]>([]);
   const [connections, setConnections] = useState<Connection[]>([]);
   const [loading, setLoading] = useState(true);
-  const [generating, setGenerating] = useState(false);
   const [editing, setEditing] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -96,30 +95,6 @@ const SocialGrowth = () => {
     STATUSES.forEach((s) => (c[s] = items.filter((i) => i.status === s).length));
     return c;
   }, [items]);
-
-  const generate = async (sample = false) => {
-    if (!isAdmin || generating) return;
-    setGenerating(true);
-    try {
-      const { data, error } = await supabase.functions.invoke('social-generate', {
-        body: sample ? { mode: 'sample' } : {},
-      });
-      if (error) throw error;
-      if ((data as any)?.error) throw new Error((data as any).error);
-      const res = data as any;
-      toast({
-        title: `Created ${res.created_count} draft(s)`,
-        description:
-          res.note ||
-          `${res.eligible_real_jobs} eligible real job(s) found.`,
-      });
-      await load();
-    } catch (e: any) {
-      toast({ title: 'Generation failed', description: e.message, variant: 'destructive' });
-    } finally {
-      setGenerating(false);
-    }
-  };
 
   const setStatus = async (item: QueueItem, status: Status) => {
     const { error } = await supabase
@@ -273,23 +248,12 @@ const SocialGrowth = () => {
           <Button variant="outline" size="sm" onClick={load} disabled={loading}>
             <RefreshCw className="h-4 w-4 mr-1" /> Refresh
           </Button>
-          <Button variant="outline" size="sm" onClick={() => generate(true)} disabled={generating}>
-            Generate sample drafts
-          </Button>
-          <Button size="sm" onClick={() => generate()} disabled={generating}>
-            {generating ? (
-              <Loader2 className="h-4 w-4 mr-1 animate-spin" />
-            ) : (
-              <Sparkles className="h-4 w-4 mr-1" />
-            )}
-            Generate drafts
-          </Button>
+          <Button disabled>Paid generation off</Button>
         </div>
       </div>
 
       <p className="text-xs text-muted-foreground mb-6">
-        Sample batches create up to 3 evergreen drafts, without promoting jobs or exposing contact
-        details. Review and approve each draft before publishing. Existing samples are not duplicated today.
+        Legacy drafts are separate from Marketing HQ. A legacy review does not authorize an export or publication.
       </p>
 
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-6">

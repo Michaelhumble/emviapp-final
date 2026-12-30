@@ -303,6 +303,9 @@ Deno.serve(async (req) => {
     });
     if (!isAdmin) return json({ error: "Forbidden: admin only" }, 403);
 
+    // Stage 1 has no paid marketing path. Keep the legacy handler disabled.
+    if (req.method === "POST") return json({ error: "Paid social generation disabled. Use Marketing HQ." }, 403);
+
     const parsed = z.object({ mode: z.enum(["sample"]).optional() }).strict()
       .safeParse(await req.json().catch(() => null));
     if (!parsed.success) return json({ error: "Invalid generation request" }, 400);

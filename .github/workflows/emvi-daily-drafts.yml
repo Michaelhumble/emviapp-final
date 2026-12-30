@@ -22,12 +22,25 @@ jobs:
           node-version: '24'
       - name: Test marketing logic
         run: node --test tests/marketing*.test.mjs
+      - name: Claim one Pacific day under founder policy
+        run: node scripts/marketing/worker.mjs claim
+        env:
+          EMVI_PUBLISHABLE_KEY: ${{ secrets.EMVI_PUBLISHABLE_KEY }}
+          EMVI_WORKER_TOKEN: ${{ secrets.EMVI_WORKER_TOKEN }}
       - name: Install video tools
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
       - name: Render private review copies
         run: node scripts/marketing/daily.mjs
+        env:
+          EMVI_PUBLISHABLE_KEY: ${{ secrets.EMVI_PUBLISHABLE_KEY }}
+          EMVI_WORKER_TOKEN: ${{ secrets.EMVI_WORKER_TOKEN }}
+      - name: Authorize artifact release
+        run: node scripts/marketing/worker.mjs finish
+        env:
+          EMVI_PUBLISHABLE_KEY: ${{ secrets.EMVI_PUBLISHABLE_KEY }}
+          EMVI_WORKER_TOKEN: ${{ secrets.EMVI_WORKER_TOKEN }}
       - uses: actions/upload-artifact@v4
         with:
           name: emvi-review-${{ github.run_id }}

@@ -1,3 +1,5 @@
+import {ControlCenter,useControl} from './ControlCenter'
+import {authorizeCopy,control} from '../../marketing/control.mjs'
 import StoryStudio from './StoryStudio'
 import {researchBrief} from '../../marketing/research.mjs'
 import {createStoryId} from '../../marketing/story-id.mjs'
@@ -40,7 +42,7 @@ function Desk({uid}){
   const [state,set]=useState(()=>{
     try{return JSON.parse(localStorage.getItem(key))||{records:{}}}catch{return {records:{},paused:true,failed:true}}
   })
-  const {records,paused}=state
+  const localPaused=!!state.paused
   const [revision,setRevision]=useState(null)
   const [day,date]=useState(today)
   const [selected,select]=useState('o01')
@@ -49,10 +51,31 @@ function Desk({uid}){
   const [sample,show]=useState(null)
   const [busy,wait]=useState(false)
   const controller=useRef(null)
+  const controls=useControl(supabase,controller)
+  const policy=controls.policy
+  const paused=localPaused||!policy||policy.paused
+  const records=Object.fromEntries(Object.entries(state.records).map(([id,x])=>
+    [id,x.receipt&&x.epoch===policy?.epoch&&Date.parse(x.approved)>Date.now()-86400000
+      ?x:{...x,approved:null,receipt:null}]))
+  async function guard(capability,signal){
+    if(paused||!policy.permissions.includes(capability)) throw Error('Enable '+capability+' in Founder controls first.')
+    await control(supabase,'check',{expected:policy.epoch,capability},signal)
+  }
   useEffect(()=>{
     const timer=setInterval(()=>date(today()),60000)
     return ()=>{clearInterval(timer);controller.current?.abort()}
   },[])
+  useEffect(()=>{
+    if(!policy?.active)return
+    set(current=>{
+      const expired=Object.entries(current.records).filter(([id,x])=>x.receipt&&
+        (x.epoch!==policy.epoch||!policy.active.includes(id)))
+      if(!expired.length)return current
+      const next={...current.records}
+      for(const [id,x] of expired)next[id]={...x,approved:null,receipt:null}
+      return {...current,records:next}
+    })
+  },[policy])
   const plan=week(day,records)
   const picks=plan[0].items
   const jobs=(sample?.local||[]).filter(j=>eligible(j))
@@ -99,13 +122,13 @@ function Desk({uid}){
     }
   }
   function choose(id){select(id);say('')}
-  async function run(fn){
+  async function run(fn,capability){
     wait(true);say('')
     const c=controller.current=new AbortController()
-    try{await fn(c.signal)}catch(e){if(!c.signal.aborted)say(e.message||'Operation failed. Please retry.')}
+    try{if(capability)await guard(capability,c.signal);c.signal.throwIfAborted();await fn(c.signal)}catch(e){if(!c.signal.aborted)say(e.message||'Operation failed. Please retry.')}
     finally{wait(false)}
   }
-  async function verify(signal){
+  async function verify(signal,approve=false){
     let fresh
     if(job){
       const {data,error}=await supabase.from('jobs').select(fields).eq('id',job.id).abortSignal(signal).single()
@@ -113,7 +136,10 @@ function Desk({uid}){
       fresh=data
     }
     signal.throwIfAborted()
-    return review(item,r,paused,fresh)
+    const checked=review(item,r,paused,fresh)
+    const result=await authorizeCopy(supabase,policy?.epoch,item,checked,signal,approve)
+    if(approve)controls.request()
+    return result
   }
   const shown=list.filter(x=>filter==='All'||(filter==='Stories'?!!x.evidence:filter==='Approved'?records[x.id]?.approved:filter==='Owners'?x.owner:filter==='Techs'?!x.owner&&!x.id.startsWith('j'):!records[x.id]?.approved))
   return <div className="mx-auto max-w-6xl space-y-6">
@@ -121,9 +147,10 @@ function Desk({uid}){
       <div><p className="text-primary font-semibold">EmviApp / San Jose pilot</p>
       <h1 className="text-3xl font-semibold tracking-tight">Marketing HQ</h1>
       <p className="text-sm text-muted-foreground">Admin · Saved on this browser · $0 external AI budget · Publishing off</p></div>
-      <Button className={busy?"fixed right-4 top-4 z-50":""} variant={paused?'default':'outline'} onClick={()=>{controller.current?.abort();say('');save({...state,paused:!paused})}}>{paused?'Resume work':'Pause engine'}</Button>
+      <Button className={busy?"fixed right-4 top-4 z-50":""} variant={localPaused?'default':'outline'} onClick={()=>{controller.current?.abort();say('');save({...state,paused:!localPaused})}}>{localPaused?'Resume this browser':'Pause this browser'}</Button>
     </header>
-    {paused&&<p role="status">Paused. Drafting, approvals and copy actions are disabled.</p>}
+    <ControlCenter controls={controls} localStop={()=>{controller.current?.abort();save({...state,paused:true})}}/>
+    {localPaused&&<p role="status">This browser is paused independently. Resume locally after checking founder controls.</p>}
     <fieldset disabled={paused||busy} className="space-y-5 min-w-0">
       <section className={box}>
         <h2 className="font-semibold">Daily shortlist · {day} Pacific</h2>
@@ -143,7 +170,7 @@ function Desk({uid}){
           signal.throwIfAborted()
           if(error) throw Error('Listing sample unavailable.')
           show({...research(data),briefs:researchBrief(data)})
-        })}>Check local hiring topics</Button>
+        },'research')}>Check local hiring topics</Button>
         {sample&&<><p>{jobs.length} Bay Area matches among up to 100 recent active listings. Title mentions · {sample.signals.map(([n,v])=>n+' '+v).join(' · ')||'None found'}</p>
         {jobs.map(j=><button className="block text-left text-primary underline" key={j.id} onClick={()=>choose(promote(j).id)}>Review {j.title} · {j.location}</button>)}</>}
       </section>
@@ -171,7 +198,7 @@ function Desk({uid}){
           {!job&&!item.evidence&&<Button variant="outline" onClick={()=>run(async signal=>{
             const copy=await rewrite(item,window.LanguageModel,signal)
             signal.throwIfAborted();update(copy)
-          })}>Rewrite with on-device AI</Button>}
+          },'write')}>Rewrite with on-device AI</Button>}
           <details><summary className="cursor-pointer font-medium">Caption, tracked links & vertical video script</summary>
             <p className="my-3 text-sm">Film twice, one language per cut. Open on a clean nail station with the first sentence on screen. Read the rest over a screen recording of {item.owner?'Post a job':'Find jobs'}. End with the call to action below. Use cleared footage and hide personal details.</p>
             <pre className="whitespace-pre-wrap break-all text-sm bg-muted rounded-lg p-4">{packet(item,r)}</pre>
@@ -179,7 +206,12 @@ function Desk({uid}){
           {job&&<label className="block"><input type="checkbox" checked={!!r.permission} onChange={e=>update({permission:e.target.checked,version:job.updated_at})}/> I verified current owner permission for this copy and channel.</label>}
           <label className="block"><input type="checkbox" checked={!!r.checked} onChange={e=>update({checked:e.target.checked})}/> I verified both languages, facts and privacy.</label>
           <div className="flex flex-wrap gap-2">
-            <Button disabled={!r.checked||!!job&&!r.permission||!!r.approved} onClick={()=>run(async signal=>update(await verify(signal)))}>Approve draft</Button>
+            <Button disabled={!r.checked||!!job&&!r.permission||!!r.approved} onClick={()=>run(async signal=>update(await verify(signal,true)))}>Approve draft</Button>
+            {r.approved&&<Button variant="destructive" onClick={()=>run(async signal=>{
+              await control(supabase,'revoke',{creative_id:item.id},signal)
+              update({receipt:null})
+              controls.request()
+            })}>Revoke approval</Button>}
             <Button variant="outline" disabled={!r.approved} onClick={()=>run(async signal=>{await verify(signal);await navigator.clipboard.writeText(packet(item,r));say('Copied both captions. Nothing published.')})}>Copy approved pair</Button>
             <Button variant="ghost" onClick={()=>update({en:item.en,vi:item.vi,permission:false})}>Reset copy</Button>
           </div>
@@ -188,8 +220,10 @@ function Desk({uid}){
             <p className="text-sm text-muted-foreground">Approve both captions first. Keep this tab visible while the silent text video records in real time. Pause to cancel.</p>
             <div className="flex flex-wrap gap-2">{['vi','en'].map(lang=><Button variant="outline" key={lang} disabled={!r.approved} onClick={()=>run(async signal=>{
               await verify(signal)
+              await guard('render',signal)
               const blob=await render(scenes(item,r,lang),signal)
               signal.throwIfAborted()
+              await verify(signal)
               download(blob,'emvi-'+item.id+'-'+lang+(blob.type.startsWith('video/mp4')?'.mp4':'.webm'))
               say('Video rendered locally. Review the download before sharing.')
             })}>{lang==='vi'?'Export Tiếng Việt':'Export English'}</Button>)}</div>
@@ -211,11 +245,11 @@ function Desk({uid}){
       </section>
       <section className={box}>
         <h2 className="font-semibold">Move drafts between devices</h2>
-        <p className="text-sm">Transfer edited originals and counts only. Imports keep existing local versions. Customer listings, permissions and approvals stay on this device. Keep files private.</p>
+        <p className="text-sm">Transfer edited originals and counts only. Imports keep existing local versions. Customer listings, permissions and approvals are excluded. Approval receipts expire after 24 hours. Keep files private.</p>
         <div className="flex flex-wrap gap-3">
           <Button variant="outline" onClick={()=>run(async()=>{
             download(new Blob([JSON.stringify(portable(records))],{type:'application/json'}),'emvi-'+day+'.json')
-          })}>Download backup</Button>
+          },'backup')}>Download backup</Button>
           <label className="text-sm">Import backup<input className="block max-w-full" type="file" accept=".json" onChange={e=>{
             const file=e.target.files?.[0]
             e.target.value=''
@@ -224,7 +258,7 @@ function Desk({uid}){
               const parsed=JSON.parse(await file.text())
               signal.throwIfAborted()
               importDrafts(parsed)
-            })
+            },'backup')
           }}/></label>
         </div>
         <p className="text-sm text-muted-foreground">Optional admin cloud backup requires database setup. Saving replaces the loaded snapshot with this device’s originals and counts.</p>
@@ -234,7 +268,7 @@ function Desk({uid}){
             if(!data){setRevision(null);say('No cloud backup found.');return}
             importDrafts(data.snapshot)
             setRevision(data.revision)
-          })}>Load missing drafts</Button>
+          },'backup')}>Load missing drafts</Button>
           <Button variant="outline" onClick={()=>run(async signal=>{
             const snapshot=portable(records)
             if(!snapshot.drafts.length)throw Error('Edit an original before saving.')
@@ -242,7 +276,7 @@ function Desk({uid}){
             const data=await cloud(supabase,uid,signal,snapshot,revision)
             setRevision(data.revision)
             say('Cloud backup saved.')
-          })}>{revision?'Replace backup':'Create cloud backup'}</Button>
+          },'backup')}>{revision?'Replace backup':'Create cloud backup'}</Button>
         </div>
       </section>
     </fieldset>

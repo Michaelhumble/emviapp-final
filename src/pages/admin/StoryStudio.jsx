@@ -12,7 +12,7 @@ export default function StoryStudio({briefs,run,addStory}){
       const story=await writeStory(brief,owner,ai?(window.LanguageModel||{}):null,signal)
       signal.throwIfAborted()
       addStory(story)
-    })
+    },'write')
   }
   return <section className="space-y-4 rounded-2xl border bg-card p-5 shadow-sm">
     <h2 className="font-semibold">Research & storytelling</h2>
@@ -31,7 +31,7 @@ export default function StoryStudio({briefs,run,addStory}){
         <option value="owner">Salon owners</option><option value="tech">Nail technicians</option>
       </select>
       <Button onClick={()=>generate(false)}>Create guided draft</Button>
-      <Button variant="outline" onClick={()=>run(async signal=>choose(await recommend(briefs,window.LanguageModel,signal)))}>Ask AI to pick a topic</Button>
+      <Button variant="outline" onClick={()=>run(async signal=>choose(await recommend(briefs,window.LanguageModel,signal)),'research')}>Ask AI to pick a topic</Button>
       <Button variant="outline" onClick={()=>generate(true)}>Write with on-device AI</Button>
     </div>
     <p className="text-xs text-muted-foreground">Guided drafts use prepared examples. AI requires an installed browser model. Only topic names, counts and editorial guidance go to the model. Check both languages before approval.</p>
