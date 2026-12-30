@@ -4,7 +4,10 @@ import {useAuth} from '@/context/auth'
 import {supabase} from '@/integrations/supabase/client'
 import {Button} from '@/components/ui/button'
 import {ideas} from '../../marketing/ideas.mjs'
-import {channels,today,pick,eligible,promote,research,review,packet,rewrite,checkMetrics} from '../../marketing/engine.mjs'
+import {channels,today,eligible,promote,research,review,packet,rewrite,checkMetrics} from '../../marketing/engine.mjs'
+
+import {week,portable,restore,download,cloud} from '../../marketing/planner.mjs'
+import {scenes,render} from '../../marketing/reel.mjs'
 
 const box='rounded-2xl border bg-card text-card-foreground shadow-sm p-5 space-y-4'
 const input='w-full rounded-lg border bg-background p-2 text-sm'
@@ -34,6 +37,7 @@ function Desk({uid}){
     try{return JSON.parse(localStorage.getItem(key))||{records:{}}}catch{return {records:{},paused:true,failed:true}}
   })
   const {records,paused}=state
+  const [revision,setRevision]=useState(null)
   const [day,date]=useState(today)
   const [selected,select]=useState('o01')
   const [filter,filterBy]=useState('All')
@@ -45,7 +49,8 @@ function Desk({uid}){
     const timer=setInterval(()=>date(today()),60000)
     return ()=>{clearInterval(timer);controller.current?.abort()}
   },[])
-  const picks=pick(day,records)
+  const plan=week(day,records)
+  const picks=plan[0].items
   const jobs=(sample?.local||[]).filter(j=>eligible(j))
   const list=[...ideas,...jobs.map(j=>({id:'j'+j.id,topic:'Listing promotion',owner:false}))]
   const job=jobs.find(j=>'j'+j.id===selected)
@@ -60,11 +65,17 @@ function Desk({uid}){
       if(state.failed) throw Error()
       localStorage.setItem(key,JSON.stringify(next))
       set(next)
+      return true
     }catch{say('Browser storage unavailable. Changes could not be saved.')}
   }
   function update(change){
     say('')
     save({...state,records:{...records,[item.id]:{...r,approved:null,checked:false,...change}}})
+  }
+  function importDrafts(data){
+    const result=restore(data,records)
+    if(save({...state,records:result.records}))
+      say('Added '+result.added+' drafts. Kept '+result.skipped+' existing local versions. Imported copy needs review.')
   }
   function choose(id){select(id);say('')}
   async function run(fn){
@@ -89,7 +100,7 @@ function Desk({uid}){
       <div><p className="text-primary font-semibold">EmviApp / San Jose pilot</p>
       <h1 className="text-3xl font-semibold tracking-tight">Marketing HQ</h1>
       <p className="text-sm text-muted-foreground">Admin · Saved on this browser · $0 external AI budget · Publishing off</p></div>
-      <Button variant={paused?'default':'outline'} onClick={()=>{controller.current?.abort();say('');save({...state,paused:!paused})}}>{paused?'Resume work':'Pause engine'}</Button>
+      <Button className={busy?"fixed right-4 top-4 z-50":""} variant={paused?'default':'outline'} onClick={()=>{controller.current?.abort();say('');save({...state,paused:!paused})}}>{paused?'Resume work':'Pause engine'}</Button>
     </header>
     {paused&&<p role="status">Paused. Drafting, approvals and copy actions are disabled.</p>}
     <fieldset disabled={paused||busy} className="space-y-5 min-w-0">
@@ -98,6 +109,14 @@ function Desk({uid}){
         <div className="flex flex-wrap gap-2">{picks.map(x=><Button key={x.id} variant="secondary" onClick={()=>{filterBy('All');choose(x.id)}}>{x.owner?'Owner':'Tech'} · {x.topic}</Button>)}
         {!picks.length&&'All originals reviewed.'}</div>
         <p className="text-sm text-muted-foreground">Rotates untested drafts first, then uses posts or applications per visit. Refreshes while this page is open.</p>
+        <details><summary className="cursor-pointer font-medium">Next seven days · suggested drafts</summary>
+          <p className="py-2 text-sm text-muted-foreground">Suggestions adjust with your reviews. Nothing is scheduled for publication.</p>
+          {plan.map(({day,items})=><div key={day} className="flex flex-wrap items-center gap-2 border-t py-2">
+            <time className="text-sm tabular-nums">{day}</time>
+            {items.map(x=><Button key={x.id} variant="secondary" onClick={()=>{filterBy('All');choose(x.id)}}>{x.owner?'Owner':'Tech'} · {x.topic}</Button>)}
+            {!items.length&&'No remaining drafts'}
+          </div>)}
+        </details>
         <Button variant="outline" onClick={()=>run(async signal=>{
           const {data,error}=await supabase.from('jobs').select(fields).eq('status','active').is('seed_tag',null).order('created_at',{ascending:false}).limit(100).abortSignal(signal)
           signal.throwIfAborted()
@@ -136,14 +155,24 @@ function Desk({uid}){
             <Button variant="outline" disabled={!r.approved} onClick={()=>run(async signal=>{await verify(signal);await navigator.clipboard.writeText(packet(item,r));say('Copied both captions. Nothing published.')})}>Copy approved pair</Button>
             <Button variant="ghost" onClick={()=>update({en:item.en,vi:item.vi,permission:false})}>Reset copy</Button>
           </div>
-          <p role="status" className="text-sm text-primary">{busy?'Working…':notice}</p>
+          {!job&&<div className="space-y-2 border-t pt-4">
+            <h3 className="font-medium">Vertical video · 720 × 1280</h3>
+            <p className="text-sm text-muted-foreground">Approve both captions first. Keep this tab visible while the silent text video records in real time. Pause to cancel.</p>
+            <div className="flex flex-wrap gap-2">{['vi','en'].map(lang=><Button variant="outline" key={lang} disabled={!r.approved} onClick={()=>run(async signal=>{
+              await verify(signal)
+              const blob=await render(scenes(item,r,lang),signal)
+              signal.throwIfAborted()
+              download(blob,'emvi-'+item.id+'-'+lang+(blob.type.startsWith('video/mp4')?'.mp4':'.webm'))
+              say('Video rendered locally. Review the download before sharing.')
+            })}>{lang==='vi'?'Export Tiếng Việt':'Export English'}</Button>)}</div>
+          </div>}
         </article>
       </div>
       <section className={box}>
         <h2 className="font-semibold">Campaign results · manual totals</h2>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">{metrics.map(k=><div className="rounded-xl bg-muted p-3" key={k}><strong className="block text-2xl">{totals[k]??'—'}</strong>{k}</div>)}</div>
         <p>Update lifetime counts for {item.topic} across channels. Use confirmed outcomes only.</p>
-        <form key={item.id} className="flex flex-wrap gap-3 items-end" onSubmit={e=>{
+        <form key={item.id+JSON.stringify(r.metrics)} className="flex flex-wrap gap-3 items-end" onSubmit={e=>{
           e.preventDefault()
           const data=new FormData(e.currentTarget)
           try{const m=checkMetrics(Object.fromEntries(metrics.map(k=>[k,Number(data.get(k))])))
@@ -151,6 +180,43 @@ function Desk({uid}){
           }catch(err){say(err.message)}
         }}>{metrics.map(k=><label className="w-28" key={k}>{k}<input className={input} type="number" min="0" name={k} required defaultValue={r.metrics?.[k]??0}/></label>)}<Button>Save counts</Button></form>
       </section>
+      <section className={box}>
+        <h2 className="font-semibold">Move drafts between devices</h2>
+        <p className="text-sm">Transfer edited originals and counts only. Imports keep existing local versions. Customer listings, permissions and approvals stay on this device. Keep files private.</p>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="outline" onClick={()=>run(async()=>{
+            download(new Blob([JSON.stringify(portable(records))],{type:'application/json'}),'emvi-'+day+'.json')
+          })}>Download backup</Button>
+          <label className="text-sm">Import backup<input className="block max-w-full" type="file" accept=".json" onChange={e=>{
+            const file=e.target.files?.[0]
+            e.target.value=''
+            if(file)run(async signal=>{
+              if(file.size>200000)throw Error('File too large.')
+              const parsed=JSON.parse(await file.text())
+              signal.throwIfAborted()
+              importDrafts(parsed)
+            })
+          }}/></label>
+        </div>
+        <p className="text-sm text-muted-foreground">Optional admin cloud backup requires database setup. Saving replaces the loaded snapshot with this device’s originals and counts.</p>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={()=>run(async signal=>{
+            const data=await cloud(supabase,uid,signal)
+            if(!data){setRevision(null);say('No cloud backup found.');return}
+            importDrafts(data.snapshot)
+            setRevision(data.revision)
+          })}>Load missing drafts</Button>
+          <Button variant="outline" onClick={()=>run(async signal=>{
+            const snapshot=portable(records)
+            if(!snapshot.drafts.length)throw Error('Edit an original before saving.')
+            if(revision&&!window.confirm('Replace the previously loaded cloud backup with your local originals?'))return
+            const data=await cloud(supabase,uid,signal,snapshot,revision)
+            setRevision(data.revision)
+            say('Cloud backup saved.')
+          })}>{revision?'Replace backup':'Create cloud backup'}</Button>
+        </div>
+      </section>
     </fieldset>
+    {(busy||notice)&&<p role="status" className="sticky bottom-4 rounded-xl border bg-card p-3 text-card-foreground shadow-sm">{busy?'Working…':notice}</p>}
   </div>
 }
