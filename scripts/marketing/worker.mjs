@@ -10,7 +10,7 @@ export async function checkpoint(op,env=process.env,send=fetch){
   try{
     const url=new URL(baseUrl)
     if(url.protocol!=='https:'||!(/^[a-z0-9]{20}\.supabase\.co$/.test(url.hostname))||
-       url.username||url.password||url.search||url.hash||(url.pathname!==''&&url.pathname!=='/'))
+       url.port||url.username||url.password||url.search||url.hash||(url.pathname!==''&&url.pathname!=='/'))
       throw Error('Invalid project URL')
     endpoint=url.origin+'/rest/v1/rpc/marketing_worker'
   }catch{throw Error('Set the exact Supabase project URL for this environment.')}

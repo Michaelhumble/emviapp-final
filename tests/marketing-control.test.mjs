@@ -51,22 +51,26 @@ test('local approval flags alone never authorize an export',async()=>{
   await assert.rejects(authorizeCopy(mock(()=>state),epoch,item,draft,signal,true))
 })
 test('worker rejects missing secrets, partial responses, denied leases and missing run IDs',async()=>{
-  const env={EMVI_SUPABASE_URL:'https://wwhqbjrhbajpabfdwnip.supabase.co',EMVI_PUBLISHABLE_KEY:'test',EMVI_WORKER_TOKEN:crypto.randomUUID()}
+  const env={EMVI_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co',EMVI_PUBLISHABLE_KEY:'test',EMVI_WORKER_TOKEN:crypto.randomUUID()}
   await assert.rejects(checkpoint('claim',{}))
   await assert.rejects(checkpoint('finish',env))
   for(const data of [null,{ok:false},{ok:true,day:'2026-12-30'}])
     await assert.rejects(checkpoint('claim',env,async()=>({ok:true,json:async()=>data})))
   const lease=crypto.randomUUID()
   const send=async(url,options)=>{
-    assert.equal(url,'https://wwhqbjrhbajpabfdwnip.supabase.co/rest/v1/rpc/marketing_worker')
+    assert.equal(url,'https://abcdefghijklmnopqrst.supabase.co/rest/v1/rpc/marketing_worker')
     assert.equal(options.redirect,'error')
     assert.equal(JSON.parse(options.body).worker_token,env.EMVI_WORKER_TOKEN)
     return {ok:true,json:async()=>({ok:true,day:'2026-12-30',lease})}
   }
   assert.equal((await checkpoint('claim',env,send)).lease,lease)
-  for(const target of ['http://wwhqbjrhbajpabfdwnip.supabase.co','https://evil.example.com','https://wwhqbjrhbajpabfdwnip.supabase.co.evil.com','https://wwhqbjrhbajpabfdwnip.supabase.co/other'])
-    await assert.rejects(checkpoint('claim',{...env,EMVI_SUPABASE_URL:target},send))
-  await assert.rejects(checkpoint('claim',{...env,EMVI_SUPABASE_URL:''},send))
+  let requests=0
+  const forbidden=async()=>{requests++;throw Error('Network request attempted')}
+  for(const target of ['',undefined,'http://abcdefghijklmnopqrst.supabase.co','https://example.com',
+    env.EMVI_SUPABASE_URL+'.example.com',env.EMVI_SUPABASE_URL+'/other',env.EMVI_SUPABASE_URL+':8443',
+    env.EMVI_SUPABASE_URL+'?x=1','https://user@abcdefghijklmnopqrst.supabase.co'])
+    await assert.rejects(checkpoint('claim',{...env,EMVI_SUPABASE_URL:target},forbidden),/not configured|exact Supabase/)
+  assert.equal(requests,0)
   await assert.rejects(checkpoint('checkpoint',{...env,EMVI_RUN_TOKEN:lease},async()=>({ok:false})))
 })
 test('stop after staging files removes the partial packet',async()=>{
