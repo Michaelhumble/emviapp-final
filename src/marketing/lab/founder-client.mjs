@@ -20,3 +20,24 @@ export async function confirmedStop(client){
   if(!current.paused||current.epoch!==receipt.epoch||current.active.length)throw Error('Stop unconfirmed')
   return current
 }
+
+// Pre-enrolled accounts only. Never offer public founder signup or factor enrollment.
+export async function founderLogin(auth,identifier,password,code){
+  const value=identifier.trim()
+  const phone=value.replace(/[() .-]/g,'')
+  const login=value.includes('@')?{email:value}:
+    /^(\+?1)?[2-9]\d{2}[2-9]\d{6}$/.test(phone)?{phone:'+1'+phone.slice(-10)}:null
+  if(!login||!password||!/^\d{6}$/.test(code))throw Error('Invalid input')
+  const session=await auth.signInWithPassword({...login,password})
+  if(session.error||!session.data?.user?.id)throw Error('Login failed')
+  const factors=await auth.mfa.listFactors()
+  const factor=factors.data?.totp?.find(item=>item.status==='verified')
+  if(factors.error||!factor)throw Error('Enrolled authenticator required')
+  const challenge=await auth.mfa.challenge({factorId:factor.id})
+  if(challenge.error||!challenge.data?.id)throw Error('Missing challenge')
+  const result=await auth.mfa.verify({factorId:factor.id,challengeId:challenge.data.id,code})
+  if(result.error||!result.data?.access_token)throw Error('Verification failed')
+  const level=await auth.mfa.getAuthenticatorAssuranceLevel()
+  if(level.error||level.data?.currentLevel!=='aal2')throw Error('Authenticator required')
+  return session.data.user.id
+}

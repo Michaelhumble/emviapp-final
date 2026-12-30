@@ -12,6 +12,7 @@ createRoot(document.getElementById('root')).render(
       <p>Use fictional details. Approvals are simulated and reset on reload. No database, uploads or publishing.</p>
       <p className="mt-2">Choose Resume permitted work, check a bilingual draft, then try Stop marketing.</p>
     </section>
+    <a className="mx-auto mb-5 block max-w-6xl text-primary underline" href="/phone-test.html">Try phone sign-up and sign-in · Dùng thử bằng số điện thoại</a>
     <Desk uid="practice" supabase={client} sandbox/>
   </main>
 )

@@ -5,7 +5,7 @@ import '../../index.css'
 import Desk from '../../pages/admin/MarketingDesk'
 import {Button} from '@/components/ui/button'
 import {control} from '../control.mjs'
-import {project,founderClient,confirmedStop} from './founder-client.mjs'
+import {project,founderClient,confirmedStop,founderLogin} from './founder-client.mjs'
 
 // Anon browser key only. Never load website auth or a privileged key.
 const db=createClient(project,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp1empwZ21tc3p6dGxjc3R1bGdkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDIzMTk4MzQsImV4cCI6MjA1Nzg5NTgzNH0.yWPmLwy_ggWjN5gPFr-DuVM7KS9Dw40QvTfpWvjXpr8',{
@@ -25,10 +25,9 @@ function Founder(){
     const form=new FormData(event.currentTarget)
     event.currentTarget.reset()
     try{
-      const {data,error}=await db.auth.signInWithPassword({email:form.get('email').trim(),password:form.get('password')})
-      if(error||!data?.user?.id)throw Error()
+      const id=await founderLogin(db.auth,form.get('identifier'),form.get('password'),form.get('factor'))
       await control(client,'status')
-      setUid(data.user.id)
+      setUid(id)
     }catch{
       report('Access locked. Check your Prelaunch account and founder assignment.')
       await db.auth.signOut({scope:'local'}).catch(()=>{})
@@ -63,8 +62,10 @@ function Founder(){
       <form onSubmit={signIn} className="mx-auto mt-12 max-w-md space-y-5 rounded-2xl border bg-card p-6 shadow-sm">
         <h2 className="text-2xl font-semibold">Founder sign-in</h2>
         <p>Use only your dedicated Prelaunch account. Closing or refreshing this tab ends the session.</p>
-        <label className="block">Email<input required type="email" name="email" autoComplete="username" className="mt-1 w-full rounded-lg border bg-background p-3"/></label>
+        <label className="block">US phone or email<input required type="text" name="identifier" autoComplete="username" className="mt-1 w-full rounded-lg border bg-background p-3"/></label>
         <label className="block">Prelaunch password<input required type="password" name="password" autoComplete="current-password" className="mt-1 w-full rounded-lg border bg-background p-3"/></label>
+        <label className="block">Authenticator app code<input required name="factor" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} className="mt-1 w-full rounded-lg border bg-background p-3"/></label>
+        <p className="text-sm">Requires a pre-enrolled authenticator. Phone practice codes cannot grant access.</p>
         <Button disabled={busy} type="submit">{busy?'Checking access…':'Sign in'}</Button>
       </form>}
   </main>

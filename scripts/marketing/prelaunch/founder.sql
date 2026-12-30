@@ -47,7 +47,7 @@ declare
   target text;
   allowed constant text[] := array['research','write','render','review','export','daily'];
 begin
-  if actor_id is null or not exists(select 1 from auth.users where id=actor_id and email_confirmed_at is not null) then
+  if actor_id is null or (auth.jwt()->>'aal') is distinct from 'aal2' or not exists(select 1 from auth.users where id=actor_id and (email_confirmed_at is not null or phone_confirmed_at is not null)) then
     raise exception 'Administrator required' using errcode='42501';
   end if;
   select * into strict p from emvi_control.policy where singleton for update;
@@ -127,7 +127,7 @@ begin
   select * into p from emvi_control.policy where singleton and worker_key=worker_token for update;
   if not found then raise exception 'Forbidden' using errcode='42501'; end if;
   if not p.paused and 'daily'=any(p.permissions) and 'render'=any(p.permissions)
-     and p.founder is not null and exists(select 1 from auth.users where id=p.founder and email_confirmed_at is not null) then
+     and p.founder is not null and exists(select 1 from auth.users where id=p.founder and (email_confirmed_at is not null or phone_confirmed_at is not null)) then
     if op='claim' and (p.run_day is null or p.run_day<pacific) then
       update emvi_control.policy set run_day=pacific,lease=gen_random_uuid(),released=false where singleton returning * into p;
       ok:=true;
