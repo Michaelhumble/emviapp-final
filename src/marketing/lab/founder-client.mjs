@@ -6,6 +6,9 @@ export const project='https://zuzjpgmmszztlcstulgd.supabase.co'
 export function founderClient(db,browserKey){
   const sample=simulation()
   return {
+    currentVoice(expected){
+      return db.rpc('marketing_current_voice',{expected})
+    },
     async audition(voice,epoch,action,signal){
       const {data,error}=await db.auth.getSession()
       if(error||!data?.session?.access_token)throw Error('Sign in required')
