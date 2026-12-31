@@ -20,17 +20,12 @@ import { JobCard } from '@/components/jobs/JobCard';
 import { useOptimizedArtistsData } from '@/hooks/useOptimizedArtistsData';
 
 // Lazy load non-critical components for better performance
-import WhatYouMissedSection from '@/components/jobs/WhatYouMissedSection';
 import SalonsForSale from '@/components/home/SalonsForSale';
 import ArtistsForHireStrip from '@/components/home/ArtistsForHireStrip';
 import FeaturedPaidJobsSection from '@/components/jobs/FeaturedPaidJobsSection';
 
-const LiveLeaderboards = lazy(() => import('@/components/jobs/LiveLeaderboards'));
 
-const RealTimeActivity = lazy(() => import('@/components/jobs/RealTimeActivity'));
 
-const UrgencyBoosters = lazy(() => import('@/components/jobs/UrgencyBoosters'));
-const InviteEarnBanner = lazy(() => import('@/components/jobs/InviteEarnBanner'));
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Sparkles, Scissors, Hand, Droplets, Palette, Eye, Brush, Quote, Star, Lock } from 'lucide-react';
@@ -138,19 +133,19 @@ const OptimizedJobsPageContent = () => {
   const faqData = [
     {
       question: "How do I apply for beauty jobs on EmviApp?",
-      answer: "Browse our curated job listings, click on positions that match your skills, and apply directly through the platform. Verified employers receive your application instantly."
+      answer: "Browse available listings, review the role details, and follow the application instructions. Confirm the opening with the employer."
     },
     {
       question: "What types of beauty positions are available?",
-      answer: "We feature nail technician, hair stylist, barber, massage therapist, skincare specialist, makeup artist, and brow & lash technician positions at premium salons with khách sang clientele."
+      answer: "EmviApp supports nail, hair, barber, massage, skincare, makeup, brow and lash, and tattoo listings. Availability varies by location."
     },
     {
       question: "Do EmviApp jobs offer high earning potential?",
-      answer: "Yes! Our platform focuses on tip cao opportunities at upscale salons. Many positions offer commission-based pay, booth rental options, and access to loyal, high-spending clientele."
+      answer: "Compensation and employment arrangements vary. Review the details and confirm them directly with the employer."
     },
     {
       question: "Is EmviApp free for job seekers?",
-      answer: "Absolutely! Creating your profile and applying for positions is completely free. Employers pay to post premium job listings, ensuring quality opportunities for professionals."
+      answer: "Creating a profile and applying for jobs is intended to be free. Review any optional paid services separately."
     }
   ];
   
@@ -191,7 +186,7 @@ const OptimizedJobsPageContent = () => {
   // Handle highlighting newly posted jobs
   useEffect(() => {
     const highlightJobId = location.state?.highlightJobId;
-    if (highlightJobId && jobs.length > 0) {
+    if (highlightJobId && jobs.some(job => job.id === highlightJobId)) {
       // Show success toast
       toast({
         title: "Job Posted Successfully!",
@@ -222,8 +217,8 @@ const OptimizedJobsPageContent = () => {
     
     if (payment === 'success' && sessionId) {
       toast({
-        title: "Payment Successful! 🎉",
-        description: "Your job posting is now live and visible to candidates.",
+        title: "Checking your posting",
+        description: "A checkout return is not proof of payment or publication. Refreshing available listings.",
         duration: 5000,
       });
       
@@ -260,30 +255,30 @@ const OptimizedJobsPageContent = () => {
 
       <main className="w-full">
         {/* JOBS HERO (Above the fold) */}
-        <JobsHero jobsCount={jobs?.length ?? 0} />
+        <JobsHero jobsCount={loading || error ? undefined : jobs.length} />
 
         {/* SEO Intro Content */}
         <section className="py-8 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <article className="prose max-w-none">
-              <h1 className="text-3xl md:text-4xl font-bold text-center mb-6">Premium Beauty Jobs - High Tips & Khách Sang Clientele</h1>
+              <h1 className="text-3xl md:text-4xl font-bold text-center mb-6">Beauty Jobs for Salon and Studio Professionals</h1>
               <div className="grid md:grid-cols-2 gap-8 items-start">
                 <div>
                   <h2 className="text-2xl font-semibold mb-4">Discover Your Next Beauty Career Opportunity</h2>
                   <p className="text-gray-700 mb-4">
-                    Welcome to EmviApp's premium job marketplace, where beauty professionals discover exceptional opportunities with tip cao earning potential. Our curated platform connects skilled nail technicians, hair stylists, barbers, and massage therapists with upscale salons seeking khách sang service providers.
+                    Explore beauty job listings for nail technicians, hair stylists, barbers, massage therapists and other beauty professionals.
                   </p>
                   <p className="text-gray-700 mb-4">
-                    Every opportunity on our platform is verified, ensuring you connect with legitimate salon owners who value professional excellence. From luxury nail studios in major cities to high-end hair salons with established clientele, we bridge the gap between talented artists and premium establishments that appreciate quality craftsmanship.
+                    Check the location, compensation and role details before applying. Confirm the opening and terms with the employer; a listing is not an independent verification of the business.
                   </p>
                 </div>
                 <div>
-                  <h2 className="text-2xl font-semibold mb-4">Why Top Professionals Choose EmviApp</h2>
+                  <h2 className="text-2xl font-semibold mb-4">Find Opportunities and Connect</h2>
                   <p className="text-gray-700 mb-4">
-                    Our AI-powered matching system understands both your skills and career aspirations, connecting you with roles that offer genuine growth potential. Whether you're seeking flexible booth rental opportunities, commission-based positions with high earning potential, or full-time roles with comprehensive benefits, EmviApp delivers opportunities that align with your professional goals.
+                    Sunshine can help you explore the marketplace. Look for the work arrangement, skills and location that suit you.
                   </p>
                   <p className="text-gray-700 mb-4">
-                    Join thousands of professionals who've found their perfect match through our platform. Browse <a href="/salons" className="text-primary underline">premium salons for sale</a> if you're ready to become an owner, or explore our <a href="/artists" className="text-primary underline">network of top beauty artists</a> to see the caliber of professionals in our community.
+                    Browse <a href="/salons" className="text-primary underline">salons for sale</a> or explore <a href="/artists" className="text-primary underline">beauty professional profiles</a>.
                   </p>
                 </div>
               </div>
@@ -317,19 +312,19 @@ const OptimizedJobsPageContent = () => {
           faqs={[
             {
               question: "How do I apply for beauty jobs on EmviApp?",
-              answer: "Browse our curated job listings, click on positions that match your skills, and apply directly through the platform. Verified employers receive your application instantly."
+              answer: "Browse available listings, review the role details, and follow the application instructions. Confirm the opening with the employer."
             },
             {
               question: "What types of beauty positions are available?",
-              answer: "We feature nail technician, hair stylist, barber, massage therapist, skincare specialist, makeup artist, and brow & lash technician positions at premium salons with khách sang clientele."
+              answer: "EmviApp supports nail, hair, barber, massage, skincare, makeup, brow and lash, and tattoo listings. Availability varies by location."
             },
             {
               question: "Do EmviApp jobs offer high earning potential?",
-              answer: "Yes! Our platform focuses on tip cao opportunities at upscale salons. Many positions offer commission-based pay, booth rental options, and access to loyal, high-spending clientele."
+              answer: "Compensation and employment arrangements vary. Review the details and confirm them directly with the employer."
             },
             {
               question: "Is EmviApp free for job seekers?",
-              answer: "Absolutely! Creating your profile and applying for positions is completely free. Employers pay to post premium job listings, ensuring quality opportunities for professionals."
+              answer: "Creating a profile and applying for jobs is intended to be free. Review any optional paid services separately."
             },
             {
               question: "How do I create an attractive profile for employers?",
@@ -337,7 +332,7 @@ const OptimizedJobsPageContent = () => {
             },
             {
               question: "Can I filter jobs by location and salary?",
-              answer: "Yes! Use our advanced filters to search by city, state, salary range, employment type (full-time, part-time, contract), and specific beauty specialties to find opportunities that match your preferences."
+              answer: "Use the industry tabs and location links to browse relevant listings. Availability varies."
             }
           ]}
           title="Job Search FAQs"
@@ -406,7 +401,7 @@ const OptimizedJobsPageContent = () => {
             {/* Removed FOMO message - same content for all users */}
             {false && !isSignedIn && fomoEnabled !== false && (
               <div className="mb-6 rounded-lg border bg-muted/30 p-4 text-sm text-muted-foreground">
-                These roles were just filled. Sign in free to see today’s open jobs.
+                Browse current openings.
               </div>
             )}
             
@@ -459,41 +454,37 @@ const OptimizedJobsPageContent = () => {
           </div>
         </section>
 
-        <div id="recently-filled" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-          <h2 className="text-xl font-semibold mb-4">Recently filled</h2>
-          <WhatYouMissedSection title="Recently filled" maxJobs={12} />
-        </div>
         <div id="salons-for-sale">
           <SalonsForSale />
         </div>
 
         {/* LAZY LOADED SECTIONS - Below the fold */}
         <Suspense fallback={<div className="py-8" />}>          
-          {/* 1) Real‑Time Platform Activity */}
+          {/* 1) Marketplace listings shown */}
           <section id="platform-activity" className="w-full py-12">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <header className="mb-6">
-                <h2 className="text-2xl font-bold tracking-tight">Real‑Time Platform Activity</h2>
-                <p className="text-muted-foreground mt-1">A quick pulse of EmviApp right now</p>
+                <h2 className="text-2xl font-bold tracking-tight">Marketplace listings shown</h2>
+                <p className="text-muted-foreground mt-1">Counts reflect the current page results, not total platform activity.</p>
               </header>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="rounded-2xl border bg-card p-5 shadow-sm">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Active jobs</span>
+                    <span className="text-sm text-muted-foreground">Job listings shown</span>
                     <Star className="h-5 w-5 text-primary" />
                   </div>
-                  <div className="mt-2 text-3xl font-semibold">{activeJobsCount}</div>
+                  <div className="mt-2 text-3xl font-semibold">{loading || error ? "—" : activeJobsCount}</div>
                 </div>
                 <div className="rounded-2xl border bg-card p-5 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Featured jobs</span>
                     <Sparkles className="h-5 w-5 text-primary" />
                   </div>
-                  <div className="mt-2 text-3xl font-semibold">{featuredJobsCount}</div>
+                  <div className="mt-2 text-3xl font-semibold">{loading || error ? "—" : featuredJobsCount}</div>
                 </div>
                 <div className="rounded-2xl border bg-card p-5 shadow-sm">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Available artists</span>
+                    <span className="text-sm text-muted-foreground">Artist profiles shown</span>
                     <Star className="h-5 w-5 text-primary" />
                   </div>
                   <div className="mt-2 text-3xl font-semibold">{availableArtistsCount}</div>
@@ -502,12 +493,12 @@ const OptimizedJobsPageContent = () => {
             </div>
           </section>
 
-          {/* 2) Live Activity Feed */}
+          {/* 2) Recent job listings */}
           <section id="live-activity-feed" className="w-full py-12 bg-muted/20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <header className="mb-6">
-                <h2 className="text-2xl font-bold tracking-tight">Live Activity Feed</h2>
-                <p className="text-muted-foreground mt-1">Recent posts from salons and studios</p>
+                <h2 className="text-2xl font-bold tracking-tight">Recent job listings</h2>
+                <p className="text-muted-foreground mt-1">Recently updated listings in this feed</p>
               </header>
               <ul className="rounded-2xl border bg-card shadow-sm divide-y">
                 {recentJobs.map((j: any) => (
@@ -524,49 +515,12 @@ const OptimizedJobsPageContent = () => {
                   </li>
                 ))}
                 {recentJobs.length === 0 && (
-                  <li className="p-5 text-sm text-muted-foreground">No activity yet.</li>
+                  <li className="p-5 text-sm text-muted-foreground">No current listings to display.</li>
                 )}
               </ul>
             </div>
           </section>
 
-          {/* 3) Testimonials */}
-          <section id="testimonials" className="w-full py-12">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <header className="mb-6">
-                <h2 className="text-2xl font-bold tracking-tight">What our community says</h2>
-                <p className="text-muted-foreground mt-1">Trust from beauty pros and owners across the country</p>
-              </header>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {[
-                  {
-                    quote: "We hired our lead nail tech in 48 hours. The quality is night and day.",
-                    author: "Lana • Salon Owner, Houston",
-                  },
-                  {
-                    quote: "As a barber, I love how fast jobs show up near me—so clean and easy.",
-                    author: "Marcus • Barber, Phoenix",
-                  },
-                  {
-                    quote: "We filled 3 chairs this month. It’s the platform we’ve been waiting for.",
-                    author: "Sarah • Studio Manager, Seattle",
-                  },
-                ].map((t, i) => (
-                  <figure key={i} className="rounded-2xl border bg-card p-6 shadow-sm h-full flex flex-col">
-                    <Quote className="h-6 w-6 text-primary" />
-                    <blockquote className="mt-3 text-base text-foreground/90">{t.quote}</blockquote>
-                    <figcaption className="mt-4 text-sm text-muted-foreground">{t.author}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </section>
-
-
-          {/* Other sections (unchanged) */}
-          <UrgencyBoosters jobs={jobs} />
-          <LiveLeaderboards />
-          <InviteEarnBanner />
         </Suspense>
 
         {/* Rich Results Test Link and Dev Logger */}
@@ -580,3 +534,4 @@ const OptimizedJobsPageContent = () => {
 };
 
 export default OptimizedJobsPageContent;
+

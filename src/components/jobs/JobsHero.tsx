@@ -36,8 +36,8 @@ const JobsHero: React.FC<JobsHeroProps> = ({ jobsCount, avgRating, citiesCount, 
       vietnamese: "Công việc mơ ước đang chờ bạn",
     },
     subtitle: {
-      english: "Browse verified salon & studio roles. Real employers, real pay, real growth.",
-      vietnamese: "Browse verified salon & studio roles. Real employers, real pay, real growth.",
+      english: "Explore salon and studio roles. Review job details and confirm the opportunity with the employer.",
+      vietnamese: "Tìm việc tại tiệm và studio làm đẹp. Xem chi tiết và xác nhận thông tin với chủ tiệm."
     },
     ctaBrowse: {
       english: "Browse Jobs",
@@ -60,20 +60,8 @@ const JobsHero: React.FC<JobsHeroProps> = ({ jobsCount, avgRating, citiesCount, 
       vietnamese: "Tìm kiếm",
     },
     trustJobs: {
-      english: `${jobsCount ?? "12,000+"} jobs posted`,
-      vietnamese: `${jobsCount ?? "12,000+"} tin tuyển dụng`,
-    },
-    trustRating: {
-      english: `${avgRating ?? "4.9★"} average rating`,
-      vietnamese: `Đánh giá trung bình ${avgRating ?? "4.9★"}`,
-    },
-    trustCities: {
-      english: `${citiesCount ?? "50+"} cities`,
-      vietnamese: `${citiesCount ?? "50+"} thành phố`,
-    },
-    trustHires: {
-      english: `${hiresCount ?? "100K+"} hires`,
-      vietnamese: `${hiresCount ?? "100K+"} lượt tuyển dụng thành công`,
+      english: `${jobsCount ?? 0} current listings shown`,
+      vietnamese: `${jobsCount ?? 0} tin tuyển dụng đang hiển thị`,
     },
   }), [avgRating, citiesCount, hiresCount, jobsCount]);
 
@@ -201,10 +189,7 @@ const JobsHero: React.FC<JobsHeroProps> = ({ jobsCount, avgRating, citiesCount, 
 
                 {/* Trust chips */}
                 <div className="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm text-muted-foreground">
-                  <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustJobs)}</span>
-                  <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustRating)}</span>
-                  <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustCities)}</span>
-                  <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustHires)}</span>
+                  {typeof jobsCount === "number" && <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustJobs)}</span>}
                 </div>
               </div>
             </div>
@@ -285,3 +270,4 @@ const JobsHero: React.FC<JobsHeroProps> = ({ jobsCount, avgRating, citiesCount, 
 };
 
 export default JobsHero;
+
