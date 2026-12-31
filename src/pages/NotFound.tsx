@@ -1,5 +1,6 @@
 
 import { useLocation, Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, AlertTriangle, Home, HelpCircle } from "lucide-react";
@@ -14,21 +15,6 @@ const NotFound = () => {
   const [suggestions, setSuggestions] = useState<string[]>([]);
   
   useEffect(() => {
-    // Set proper 404 status for SSR/crawlers
-    if (typeof window !== 'undefined' && window.history && window.history.pushState) {
-      // For client-side routing, we can't directly set HTTP status
-      // but we can set document title and meta for SEO
-      document.title = "404 - Page Not Found | EmviApp";
-      
-      // Add noindex meta to prevent crawling of 404 pages
-      const existingNoIndex = document.querySelector('meta[name="robots"]');
-      if (!existingNoIndex) {
-        const noIndexMeta = document.createElement('meta');
-        noIndexMeta.name = 'robots';
-        noIndexMeta.content = 'noindex, nofollow';
-        document.head.appendChild(noIndexMeta);
-      }
-    }
     // Capture the path that was attempted
     const currentPath = location.pathname;
     setAttemptedPath(currentPath);
@@ -40,7 +26,6 @@ const NotFound = () => {
     );
     logRouteAccess(currentPath);
     
-    document.title = "Page Not Found | EmviApp";
     
     // Generate suggestions based on the path
     generateSuggestions(currentPath);
@@ -93,6 +78,7 @@ const NotFound = () => {
 
   return (
     <ErrorLayout>
+      <Helmet><title>Page Not Found | EmviApp</title><meta name="robots" content="noindex, follow"/><meta name="googlebot" content="noindex, follow"/></Helmet>
       <motion.div
         variants={containerVariants}
         initial="hidden"
