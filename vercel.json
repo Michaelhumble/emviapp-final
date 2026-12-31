@@ -211,6 +211,18 @@
       ]
     },
     {
+      "source": "/owner.html",
+      "headers": [
+        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(self), camera=()" }
+      ]
+    },
+    {
+      "source": "/founder.html",
+      "headers": [
+        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(self), camera=()" }
+      ]
+    },
+    {
       "source": "/city-sitemap.xml",
       "headers": [
         { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
@@ -233,3 +245,4 @@
     }
   ]
 }
+

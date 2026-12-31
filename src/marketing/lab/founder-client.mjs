@@ -6,6 +6,7 @@ export const project='https://zuzjpgmmszztlcstulgd.supabase.co'
 export function founderClient(db,browserKey){
   const sample=simulation()
   return {
+    intakeAudio(expected){return db.rpc('emvi_intake_audio',{expected})},
     communications(expected,request_id,decision){return db.rpc('emvi_communications',{expected,request_id,decision})},
     invites(expected,chosen,action_name,verified){return db.rpc("emvi_invites",{expected,chosen,action_name,verified})},
     discovery(expected,chosen,choice){return db.rpc("emvi_discovery",{expected,chosen,choice})},

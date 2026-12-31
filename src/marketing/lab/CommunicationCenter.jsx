@@ -1,3 +1,4 @@
+import VoiceIntake from './VoiceIntake'
 import React,{useEffect,useRef,useState} from 'react'
 import {summarize,readTotals} from './communication.mjs'
 
@@ -38,6 +39,7 @@ export default function CommunicationCenter({client,epoch,rows,version,select}){
           <button key={label} className="rounded-xl border bg-background p-3 text-left text-sm" onClick={()=>{select(key);document.getElementById('lead-filters')?.scrollIntoView({block:'center'})}}>
             <b className="block text-2xl">{n}</b>{label}</button>)}
       </div>
+      <VoiceIntake client={client} epoch={epoch}/>
       <h4 className="font-semibold">Requested callbacks · {s.queue.length}</h4>
       {!s.queue.length&&<p className="text-sm">No calls waiting. {s.ready} saved leads available for invitation review.</p>}
       {!!s.queue.length&&<p className="text-sm">Refresh first. Use only the original verified phone thread for one human call. Skip if uncertain. No AI calls or automatic retries.</p>}

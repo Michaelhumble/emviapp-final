@@ -1,4 +1,5 @@
-import React,{useState,useEffect} from 'react'
+import {mountIntake} from './intake-ui.mjs'
+import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {browserKey} from './prelaunch-key.mjs'
 import {schedules,validDetails,demoReply} from './owner-flow.mjs'
@@ -11,14 +12,20 @@ async function reply(kind,details={},lang='en'){
   const callback=['read','request','cancel'].includes(kind)
   if(demo)return demoReply(kind,details)
   if(!/^[0-9a-f]{64}$/.test(ticket))return null
-  const res=await fetch('https://zuzjpgmmszztlcstulgd.supabase.co/rest/v1/rpc/'+(callback?'emvi_callback_reply':'emvi_owner_reply'),{
+  const res=await fetch('https://zuzjpgmmszztlcstulgd.supabase.co/rest/v1/rpc/'+(kind==='audio'?'emvi_owner_intake_audio':callback?'emvi_callback_reply':'emvi_owner_reply'),{
     method:'POST',credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(12000),
     headers:{apikey:browserKey,Authorization:'Bearer '+browserKey,'Content-Type':'application/json'},
-    body:JSON.stringify(callback?{ticket,kind,lang}:{ticket,kind,details})})
+    body:JSON.stringify(kind==='audio'?{ticket}:callback?{ticket,kind,lang}:{ticket,kind,details})})
   if(!res.ok)throw Error()
   return res.json()
 }
+function OwnerInterview({clips,vi,apply}){
+  const host=useRef(null)
+  useEffect(()=>mountIntake(host.current,clips,apply,vi),[clips])
+  return <div ref={host}/>
+}
 function Owner(){
+  const [clips,setClips]=useState(null)
   const [vi,lang]=useState(navigator.language.startsWith('vi'))
   const t=(a,b)=>vi?b:a
   const [lead,setLead]=useState(null),[step,go]=useState('load'),[busy,wait]=useState(false),[failed,fail]=useState(false)
@@ -30,7 +37,10 @@ function Owner(){
     try{
       const result=await reply(kind,{...fields,consent},vi?'vi':'en')
       if(!result)return next('invalid')
-      if(kind==='read'){
+      if(kind==='audio'){
+        if(!Array.isArray(result)||result.length!==12)throw Error()
+        setClips(result);next('interview')
+      }else if(kind==='read'){
         setLead(result);update({...fields,city:result.city.includes('Confirm branch')?'':result.city});next('start')
       }else if(kind==='request'||kind==='cancel'){
         setLead({...lead,...result});next('start')
@@ -41,17 +51,24 @@ function Owner(){
   const field=(key,label,tip)=><label>{label}<input type="text" placeholder={tip} maxLength={key==='note'?260:80} value={fields[key]} onChange={e=>update({...fields,[key]:e.target.value})}/></label>
   const action=(label,fn,disabled=false,plain=false)=><button disabled={busy||disabled} className={plain?'plain':''} onClick={fn}>{label}</button>
   return <main lang={vi?'vi':'en'}>
-    <header><strong>Emvi<span>.App</span></strong><button className="lang" disabled={busy} onClick={()=>{agree(false);lang(!vi)}}>{t('Tiếng Việt','English')}</button></header>
+    <header><strong>Emvi<span>.App</span></strong><button className="lang" disabled={busy||step==='interview'} onClick={()=>{agree(false);lang(!vi)}}>{t('Tiếng Việt','English')}</button></header>
     <aside>{demo?t('Demo · Nothing is saved','Bản thử · Không lưu dữ liệu'):t('Private preview · No public post','Bản xem trước · Không đăng công khai')}</aside>
     {lead&&<section><small>{t('YOUR SALON','TIỆM CỦA BẠN')}</small><h2>{lead.business}</h2>
       <div>{fields.city||lead.city} · {vi&&lead.role.toLowerCase()==='nail technician'?'Thợ nail':lead.role}</div>
       {['review','active'].includes(step)&&<><hr/><b>{schedules[fields.schedule][vi?1:0]}</b>{fields.pay&&<p className="pay">{fields.pay}</p>}{fields.note&&<p>{fields.note}</p>}</>}
     </section>}
     {step==='load'&&!failed&&<p role="status">{t('Opening…','Đang mở…')}</p>}
+    {step==='interview'&&<>
+      <OwnerInterview clips={clips} vi={vi} apply={(draft,vietnamese)=>{
+        lang(vietnamese);update(draft);setClips(null);next('edit')
+      }}/>
+      {action(t('Return to invitation','Trở về lời mời'),()=>{setClips(null);next('start')},false,true)}
+    </>}
     {step==='start'&&<>
       <h1>{t('Still hiring?','Tiệm mình còn cần thợ không?')}</h1>
       <p>{t('Review a free 30-day listing. No card or subscription.','Xem thử tin tuyển thợ miễn phí trong 30 ngày. Không cần thẻ, không tự gia hạn.')}</p>
       {action(t('Yes, review my listing','Còn, xem tin của tiệm'),()=>next('edit'))}
+      {!demo&&action(t('Fill with Sunshine’s voice','Điền tin cùng Sunshine'),()=>run('audio'),false,true)}
       {action(t('No, we’re all set','Tiệm đã đủ thợ'),()=>next('declining'),false,true)}
       {lead.callback==='requested'?<>
         <p role="status">{t('One human callback requested. Confirming or declining this listing cancels the request.','Đã xin gọi lại một lần. Khi xác nhận hoặc từ chối tin, yêu cầu sẽ tự hủy.')}</p>
