@@ -332,10 +332,6 @@
       "destination": "https://wwhqbjrhbajpabfdwnip.functions.supabase.co/city-sitemap"
     },
     {
-      "source": "/",
-      "destination": "/seo-pages/home.html"
-    },
-    {
       "source": "/jobs",
       "destination": "/seo-pages/jobs.html"
     },
@@ -381,7 +377,7 @@
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/spa-fallback.html"
     }
   ],
   "headers": [

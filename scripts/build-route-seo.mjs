@@ -31,6 +31,9 @@ export function renderRouteHtml(template,path){
 export async function buildRouteSeo(dist='dist'){
   const template=await readFile(join(dist,'index.html'),'utf8');
   await mkdir(join(dist,'seo-pages'),{recursive:true});
+  // Keep the generic SPA response separate; Vercel serves the root index directly.
+  await writeFile(join(dist,'spa-fallback.html'),template,'utf8');
+  await writeFile(join(dist,'index.html'),renderRouteHtml(template,'/'),'utf8');
   for(const path of Object.keys(routeSeo)){
     await writeFile(join(dist,routeFile(path).slice(1)),renderRouteHtml(template,path),'utf8');
   }

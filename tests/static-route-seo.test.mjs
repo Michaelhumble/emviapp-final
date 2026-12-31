@@ -28,6 +28,7 @@ test('build generates all route documents, leaves generic fallback intact',async
  const dir=await mkdtemp(join(tmpdir(),'emvi-seo-'));
  try{await writeFile(join(dir,'index.html'),template);assert.equal(await buildRouteSeo(dir),12);
  for(const route of Object.keys(routeSeo))assert.ok((await readFile(join(dir,routeFile(route).slice(1)),'utf8')).includes('rel="canonical"'));
- assert.equal(await readFile(join(dir,'index.html'),'utf8'),template);
+ assert.equal(await readFile(join(dir,'spa-fallback.html'),'utf8'),template);
+ assert.ok((await readFile(join(dir,'index.html'),'utf8')).includes('href="'+site+'/"'));
  }finally{await rm(dir,{recursive:true,force:true})}
 });
