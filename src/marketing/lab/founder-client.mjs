@@ -6,6 +6,14 @@ export const project='https://zuzjpgmmszztlcstulgd.supabase.co'
 export function founderClient(db,browserKey){
   const sample=simulation()
   return {
+    async testCall(epoch,action,last4){
+      const {data,error}=await db.auth.getSession()
+      if(error||!data?.session?.access_token)throw Error('Sign in required')
+      const response=await fetch('/api/emvi-founder-call',{method:'POST',redirect:'error',signal:AbortSignal.timeout(22000),
+        headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},
+        body:JSON.stringify({action,epoch,confirm:action==='call'?'one-ai-call-'+last4:undefined})})
+      return response.json()
+    },
     intakeAudio(expected){return db.rpc('emvi_intake_audio',{expected})},
     communications(expected,request_id,decision){return db.rpc('emvi_communications',{expected,request_id,decision})},
     invites(expected,chosen,action_name,verified){return db.rpc("emvi_invites",{expected,chosen,action_name,verified})},
