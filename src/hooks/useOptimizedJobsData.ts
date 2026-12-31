@@ -53,7 +53,8 @@ export function useOptimizedJobsData(params?: { isSignedIn: boolean; limit?: num
       let query = (supabase as any)
         .from('jobs')
         .select(PUBLIC_JOB_COLUMNS)
-        .eq('status' as any, 'active');
+        .eq('status' as any, 'active')
+        .is('seed_tag', null);
 
       // Always show active / fresh jobs for everyone
       query = query
@@ -71,22 +72,9 @@ export function useOptimizedJobsData(params?: { isSignedIn: boolean; limit?: num
       }
 
       const transformedJobs = (data || []).map((job: any): Job => ({
-        id: job.id,
-        title: job.title,
-        description: job.description,
-        company: job.title,
-        location: job.location,
-        compensation_details: job.compensation_details,
+        ...job, // Only PUBLIC_JOB_COLUMNS, including the listing photos and Vietnamese title.
         salary_range: job.compensation_details,
-        specialties: [],
-        category: job.category,
-        status: job.status,
         pricing_tier: job.pricing_tier || 'free',
-        created_at: job.created_at,
-        updated_at: job.updated_at,
-        user_id: job.user_id,
-        expires_at: job.expires_at,
-        contact_info: typeof job.contact_info === 'object' ? (job.contact_info as any) : {},
       }));
 
       // Update jobs using stable references to prevent scroll jumping
@@ -155,54 +143,10 @@ export function useOptimizedJobsData(params?: { isSignedIn: boolean; limit?: num
     try {
       const channel = supabase
         .channel('jobs_channel')
-        .on(
-          'postgres_changes',
-          {
-            event: 'INSERT',
-            schema: 'public',
-            table: 'jobs',
-            filter: 'status=eq.active'
-          },
-          (payload) => {
-            console.log('🔔 [OPTIMIZED-JOBS] New job inserted:', payload.new);
-            const newJob = payload.new as Job;
-            
-            // Non-destructive update - prepend without losing scroll position
-            setJobs(prev => {
-              if (prev.some(job => job.id === newJob.id)) {
-                return prev; // Avoid duplicates
-              }
-              return [newJob, ...prev];
-            });
-          }
-        )
-        .on(
-          'postgres_changes',
-          {
-            event: 'UPDATE',
-            schema: 'public',
-            table: 'jobs'
-          },
-          (payload) => {
-            console.log('🔄 [OPTIMIZED-JOBS] Job updated:', payload.new);
-            const updatedJob = payload.new as Job;
-            
-            // Stable update - only change if different
-            setJobs(prev => {
-              const index = prev.findIndex(job => job.id === updatedJob.id);
-              if (index === -1) return prev;
-              
-              const existing = prev[index];
-              if (JSON.stringify(existing) === JSON.stringify(updatedJob)) {
-                return prev; // No changes, keep same reference
-              }
-              
-              const newJobs = [...prev];
-              newJobs[index] = updatedJob;
-              return newJobs;
-            });
-          }
-        )
+        // Reload the public projection so private fields and seeded rows never enter the feed.
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'jobs' }, () => {
+          void fetchJobs();
+        })
         .subscribe();
 
       channelRef.current = channel;
@@ -222,7 +166,7 @@ export function useOptimizedJobsData(params?: { isSignedIn: boolean; limit?: num
         channelRef.current = null;
       }
     };
-  }, [effectiveSignedIn]);
+  }, [fetchJobs]);
 
   return {
     jobs,

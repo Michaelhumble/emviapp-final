@@ -3,7 +3,8 @@ import React, { useEffect, useState, Suspense, lazy, useMemo } from 'react';
 import { useOptimizedJobsData } from '@/hooks/useOptimizedJobsData';
 import RouteErrorBoundary from '@/components/error-handling/RouteErrorBoundary';
 
-import JobEmptyState from '@/components/jobs/JobEmptyState';
+import { industries, industryFor, BeautyCategories } from '@/components/jobs/BeautyIndustries';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import JobLoadingState from '@/components/jobs/JobLoadingState';
 import { useAuth } from '@/context/auth';
 import { Job } from '@/types/job';
@@ -20,16 +21,13 @@ import { JobCard } from '@/components/jobs/JobCard';
 import { useOptimizedArtistsData } from '@/hooks/useOptimizedArtistsData';
 
 // Lazy load non-critical components for better performance
-import WhatYouMissedSection from '@/components/jobs/WhatYouMissedSection';
 import SalonsForSale from '@/components/home/SalonsForSale';
 import ArtistsForHireStrip from '@/components/home/ArtistsForHireStrip';
 import FeaturedPaidJobsSection from '@/components/jobs/FeaturedPaidJobsSection';
 
-const LiveLeaderboards = lazy(() => import('@/components/jobs/LiveLeaderboards'));
 
 const RealTimeActivity = lazy(() => import('@/components/jobs/RealTimeActivity'));
 
-const UrgencyBoosters = lazy(() => import('@/components/jobs/UrgencyBoosters'));
 const InviteEarnBanner = lazy(() => import('@/components/jobs/InviteEarnBanner'));
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -47,7 +45,7 @@ const OptimizedJobsPageContent = () => {
   const { jobs, loading, error, refresh } = useOptimizedJobsData({ isSignedIn, limit: 50 });
   const { artists } = useOptimizedArtistsData({ isSignedIn, limit: 6 });
   const fomoEnabled = (() => { try { const flag = (window as any)?.__env?.FOMO_LISTING_MODE; if (flag === false || flag === 'false') return false; if (flag === true || flag === 'true') return true; } catch {} return undefined; })();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { toast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -56,27 +54,24 @@ const OptimizedJobsPageContent = () => {
   // Industry navigation state
   const industryParam = searchParams.get('industry');
   const listingParam = searchParams.get('listing');
-  const [activeIndustryTab, setActiveIndustryTab] = useState(industryParam || 'all');
-
-  // Industry tab configuration
-  const industryTabs = useMemo(() => [
-    { id: 'all', label: 'All Jobs', icon: Sparkles },
-    { id: 'nails', label: 'Nail Tech', icon: Sparkles },
-    { id: 'hair', label: 'Hair Stylist', icon: Scissors },
-    { id: 'barber', label: 'Barber', icon: Scissors },
-    { id: 'massage', label: 'Massage', icon: Hand },
-    { id: 'skincare', label: 'Skincare', icon: Droplets },
-    { id: 'makeup', label: 'Makeup', icon: Palette },
-    { id: 'brows-lashes', label: 'Brows & Lashes', icon: Eye },
-    { id: 'tattoo', label: 'Tattoo', icon: Brush }
-  ], []);
-
+  const vi = useLanguagePreference() === 'vi';
+  const activeIndustryTab = industryFor(industryParam)?.id ?? 'all';
+  const industryTabs = [{ id: 'all', label: vi ? 'Tất cả' : 'All jobs', icon: Sparkles },
+    ...industries.map(item => ({...item, label: vi ? item.vi : item.en }))];
+  const setActiveIndustryTab = (id: string) => setSearchParams(previous => {
+    const next = new URLSearchParams(previous);
+    if (id === 'all') next.delete('industry');
+    else next.set('industry', id);
+    return next;
+  }, { replace: true, preventScrollReset: true });
+  const matchingJobs = useMemo(() => activeIndustryTab === 'all' ? jobs :
+    jobs.filter(job => industryFor(job.category)?.id === activeIndustryTab), [jobs, activeIndustryTab]);
 
   // Featured Paid Jobs: filter tiers diamond/premium/gold, order by tier priority then updated_at desc
   const paidTierPriority: Record<string, number> = useMemo(() => ({ diamond: 3, premium: 2, gold: 1 }), []);
   const normalizeTier = (t?: string | null) => (t || '').toLowerCase();
   const paidJobsSorted = useMemo(() => {
-    return [...(jobs || [])]
+    return [...matchingJobs]
       .filter(j => paidTierPriority[normalizeTier((j as any).pricing_tier)] && (((j as any).is_active ?? true)))
       .sort((a: any, b: any) => {
         const pa = paidTierPriority[normalizeTier(a.pricing_tier)] || 0;
@@ -86,33 +81,20 @@ const OptimizedJobsPageContent = () => {
         const bd = new Date(b.updated_at || b.created_at || 0).getTime();
         return bd - ad;
       });
-  }, [jobs, paidTierPriority]);
+  }, [matchingJobs, paidTierPriority]);
   const paidLimit = isMobile ? 6 : 12;
   const paidJobsToShow = useMemo(() => paidJobsSorted.slice(0, paidLimit), [paidJobsSorted, paidLimit]);
   const remainingCap = Math.max(50 - paidJobsToShow.length, 0);
 
-  // Free jobs for the main feed (exclude all paid tiers)
-  const freeJobs = useMemo(() => {
-    return [...(jobs || [])].filter(j => !paidTierPriority[normalizeTier((j as any).pricing_tier)]);
-  }, [jobs, paidTierPriority]);
-
-  // Industry-filtered free jobs
-  const filteredFreeJobs = useMemo(() => {
-    if (activeIndustryTab === 'all') return freeJobs;
-    return freeJobs.filter((job: any) =>
-      job.category?.toLowerCase() === activeIndustryTab ||
-      job.industry?.toLowerCase() === activeIndustryTab
-    );
-  }, [freeJobs, activeIndustryTab]);
-
-  // Sort free jobs by existing sorter (date within free), then respect remaining cap
-  const sortedFilteredFreeJobsLimited = useMemo(() => {
-    return sortJobsByTierAndDate([...(filteredFreeJobs || [])]).slice(0, remainingCap);
-  }, [filteredFreeJobs, remainingCap]);
+  // Keep overflow featured positions accessible in the main grid.
+  const remainingJobs = useMemo(() => {
+    const featured = new Set(paidJobsToShow.map(job => job.id));
+    return sortJobsByTierAndDate(matchingJobs.filter(job => !featured.has(job.id))).slice(0, remainingCap);
+  }, [matchingJobs, paidJobsToShow, remainingCap]);
 
   // Metrics & live feed data (scoped to Jobs page only)
   const activeJobsCount = jobs?.length ?? 0;
-  const featuredJobsCount = paidJobsSorted.length;
+  const featuredJobsCount = jobs.filter(job => paidTierPriority[normalizeTier(job.pricing_tier)]).length;
   const availableArtistsCount = artists?.length ?? 0;
 
   // Generate server-side JSON-LD
@@ -169,7 +151,9 @@ const OptimizedJobsPageContent = () => {
   // Handle industry tab pre-selection and deep linking
   useEffect(() => {
     if (industryParam) {
-      setActiveIndustryTab(industryParam);
+      if (!listingParam && location.hash === '#jobs-section') {
+        document.getElementById('jobs-section')?.scrollIntoView({block: 'start'});
+      }
       
       // If there's a specific listing, scroll to it after a brief delay
       if (listingParam) {
@@ -237,10 +221,7 @@ const OptimizedJobsPageContent = () => {
     }
   }, [searchParams, toast, refresh]);
 
-  const handleRenew = (job: Job) => {
-    console.log('🔄 [JOBS-PAGE] Renew requested for job:', job.id);
-    // Renewal logic would go here
-  };
+
 
 
 
@@ -260,7 +241,84 @@ const OptimizedJobsPageContent = () => {
 
       <main className="w-full">
         {/* JOBS HERO (Above the fold) */}
-        <JobsHero jobsCount={jobs?.length ?? 0} />
+        <JobsHero jobsCount={loading || error ? undefined : jobs.length} />
+
+        {/* Inline error (non-blocking) */}
+        {error && (
+          <div className="container mx-auto px-4 py-6">
+            <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
+              <p className="text-destructive">{vi ? 'Chưa tải được việc làm.' : 'Unable to load jobs.'}</p>
+              <div className="mt-3">
+                <Button onClick={refresh} variant="outline">{vi ? 'Thử lại' : 'Try again'}</Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Optional loading state placeholder (below hero only) */}
+        {loading && (
+          <div className="container mx-auto px-4 py-8">
+            <JobLoadingState />
+          </div>
+        )}
+
+        {/* JOBS SECTION - All Jobs / Free */}
+        <div id="browse" />
+        <section id="jobs-section" className="w-full scroll-mt-24 py-10 bg-muted/30">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <header className="text-center mb-8">
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">{vi ? 'Việc làm ngành làm đẹp' : 'Latest beauty jobs'}</h2>
+              <p className="mt-2 text-muted-foreground">{vi ? 'Chọn ngành bạn muốn xem' : 'Browse by specialty'}</p>
+            </header>
+            {/* Removed FOMO message - same content for all users */}
+            {false && !isSignedIn && fomoEnabled !== false && (
+              <div className="mb-6 rounded-lg border bg-muted/30 p-4 text-sm text-muted-foreground">
+                These roles were just filled. Sign in free to see today’s open jobs.
+              </div>
+            )}
+            
+            {/* Industry Tabs */}
+            <div className="mb-8">
+              <Tabs value={activeIndustryTab} onValueChange={setActiveIndustryTab} className="w-full">
+                <TabsList className="mt-6 flex justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto sm:overflow-visible whitespace-nowrap sm:whitespace-normal flex-nowrap sm:flex-wrap rounded-none bg-transparent p-0 h-auto shadow-none border-0">
+                  {industryTabs.map((tab) => {
+                    const Icon = tab.icon;
+                    return (
+                      <TabsTrigger
+                        key={tab.id}
+                        value={tab.id}
+                        data-active={activeIndustryTab === tab.id}
+                        className="inline-flex items-center gap-2 min-h-11 shrink-0 rounded-full border px-3 py-1.5 text-sm hover:bg-muted/50 data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[state=active]:bg-primary/10 data-[state=active]:text-primary"
+                      >
+                        <Icon className="h-4 w-4" />
+                        <span>{tab.label}</span>
+                      </TabsTrigger>
+                    );
+                  })}
+                </TabsList>
+
+                {!loading && !error && <TabsContent value={activeIndustryTab} className="mt-6">
+                  {matchingJobs.length ? <>
+                    <div id="featured" className="mb-6">
+                      <FeaturedPaidJobsSection jobs={paidJobsToShow} />
+                    </div>
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                      {remainingJobs.map(job => <JobCard key={job.id} job={job}/>)}
+                    </div>
+                  </> : <>
+                    <p className="mb-5 text-center text-muted-foreground">
+                      {vi ? 'Chưa có tin tuyển dụng phù hợp.' : 'No current openings in this selection.'}
+                    </p>
+                    {activeIndustryTab === 'all' ? <BeautyCategories/> :
+                      <Button variant="outline" className="mx-auto flex" onClick={() => setActiveIndustryTab('all')}>
+                        {vi ? 'Xem tất cả việc làm' : 'See all jobs'}
+                      </Button>}
+                  </>}
+                </TabsContent>}
+              </Tabs>
+            </div>
+          </div>
+        </section>
 
         {/* SEO Intro Content */}
         <section className="py-8 bg-white">
@@ -283,7 +341,7 @@ const OptimizedJobsPageContent = () => {
                     Our AI-powered matching system understands both your skills and career aspirations, connecting you with roles that offer genuine growth potential. Whether you're seeking flexible booth rental opportunities, commission-based positions with high earning potential, or full-time roles with comprehensive benefits, EmviApp delivers opportunities that align with your professional goals.
                   </p>
                   <p className="text-gray-700 mb-4">
-                    Join thousands of professionals who've found their perfect match through our platform. Browse <a href="/salons" className="text-primary underline">premium salons for sale</a> if you're ready to become an owner, or explore our <a href="/artists" className="text-primary underline">network of top beauty artists</a> to see the caliber of professionals in our community.
+                    Browse <a href="/salons" className="text-primary underline">premium salons for sale</a> if you're ready to become an owner, or explore our <a href="/artists" className="text-primary underline">network of top beauty artists</a> to see the caliber of professionals in our community.
                   </p>
                 </div>
               </div>
@@ -363,106 +421,7 @@ const OptimizedJobsPageContent = () => {
           </div>
         </div>
 
-        {/* Inline error (non-blocking) */}
-        {error && (
-          <div className="container mx-auto px-4 py-6">
-            <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
-              <p className="text-destructive">Error loading jobs: {error}</p>
-              <div className="mt-3">
-                <Button onClick={refresh} variant="outline">Try Again</Button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Optional loading state placeholder (below hero only) */}
-        {loading && (
-          <div className="container mx-auto px-4 py-8">
-            <JobLoadingState />
-          </div>
-        )}
-
-        {/* Featured Paid Jobs (Paid tiers) */}
-        <div id="featured" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-          {paidJobsToShow.length > 0 && (
-            <FeaturedPaidJobsSection jobs={paidJobsToShow} />
-          )}
-        </div>
-
-
-        {/* Artists Available for Hire */}
-        <div id="artists-for-hire">
-          <ArtistsForHireStrip />
-        </div>
-
-        {/* JOBS SECTION - All Jobs / Free */}
-        <div id="browse" />
-        <section id="jobs-section" className="w-full py-12 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <header className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Latest Beauty Jobs</h2>
-              <p className="mt-2 text-muted-foreground">Find your next opportunity in the beauty industry</p>
-            </header>
-            {/* Removed FOMO message - same content for all users */}
-            {false && !isSignedIn && fomoEnabled !== false && (
-              <div className="mb-6 rounded-lg border bg-muted/30 p-4 text-sm text-muted-foreground">
-                These roles were just filled. Sign in free to see today’s open jobs.
-              </div>
-            )}
-            
-            {/* Industry Tabs */}
-            <div className="mb-8">
-              <Tabs value={activeIndustryTab} onValueChange={setActiveIndustryTab} className="w-full">
-                <TabsList className="mt-6 flex justify-center gap-2 sm:gap-3 overflow-x-auto sm:overflow-visible whitespace-nowrap sm:whitespace-normal flex-nowrap sm:flex-wrap rounded-none bg-transparent p-0 h-auto shadow-none border-0">
-                  {industryTabs.map((tab) => {
-                    const Icon = tab.icon;
-                    return (
-                      <TabsTrigger
-                        key={tab.id}
-                        value={tab.id}
-                        data-active={activeIndustryTab === tab.id}
-                        className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm hover:bg-muted/50 data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[state=active]:bg-primary/10 data-[state=active]:text-primary"
-                      >
-                        <Icon className="h-4 w-4" />
-                        <span className="hidden md:inline">{tab.label}</span>
-                        <span className="md:hidden">{tab.label.split(' ')[0]}</span>
-                      </TabsTrigger>
-                    );
-                  })}
-                </TabsList>
-
-                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto text-center mt-6 sm:mt-5">
-                  {filteredFreeJobs.length} job{filteredFreeJobs.length !== 1 ? 's' : ''} available
-                </p>
-
-                {industryTabs.map((tab) => (
-                  <TabsContent key={tab.id} value={tab.id} className="mt-0">
-
-                    {/* Free jobs feed (cap adjusted after paid) */}
-                    {filteredFreeJobs.length === 0 ? (
-                      <JobEmptyState />
-                    ) : (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                        {sortedFilteredFreeJobsLimited.map((job) => (
-                          <JobCard 
-                            key={job.id}
-                            job={job as Job} 
-                            onRenew={handleRenew}
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </TabsContent>
-                ))}
-              </Tabs>
-            </div>
-          </div>
-        </section>
-
-        <div id="recently-filled" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-          <h2 className="text-xl font-semibold mb-4">Recently filled</h2>
-          <WhatYouMissedSection title="Recently filled" maxJobs={12} />
-        </div>
+        <div id="artists-for-hire"><ArtistsForHireStrip /></div>
         <div id="salons-for-sale">
           <SalonsForSale />
         </div>
@@ -530,42 +489,6 @@ const OptimizedJobsPageContent = () => {
             </div>
           </section>
 
-          {/* 3) Testimonials */}
-          <section id="testimonials" className="w-full py-12">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <header className="mb-6">
-                <h2 className="text-2xl font-bold tracking-tight">What our community says</h2>
-                <p className="text-muted-foreground mt-1">Trust from beauty pros and owners across the country</p>
-              </header>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {[
-                  {
-                    quote: "We hired our lead nail tech in 48 hours. The quality is night and day.",
-                    author: "Lana • Salon Owner, Houston",
-                  },
-                  {
-                    quote: "As a barber, I love how fast jobs show up near me—so clean and easy.",
-                    author: "Marcus • Barber, Phoenix",
-                  },
-                  {
-                    quote: "We filled 3 chairs this month. It’s the platform we’ve been waiting for.",
-                    author: "Sarah • Studio Manager, Seattle",
-                  },
-                ].map((t, i) => (
-                  <figure key={i} className="rounded-2xl border bg-card p-6 shadow-sm h-full flex flex-col">
-                    <Quote className="h-6 w-6 text-primary" />
-                    <blockquote className="mt-3 text-base text-foreground/90">{t.quote}</blockquote>
-                    <figcaption className="mt-4 text-sm text-muted-foreground">{t.author}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </section>
-
-
-          {/* Other sections (unchanged) */}
-          <UrgencyBoosters jobs={jobs} />
-          <LiveLeaderboards />
           <InviteEarnBanner />
         </Suspense>
 

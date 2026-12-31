@@ -60,20 +60,20 @@ const JobsHero: React.FC<JobsHeroProps> = ({ jobsCount, avgRating, citiesCount, 
       vietnamese: "Tìm kiếm",
     },
     trustJobs: {
-      english: `${jobsCount ?? "12,000+"} jobs posted`,
-      vietnamese: `${jobsCount ?? "12,000+"} tin tuyển dụng`,
+      english: `${jobsCount} jobs posted`,
+      vietnamese: `${jobsCount} tin tuyển dụng`,
     },
     trustRating: {
-      english: `${avgRating ?? "4.9★"} average rating`,
-      vietnamese: `Đánh giá trung bình ${avgRating ?? "4.9★"}`,
+      english: `${avgRating} average rating`,
+      vietnamese: `Đánh giá trung bình ${avgRating}`,
     },
     trustCities: {
-      english: `${citiesCount ?? "50+"} cities`,
-      vietnamese: `${citiesCount ?? "50+"} thành phố`,
+      english: `${citiesCount} cities`,
+      vietnamese: `${citiesCount} thành phố`,
     },
     trustHires: {
-      english: `${hiresCount ?? "100K+"} hires`,
-      vietnamese: `${hiresCount ?? "100K+"} lượt tuyển dụng thành công`,
+      english: `${hiresCount} hires`,
+      vietnamese: `${hiresCount} lượt tuyển dụng thành công`,
     },
   }), [avgRating, citiesCount, hiresCount, jobsCount]);
 
@@ -201,10 +201,10 @@ const JobsHero: React.FC<JobsHeroProps> = ({ jobsCount, avgRating, citiesCount, 
 
                 {/* Trust chips */}
                 <div className="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm text-muted-foreground">
-                  <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustJobs)}</span>
-                  <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustRating)}</span>
-                  <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustCities)}</span>
-                  <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustHires)}</span>
+                  {jobsCount != null && <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustJobs)}</span>}
+                  {avgRating != null && <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustRating)}</span>}
+                  {citiesCount != null && <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustCities)}</span>}
+                  {hiresCount != null && <span className="rounded-full border border-border bg-card px-3 py-1">{t(copy.trustHires)}</span>}
                 </div>
               </div>
             </div>
