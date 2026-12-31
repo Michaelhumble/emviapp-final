@@ -8,6 +8,8 @@ export function invitation(origin,ticket){
   return origin+'/owner.html#'+ticket
 }
 export function demoReply(kind,d){
+  if(kind==='request'&&d.consent===true)return {callback:'requested'}
+  if(kind==='cancel')return {callback:'cancelled'}
   if(kind==='read')return {business:'Pearl Garden · Demo',city:'San Jose, CA',role:'Nail technician'}
   if(kind==='decline')return {stage:'declined'}
   if(kind==='confirm'&&d.consent===true&&validDetails(d))return {stage:'active'}

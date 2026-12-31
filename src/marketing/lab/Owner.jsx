@@ -7,13 +7,14 @@ import './owner.css'
 const ticket=location.hash.slice(1)
 const demo=!ticket&&new URLSearchParams(location.search).get('demo')==='1'
 if(ticket)history.replaceState(null,'',location.pathname)
-async function reply(kind,details={}){
+async function reply(kind,details={},lang='en'){
+  const callback=['read','request','cancel'].includes(kind)
   if(demo)return demoReply(kind,details)
   if(!/^[0-9a-f]{64}$/.test(ticket))return null
-  const res=await fetch('https://zuzjpgmmszztlcstulgd.supabase.co/rest/v1/rpc/emvi_owner_reply',{
+  const res=await fetch('https://zuzjpgmmszztlcstulgd.supabase.co/rest/v1/rpc/'+(callback?'emvi_callback_reply':'emvi_owner_reply'),{
     method:'POST',credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(12000),
     headers:{apikey:browserKey,Authorization:'Bearer '+browserKey,'Content-Type':'application/json'},
-    body:JSON.stringify({ticket,kind,details})})
+    body:JSON.stringify(callback?{ticket,kind,lang}:{ticket,kind,details})})
   if(!res.ok)throw Error()
   return res.json()
 }
@@ -27,10 +28,12 @@ function Owner(){
     if(busy)return
     wait(true);fail(false)
     try{
-      const result=await reply(kind,{...fields,consent})
+      const result=await reply(kind,{...fields,consent},vi?'vi':'en')
       if(!result)return next('invalid')
       if(kind==='read'){
         setLead(result);update({...fields,city:result.city.includes('Confirm branch')?'':result.city});next('start')
+      }else if(kind==='request'||kind==='cancel'){
+        setLead({...lead,...result});next('start')
       }else next(result.stage)
     }catch{fail(true)}finally{wait(false)}
   }
@@ -38,7 +41,7 @@ function Owner(){
   const field=(key,label,tip)=><label>{label}<input type="text" placeholder={tip} maxLength={key==='note'?260:80} value={fields[key]} onChange={e=>update({...fields,[key]:e.target.value})}/></label>
   const action=(label,fn,disabled=false,plain=false)=><button disabled={busy||disabled} className={plain?'plain':''} onClick={fn}>{label}</button>
   return <main lang={vi?'vi':'en'}>
-    <header><strong>Emvi<span>.App</span></strong><button className="lang" onClick={()=>lang(!vi)}>{t('Tiếng Việt','English')}</button></header>
+    <header><strong>Emvi<span>.App</span></strong><button className="lang" disabled={busy} onClick={()=>{agree(false);lang(!vi)}}>{t('Tiếng Việt','English')}</button></header>
     <aside>{demo?t('Demo · Nothing is saved','Bản thử · Không lưu dữ liệu'):t('Private preview · No public post','Bản xem trước · Không đăng công khai')}</aside>
     {lead&&<section><small>{t('YOUR SALON','TIỆM CỦA BẠN')}</small><h2>{lead.business}</h2>
       <div>{fields.city||lead.city} · {vi&&lead.role.toLowerCase()==='nail technician'?'Thợ nail':lead.role}</div>
@@ -50,7 +53,20 @@ function Owner(){
       <p>{t('Review a free 30-day listing. No card or subscription.','Xem thử tin tuyển thợ miễn phí trong 30 ngày. Không cần thẻ, không tự gia hạn.')}</p>
       {action(t('Yes, review my listing','Còn, xem tin của tiệm'),()=>next('edit'))}
       {action(t('No, we’re all set','Tiệm đã đủ thợ'),()=>next('declining'),false,true)}
+      {lead.callback==='requested'?<>
+        <p role="status">{t('One human callback requested. Confirming or declining this listing cancels the request.','Đã xin gọi lại một lần. Khi xác nhận hoặc từ chối tin, yêu cầu sẽ tự hủy.')}</p>
+        {action(t('Cancel callback','Hủy yêu cầu gọi lại'),()=>run('cancel'),false,true)}
+      </>:lead.callback?<p>{t('Callback request closed.','Yêu cầu gọi lại đã đóng.')}</p>:
+        action(t('Need help? Ask for a call','Cần giúp? Nhờ gọi lại'),()=>next('help'),false,true)}
       <p>{t('Wrong salon? Close this page without answering.','Không phải tiệm của bạn? Đóng trang này, không cần trả lời.')}</p></>}
+    {step==='help'&&<>
+      <h1>{t('Talk to a person','Nhờ nhân viên gọi lại')}</h1>
+      <p>{t('If this invitation came by phone or text, request one call from the EmviApp team at that same number about this job. No automated calls or advertising.','Nếu nhận lời mời qua điện thoại hoặc tin nhắn, anh chị có thể nhờ nhân viên EmviApp gọi lại một lần vào số đó về tin này. Không gọi tự động hay quảng cáo.')}</p>
+      {lead.until&&<p>{t('Request expires by ','Yêu cầu hết hạn chậm nhất vào ')}{new Date(lead.until).toLocaleString()}</p>}
+      <label className="check"><input type="checkbox" disabled={busy} checked={consent} onChange={e=>agree(e.target.checked)}/>{t('I control that number and request one call in English.','Tôi sử dụng số này và muốn được gọi lại một lần bằng tiếng Việt.')}</label>
+      {action(t('Request a callback','Nhờ gọi lại'),()=>run('request'),!consent)}
+      {action(t('Back','Quay lại'),()=>next('start'),false,true)}
+    </>}
     {step==='edit'&&<>
       <h1>{t('What works for your salon?','Tiệm mình cần ca nào?')}</h1>
       <div className="choices">{Object.entries(schedules).map(([k,v])=><button key={k} aria-pressed={fields.schedule===k} onClick={()=>update({...fields,schedule:k})}>{v[vi?1:0]}</button>)}</div>

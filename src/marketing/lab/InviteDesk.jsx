@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react'
 import {invitation,schedules} from './owner-flow.mjs'
 
-export default function InviteDesk({client,epoch,rows}){
+export default function InviteDesk({client,epoch,rows,onChange}){
   const [items,set]=useState({}),[link,show]=useState(''),[msg,say]=useState(''),[busy,wait]=useState(false)
   const [selected,choose]=useState(''),[checked,verify]=useState(false)
   const button='rounded-xl min-h-11 border px-4 py-2 font-medium disabled:opacity-50'
@@ -12,6 +12,7 @@ export default function InviteDesk({client,epoch,rows}){
       const {data,error}=await client.invites(epoch,id,action,checked)
       if(error||!data?.items)throw Error()
       set(data.items)
+      if(action!=='list')onChange()
       if(data.token)show(invitation(location.origin,data.token))
       choose('');verify(false)
     }catch{say('Could not confirm. Refresh before retrying.')}finally{wait(false)}
@@ -20,7 +21,7 @@ export default function InviteDesk({client,epoch,rows}){
   const saved=rows.filter(r=>r.decision==='saved'&&(!items[r.id]||['waiting','revoked','expired'].includes(items[r.id].stage)))
   return <details className="rounded-xl border p-4">
     <summary className="cursor-pointer font-semibold">Owner invitations · Free listing preview</summary>
-    <p className="my-3 text-sm">Private test only. Save a lead first. Use a verified business channel and a trusted preview tester. Links expire within 72 hours or when the lead expires. Creating a new one replaces the previous link. No automatic outreach.</p>
+    <p className="my-3 text-sm">Private test only. Save a lead first. For callbacks, retain the original verified phone thread privately. Use a verified business channel and a trusted preview tester. Links expire within 72 hours or when the lead expires. Creating a new one replaces the previous link. No automatic outreach.</p>
     <a className="inline-block min-h-11 underline" href="/owner.html?demo=1" target="_blank" rel="noopener noreferrer">Try the phone demo ↗</a>
     <select className="block min-h-12 w-full rounded-lg border bg-background p-2" aria-label="Saved lead" value={selected} disabled={busy} onChange={e=>{choose(e.target.value);verify(false);show('');say('')}}>
       <option value="">Choose a saved lead</option>
