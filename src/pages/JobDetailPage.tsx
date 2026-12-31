@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { useOptimizedJobsData } from '@/hooks/useOptimizedJobsData';
+import { useQuery } from '@tanstack/react-query';
+import { currentOpening } from '@/lib/jobs/visitor';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import JobLoadingState from '@/components/jobs/JobLoadingState';
@@ -8,7 +10,7 @@ import { Job } from '@/types/job';
 import { ArrowLeft, MapPin, Briefcase, Clock, User, ExternalLink, PlusCircle } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { supabaseBypass } from '@/types/supabase-bypass';
-import WhatYouMissedSection from '@/components/jobs/WhatYouMissedSection';
+
 import { normalizeJobPhotos } from '@/lib/images';
 import JobPhotoGallery from '@/components/jobs/JobPhotoGallery';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
@@ -28,61 +30,32 @@ const JobDetailPage = () => {
   const jobId = params.jobId || params.id || params.cityState;
   const navigate = useNavigate();
   const location = useLocation();
-  const { jobs, loading } = useOptimizedJobsData();
-  const [job, setJob] = useState<Job | null>(null);
-  const [applyOpen, setApplyOpen] = useState(false);
-
-  // Restore an application the visitor started before signing up/in.
-  useEffect(() => {
-    const pending = takePendingApplication();
-    if (pending && pending === jobId) setApplyOpen(true);
-  }, [jobId]);
-
-
-  // Get state from navigation (if coming from global jobs page)
+  const vi = useLanguagePreference() === 'vi';
   const { fromGlobalJobs, suggestIndustry } = location.state || {};
+  const [applyingTo, setApplyingTo] = useState<string>();
+  const { data: job, isLoading: loading, isError, refetch } = useQuery({
+    queryKey: ['visitor-opening', jobId],
+    enabled: Boolean(jobId),
+    queryFn: async () => {
+      const { data, error } = await supabaseBypass.from('jobs').select(PUBLIC_JOB_COLUMNS)
+        .eq('id', jobId).is('seed_tag', null)
+        .maybeSingle();
+      if (error) throw error;
+      if (!data || !['active', 'expired', 'closed', 'filled'].includes(data.status ?? '')) return null;
+      return { ...data, salary_range: data.compensation_details } as unknown as Job & {
+        vietnamese_description?: string | null;
+        vietnamese_title?: string | null;
+      };
+    },
+    refetchInterval: 60000,
+    retry: 1,
+  });
 
   useEffect(() => {
-    if (jobs.length > 0 && jobId) {
-      const foundJob = jobs.find(j => j.id === jobId);
-      setJob(foundJob || null);
+    if (jobId && job && currentOpening(job) && takePendingApplication() === jobId) {
+      setApplyingTo(jobId);
     }
-  }, [jobs, jobId]);
-
-  // Fallback: if not found in hook, fetch directly by id so expired jobs still render
-  useEffect(() => {
-    const fetchById = async () => {
-      if (!job && jobId && !loading) {
-        const { data } = await (supabaseBypass as any)
-          .from('jobs')
-          .select(PUBLIC_JOB_COLUMNS)
-          .eq('id', jobId)
-          .maybeSingle();
-        if (data) {
-          const j: Job = {
-            id: data.id,
-            title: data.title,
-            description: data.description,
-            company: data.title,
-            location: data.location,
-            compensation_details: data.compensation_details,
-            salary_range: data.compensation_details,
-            specialties: [],
-            category: data.category,
-            status: data.status,
-            pricing_tier: data.pricing_tier || 'free',
-            created_at: data.created_at,
-            updated_at: data.updated_at,
-            user_id: data.user_id,
-            expires_at: data.expires_at,
-            contact_info: typeof data.contact_info === 'object' ? (data.contact_info as any) : {},
-          };
-          setJob(j);
-        }
-      }
-    };
-    fetchById();
-  }, [job, jobId, loading]);
+  }, [jobId, job]);
 
   const handleBack = () => {
     if (fromGlobalJobs) {
@@ -98,7 +71,7 @@ const JobDetailPage = () => {
   };
 
   const handleApply = () => {
-    setApplyOpen(true);
+    if (job && currentOpening(job)) setApplyingTo(jobId);
   };
 
 
@@ -131,6 +104,11 @@ const JobDetailPage = () => {
     return <JobLoadingState />;
   }
 
+  if (isError) return <div role="alert" className="mx-auto max-w-xl p-10">
+    <p>{vi ? 'Chưa tải được tin này.' : 'We couldn’t load this job.'}</p>
+    <Button onClick={() => refetch()}>{vi ? 'Thử lại' : 'Try again'}</Button>
+  </div>;
+
   if (!job) {
     const canonicalUrl = `${SITE_BASE_URL}/jobs/${jobId || 'not-found'}`;
     return (
@@ -162,14 +140,7 @@ const JobDetailPage = () => {
     );
   }
 
-  // Derive active/expired state per spec
-  const now = new Date();
-  const createdAt = job.created_at ? new Date(job.created_at) : new Date(0);
-  const expiresAt = job.expires_at ? new Date(job.expires_at as any) : null;
-  const activeWindow = new Date(createdAt.getTime() + 30 * 24 * 60 * 60 * 1000);
-  const isActive = job.status === 'active' && ((expiresAt && expiresAt > now) || (!expiresAt && activeWindow > now));
-  const isExpired = !isActive;
-  const isFilled = job.status === 'filled' || job.status === 'closed';
+  const isExpired = !currentOpening(job);
 
   // City / role context used for breadcrumbs, internal links and the
   // "this job expired — see current jobs" experience.
@@ -202,7 +173,7 @@ const JobDetailPage = () => {
   const title = `${job.title} - ${job.location || 'Beauty Job'} | EmviApp`;
   const description = job.description 
     ? `${job.description.slice(0, 140)}... Apply now on EmviApp.`
-    : `Apply for ${job.title} position in ${job.location || 'multiple locations'}. Join thousands of beauty professionals on EmviApp.`;
+    : `Apply for ${job.title} position in ${job.location || 'multiple locations'}.`;
 
   // Build JobPosting JSON-LD props
   const jobData: JobPostingData = {
@@ -299,7 +270,7 @@ const JobDetailPage = () => {
                 </div>
 
                 <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-                  {job.title}
+                  {(vi && job.vietnamese_title) || job.title}
                 </h1>
 
                 <div className="flex flex-wrap gap-4 text-gray-600">
@@ -330,7 +301,7 @@ const JobDetailPage = () => {
                   className={`w-full ${isExpired ? 'bg-muted text-muted-foreground cursor-not-allowed' : 'bg-purple-600 hover:bg-purple-700 text-white'}`}
                   disabled={isExpired}
                 >
-                  Apply Now
+                  {vi ? 'Ứng tuyển miễn phí' : 'Apply free'}
                 </Button>
               </div>
             </div>
@@ -380,6 +351,7 @@ const JobDetailPage = () => {
               <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
                 <h2 className="text-xl font-semibold text-gray-900 mb-4">Job Description</h2>
                 <div className="prose prose-gray max-w-none">
+                  {job.vietnamese_description && <p lang="vi" className="mb-4 whitespace-pre-wrap break-words">{job.vietnamese_description}</p>}
                   {job.description ? (
                     <div className="whitespace-pre-wrap text-gray-700 leading-relaxed">
                       {job.description}
@@ -398,14 +370,6 @@ const JobDetailPage = () => {
                       {job.requirements}
                     </div>
                   </div>
-                </div>
-              )}
-
-              {/* Recently filled mini-row */}
-              {isExpired && (
-                <div className="mb-6">
-                  <h3 className="text-xl font-semibold mb-3">Recently filled</h3>
-                  <WhatYouMissedSection title="" maxJobs={4} />
                 </div>
               )}
 
@@ -438,10 +402,10 @@ const JobDetailPage = () => {
                   className={`w-full mb-4 ${isExpired ? 'bg-muted text-muted-foreground cursor-not-allowed' : 'bg-purple-600 hover:bg-purple-700 text-white'}`}
                   disabled={isExpired}
                 >
-                  Apply for This Position
+                  {vi ? 'Ứng tuyển miễn phí' : 'Apply free'}
                 </Button>
                 <p className="text-sm text-gray-500">
-                  Your application will be sent directly to the employer.
+                  {vi ? 'Đăng nhập để gửi đơn cho tiệm.' : 'Sign in to send your application to the salon.'}
                 </p>
               </div>
 
@@ -491,7 +455,7 @@ const JobDetailPage = () => {
                   Looking to Hire?
                 </h3>
                 <p className="text-gray-600 mb-4 text-sm">
-                  Post your job and get maximum visibility across all industry pages.
+                  Post an opening for free.
                 </p>
                 <Button 
                   onClick={() => navigate('/post-job')}
@@ -510,8 +474,9 @@ const JobDetailPage = () => {
         </div>
 
         <ApplyFreeDialog
-          open={applyOpen}
-          onOpenChange={setApplyOpen}
+          key={job.id}
+          open={!isExpired && applyingTo === job.id}
+          onOpenChange={open => setApplyingTo(open ? job.id : undefined)}
           jobId={job.id}
           jobTitle={job.title || 'This job'}
         />

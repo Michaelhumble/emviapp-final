@@ -42,10 +42,10 @@ const HeroContent = ({ language }: HeroContentProps) => {
       </motion.h1>
 
       <motion.p {...rise(0.16)} className="premium-description premium-description-desktop" lang={language}>
-        {language === 'vi' ? 'Cách thông minh hơn để thợ làm đẹp, chủ tiệm và người muốn làm chủ tìm cơ hội tiếp theo.' : 'A smarter way for beauty professionals, salon owners, and future entrepreneurs to discover their next opportunity.'}
+        {language === 'vi' ? 'Tìm việc, tuyển thợ miễn phí hoặc mua bán tiệm. Little Sunshine có thể giúp bạn bằng tiếng Việt và tiếng Anh.' : 'Find work or post a job for free. Buying or selling a salon? Ask Little Sunshine in English or Vietnamese.'}
       </motion.p>
       <motion.p {...rise(0.16)} className="premium-description premium-description-mobile" lang={language}>
-        {language === 'vi' ? 'Tìm việc làm, xây dựng đội ngũ, mua tiệm hoặc sang tiệm — tất cả trong cùng một nơi.' : 'Find work, build your team, or buy and sell a salon — all in one place.'}
+        {language === 'vi' ? 'Tìm việc, tuyển thợ miễn phí hoặc mua bán tiệm. Little Sunshine có thể giúp bạn bằng tiếng Việt và tiếng Anh.' : 'Find work or post a job for free. Buying or selling a salon? Ask Little Sunshine in English or Vietnamese.'}
       </motion.p>
       <div className="premium-hero-actions">
         <Button onClick={() => document.getElementById('homepage-marketplace')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>{language === 'vi' ? 'Khám phá cơ hội' : 'Explore Opportunities'}<ArrowRight aria-hidden="true" /></Button>

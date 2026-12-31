@@ -35,12 +35,12 @@ const ApplyFreeDialog: React.FC<ApplyFreeDialogProps> = ({ open, onOpenChange, j
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [alreadyApplied, setAlreadyApplied] = useState(false);
-  const [startedTracked, setStartedTracked] = useState(false);
+  const started = React.useRef(false);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || started.current) return;
+    started.current = true;
     track('application_started', { job_id: jobId, authed: !!isSignedIn });
-    setStartedTracked(true);
   }, [open, jobId, isSignedIn]);
 
   // Persist the draft as it is typed (client-side only).
@@ -65,10 +65,6 @@ const ApplyFreeDialog: React.FC<ApplyFreeDialogProps> = ({ open, onOpenChange, j
   }, [open, isSignedIn, user?.id, jobId]);
 
   const update = (key: 'message' | 'phone', value: string) => {
-    if (!startedTracked) {
-      track('application_started', { job_id: jobId, authed: !!isSignedIn });
-      setStartedTracked(true);
-    }
     setDraft((d) => ({ ...d, [key]: value }));
   };
 

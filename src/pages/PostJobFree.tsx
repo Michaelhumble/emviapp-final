@@ -97,7 +97,7 @@ const PostJobFree: React.FC = () => {
       toast.error(`Please add: ${missing.join(', ')}`);
       return;
     }
-    track('job_post_completed', { authed: !!isSignedIn });
+
 
     if (!isSignedIn || !user) {
       saveJobDraft(draft);
@@ -134,6 +134,7 @@ const PostJobFree: React.FC = () => {
 
       if (error) throw error;
 
+      track('job_post_completed', { authed: true, job_id: data.id });
       track('free_job_published', { job_id: data.id });
       clearJobDraft();
       setPublished({ id: data.id, title: data.title });
