@@ -1,4 +1,4 @@
-import { jobCovers } from '@/lib/images';
+import { cardCovers } from '@/components/jobs/jobCardCovers';
 /** PROTECTED: Do not modify without explicit approval. */
 import React, { useEffect, useState, Suspense, lazy, useMemo } from 'react';
 import { useOptimizedJobsData } from '@/hooks/useOptimizedJobsData';
@@ -93,7 +93,7 @@ const OptimizedJobsPageContent = () => {
     return sortJobsByTierAndDate(matchingJobs.filter(job => !featured.has(job.id))).slice(0, remainingCap);
   }, [matchingJobs, paidJobsToShow, remainingCap]);
 
-  const covers = useMemo(() => jobCovers([...paidJobsToShow, ...remainingJobs]), [paidJobsToShow, remainingJobs]);
+  const covers = useMemo(() => cardCovers([...paidJobsToShow, ...remainingJobs]), [paidJobsToShow, remainingJobs]);
 
   // Metrics & live feed data (scoped to Jobs page only)
   const activeJobsCount = jobs?.length ?? 0;

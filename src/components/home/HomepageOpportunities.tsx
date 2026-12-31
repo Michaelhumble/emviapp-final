@@ -1,4 +1,4 @@
-import { jobCovers } from '@/lib/images';
+import { cardCovers } from '@/components/jobs/jobCardCovers';
 import { JobCard } from '@/components/jobs/JobCard';
 import { BeautyCategories } from '@/components/jobs/BeautyIndustries';
 import React from 'react';
@@ -31,7 +31,7 @@ export default function HomepageOpportunities() {
     retry: 1,
   });
   const jobs = selectHomepageJobs(data || []);
-  const covers = jobCovers(jobs);
+  const covers = cardCovers(jobs);
   return <Tabs id="homepage-marketplace" className="premium-marketplace" value={selected} onValueChange={value => setParams(previous => { const next = new URLSearchParams(previous); if (value === 'jobs') next.delete('marketplace'); else next.set('marketplace', value); return next; }, { replace: true, preventScrollReset: true })}>
     <div className="premium-marketplace-heading"><h2>{vi ? 'Cơ hội tiếp theo của bạn' : 'Your next opportunity'}</h2><TabsList aria-label={vi ? 'Cơ hội' : 'Marketplace'} className="premium-marketplace-tabs"><TabsTrigger value="jobs">{vi ? 'Việc làm mới' : 'Latest Jobs'}</TabsTrigger><TabsTrigger value="salons">{vi ? 'Tiệm sang nhượng' : 'Salons for Sale'}</TabsTrigger></TabsList></div>
     <TabsContent value="jobs" forceMount hidden={selected !== 'jobs'}>
