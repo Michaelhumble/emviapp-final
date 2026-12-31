@@ -1,3 +1,5 @@
+import PausedPage from '@/components/launch/PausedPage';
+import { launch } from '@/components/launch/visibility';
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -849,4 +851,6 @@ const Community = () => {
   );
 };
 
-export default Community;
+export default function LaunchCommunity() {
+  return launch.pauseCommunity ? <PausedPage page="community" /> : <Community />;
+}

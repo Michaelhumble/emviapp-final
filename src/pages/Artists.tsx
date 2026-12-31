@@ -1,3 +1,5 @@
+import PausedPage from '@/components/launch/PausedPage';
+import { launch } from '@/components/launch/visibility';
 import Layout from "@/components/layout/Layout";
 import { Container } from "@/components/ui/container";
 import { useAuth } from "@/context/auth";
@@ -489,4 +491,6 @@ const Artists = () => {
   );
 };
 
-export default Artists;
+export default function LaunchArtists() {
+  return launch.pauseDirectory ? <PausedPage page="artists" /> : <Artists />;
+}

@@ -1,3 +1,5 @@
+import PausedPage from '@/components/launch/PausedPage';
+import { launch } from '@/components/launch/visibility';
 import React, { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -450,4 +452,6 @@ const BookingServices = () => {
   );
 };
 
-export default BookingServices;
+export default function LaunchBookingServices() {
+  return launch.pauseBookings ? <PausedPage page="bookings" /> : <BookingServices />;
+}

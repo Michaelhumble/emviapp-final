@@ -1,3 +1,4 @@
+import { Navigate } from "react-router-dom";
 
 import React, { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
@@ -30,7 +31,7 @@ interface Booking {
 }
 
 const MyBookingsPage = () => {
-  const { user, userProfile } = useAuth();
+  const { user, userProfile, loading: authLoading } = useAuth();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentTab, setCurrentTab] = useState("upcoming");
@@ -193,6 +194,8 @@ const MyBookingsPage = () => {
     return isSender ? booking.recipient_details : booking.sender_details;
   };
   
+  if (!authLoading && !user) return <Navigate to="/signin" replace />;
+
   return (
     <Layout>
       <div className="container mx-auto py-10 px-4">

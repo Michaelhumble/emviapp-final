@@ -1,3 +1,5 @@
+import AccountHome from '@/components/launch/AccountHome';
+import { launch } from '@/components/launch/visibility';
 
 import { useAuth } from "@/context/auth";
 import Layout from "@/components/layout/Layout";
@@ -6,7 +8,8 @@ import CustomerDashboard from "@/components/dashboard/customer/CustomerDashboard
 import { hasRoleAccess } from "@/utils/navigation";
 
 const Customer = () => {
-  const { userRole } = useAuth();
+  const { userRole, loading } = useAuth();
+  if (loading) return null;
   
   // Check if user has customer access
   const hasAccess = hasRoleAccess(userRole, 'customer');
@@ -23,6 +26,8 @@ const Customer = () => {
       </Layout>
     );
   }
+
+  if (launch.compactAccounts) return <AccountHome mode="customer" />;
 
   return (
     <Layout hideFooter={true}>

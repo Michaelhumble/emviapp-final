@@ -1,0 +1,8 @@
+@media (max-width: 1023px) {
+  body:has(.launch-tabs) .sunshine-launcher-wrap { display: none; }
+  body:has(input:focus, textarea:focus, [contenteditable="true"]:focus, [role="dialog"][data-state="open"]) .launch-tabs { display: none; }
+  .launch-tabs:has(:focus-visible) { transform: none; }
+}
+@media (min-width: 1024px) {
+  .launch-tabs.premium-mobile-nav { display: none; }
+}

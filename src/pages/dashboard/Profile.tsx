@@ -1,3 +1,5 @@
+import AccountHome from '@/components/launch/AccountHome';
+import { launch } from '@/components/launch/visibility';
 import React from "react";
 import Layout from "@/components/layout/Layout";
 import { motion } from "framer-motion";
@@ -7,7 +9,7 @@ import { ProfileCompletionProvider } from "@/context/profile/ProfileCompletionPr
 import ProfileCompletionGuard from "@/components/profile/ProfileCompletionGuard";
 import { useAuth } from "@/context/auth";
 
-export default function ProfileDashboardPage() {
+function ProfileDashboardPage() {
   const { userProfile, userRole } = useAuth();
   
   // Dynamic title based on role
@@ -44,4 +46,8 @@ export default function ProfileDashboardPage() {
       </ProfileCompletionProvider>
     </Layout>
   );
+}
+
+export default function LaunchProfile() {
+  return launch.compactAccounts ? <AccountHome mode="artist" /> : <ProfileDashboardPage />;
 }

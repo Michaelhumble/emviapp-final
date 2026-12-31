@@ -117,6 +117,7 @@ function getDashboardPathForRole(role: string): string {
     case 'nail technician/artist':
     case 'freelancer':
       return '/dashboard/profile';
+    case 'salon_owner':
     case 'salon':
     case 'owner':
       return '/dashboard/salon';
@@ -144,6 +145,7 @@ function renderDashboardForRole(role: string | null) {
     case 'nail technician/artist':
     case 'freelancer':
       return <ProfileDashboard />;
+    case 'salon_owner':
     case 'salon':
     case 'owner':
       return <SalonDashboard />;

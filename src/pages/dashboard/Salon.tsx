@@ -1,3 +1,5 @@
+import AccountHome from '@/components/launch/AccountHome';
+import { launch } from '@/components/launch/visibility';
 
 import React, { useEffect } from "react";
 import { useAuth } from "@/context/auth";
@@ -168,4 +170,6 @@ const SalonDashboardPage = () => {
   );
 };
 
-export default SalonDashboardPage;
+export default function LaunchSalon() {
+  return launch.compactAccounts ? <AccountHome mode="salon" /> : <SalonDashboardPage />;
+}

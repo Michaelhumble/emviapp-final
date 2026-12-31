@@ -17,20 +17,26 @@ interface LayoutProps {
   hideMobileNav?: boolean;
 }
 
+const WithinLayout = React.createContext(false);
+
 const Layout: React.FC<LayoutProps> = ({ children, hideNavbar = false, hideFooter = false, hideMobileNav = false }) => {
   const isMobile = useIsMobile();
   const location = useLocation();
   
+  const nested = React.useContext(WithinLayout);
+  if (nested) return <>{children}</>;
+
   // Show mobile bottom navbar only if not explicitly hidden
   const premium = ['/', '/jobs', '/salons', '/post-job', '/sell-salon'].includes(location.pathname);
   const showMobileNav = isMobile && !hideMobileNav;
 
   return (
+    <WithinLayout.Provider value={true}>
     <PerformanceProvider>
       <div data-premium={premium ? "true" : undefined} className={`${premium ? "premium-experience " : ""}min-h-screen flex flex-col w-full max-w-full overflow-x-hidden`}>
         {!hideNavbar && <Navbar />}
         
-        <main className={`flex-grow w-full max-w-full ${!hideNavbar ? 'pt-16' : ''} ${showMobileNav ? 'pb-16' : ''}`}>
+        <main className={`flex-grow w-full max-w-full ${!hideNavbar ? 'lg:pt-16' : ''} ${showMobileNav ? 'pb-[calc(5rem+env(safe-area-inset-bottom))]' : ''}`}>
           {children}
         </main>
         
@@ -44,6 +50,7 @@ const Layout: React.FC<LayoutProps> = ({ children, hideNavbar = false, hideFoote
         
       </div>
     </PerformanceProvider>
+    </WithinLayout.Provider>
   );
 };
 
