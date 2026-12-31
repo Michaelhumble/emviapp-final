@@ -1,4 +1,5 @@
 import Setup from './Setup'
+import SocialQueue from './SocialQueue'
 import React,{useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {createClient} from '@supabase/supabase-js'
@@ -61,7 +62,7 @@ function Founder(){
       <p className="text-sm">Test decisions only · Sample listings · No publishing. Live EmviApp and Muse are separate.</p>
       {message&&<p className="mt-2 font-semibold" role="alert">{message}</p>}
     </header>
-    {setup?<Setup auth={db.auth} done={()=>{start(false);report('Authenticator verified. Founder assignment must be confirmed separately.')}}/>:uid?(!busy&&<Desk key={version} uid={uid} supabase={client} sandbox founder/>):
+    {setup?<Setup auth={db.auth} done={()=>{start(false);report('Authenticator verified. Founder assignment must be confirmed separately.')}}/>:uid?(!busy&&<React.Fragment key={version}><SocialQueue client={client}/><Desk uid={uid} supabase={client} sandbox founder/></React.Fragment>):
       <form onSubmit={signIn} className="mx-auto mt-12 max-w-md space-y-5 rounded-2xl border bg-card p-6 shadow-sm">
         <h2 className="text-2xl font-semibold">Founder sign-in</h2>
         <p>Use only your dedicated Prelaunch account. Closing or refreshing this tab ends the session.</p>
