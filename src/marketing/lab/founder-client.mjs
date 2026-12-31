@@ -6,6 +6,7 @@ export const project='https://zuzjpgmmszztlcstulgd.supabase.co'
 export function founderClient(db,browserKey){
   const sample=simulation()
   return {
+    discovery(expected,chosen,choice){return db.rpc("emvi_discovery",{expected,chosen,choice})},
     screenplays(expected,chosen,decision){
       return db.rpc('marketing_screenplays',{expected,chosen,decision})
     },

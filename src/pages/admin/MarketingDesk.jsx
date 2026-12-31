@@ -1,3 +1,4 @@
+import Discovery from "../../marketing/lab/Discovery"
 import Studio from '../../marketing/lab/Studio'
 import Audition from '../../marketing/lab/Audition'
 import DraftPreview from './DraftPreview'
@@ -174,6 +175,7 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
     </header>
     <ControlCenter practice={sandbox&&!founder} founder={founder} controls={controls} localStop={()=>{controller.current?.abort();save({...state,paused:true})}}/>
     {localPaused&&<p role="status">This browser is paused independently. Resume locally after checking founder controls.</p>}
+    {founder&&!paused&&policy.permissions.includes("review")&&policy.permissions.includes("research")&&<Discovery key={"discovery"+policy.epoch} client={supabase} epoch={policy.epoch} daily={policy.permissions.includes("daily")}/>}
     {founder&&!paused&&policy.permissions.includes('review')&&<Studio key={'studio'+policy.epoch} client={supabase} epoch={policy.epoch}/>}
     {founder&&!paused&&policy.permissions.includes('review')&&<Audition key={policy.epoch} client={supabase} epoch={policy.epoch}/>}
     {founder&&<section className={box}>
