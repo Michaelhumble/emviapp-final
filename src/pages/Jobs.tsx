@@ -8,6 +8,9 @@ import { JobCard } from '@/components/jobs/JobCard';
 import { Button } from '@/components/ui/button';
 import { PRIMARY_JOURNEYS } from '@/config/primaryJourneys';
 
+import { filterDetails } from '@/lib/jobs/discovery';
+import { specialties, specialtyFor } from '@/lib/jobs/specialties';
+
 const hire = PRIMARY_JOURNEYS.find(item => item.key === 'hireTalent')!;
 
 export default function Jobs() {
@@ -18,13 +21,20 @@ export default function Jobs() {
   const query = params.get('q') || '';
   const industry = params.get('industry') || 'all';
   const selected = params.get('listing') || location.state?.highlightJobId;
-  const results = jobs.filter(job => matchesOpening(job, query, industry));
-  const categories = Array.from(new Set([industry, ...jobs.map(job => job.category)]))
-    .filter((item): item is string => Boolean(item) && item !== 'all');
-  const update = (q: string, category: string) => {
+  const place = params.get('place') || '';
+  const hours = params.get('hours') || '';
+  const minimum = params.get('minimum') || '';
+  const active = Boolean(query || industry !== 'all' || place || hours || minimum);
+  const results = jobs.filter(job => matchesOpening(job, query, 'all') &&
+    (industry === 'all' || job.category === industry || specialtyFor(job.category)?.slug === industry) &&
+    filterDetails(job, place, hours, minimum));
+  const categories = Array.from(new Set(jobs.map(job => job.category))).filter(c => c && !specialtyFor(c) && c !== 'all');
+  const update = (changes:Record<string,string>) => {
     const next = new URLSearchParams(params);
-    if (q) next.set('q', q); else next.delete('q');
-    if (category !== 'all') next.set('industry', category); else next.delete('industry');
+    for (const [name,value] of Object.entries(changes)) {
+      if (value && !(name === 'industry' && value === 'all')) next.set(name,value);
+      else next.delete(name);
+    }
     next.delete('listing');
     setParams(next, { replace: true, preventScrollReset: true });
   };
@@ -57,25 +67,56 @@ export default function Jobs() {
         </div>
         <Button asChild><Link to={hire.path}>{vi ? 'Đăng tin tuyển thợ miễn phí' : 'Post a job free'}</Link></Button>
       </header>
-      <div id="browse" className="my-8 grid gap-3 sm:grid-cols-3">
-        <input type="search" aria-label={vi ? 'Tìm việc' : 'Search openings'} placeholder={vi ? 'Thành phố, tay nghề hoặc công việc' : 'City, skill or job title'}
-          className="min-w-0 rounded-xl border border-border bg-card px-4 py-3 sm:col-span-2"
-          value={query} onChange={event => update(event.target.value, industry)} />
-        <select aria-label={vi ? 'Ngành nghề' : 'Specialty'} value={industry}
-          className="rounded-xl border border-border bg-card px-4 py-3 capitalize" onChange={event => update(query, event.target.value)}>
-          <option value="all">{vi ? 'Tất cả ngành nghề' : 'All specialties'}</option>
-          {categories.map(value => <option key={value} value={value}>{value.replaceAll('-', ' ')}</option>)}
-        </select>
+      <div id="browse" className="my-7 rounded-2xl border bg-card p-4 sm:p-5">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 [&_label]:grid [&_label]:min-w-0 [&_label]:gap-2 [&_label]:text-sm [&_label]:font-medium [&_input]:min-w-0 [&_select]:min-w-0 [&_input]:text-base [&_select]:text-base">
+          <label>{vi?'Từ khóa':'Keywords'}
+            <input type="search" className="rounded-xl border bg-background p-3" placeholder={vi?'Tay nghề, công việc':'Skill or job title'} value={query} onChange={e=>update({q:e.target.value})}/>
+          </label>
+          <label>{vi?'Khu vực':'Location'}
+            <input type="search" className="rounded-xl border bg-background p-3" placeholder={vi?'Thành phố, bang, ZIP':'City, state or ZIP'} value={place} onChange={e=>update({place:e.target.value})}/>
+          </label>
+          <label>{vi?'Ngành nghề':'Specialty'}
+            <select className="rounded-xl border bg-background p-3" value={industry} onChange={e=>update({industry:e.target.value})}>
+              <option value="all">{vi?'Tất cả':'All specialties'}</option>
+              {specialties.map(s=><option key={s.slug} value={s.slug}>{vi?s.vi:s.en}</option>)}
+              {categories.map(c=><option key={c} value={c}>{c}</option>)}
+              {industry!=='all' && !categories.includes(industry) && !specialties.some(s=>s.slug===industry) && <option value={industry}>{industry}</option>}
+            </select>
+          </label>
+          <label>{vi?'Giờ làm':'Schedule'}
+            <select className="rounded-xl border bg-background p-3" value={hours} onChange={e=>update({hours:e.target.value})}>
+              <option value="">{vi?'Tất cả':'Any schedule'}</option>
+              <option value="full-time">{vi?'Toàn thời gian':'Full-time'}</option>
+              <option value="part-time">{vi?'Bán thời gian':'Part-time'}</option>
+              <option value="flexible">{vi?'Linh hoạt':'Flexible'}</option>
+              <option value="contract">{vi?'Thuê chỗ / Hợp đồng':'Booth rent / Contract'}</option>
+            </select>
+          </label>
+          <label>{vi?'Lương tối thiểu mỗi tuần':'Minimum weekly pay'}
+            <select className="rounded-xl border bg-background p-3" value={minimum} onChange={e=>update({minimum:e.target.value})}>
+              <option value="">{vi?'Tất cả':'Any pay'}</option>
+              {[500,800,1000,1200,1500,2000].map(n=><option key={n} value={n}>${n.toLocaleString('en-US')}+</option>)}
+            </select>
+          </label>
+        </div>
+        {minimum && <p className="mt-3 text-sm text-muted-foreground">{vi?'Chỉ tính mức thấp nhất trong khoảng lương tuần ghi rõ trên tin.':'Uses the low end of explicitly listed weekly pay. Hourly pay and commissions are excluded.'}</p>}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <span role="status" className="text-sm">{!loading && !error && (vi?'Số tin phù hợp đã tải · ':'Matching openings loaded · ')+results.length}</span>
+          {active && <Button variant="outline" onClick={()=>update({q:'',industry:'',place:'',hours:'',minimum:''})}>{vi?'Xóa bộ lọc':'Clear filters'}</Button>}
+        </div>
       </div>
       <section id="jobs-section" aria-live="polite">
         {loading ? <p>{vi ? 'Đang tải…' : 'Loading openings…'}</p>
           : error ? <div role="alert">{vi ? 'Chưa tải được tin. ' : 'We couldn’t load openings. '}<Button variant="outline" onClick={refresh}>{vi ? 'Thử lại' : 'Try again'}</Button></div>
           : results.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{results.map(job => <JobCard key={job.id} job={job} />)}</div>
           : <div className="rounded-2xl border border-border bg-card p-8 text-center">
-              {query || industry !== 'all' ? <>
-                <p>{vi ? 'Chưa có tin phù hợp trong danh sách này.' : 'No matches in the openings shown.'}</p>
-                <Button variant="outline" className="mt-4" onClick={() => update('', 'all')}>{vi ? 'Xóa bộ lọc' : 'Clear filters'}</Button>
-              </> : <p>{vi ? 'Hiện chưa có tin tuyển dụng. Bạn ghé lại sau nhé.' : 'No current openings. Check back for new listings.'}</p>}
+              <h2 className="pearl-display text-2xl">{active ? (vi?'Chưa có tin phù hợp trong số tin đã tải.':'No matches in the openings loaded.') : (vi?'Chưa có tin tuyển dụng.':'No current openings.')}</h2>
+              {active && jobs.length>0 && <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {Array.from(new Set(jobs.map(j=>j.location?.trim()).filter((l):l is string=>!!l))).slice(0,5).map(l=>
+                  <Button key={l} className="h-auto min-h-11 max-w-full whitespace-normal break-all" variant="outline" onClick={()=>update({q:'',industry:'',place:l,hours:'',minimum:''})}>{vi?'Xem tất cả ở ':'See all in '}{l}</Button>)}
+              </div>}
+              <p className="mt-5 text-muted-foreground">{vi?'Tiệm bạn đang cần thợ? Sunshine giúp soạn tin miễn phí bằng tiếng Anh và tiếng Việt.':'Hiring for your salon? Sunshine can draft your listing in English and Vietnamese for free.'}</p>
+              <Button asChild className="mt-4"><Link to={hire.path}>{vi?'Soạn tin miễn phí':'Start a free listing'}</Link></Button>
             </div>}
         {!error && hasMore && <Button className="mt-6" variant="outline" onClick={loadMore}>{vi ? 'Tải thêm tin để tìm' : 'Load more openings to search'}</Button>}
       </section>
