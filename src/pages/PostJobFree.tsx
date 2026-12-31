@@ -1,3 +1,7 @@
+import SunshineWriter from '@/components/jobs/SunshineWriter';
+import ShareOpening from '@/components/jobs/ShareOpening';
+import type { PublicOpening } from '@/lib/jobs/announcement';
+import { currentOpening } from '@/lib/jobs/visitor';
 import { JobCard } from '@/components/jobs/JobCard';
 import { specialties } from '@/lib/jobs/specialties';
 import { prepareCover } from '@/lib/jobs/coverPhoto';
@@ -61,7 +65,7 @@ const PostJobFree: React.FC = () => {
   const [draft, setDraft] = useState<JobDraft>(() => loadJobDraft() ?? emptyJobDraft);
   const [publishing, setPublishing] = useState(false);
   const [needsAccount, setNeedsAccount] = useState(false);
-  const [published, setPublished] = useState<{ id: string; title: string } | null>(null);
+  const [published, setPublished] = useState<PublicOpening | null>(null);
   const [startedTracked, setStartedTracked] = useState(false);
 
   const vi = useLanguagePreference() === 'vi';
@@ -160,7 +164,7 @@ const PostJobFree: React.FC = () => {
             employment_type: draft.employmentType,
           },
         })
-        .select('id, title')
+        .select('id,title,location,compensation_details,image_url,status,created_at,expires_at,seed_tag')
         .single();
 
       if (error) {
@@ -173,7 +177,7 @@ const PostJobFree: React.FC = () => {
       track('job_post_completed', { authed: true, job_id: data.id });
       track('free_job_published', { job_id: data.id });
       clearJobDraft();
-      setPublished({ id: data.id, title: data.title });
+      setPublished(data);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
       toast.error(vi ? 'Chưa xác nhận được tin. Hãy kiểm tra tin đã đăng trước khi thử lại.' : 'Could not confirm publication. Check My jobs before retrying.');
@@ -194,18 +198,19 @@ const PostJobFree: React.FC = () => {
     return (
       <Layout>
         <Helmet>
-          <title>Your job is live | EmviApp</title>
+          <title>Job submission | EmviApp</title>
           <meta name="robots" content="noindex,follow" />
         </Helmet>
         <div className="container max-w-2xl mx-auto py-16 px-4">
           <Card className="text-center">
-            <CardContent className="p-10 space-y-6">
+            <CardContent className="p-4 sm:p-8 space-y-6">
               <CheckCircle2 className="h-14 w-14 text-emerald-500 mx-auto" />
               <div>
-                <h1 className="text-3xl font-semibold mb-2">Your job is live!</h1>
+                <h1 className="text-3xl font-semibold mb-2">{currentOpening(published) ? (vi ? 'Tin đã được đăng!' : 'Your job is live!') : (vi ? 'Đã nhận tin' : 'Job submitted')}</h1>
                 <p className="text-muted-foreground">{published.title}</p>
               </div>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <ShareOpening job={published} expanded />
+              <div className="flex flex-col flex-wrap sm:flex-row gap-3 justify-center">
                 <Button onClick={() => navigate(`/jobs/${published.id}`)}>View job</Button>
                 <Button variant="outline" onClick={() => navigate('/my-jobs')}>
                   Manage my jobs
@@ -334,6 +339,7 @@ const PostJobFree: React.FC = () => {
               />
             </div>
 
+            <SunshineWriter draft={draft} apply={copy => setDraft(d => ({...d,...copy}))} />
             <div className="space-y-2">
               <Label htmlFor="description">Job description *</Label>
               <Textarea

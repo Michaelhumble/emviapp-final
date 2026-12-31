@@ -1,3 +1,7 @@
+import { ArrowLeft, MapPin } from 'lucide-react';
+import { useAuth } from '@/context/auth';
+import { artwork, paidBadge, specialtyFor } from '@/lib/jobs/specialties';
+import ShareOpening from '@/components/jobs/ShareOpening';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -7,17 +11,11 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import JobLoadingState from '@/components/jobs/JobLoadingState';
 import { Job } from '@/types/job';
-import { ArrowLeft, MapPin, Briefcase, Clock, User, ExternalLink, PlusCircle } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
 import { supabaseBypass } from '@/types/supabase-bypass';
 
 import { normalizeJobPhotos } from '@/lib/images';
 import JobPhotoGallery from '@/components/jobs/JobPhotoGallery';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
-import JobDetailSEO from '@/components/seo/JobDetailSEO';
-import RichResultsTestLink from '@/components/seo/RichResultsTestLink';
-import JobPostingJsonLd, { JobPostingProps } from '@/components/seo/JobPostingJsonLd';
-import { parseEmploymentType, parseSalaryInfo, parseJobLocation } from '@/utils/seo/jsonld';
 import { Helmet } from 'react-helmet-async';
 import { jobPostingJsonLd, type JobPostingData } from "@/lib/seo/jsonld";
 import { SITE_BASE_URL } from '@/config/seo';
@@ -31,7 +29,7 @@ const JobDetailPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const vi = useLanguagePreference() === 'vi';
-  const { fromGlobalJobs, suggestIndustry } = location.state || {};
+  const { isSignedIn, loading: authLoading } = useAuth();
   const [applyingTo, setApplyingTo] = useState<string>();
   const { data: job, isLoading: loading, isError, refetch } = useQuery({
     queryKey: ['visitor-opening', jobId],
@@ -43,6 +41,8 @@ const JobDetailPage = () => {
       if (error) throw error;
       if (!data || !['active', 'expired', 'closed', 'filled'].includes(data.status ?? '')) return null;
       return { ...data, salary_range: data.compensation_details } as unknown as Job & {
+        payment_status?: string | null;
+        metadata?: {salon_name?:string};
         vietnamese_description?: string | null;
         vietnamese_title?: string | null;
       };
@@ -58,36 +58,14 @@ const JobDetailPage = () => {
   }, [jobId, job]);
 
   const handleBack = () => {
-    if (fromGlobalJobs) {
-      navigate('/jobs');
-    } else {
-      navigate(-1);
-    }
-  };
-
-  const handleViewMoreFromIndustry = () => {
-    const industry = job?.category || suggestIndustry || 'nails';
-    navigate(`/${industry}`);
+    if (location.key === 'default') navigate('/jobs');
+    else navigate(-1);
   };
 
   const handleApply = () => {
     if (job && currentOpening(job)) setApplyingTo(jobId);
   };
 
-
-  const getIndustryBadgeColor = (category: string) => {
-    const colors = {
-      nails: 'bg-pink-100 text-pink-800',
-      hair: 'bg-purple-100 text-purple-800',
-      barber: 'bg-blue-100 text-blue-800',
-      massage: 'bg-green-100 text-green-800',
-      skincare: 'bg-teal-100 text-teal-800',
-      makeup: 'bg-rose-100 text-rose-800',
-      'brows-lashes': 'bg-amber-100 text-amber-800',
-      tattoo: 'bg-gray-100 text-gray-800'
-    };
-    return colors[category as keyof typeof colors] || 'bg-gray-100 text-gray-800';
-  };
 
   const isNewJob = (createdAt: string) => {
     const jobDate = new Date(createdAt);
@@ -98,7 +76,7 @@ const JobDetailPage = () => {
 
   // Hooks must run before any early return (fixes "rendered more hooks" crash
   // when a job resolves after the loading/not-found states).
-  const photos = useMemo(() => (job ? normalizeJobPhotos(job) : []), [job]);
+  const photos = useMemo(() => (job ? Array.from(new Set([...normalizeJobPhotos(job), ...normalizeJobPhotos(job.metadata)])).filter(url => /^https:\/\//i.test(url) || /^\/(?![\\/])/.test(url)) : []), [job]);
 
   if (loading) {
     return <JobLoadingState />;
@@ -141,6 +119,13 @@ const JobDetailPage = () => {
   }
 
   const isExpired = !currentOpening(job);
+  const badge = !isExpired && paidBadge(job.pricing_tier, job.payment_status);
+  const specialty = specialtyFor(job.category);
+  const displayTitle = (vi && job.vietnamese_title) || job.title;
+  const illustration = artwork(job.category, job.location?.trim() || job.category || '');
+  const socialPhoto = new URL(photos[0] || illustration, window.location.origin).href;
+  const company = typeof job.metadata?.salon_name === 'string' ? job.metadata.salon_name : '';
+
 
   // City / role context used for breadcrumbs, internal links and the
   // "this job expired — see current jobs" experience.
@@ -171,7 +156,7 @@ const JobDetailPage = () => {
   const baseUrl = SITE_BASE_URL || 'https://www.emvi.app';
   const canonicalUrl = `${baseUrl}/jobs/${job.id}`;
   const title = `${job.title} - ${job.location || 'Beauty Job'} | EmviApp`;
-  const description = job.description 
+  const description = isExpired ? 'This opening is closed.' : job.description 
     ? `${job.description.slice(0, 140)}... Apply now on EmviApp.`
     : `Apply for ${job.title} position in ${job.location || 'multiple locations'}.`;
 
@@ -210,6 +195,8 @@ const JobDetailPage = () => {
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:type" content="article" />
         
+        {!isExpired && <meta property="og:image" content={socialPhoto} />}
+        {!isExpired && <meta name="twitter:image" content={socialPhoto} />}
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
@@ -220,259 +207,60 @@ const JobDetailPage = () => {
         {!isExpired && (
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema) }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema).replace(/</g, '\\u003c') }}
           />
         )}
       </Helmet>
       
-      {/* Remove old JobPostingJsonLd component */}
-      
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200">
-          <div className="container mx-auto px-4 py-6">
-            {/* Breadcrumbs */}
-            <div className="mb-4">
-              <Breadcrumbs items={breadcrumbItems} />
+      <div className="mx-auto max-w-6xl px-4 py-5 sm:py-8 [overflow-wrap:anywhere]">
+        <div className="hidden sm:block"><Breadcrumbs items={breadcrumbItems} /></div>
+        <Button onClick={handleBack} variant="ghost" className="mb-3 min-h-11">
+          <ArrowLeft className="mr-2 h-4 w-4" />{vi ? 'Quay lại' : 'Back'}
+        </Button>
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <article className="min-w-0 overflow-hidden rounded-3xl border border-violet-200 bg-white text-slate-950 shadow-sm">
+            <JobPhotoGallery key={job.id} urls={photos} jobTitle={displayTitle} fallback={illustration} />
+            <div className="space-y-5 bg-gradient-to-b from-violet-50 to-white p-5 sm:p-8">
+              <div className="flex flex-wrap gap-2">
+                <Badge variant="secondary">{specialty ? (vi ? specialty.vi : specialty.en) : job.category}</Badge>
+                {badge && <Badge>{badge}</Badge>}
+                {!isExpired && isNewJob(job.created_at || '') && <Badge className="bg-emerald-100 text-emerald-900">{vi?'Mới':'New'}</Badge>}
+                {isExpired && <Badge variant="destructive">{vi?'Đã đóng':'Closed'}</Badge>}
+              </div>
+              {company && <p className="font-semibold text-violet-800">{company}</p>}
+              <h1 className="pearl-display text-3xl sm:text-4xl">{displayTitle}</h1>
+              <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+                {job.location && <><MapPin size={16} aria-hidden />{job.location}</>}
+                {job.created_at && <time dateTime={job.created_at}>{vi?'Ngày đăng ':'Posted '}{new Date(job.created_at).toLocaleDateString(vi?'vi-VN':'en-US')}</time>}
+              </div>
+              <p className="rounded-xl bg-emerald-100 px-4 py-3 font-semibold text-emerald-900">{job.compensation_details || (vi?'Liên hệ để biết mức lương':'Contact for pay details')}</p>
+              {!isExpired && <Button className="min-h-12 w-full lg:hidden" onClick={handleApply}>{vi?'Ứng tuyển miễn phí':'Apply free'}</Button>}
+              <h2 className="text-xl font-semibold">{vi?'Mô tả công việc':'Job description'}</h2>
+              {(vi ? ['vi','en'] : ['en','vi']).map(lang => {
+                const copy = lang === 'vi' ? job.vietnamese_description : job.description;
+                return copy ? <p key={lang} lang={lang} className="whitespace-pre-wrap leading-7 text-slate-700">{copy}</p> : null;
+              })}
+              {job.requirements && <><h2 className="text-xl font-semibold">{vi?'Yêu cầu':'Requirements'}</h2><p className="whitespace-pre-wrap">{job.requirements}</p></>}
             </div>
-            
-            <Button 
-              onClick={handleBack}
-              variant="ghost"
-              className="mb-4 text-gray-600 hover:text-gray-900"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              {fromGlobalJobs ? 'Back to All Jobs' : 'Back'}
+          </article>
+          <aside className="min-w-0 space-y-4">
+            {isExpired ? <div className="rounded-2xl border bg-card p-5">
+              <h2 className="mb-4 text-xl font-semibold">{vi?'Tin này đã đóng.':'This opening is closed.'}</h2>
+              <Button onClick={() => navigate(roleCityJobsHref)} className="h-auto min-h-11 w-full whitespace-normal">{vi?'Xem việc đang tuyển':'Browse open jobs'}</Button>
+            </div> : <>
+              <div className="rounded-2xl border bg-card p-5">
+                <Button className="min-h-12 w-full" onClick={handleApply}>{vi?'Ứng tuyển miễn phí':'Apply free'}</Button>
+                {!authLoading && !isSignedIn && <p className="mt-3 text-sm text-muted-foreground">{vi?'Đăng nhập để gửi đơn cho tiệm.':'Sign in to send your application to the salon.'}</p>}
+              </div>
+              <ShareOpening key={job.id} job={{...job,image_url:photos[0]}} />
+            </>}
+            <Button variant="outline" className="h-auto min-h-11 w-full whitespace-normal" onClick={() => navigate(specialty ? '/' + specialty.slug : '/jobs')}>
+              {vi?'Xem thêm việc làm':'Explore more openings'}{specialty && ' · ' + (vi?specialty.vi:specialty.en)}
             </Button>
-
-            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-              {/* Job Header Info */}
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-4">
-                  <Badge 
-                    variant="secondary" 
-                    className={getIndustryBadgeColor(job.category || 'other')}
-                  >
-                    {job.category || 'Other'}
-                  </Badge>
-                  {isExpired && (
-                    <Badge variant="destructive">Expired</Badge>
-                  )}
-                  {isNewJob(job.created_at || '') && (
-                    <Badge className="bg-green-100 text-green-800">
-                      New
-                    </Badge>
-                  )}
-                  {job.pricing_tier === 'featured' && (
-                    <Badge className="bg-orange-100 text-orange-800">
-                      Featured
-                    </Badge>
-                  )}
-                </div>
-
-                <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-                  {(vi && job.vietnamese_title) || job.title}
-                </h1>
-
-                <div className="flex flex-wrap gap-4 text-gray-600">
-                  {job.location && (
-                    <div className="flex items-center">
-                      <MapPin className="w-5 h-5 mr-2" />
-                      {job.location}
-                    </div>
-                  )}
-                  {job.compensation_details && (
-                    <div className="flex items-center">
-                      <Briefcase className="w-5 h-5 mr-2" />
-                      {job.compensation_details}
-                    </div>
-                  )}
-                  <div className="flex items-center">
-                    <Clock className="w-5 h-5 mr-2" />
-                    Posted {formatDistanceToNow(new Date(job.created_at || ''), { addSuffix: true })}
-                  </div>
-                </div>
-              </div>
-
-              {/* Apply Button */}
-              <div className="lg:w-64">
-                <Button 
-                  onClick={handleApply}
-                  size="lg"
-                  className={`w-full ${isExpired ? 'bg-muted text-muted-foreground cursor-not-allowed' : 'bg-purple-600 hover:bg-purple-700 text-white'}`}
-                  disabled={isExpired}
-                >
-                  {vi ? 'Ứng tuyển miễn phí' : 'Apply free'}
-                </Button>
-              </div>
-            </div>
-          </div>
+            <Button variant="ghost" className="w-full" onClick={()=>navigate('/post-job')}>{vi?'Đăng tin miễn phí':'Post a job free'}</Button>
+          </aside>
         </div>
-
-        {/* Expired banner */}
-        {isExpired && (
-          <div className="container mx-auto px-4 mt-6">
-            <div className="rounded-lg border bg-muted/30 p-4">
-              <h2 className="text-lg font-semibold">This position has expired.</h2>
-              <p className="text-sm text-muted-foreground mt-1">
-                {cityLabel
-                  ? `See current ${roleLabel} jobs in ${cityLabel} — free to browse and apply.`
-                  : 'Browse current beauty jobs — free to browse and apply.'}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Button onClick={() => navigate(roleCityJobsHref)}>
-                  {cityLabel ? `${roleLabel} jobs in ${cityLabel}` : 'Browse current jobs'}
-                </Button>
-                {cityLabel && (
-                  <Button variant="outline" onClick={() => navigate(cityJobsHref)}>
-                    All beauty jobs in {cityLabel}
-                  </Button>
-                )}
-                <Button variant="outline" onClick={() => navigate('/jobs')}>All open jobs</Button>
-                <Button variant="ghost" onClick={() => navigate('/post-job')}>Post a job — free</Button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Job Content */}
-        <div className="container mx-auto px-4 py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Main Content */}
-            <div className="lg:col-span-2">
-              {/* Photo Gallery */}
-              <div className="bg-white rounded-lg border border-gray-200 p-4 mb-6">
-                <JobPhotoGallery 
-                  urls={photos} 
-                  jobTitle={job.title}
-                  category={job.category}
-                />
-              </div>
-
-              <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">Job Description</h2>
-                <div className="prose prose-gray max-w-none">
-                  {job.vietnamese_description && <p lang="vi" className="mb-4 whitespace-pre-wrap break-words">{job.vietnamese_description}</p>}
-                  {job.description ? (
-                    <div className="whitespace-pre-wrap text-gray-700 leading-relaxed">
-                      {job.description}
-                    </div>
-                  ) : (
-                    <p className="text-gray-500 italic">No description provided.</p>
-                  )}
-                </div>
-              </div>
-
-              {job.requirements && (
-                <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
-                  <h2 className="text-xl font-semibold text-gray-900 mb-4">Requirements</h2>
-                  <div className="prose prose-gray max-w-none">
-                    <div className="whitespace-pre-wrap text-gray-700 leading-relaxed">
-                      {job.requirements}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* More from this industry CTA */}
-              <div className="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg p-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                  Interested in More {job.category} Jobs?
-                </h3>
-                <p className="text-gray-600 mb-4">
-                  Explore other opportunities in the {job.category} industry and find your perfect match.
-                </p>
-                <Button 
-                  onClick={handleViewMoreFromIndustry}
-                  variant="outline"
-                  className="border-purple-200 text-purple-600 hover:bg-purple-50"
-                >
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  View More {job.category} Jobs
-                </Button>
-              </div>
-            </div>
-
-            {/* Sidebar */}
-            <div className="space-y-6">
-              {/* Quick Apply */}
-              <div className="bg-white rounded-lg border border-gray-200 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Apply</h3>
-                <Button 
-                  onClick={handleApply}
-                  className={`w-full mb-4 ${isExpired ? 'bg-muted text-muted-foreground cursor-not-allowed' : 'bg-purple-600 hover:bg-purple-700 text-white'}`}
-                  disabled={isExpired}
-                >
-                  {vi ? 'Ứng tuyển miễn phí' : 'Apply free'}
-                </Button>
-                <p className="text-sm text-gray-500">
-                  {vi ? 'Đăng nhập để gửi đơn cho tiệm.' : 'Sign in to send your application to the salon.'}
-                </p>
-              </div>
-
-              {/* Contact Info */}
-              {(job.contact_info?.owner_name || job.contact_info?.phone || job.contact_info?.email) ? (
-                <div className="bg-white rounded-lg border border-gray-200 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Contact Information</h3>
-                  <div className="space-y-3">
-                    {job.contact_info.owner_name && (
-                      <div className="flex items-center">
-                        <User className="w-4 h-4 mr-3 text-gray-400" />
-                        <span className="text-gray-700">{job.contact_info.owner_name}</span>
-                      </div>
-                    )}
-                    {job.contact_info.phone && (
-                      <div className="flex items-center">
-                        <span className="text-gray-700">{job.contact_info.phone}</span>
-                      </div>
-                    )}
-                    {job.contact_info.email && (
-                      <div className="flex items-center">
-                        <span className="text-gray-700">{job.contact_info.email}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                <div className="bg-white rounded-lg border border-gray-200 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Contact Salon</h3>
-                  <p className="text-sm text-gray-500 mb-4">
-                    To protect employers from spam, contact details are shared through EmviApp.
-                  </p>
-                  <Button
-                    onClick={handleApply}
-                    variant="outline"
-                    className="w-full"
-                    disabled={isExpired}
-                  >
-                    Contact Salon — Free
-                  </Button>
-                </div>
-              )}
-
-              {/* Post Your Own Job */}
-              <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Looking to Hire?
-                </h3>
-                <p className="text-gray-600 mb-4 text-sm">
-                  Post an opening for free.
-                </p>
-                <Button 
-                  onClick={() => navigate('/post-job')}
-                  size="sm"
-                  className="w-full"
-                >
-                  <PlusCircle className="w-4 h-4 mr-2" />
-                  Post a Job
-                </Button>
-                
-                {/* Rich Results Test Link for Development/Testing */}
-                <RichResultsTestLink jobUrl={`https://www.emvi.app/jobs/${job.id}`} />
-              </div>
-            </div>
-          </div>
-        </div>
-
+      </div>
         <ApplyFreeDialog
           key={job.id}
           open={!isExpired && applyingTo === job.id}
