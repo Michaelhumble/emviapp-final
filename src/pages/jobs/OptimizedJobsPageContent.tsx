@@ -17,11 +17,8 @@ import { Helmet } from 'react-helmet-async';
 import { jobListingsJsonLd, faqJsonLd, type JobPostingData } from "@/lib/seo/jsonld";
 
 import { JobCard } from '@/components/jobs/JobCard';
-import { useOptimizedArtistsData } from '@/hooks/useOptimizedArtistsData';
 
 // Lazy load non-critical components for better performance
-import SalonsForSale from '@/components/home/SalonsForSale';
-import ArtistsForHireStrip from '@/components/home/ArtistsForHireStrip';
 import FeaturedPaidJobsSection from '@/components/jobs/FeaturedPaidJobsSection';
 
 
@@ -40,7 +37,6 @@ import { sortJobsByTierAndDate } from '@/utils/jobSorting';
 const OptimizedJobsPageContent = () => {
   const { isSignedIn } = useAuth();
   const { jobs, loading, error, refresh } = useOptimizedJobsData({ isSignedIn, limit: 50 });
-  const { artists } = useOptimizedArtistsData({ isSignedIn, limit: 6 });
   const fomoEnabled = (() => { try { const flag = (window as any)?.__env?.FOMO_LISTING_MODE; if (flag === false || flag === 'false') return false; if (flag === true || flag === 'true') return true; } catch {} return undefined; })();
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
@@ -108,7 +104,6 @@ const OptimizedJobsPageContent = () => {
   // Metrics & live feed data (scoped to Jobs page only)
   const activeJobsCount = jobs?.length ?? 0;
   const featuredJobsCount = paidJobsSorted.length;
-  const availableArtistsCount = artists?.length ?? 0;
 
   // Generate server-side JSON-LD
   const jobsData: JobPostingData[] = jobs?.map(job => ({
@@ -385,11 +380,6 @@ const OptimizedJobsPageContent = () => {
         </div>
 
 
-        {/* Artists Available for Hire */}
-        <div id="artists-for-hire">
-          <ArtistsForHireStrip />
-        </div>
-
         {/* JOBS SECTION - All Jobs / Free */}
         <div id="browse" />
         <section id="jobs-section" className="w-full py-12 bg-gray-50">
@@ -454,10 +444,6 @@ const OptimizedJobsPageContent = () => {
           </div>
         </section>
 
-        <div id="salons-for-sale">
-          <SalonsForSale />
-        </div>
-
         {/* LAZY LOADED SECTIONS - Below the fold */}
         <Suspense fallback={<div className="py-8" />}>          
           {/* 1) Marketplace listings shown */}
@@ -467,7 +453,7 @@ const OptimizedJobsPageContent = () => {
                 <h2 className="text-2xl font-bold tracking-tight">Marketplace listings shown</h2>
                 <p className="text-muted-foreground mt-1">Counts reflect the current page results, not total platform activity.</p>
               </header>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="rounded-2xl border bg-card p-5 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Job listings shown</span>
@@ -481,13 +467,6 @@ const OptimizedJobsPageContent = () => {
                     <Sparkles className="h-5 w-5 text-primary" />
                   </div>
                   <div className="mt-2 text-3xl font-semibold">{loading || error ? "—" : featuredJobsCount}</div>
-                </div>
-                <div className="rounded-2xl border bg-card p-5 shadow-sm">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Artist profiles shown</span>
-                    <Star className="h-5 w-5 text-primary" />
-                  </div>
-                  <div className="mt-2 text-3xl font-semibold">{availableArtistsCount}</div>
                 </div>
               </div>
             </div>

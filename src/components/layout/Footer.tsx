@@ -5,7 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { motion } from 'framer-motion';
-import { Facebook, Instagram, Linkedin, Heart, Star, Users, Award, Globe } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Heart, Globe } from 'lucide-react';
 import PopularLinks from './PopularLinks';
 import Logo from '@/components/ui/Logo';
 
@@ -144,47 +144,6 @@ const Footer: React.FC = () => {
         </div>
       </footer> : <footer className="footer-obsidian relative overflow-hidden">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          {/* Top Stats Section */}
-          <motion.div 
-            className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, staggerChildren: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <motion.div className="text-center">
-              <div className="flex items-center justify-center mb-2">
-                <Users className="h-6 w-6 text-platinum mr-2" strokeWidth={1.75} />
-                <span className="font-inter text-2xl md:text-3xl font-semibold text-pearl">10K+</span>
-              </div>
-              <p className="text-footer-muted text-sm">Beauty Professionals</p>
-            </motion.div>
-            
-            <motion.div className="text-center">
-              <div className="flex items-center justify-center mb-2">
-                <Star className="h-6 w-6 text-platinum mr-2" strokeWidth={1.75} />
-                <span className="font-inter text-2xl md:text-3xl font-semibold text-pearl">4.9</span>
-              </div>
-              <p className="text-footer-muted text-sm">Average Rating</p>
-            </motion.div>
-            
-            <motion.div className="text-center">
-              <div className="flex items-center justify-center mb-2">
-                <Globe className="h-6 w-6 text-platinum mr-2" strokeWidth={1.75} />
-                <span className="font-inter text-2xl md:text-3xl font-semibold text-pearl">50+</span>
-              </div>
-              <p className="text-footer-muted text-sm">Cities Served</p>
-            </motion.div>
-            
-            <motion.div className="text-center">
-              <div className="flex items-center justify-center mb-2">
-                <Award className="h-6 w-6 text-platinum mr-2" strokeWidth={1.75} />
-                <span className="font-inter text-2xl md:text-3xl font-semibold text-pearl">100K+</span>
-              </div>
-              <p className="text-footer-muted text-sm">Happy Customers</p>
-            </motion.div>
-          </motion.div>
-
           <motion.div 
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12"
             initial={{ opacity: 0, y: 40 }}

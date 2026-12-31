@@ -68,3 +68,26 @@ test('primary jobs page hides unsupported social proof and payment claims', () =
   assert.doesNotMatch(hero,/12,000\+|100K\+|4\.9★|verified salon/);
   assert.match(page,/jobs\.some\(job => job\.id === highlightJobId\)/);
 });
+
+test('jobs route does not showcase artist or salon inventory pending provenance review', () => {
+  const source=readFileSync(new URL('../src/pages/jobs/OptimizedJobsPageContent.tsx',import.meta.url),'utf8');
+  assert.doesNotMatch(source,/ArtistsForHireStrip|SalonsForSale|availableArtistsCount/);
+  assert.match(source,/<JobCard/);
+  assert.match(source,/href="\/salons"/);
+  assert.match(source,/href="\/artists"/);
+});
+test('global footer removes unsupported statistics and preserves navigation and legal links', () => {
+  const source=readFileSync(new URL('../src/components/layout/Footer.tsx',import.meta.url),'utf8');
+  assert.doesNotMatch(source,/10K\+|100K\+|Average Rating|Happy Customers/);
+  for(const path of ['/', '/jobs','/artists','/salons','/privacy','/terms','/sitemap.xml']) assert.ok(source.includes(path));
+  assert.match(source,/PopularLinks/);
+});
+test('draft quarantine migration is restrictive, read-only and contains owner exception', () => {
+  const source=readFileSync(new URL('../docs/launch-gates/hold_explicit_qa_marketplace_rows.draft.sql',import.meta.url),'utf8');
+  assert.equal((source.match(/as restrictive for select to anon, authenticated/g)||[]).length,2);
+  assert.equal((source.match(/auth.uid\(\) is not null and auth.uid\(\) = user_id/g)||[]).length,2);
+  assert.equal((source.match(/seed_tag is null/g)||[]).length,2);
+  assert.match(source,/is_private is false or auth.uid\(\) is not null/);
+  assert.match(source,/expires_at > now\(\)/);
+  assert.doesNotMatch(source,/^\s*(delete|update|truncate|drop)\s/im);
+});
