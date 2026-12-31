@@ -3,6 +3,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { PRIMARY_JOURNEYS } from "@/config/primaryJourneys";
 import { ArrowRight } from "lucide-react";
 
 interface HeroContentProps {
@@ -31,7 +32,7 @@ const HeroContent = ({ language }: HeroContentProps) => {
 
   return (
     <div className="text-left">
-      <p className="premium-eyebrow">{language === 'vi' ? 'KỶ NGUYÊN MỚI CỦA NGÀNH LÀM ĐẸP' : 'THE NEXT ERA OF BEAUTY'}</p>
+      <p className="premium-eyebrow">{language === 'vi' ? 'VIỆC LÀM & SANG TIỆM' : 'BEAUTY JOBS & SALONS FOR SALE'}</p>
       <motion.h1
         {...rise(0.08)}
         lang={language}
@@ -41,15 +42,20 @@ const HeroContent = ({ language }: HeroContentProps) => {
         <span className="text-ambition">{language === "vi" ? <>chắp cánh <span className="whitespace-nowrap">ước mơ.</span></> : headline.accent}</span>
       </motion.h1>
 
-      <motion.p {...rise(0.16)} className="premium-description premium-description-desktop" lang={language}>
-        {language === 'vi' ? 'Cách thông minh hơn để thợ làm đẹp, chủ tiệm và người muốn làm chủ tìm cơ hội tiếp theo.' : 'A smarter way for beauty professionals, salon owners, and future entrepreneurs to discover their next opportunity.'}
-      </motion.p>
-      <motion.p {...rise(0.16)} className="premium-description premium-description-mobile" lang={language}>
-        {language === 'vi' ? 'Tìm việc làm, xây dựng đội ngũ, mua tiệm hoặc sang tiệm — tất cả trong cùng một nơi.' : 'Find work, build your team, or buy and sell a salon — all in one place.'}
+      <motion.p {...rise(0.16)} className="premium-description" lang={language}>
+        {language === 'vi'
+          ? 'Tìm việc gần nhà, tuyển thợ cho tiệm hoặc tìm tiệm để làm chủ. EmviApp có cả tiếng Việt và tiếng Anh.'
+          : 'Find a job near you, hire for your team, or explore salons for sale in English and Vietnamese.'}
       </motion.p>
       <div className="premium-hero-actions">
-        <Button onClick={() => document.getElementById('homepage-marketplace')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>{language === 'vi' ? 'Khám phá cơ hội' : 'Explore Opportunities'}<ArrowRight aria-hidden="true" /></Button>
-        <Button variant="outline" onClick={() => document.getElementById('homepage-faq-heading')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>{language === 'vi' ? 'Tìm hiểu cách bắt đầu' : 'See How It Works'}</Button>
+        {PRIMARY_JOURNEYS.filter(j => j.key === 'findJob' || j.key === 'hireTalent').map(j =>
+          <Button key={j.key} asChild variant={j.key === 'findJob' ? 'default' : 'outline'}>
+            <Link to={j.path} lang={language}>
+              {j.key === 'findJob' ? j[language] : language === 'vi' ? 'Đăng tin tuyển thợ' : 'Post a Job'}
+              {j.key === 'findJob' && <ArrowRight aria-hidden="true" />}
+            </Link>
+          </Button>
+        )}
       </div>
     </div>
   );
