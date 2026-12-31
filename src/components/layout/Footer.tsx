@@ -16,7 +16,7 @@ const Footer: React.FC = () => {
   const isMobile = useIsMobile();
   const homepageGroups = [
     { en: 'Explore', vi: 'Khám phá', links: [
-      ['/', 'Home', 'Trang chủ'], ['/artists', 'Artists', 'Thợ làm đẹp'], ['/blog', 'Blog', 'Bài viết'], ['/jobs', 'Jobs', 'Việc làm'], ['/salons', 'Salons for Sale', 'Tiệm đang sang nhượng'], ['/press', 'Press & Media', 'Báo chí'], ['/affiliates', 'Affiliates', 'Cộng tác viên']
+      ['/', 'Home', 'Trang chủ'], ['/artists', 'Artists', 'Thợ làm đẹp'], ['/blog', 'Blog', 'Bài viết'], ['/jobs', 'Jobs', 'Việc làm'], ['/salons', 'Salons for Sale', 'Tiệm đang sang nhượng'], ['/affiliates', 'Affiliates', 'Cộng tác viên']
     ] },
     { en: 'Company & Legal', vi: 'Về EmviApp & Điều khoản', links: [
       ['/about', 'About', 'Về EmviApp'], ['/contact', 'Contact', 'Liên hệ'], ['/investors-partners', 'Investors & Partners', 'Nhà đầu tư & Đối tác'], ['/sitemap.xml', 'Sitemap', 'Sơ đồ trang'], ['/privacy', 'Privacy Policy', 'Chính sách bảo mật'], ['/terms', 'Terms of Service', 'Điều khoản sử dụng']
@@ -224,7 +224,6 @@ const Footer: React.FC = () => {
                    { to: "/blog", label: "Blog" },
                    { to: "/jobs", label: "Jobs" },
                    { to: "/salons", label: "Salons for Sale" },
-                   { to: "/press", label: "Press & Media" },
                    { to: "/affiliates", label: "Affiliates" }
                  ].map((link, index) => (
                   <motion.li key={index} whileHover={{ x: 5 }}>

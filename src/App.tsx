@@ -197,7 +197,7 @@ const SkincarePage = lazy(() => import("@/pages/skincare"));
 const MakeupPage = lazy(() => import("@/pages/makeup"));
 const BrowsLashesPage = lazy(() => import("@/pages/brows-lashes"));
 const TattooPage = lazy(() => import("@/pages/tattoo"));
-const BookingServices = lazy(() => import("@/pages/BookingServices"));
+const BookingServices = lazy(() => import("@/pages/BookingPaused"));
 const Artists = lazy(() => import("@/pages/Artists"));
 const PricingPage = lazy(() => import("@/pages/pricing/PricingPage"));
 const ArtistDetail = lazy(() => import("@/pages/artists/[id]"));

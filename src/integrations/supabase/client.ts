@@ -48,6 +48,25 @@ export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABL
   }
 });
 
+// Some iOS browsers expose WebSocket but deny construction synchronously.
+// Keep HTTP reads and authentication available when live updates are blocked.
+const realtime = supabase.realtime;
+const connect = realtime.connect.bind(realtime);
+let socketDenied = false;
+realtime.connect = () => {
+  if (socketDenied) return;
+  try {
+    return connect();
+  } catch (error) {
+    if (!(error instanceof Error) ||
+        !(error.name === 'SecurityError' || /WebSocket not available/i.test(error.message))) {
+      throw error;
+    }
+    socketDenied = true;
+    console.warn('Live updates unavailable in this browser.');
+  }
+};
+
 // Log auth state for debugging
 supabase.auth.onAuthStateChange((event, session) => {
   console.log('🔧 [SUPABASE-AUTH] Event:', event);

@@ -77,7 +77,7 @@ const Navbar = () => {
               </button>
               <div className="absolute top-full right-0 pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
                 <div className="rounded-xl border border-border bg-popover p-2 shadow-pearl-lift">
-                  {NAV_ITEMS.filter(i => i.location === 'top').map(item => (
+                  {NAV_ITEMS.filter(i => i.location === 'top' && !['booking', 'community'].includes(i.key)).map(item => (
                     <Link
                       key={item.key}
                       to={item.path}
@@ -86,12 +86,6 @@ const Navbar = () => {
                       {navigationLabel(item.label, language)}
                     </Link>
                   ))}
-                  <Link
-                    to="/press"
-                    className="flex min-h-[40px] items-center rounded-lg px-3 font-inter text-sm text-foreground hover:bg-muted"
-                  >
-                    {navigationLabel("Press", language)}
-                  </Link>
                 </div>
               </div>
             </div>
