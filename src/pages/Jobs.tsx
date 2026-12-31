@@ -49,7 +49,7 @@ export default function Jobs() {
       <meta name="description" content="Browse current salon openings and apply free. Find nail, hair and beauty work or post a salon job on EmviApp." />
       <link rel="canonical" href="https://www.emvi.app/jobs" />
     </Helmet>
-    <div className="mx-auto max-w-5xl px-5 py-10 sm:py-16">
+    <div className="mx-auto max-w-7xl px-5 py-10 sm:py-16">
       <header className="flex flex-wrap items-center justify-between gap-6">
         <div>
           <h1 className="pearl-display text-4xl sm:text-5xl">{vi ? 'Việc làm tại tiệm' : 'Salon openings'}</h1>
@@ -70,7 +70,7 @@ export default function Jobs() {
       <section id="jobs-section" aria-live="polite">
         {loading ? <p>{vi ? 'Đang tải…' : 'Loading openings…'}</p>
           : error ? <div role="alert">{vi ? 'Chưa tải được tin. ' : 'We couldn’t load openings. '}<Button variant="outline" onClick={refresh}>{vi ? 'Thử lại' : 'Try again'}</Button></div>
-          : results.length ? <div className="grid gap-5 sm:grid-cols-2">{results.map(job => <JobCard key={job.id} job={job} />)}</div>
+          : results.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{results.map(job => <JobCard key={job.id} job={job} />)}</div>
           : <div className="rounded-2xl border border-border bg-card p-8 text-center">
               {query || industry !== 'all' ? <>
                 <p>{vi ? 'Chưa có tin phù hợp trong danh sách này.' : 'No matches in the openings shown.'}</p>

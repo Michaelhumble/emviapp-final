@@ -1,3 +1,7 @@
+import { JobCard } from '@/components/jobs/JobCard';
+import { specialties } from '@/lib/jobs/specialties';
+import { prepareCover } from '@/lib/jobs/coverPhoto';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
@@ -60,13 +64,25 @@ const PostJobFree: React.FC = () => {
   const [published, setPublished] = useState<{ id: string; title: string } | null>(null);
   const [startedTracked, setStartedTracked] = useState(false);
 
-  // Prefill category from /post-job/nails
+  const vi = useLanguagePreference() === 'vi';
+  const [cover, setCover] = useState<{blob: Blob; url: string} | null>(null);
+  const [preparing, setPreparing] = useState(false);
+  useEffect(() => () => { if (cover) URL.revokeObjectURL(cover.url); }, [cover]);
+  const chooseCover = async (file: File) => {
+    setPreparing(true);
+    try {
+      const blob = await prepareCover(file);
+      setCover({blob, url: URL.createObjectURL(blob)});
+    } catch {
+      toast.error(vi ? 'Vui lòng chọn ảnh JPG, PNG hoặc WebP tối đa 10 MB.' : 'Choose a readable JPG, PNG or WebP up to 10 MB.');
+    } finally { setPreparing(false); }
+  };
+
   useEffect(() => {
-    if (location.pathname.includes('/nails') && !draft.category) {
-      setDraft((d) => ({ ...d, category: 'Nail Tech' }));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.pathname]);
+    const slug = location.pathname.endsWith('/nails') ? 'nails' : new URLSearchParams(location.search).get('industry');
+    const choice = specialties.find(item => item.slug === slug);
+    if (choice) setDraft(d => d.category ? d : { ...d, category: choice.category });
+  }, [location.pathname, location.search]);
 
   // Persist the draft as it is typed (client-side only).
   useEffect(() => {
@@ -105,11 +121,26 @@ const PostJobFree: React.FC = () => {
       return;
     }
 
+    if (publishing || preparing) return;
     setPublishing(true);
+    let photoPath: string | undefined;
     try {
+      let imageUrl: string | undefined;
+      if (cover) {
+        const bucket = supabase.storage.from('job-photos');
+        const path = user.id + '/' + crypto.randomUUID() + '.jpg';
+        const uploaded = await bucket.upload(path, cover.blob, { contentType: 'image/jpeg', upsert: false });
+        if (uploaded.error) {
+          toast.error(vi ? 'Chưa tải được ảnh. Hãy thử lại hoặc bỏ ảnh.' : 'Photo upload failed. Retry or remove the photo to continue.');
+          return;
+        }
+        photoPath = path;
+        imageUrl = bucket.getPublicUrl(path).data.publicUrl;
+      }
       const { data, error } = await supabase
         .from('jobs')
         .insert({
+          ...(imageUrl ? { image_url: imageUrl } : {}),
           title: draft.title.trim(),
           category: draft.category,
           location: draft.location.trim(),
@@ -132,16 +163,20 @@ const PostJobFree: React.FC = () => {
         .select('id, title')
         .single();
 
-      if (error) throw error;
+      if (error) {
+        // Only remove a new upload on a definite rejected insert, never on a lost response.
+        if (photoPath && /^(22|23|42)/.test(error.code)) await supabase.storage.from('job-photos').remove([photoPath]);
+        throw error;
+      }
+      setCover(null);
 
       track('job_post_completed', { authed: true, job_id: data.id });
       track('free_job_published', { job_id: data.id });
       clearJobDraft();
       setPublished({ id: data.id, title: data.title });
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (err: any) {
-      console.error('Failed to publish job', err);
-      toast.error(err?.message || 'Could not publish your job. Please try again.');
+    } catch {
+      toast.error(vi ? 'Chưa xác nhận được tin. Hãy kiểm tra tin đã đăng trước khi thử lại.' : 'Could not confirm publication. Check My jobs before retrying.');
     } finally {
       setPublishing(false);
     }
@@ -361,6 +396,24 @@ const PostJobFree: React.FC = () => {
           </CardContent>
         </Card>
 
+        <section className="mt-6 rounded-2xl border border-border bg-card p-4 sm:p-6" aria-labelledby="card-preview">
+          <h2 id="card-preview" className="text-xl font-semibold">{vi ? 'Xem trước tin tuyển dụng' : 'Preview your listing'}</h2>
+          <p className="my-3 text-sm text-muted-foreground">{vi ? 'Ảnh của tiệm sẽ hiển thị công khai. Nếu không có ảnh, tin sẽ dùng hình minh họa.' : 'Your business photo will be public. Without a photo, we’ll show a labeled illustration.'}</p>
+          {isSignedIn ? <>
+            <Label htmlFor="cover">{vi ? 'Ảnh tiệm (không bắt buộc)' : 'Business photo (optional)'} · JPG, PNG, WebP · 10 MB</Label>
+            <input id="cover" className="mt-2 block min-h-11 w-full max-w-full text-sm file:mr-2 file:min-h-11 file:rounded-xl file:border-0 file:px-3"
+              type="file" accept="image/jpeg,image/png,image/webp" disabled={preparing || publishing}
+              onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void chooseCover(f); }} />
+            {preparing && <p role="status">{vi ? 'Đang xử lý ảnh…' : 'Preparing photo…'}</p>}
+            {cover && <Button type="button" disabled={publishing || preparing} variant="ghost" onClick={() => setCover(null)}>{vi ? 'Bỏ ảnh' : 'Remove photo'}</Button>}
+          </> : <p>{vi ? 'Đăng nhập để thêm ảnh trước khi đăng tin.' : 'Sign in to add a photo before publishing.'}</p>}
+          <div className="mx-auto mt-5 max-w-md">
+            <JobCard preview localPhoto={cover?.url} job={{ id: 'preview', title: draft.title.trim() || (vi ? 'Tên công việc' : 'Your job title'),
+              category: draft.category, location: draft.location.trim() || (vi ? 'Thành phố' : 'Your city'),
+              description: draft.description.trim(), vietnamese_description: draft.vietnameseDescription.trim(),
+              compensation_details: draft.compensationDetails, metadata: { salon_name: draft.salonName, employment_type: draft.employmentType } }} />
+          </div>
+        </section>
         {needsAccount && (
           <Alert className="mt-6">
             <AlertDescription className="space-y-3">
@@ -385,7 +438,7 @@ const PostJobFree: React.FC = () => {
             size="lg"
             className="w-full sm:w-auto"
             onClick={publish}
-            disabled={publishing || authLoading}
+            disabled={publishing || preparing || authLoading}
           >
             {publishing && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
             Publish job — Free

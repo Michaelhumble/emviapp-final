@@ -1,4 +1,5 @@
 /** PROTECTED: Do not modify without explicit approval. */
+import { specialties } from "@/lib/jobs/specialties";
 import React, { useEffect, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AuthProvider } from '@/context/auth';
@@ -189,14 +190,7 @@ import AffiliateSettings from '@/pages/affiliate/AffiliateSettings';
 const AffiliateTestPage = lazy(() => import("@/pages/AffiliateTestPage"));
 
 // Industry Pages
-const NailsPage = lazy(() => import("@/pages/nails"));
-const HairPage = lazy(() => import("@/pages/hair"));
-const BarberPage = lazy(() => import("@/pages/barber"));
-const MassagePage = lazy(() => import("@/pages/massage"));
-const SkincarePage = lazy(() => import("@/pages/skincare"));
-const MakeupPage = lazy(() => import("@/pages/makeup"));
-const BrowsLashesPage = lazy(() => import("@/pages/brows-lashes"));
-const TattooPage = lazy(() => import("@/pages/tattoo"));
+const SpecialtyJobs = lazy(() => import("@/pages/SpecialtyJobs"));
 const BookingServices = lazy(() => import("@/pages/BookingServices"));
 const Artists = lazy(() => import("@/pages/Artists"));
 const PricingPage = lazy(() => import("@/pages/pricing/PricingPage"));
@@ -355,14 +349,8 @@ function App() {
                      <Route path="/for-artists" element={<Layout><Suspense fallback={<SimpleLoadingFallback />}><ForArtists /></Suspense></Layout>} />
                     
                     {/* Industry Pages */}
-                    <Route path="/nails" element={<Layout><NailsPage /></Layout>} />
-                    <Route path="/hair" element={<Layout><HairPage /></Layout>} />
-                    <Route path="/barber" element={<Layout><BarberPage /></Layout>} />
-                    <Route path="/massage" element={<Layout><MassagePage /></Layout>} />
-                    <Route path="/skincare" element={<Layout><SkincarePage /></Layout>} />
-                    <Route path="/makeup" element={<Layout><MakeupPage /></Layout>} />
-                    <Route path="/brows-lashes" element={<Layout><BrowsLashesPage /></Layout>} />
-                    <Route path="/tattoo" element={<Layout><TattooPage /></Layout>} />
+                    {specialties.map(specialty => <Route key={specialty.slug} path={'/' + specialty.slug}
+                      element={<Layout><SpecialtyJobs key={specialty.slug} specialty={specialty} /></Layout>} />)}
                     
                         {/* SEO Programmatic Pages */}
                         <Route path="/seo/:category/:city" element={<Layout><Suspense fallback={<SimpleLoadingFallback />}><CategoryCityPage /></Suspense></Layout>} />
