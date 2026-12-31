@@ -6,9 +6,10 @@ export default function Audition({client,epoch}){
   const [clips,set]=useState({})
   const [errors,report]=useState({})
   const [busy,wait]=useState(true)
+  const [blocked,block]=useState('')
   const active=useRef(null)
   async function run(action){
-    if(active.current)return
+    if(active.current||blocked)return
     if(action==='generate'&&!window.confirm('Generate the missing AI voice samples? Up to three short requests will be billed to your OpenAI API account.'))return
     const c=active.current=new AbortController()
     wait(true);report({})
@@ -20,6 +21,11 @@ export default function Audition({client,epoch}){
           const data=await r.json()
           if(c.signal.aborted)return
           if(!r.ok){
+            if(r.status===503){
+              block(data.error||'Voice generation unavailable')
+              if(action==='listen')continue
+              break
+            }
             if(r.status!==404||action!=='listen')report(old=>({...old,[voice]:data.error||'Unavailable'}))
             if([401,403,502,503].includes(r.status))break
             continue
@@ -55,7 +61,8 @@ export default function Audition({client,epoch}){
           <p role="status">{errors[name]||(busy?'Checking…':'No saved clip')}</p>}
       </div>)}
     </div>
-    {voices.some(v=>!clips[v])&&<Button disabled={busy} onClick={()=>run('generate')}>Generate missing samples · Paid API</Button>}
+    {blocked&&<p role="alert">{blocked}</p>}
+    {voices.some(v=>!clips[v])&&<Button disabled={busy||!!blocked} onClick={()=>run('generate')}>Generate missing samples · Paid API</Button>}
     <p className="text-sm text-muted-foreground">One attempt per voice. Playback is free. Stopping blocks remaining requests. A call already sent may still be billed. No change to the daily workflow.</p>
   </section>
 }

@@ -19,15 +19,17 @@ export async function audition(req,env,send=fetch){
   if(prior.state==='locked')return [403,'Founder verification and review permission required']
   if(prior.state==='ready')return [200,prior.clip]
   if(prior.state==='reserved')return [409,'Attempt already reserved. No automatic retry.']
+  const key=env.EMVI_VOICE_TEST_API_KEY?.trim()
+  if(!key)return [503,'Voice generation is off. The dedicated preview API key is missing.']
   if(prior.state!=='empty'||action!=='generate')return [404,'No recording yet']
-  if(!env.OPENAI_API_KEY)return [503,'API key unavailable']
-  const permit=await check('reserve')
+  const permit=await check('reserve_preview')
   if(permit.state!=='new')return [409,'Test stopped or previously requested']
   const response=await send('https://api.openai.com/v1/audio/speech',{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(24000),
-    headers:{Authorization:'Bearer '+env.OPENAI_API_KEY,'Content-Type':'application/json'},
+    headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
     body:JSON.stringify({model:'gpt-4o-mini-tts',input:greeting,voice,instructions,response_format:'mp3'})
   })
+  if(response.status===401)return [503,'OpenAI rejected the preview credential (401). Generation stopped. Check the preview key and project access.']
   if(!response.ok)return [502,'OpenAI returned '+response.status+'. No automatic retry.']
   const bytes=Buffer.from(await response.arrayBuffer())
   if(bytes.length<750||bytes.length>450000||!(bytes.toString('ascii',0,3)==='ID3'||(bytes[0]===255&&(bytes[1]&224)===224)))
