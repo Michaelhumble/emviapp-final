@@ -29,9 +29,10 @@ export function matchesOpening(row: Listing, query: string, industry: string) {
   return normalize(query).trim().split(/\s+/).every(term => fields.includes(term))
 }
 
-// Only resume the free posting form or a specific job. Never navigate to arbitrary input.
+// Only resume known hiring destinations. Never navigate to arbitrary input.
 export function hiringReturn(path?: string | null) {
-  if (path === '/post-job') return path
+  if (path === '/post-job' || path === '/my-jobs' || path === '/my-applications') return path
+  if (path && /^\/my-jobs\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/applicants$/i.test(path)) return path
   return path && /^\/jobs\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(path) ? path : ''
 }
 

@@ -1,4 +1,4 @@
-import { hiringLink } from '@/lib/jobs/visitor';
+import { hiringReturn, hiringLink } from '@/lib/jobs/visitor';
 import SignInForm from "@/components/auth/SignInForm";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "react-router-dom";
@@ -17,7 +17,7 @@ const SignIn = () => {
   const location = useLocation();
   // Sanitize redirect param
   const queryParams = new URLSearchParams(location.search);
-  const redirectUrl = sanitizeRedirect(queryParams.get("redirect"));
+  const redirectUrl = hiringReturn(queryParams.get("redirect")) || sanitizeRedirect(queryParams.get("redirect"));
   const [phoneDialogOpen, setPhoneDialogOpen] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
 

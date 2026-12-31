@@ -1,3 +1,4 @@
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import React, { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -28,6 +29,7 @@ interface ApplyFreeDialogProps {
 }
 
 const ApplyFreeDialog: React.FC<ApplyFreeDialogProps> = ({ open, onOpenChange, jobId, jobTitle }) => {
+  const vi = useLanguagePreference() === 'vi';
   const { user, isSignedIn } = useAuth();
   const [draft, setDraft] = useState<ApplicationDraft>(
     () => loadApplicationDraft(jobId) ?? emptyApplicationDraft(jobId)
@@ -96,7 +98,7 @@ const ApplyFreeDialog: React.FC<ApplyFreeDialogProps> = ({ open, onOpenChange, j
       track('application_submitted', { job_id: jobId });
     } catch (e: any) {
       console.error('[apply] failed', e);
-      toast.error(e?.message || 'Could not send your application. Please try again.');
+      toast.error(vi ? 'Chưa gửi được đơn. Vui lòng thử lại.' : 'Could not send your application. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -107,11 +109,11 @@ const ApplyFreeDialog: React.FC<ApplyFreeDialogProps> = ({ open, onOpenChange, j
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{submitted ? 'Application sent' : 'Apply Free'}</DialogTitle>
+          <DialogTitle>{submitted ? (vi ? 'Đã gửi đơn' : 'Application sent') : (vi ? 'Ứng tuyển miễn phí' : 'Apply free')}</DialogTitle>
           <DialogDescription>
-            {submitted ? jobTitle : `${jobTitle} — takes less than a minute. Always free.`}
+            {jobTitle}
           </DialogDescription>
         </DialogHeader>
 
@@ -120,36 +122,36 @@ const ApplyFreeDialog: React.FC<ApplyFreeDialogProps> = ({ open, onOpenChange, j
             <Alert>
               <CheckCircle2 className="h-4 w-4" />
               <AlertDescription>
-                Your application was sent to the salon. They can see your profile and message.
+                {vi ? 'Đã gửi đơn đến tiệm. Bạn có thể theo dõi trạng thái trong mục Đơn đã gửi.' : 'Your application was sent to the salon. Check My applications for updates.'}
               </AlertDescription>
             </Alert>
             <Button asChild className="w-full">
-              <Link to="/my-applications">View my applications</Link>
+              <Link to="/my-applications">{vi ? 'Xem đơn đã gửi' : 'View my applications'}</Link>
             </Button>
           </div>
         ) : alreadyApplied ? (
           <div className="space-y-4">
             <Alert>
-              <AlertDescription>You already applied to this job.</AlertDescription>
+              <AlertDescription>{vi ? 'Bạn đã ứng tuyển vị trí này.' : 'You already applied to this job.'}</AlertDescription>
             </Alert>
             <Button asChild variant="outline" className="w-full">
-              <Link to="/my-applications">View my applications</Link>
+              <Link to="/my-applications">{vi ? 'Xem đơn đã gửi' : 'View my applications'}</Link>
             </Button>
           </div>
         ) : (
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="apply-message">Short message to the salon</Label>
+              <Label htmlFor="apply-message">{vi ? 'Lời nhắn cho tiệm' : 'Short message to the salon'}</Label>
               <Textarea
                 id="apply-message"
                 rows={4}
-                placeholder="Hi! I have 3 years of nail experience and I'm available to start next week."
+                placeholder={vi ? 'Chào anh chị, em làm nail được 3 năm và có thể bắt đầu từ tuần sau.' : 'Hi! I have three years of nail experience and can start next week.'}
                 value={draft.message}
                 onChange={(e) => update('message', e.target.value)}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="apply-phone">Phone (optional — shared with this salon only)</Label>
+              <Label htmlFor="apply-phone">{vi ? 'Số điện thoại cho tiệm (không bắt buộc)' : 'Phone for the salon (optional)'}</Label>
               <Input
                 id="apply-phone"
                 inputMode="tel"
@@ -163,23 +165,22 @@ const ApplyFreeDialog: React.FC<ApplyFreeDialogProps> = ({ open, onOpenChange, j
               <Button className="w-full" onClick={handleSubmit} disabled={submitting}>
                 {submitting ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending…
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> {vi ? 'Đang gửi…' : 'Sending…'}
                   </>
                 ) : (
-                  'Send application — Free'
+                  vi ? 'Gửi đơn miễn phí' : 'Send application free'
                 )}
               </Button>
             ) : (
               <div className="space-y-3">
                 <Alert>
                   <AlertDescription>
-                    Create a free account to send your application. Your message is saved and will be
-                    here when you come back.
+                    {vi ? 'Đăng nhập hoặc tạo tài khoản miễn phí để gửi đơn. Dùng cùng trình duyệt để tiếp tục.' : 'Sign in or create a free account to send your application. Continue in this browser to resume your draft.'}
                   </AlertDescription>
                 </Alert>
-                <div className="flex gap-2">
+                <div className="grid gap-2 sm:grid-cols-2">
                   <Button asChild className="flex-1" onClick={() => markPendingApplication(jobId)}>
-                    <a href={signUpHref}>Create free account</a>
+                    <a href={signUpHref}>{vi ? 'Tạo tài khoản miễn phí' : 'Create free account'}</a>
                   </Button>
                   <Button
                     asChild
@@ -187,13 +188,13 @@ const ApplyFreeDialog: React.FC<ApplyFreeDialogProps> = ({ open, onOpenChange, j
                     className="flex-1"
                     onClick={() => markPendingApplication(jobId)}
                   >
-                    <a href={signInHref}>Sign in</a>
+                    <a href={signInHref}>{vi ? 'Đăng nhập' : 'Sign in'}</a>
                   </Button>
                 </div>
               </div>
             )}
             <p className="text-xs text-muted-foreground text-center">
-              Applying is free. EmviApp never charges workers.
+              {vi ? 'Ứng tuyển trên EmviApp hoàn toàn miễn phí.' : 'Applying on EmviApp is free.'}
             </p>
           </div>
         )}

@@ -1,14 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
-import Layout from '@/components/layout/Layout';
-import { Badge } from '@/components/ui/badge';
+import React, { useCallback, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { useAuth } from '@/context/auth';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import { supabase } from '@/integrations/supabase/client';
+import { Inbox } from '@/components/hiring/Inbox';
+import { confirmedReview, loadOwnedInbox, statusLabel } from '@/lib/jobs/inbox';
 import { track } from '@/lib/telemetry';
 
-interface ApplicantRow {
+interface Applicant {
   id: string;
   applicant_id: string;
   status: string;
@@ -17,165 +16,80 @@ interface ApplicantRow {
   phone: string | null;
 }
 
-interface PublicProfile {
-  id: string;
-  full_name: string | null;
-  professional_name: string | null;
-  avatar_url: string | null;
-  specialty: string | null;
-  location: string | null;
-  years_experience: number | null;
-  bio: string | null;
+async function readApplicants(jobId: string, userId: string) {
+  return loadOwnedInbox(userId, jobId, async () => {
+    const { data, error } = await supabase.from('jobs').select('id,title,user_id')
+      .eq('id', jobId).eq('user_id', userId).maybeSingle();
+    if (error) throw error;
+    return data?.user_id ? { id: data.id, title: data.title || '', user_id: data.user_id } : null;
+  }, async () => {
+    const { data, error } = await supabase.from('job_applications')
+      .select('id,applicant_id,status,created_at,cover_letter,phone')
+      .eq('job_id', jobId).order('created_at', { ascending: false });
+    if (error || !data) throw error;
+    const rows = data as unknown as Applicant[];
+    const profiles = new Map<string, { name: string; detail: string }>();
+    if (rows.length) {
+      const result = await supabase.from('public_profiles')
+        .select('id,professional_name,full_name,specialty,location')
+        .in('id', rows.map(row => row.applicant_id));
+      for (const p of result.data || []) {
+        if (p.id) profiles.set(p.id, {
+          name: p.professional_name || p.full_name || '',
+          detail: [p.specialty, p.location].filter(Boolean).join(' · '),
+        });
+      }
+      if (!result.error) track('application_viewed_by_owner', { job_id: jobId, count: rows.length });
+      return { rows, profiles, unavailable: !!result.error };
+    }
+    return { rows, profiles, unavailable: false };
+  });
 }
 
-const JobApplicants: React.FC = () => {
-  const { jobId } = useParams();
-  const { user, isSignedIn } = useAuth();
-  const [job, setJob] = useState<{ title: string; user_id: string } | null>(null);
-  const [rows, setRows] = useState<ApplicantRow[]>([]);
-  const [profiles, setProfiles] = useState<Record<string, PublicProfile>>({});
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const load = async () => {
-      if (!user?.id || !jobId) {
-        setLoading(false);
-        return;
-      }
-
-      const { data: jobData } = await (supabase as any)
-        .from('jobs')
-        .select('title, user_id')
-        .eq('id', jobId)
-        .maybeSingle();
-      setJob(jobData || null);
-
-      const { data, error } = await (supabase as any)
-        .from('job_applications')
-        .select('id, applicant_id, status, created_at, cover_letter, phone')
-        .eq('job_id', jobId)
-        .order('created_at', { ascending: false });
-
-      if (error) console.error('[applicants]', error);
-      const list = (data as ApplicantRow[]) || [];
-      setRows(list);
-      track('application_viewed_by_owner', { job_id: jobId, count: list.length });
-
-      if (list.length) {
-        const { data: profs } = await (supabase as any)
-          .from('public_profiles')
-          .select('id, full_name, professional_name, avatar_url, specialty, location, years_experience, bio')
-          .in('id', list.map((r) => r.applicant_id));
-        const map: Record<string, PublicProfile> = {};
-        (profs || []).forEach((p: PublicProfile) => {
-          map[p.id] = p;
-        });
-        setProfiles(map);
-      }
-      setLoading(false);
-    };
-    load();
-  }, [user?.id, jobId]);
-
-  const markReviewed = async (id: string) => {
-    const { error } = await (supabase as any)
-      .from('job_applications')
-      .update({ status: 'reviewed', reviewed_at: new Date().toISOString() })
-      .eq('id', id);
-    if (!error) {
-      setRows((rs) => rs.map((r) => (r.id === id ? { ...r, status: 'reviewed' } : r)));
-    }
+function Review({ jobId, row, vi }: { jobId: string; row: Applicant; vi: boolean }) {
+  const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
+  const save = async () => {
+    setState('saving');
+    try {
+      const { data, error } = await supabase.from('job_applications')
+        .update({ status: 'reviewed', reviewed_at: new Date().toISOString() })
+        .eq('job_id', jobId).eq('id', row.id).eq('status', 'submitted')
+        .select('id,job_id,status').single();
+      if (error || !confirmedReview(data, jobId, row.id)) throw new Error('Unconfirmed');
+      setState('saved');
+    } catch { setState('failed'); }
   };
+  return <div className="flex flex-wrap items-center justify-between gap-3">
+    <span role="status" className="font-medium text-primary">{statusLabel(state === 'saved' ? 'reviewed' : row.status, vi)}</span>
+    {row.status === 'submitted' && state !== 'saved' && <Button variant="outline" disabled={state === 'saving'} onClick={save}>
+      {state === 'saving' ? (vi ? 'Đang lưu…' : 'Saving…') : (vi ? 'Đánh dấu đã xem' : 'Mark reviewed')}
+    </Button>}
+    {state === 'failed' && <p role="alert">{vi ? 'Chưa xác nhận được thay đổi. Vui lòng tải lại.' : 'Update unconfirmed. Refresh to check the latest status.'}</p>}
+  </div>;
+}
 
-  const isOwner = !!job && job.user_id === user?.id;
-
-  return (
-    <Layout>
-      <Helmet>
-        <title>Applicants | EmviApp</title>
-        <meta name="robots" content="noindex,follow" />
-      </Helmet>
-      <div className="container mx-auto py-8 px-4 max-w-3xl">
-        <Link to="/my-jobs" className="text-sm text-primary underline">
-          ← Back to my jobs
-        </Link>
-        <h1 className="text-3xl font-bold mt-3 mb-1">Applicants</h1>
-        <p className="text-muted-foreground mb-6">{job?.title}</p>
-
-        {!isSignedIn ? (
-          <div className="text-center py-12">
-            <a href={`/signin?redirect=${encodeURIComponent(`/my-jobs/${jobId}/applicants`)}`} className="text-primary underline">
-              Sign in to view applicants
-            </a>
-          </div>
-        ) : loading ? (
-          <div className="text-center py-12 text-muted-foreground">Loading…</div>
-        ) : !isOwner ? (
-          <div className="text-center py-12 text-muted-foreground">
-            You don't have access to applicants for this job.
-          </div>
-        ) : rows.length === 0 ? (
-          <div className="text-center py-12 text-muted-foreground">
-            No applications yet. Share your job link to get applicants faster.
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {rows.map((r) => {
-              const p = profiles[r.applicant_id];
-              const name = p?.professional_name || p?.full_name || 'EmviApp member';
-              return (
-                <div key={r.id} className="bg-card p-5 rounded-lg border">
-                  <div className="flex items-start gap-4">
-                    {p?.avatar_url ? (
-                      <img
-                        src={p.avatar_url}
-                        alt={`${name} profile photo`}
-                        className="w-12 h-12 rounded-full object-cover"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="w-12 h-12 rounded-full bg-muted" />
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h2 className="font-semibold">{name}</h2>
-                        <Badge variant="secondary" className="capitalize">
-                          {r.status}
-                        </Badge>
-                      </div>
-                      <p className="text-sm text-muted-foreground">
-                        {[p?.specialty, p?.location].filter(Boolean).join(' · ')}
-                        {p?.years_experience ? ` · ${p.years_experience} yrs experience` : ''}
-                      </p>
-                      {r.cover_letter && (
-                        <p className="text-sm mt-3 whitespace-pre-line">{r.cover_letter}</p>
-                      )}
-                      {r.phone && (
-                        <p className="text-sm mt-2">
-                          Phone: <span className="font-medium">{r.phone}</span>
-                        </p>
-                      )}
-                      <p className="text-xs text-muted-foreground mt-2">
-                        Applied {new Date(r.created_at).toLocaleDateString()}
-                      </p>
-                      <div className="mt-3 flex gap-3">
-                        {r.status === 'submitted' && (
-                          <Button size="sm" variant="outline" onClick={() => markReviewed(r.id)}>
-                            Mark reviewed
-                          </Button>
-                        )}
-                      </div>
-
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+export default function JobApplicants() {
+  const { jobId = '' } = useParams();
+  const vi = useLanguagePreference() === 'vi';
+  const read = useCallback((userId: string) => readApplicants(jobId, userId), [jobId]);
+  return <Inbox title={vi ? 'Ứng viên' : 'Applicants'} back="/my-jobs" read={read}>
+    {(result, refresh) => !result ? <p>{vi ? 'Bạn không có quyền xem danh sách này.' : 'This applicant list is unavailable to this account.'}</p> : <>
+      <div className="flex flex-wrap justify-between gap-3">
+        <h2 className="text-xl font-semibold">{result.title}</h2>
+        <button onClick={refresh} className="underline">{vi ? 'Tải lại' : 'Refresh'}</button>
       </div>
-    </Layout>
-  );
-};
-
-export default JobApplicants;
+      {result.applications.unavailable && <p role="alert">{vi ? 'Chưa tải được hồ sơ công khai.' : 'Public profiles couldn’t be loaded.'}</p>}
+      {!result.applications.rows.length && <p>{vi ? 'Chưa có ai ứng tuyển.' : 'No applications yet.'}</p>}
+      {result.applications.rows.map(row => {
+        const profile = result.applications.profiles.get(row.applicant_id);
+        return <article key={row.id} className="space-y-3 rounded-2xl border border-border bg-card p-5">
+          <h3 className="text-lg font-semibold">{profile?.name || (vi ? 'Thành viên EmviApp' : 'EmviApp member')}</h3>
+          <p className="text-sm text-muted-foreground">{[profile?.detail, new Date(row.created_at).toLocaleDateString(vi ? 'vi-VN' : 'en-US')].filter(Boolean).join(' · ')}</p>
+          {row.cover_letter && <p className="whitespace-pre-wrap">{row.cover_letter}</p>}
+          {row.phone && <p>{vi ? 'Điện thoại' : 'Phone'} · {row.phone}</p>}
+          <Review jobId={jobId} row={row} vi={vi} />
+        </article>;
+      })}
+    </>}
+  </Inbox>;
+}
