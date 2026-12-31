@@ -28,3 +28,14 @@ export function matchesOpening(row: Listing, query: string, industry: string) {
     row.description, row.vietnamese_description].join(' '))
   return normalize(query).trim().split(/\s+/).every(term => fields.includes(term))
 }
+
+// Only resume the free posting form or a specific job. Never navigate to arbitrary input.
+export function hiringReturn(path?: string | null) {
+  if (path === '/post-job') return path
+  return path && /^\/jobs\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(path) ? path : ''
+}
+
+export function hiringLink(path: string, destination?: string | null) {
+  const target = hiringReturn(destination)
+  return target ? path + '?redirect=' + encodeURIComponent(target) : path
+}

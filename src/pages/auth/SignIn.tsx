@@ -1,3 +1,4 @@
+import { hiringLink } from '@/lib/jobs/visitor';
 import SignInForm from "@/components/auth/SignInForm";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "react-router-dom";
@@ -42,7 +43,7 @@ const SignIn = () => {
         <div className="text-center text-sm mt-4">
           Don't have an account?{' '}
           <a 
-            href="/auth/signup" 
+            href={hiringLink('/auth/signup', redirectUrl)}
             className="text-indigo-600 hover:text-indigo-700 underline focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
           >
             Sign up

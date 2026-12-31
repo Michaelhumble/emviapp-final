@@ -1,3 +1,4 @@
+import { hiringReturn } from '@/lib/jobs/visitor';
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,7 +12,7 @@ export default function OAuthCallback() {
     const finish = async () => {
       try {
         const url = new URL(window.location.href);
-        const next = url.searchParams.get("next") || "/";
+        const next = hiringReturn(url.searchParams.get("redirect")) || url.searchParams.get("next") || "/";
         const code = url.searchParams.get("code");
         const error_desc = url.searchParams.get("error_description");
         

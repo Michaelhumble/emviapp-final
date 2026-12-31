@@ -18,3 +18,15 @@ test('respect category and location', () => {
   assert.equal(matchesOpening(job,'San Jose','hair'),false);
   assert.equal(matchesOpening(job,'Oakland','all'),false);
 });
+import { hiringReturn, hiringLink } from '../src/lib/jobs/visitor.ts';
+test('resume employer or applicant after auth', () => {
+  for (const path of ['/post-job', '/jobs/84a753a1-52d1-4dc9-b7e8-cfe46d92203a']) {
+    const url = new URL(hiringLink('/signup',path), 'https://emvi.app');
+    assert.equal(hiringReturn(url.searchParams.get('redirect')), path);
+  }
+});
+test('other destinations do not become hiring returns', () => {
+  for (const path of [null, '/jobs', '/post-job?redirect=elsewhere', '//example.org', '/jobs/san-jose']) {
+    assert.equal(hiringLink('/signin',path), '/signin');
+  }
+});

@@ -1,3 +1,4 @@
+import { hiringLink, hiringReturn } from '@/lib/jobs/visitor';
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -64,7 +65,7 @@ const SignInForm = ({ redirectUrl }: SignInFormProps) => {
           console.log('🔍 [SIGN IN FORM] Checking redirect URL:', decodedRedirect);
           
           // Only redirect to protected routes or dashboard paths
-          if (protectedRoutes.some(route => decodedRedirect.startsWith(route))) {
+          if (hiringReturn(redirectUrl) || protectedRoutes.some(route => decodedRedirect.startsWith(route))) {
             targetUrl = decodedRedirect;
             console.log('✅ [SIGN IN FORM] Redirect URL is protected, using:', targetUrl);
           } else {
@@ -180,7 +181,7 @@ const SignInForm = ({ redirectUrl }: SignInFormProps) => {
 
           <div className="text-sm text-center text-gray-500">
             Don't have an account?{" "}
-            <Link to="/signup" className="text-indigo-600 hover:text-indigo-800 font-medium">
+            <Link to={hiringLink('/signup', redirectUrl)} className="text-indigo-600 hover:text-indigo-800 font-medium">
               Sign up
             </Link>
           </div>

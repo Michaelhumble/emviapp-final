@@ -11,10 +11,12 @@ import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import Logo from "@/components/ui/Logo";
 import { SocialAuthButtons } from "@/components/auth/SocialAuthButtons";
-import Testimonials from "@/components/trust/Testimonials";
+import { hiringLink, hiringReturn } from '@/lib/jobs/visitor';
+import { useLocation } from 'react-router-dom';
 
 const SignUp = () => {
   const navigate = useNavigate();
+  const target = hiringReturn(new URLSearchParams(useLocation().search).get('redirect'));
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,7 +41,7 @@ const SignUp = () => {
             full_name: fullName,
             role: role
           },
-          emailRedirectTo: `${window.location.origin}/auth/callback`
+          emailRedirectTo: hiringLink(window.location.origin + '/auth/callback', target)
         }
       });
 
@@ -64,7 +66,15 @@ const SignUp = () => {
           console.warn('HubSpot tracking failed:', error);
         }
 
+        if (target && !data.session) {
+          toast.info('Check your email to confirm your account. Return on this device to finish your draft.');
+          return;
+        }
         toast.success('Account created successfully!');
+        if (target) {
+          navigate(target, { replace: true });
+          return;
+        }
         
         // Route directly to correct dashboard
         routeByRole(role);
@@ -214,7 +224,7 @@ const SignUp = () => {
             Already have an account?{' '}
             <button 
               type="button"
-              onClick={() => navigate('/auth/signin')}
+              onClick={() => navigate(hiringLink('/auth/signin', target))}
               className="text-indigo-600 hover:text-indigo-700 underline"
             >
               Sign in
@@ -223,8 +233,7 @@ const SignUp = () => {
         </CardContent>
       </Card>
 
-      {/* Add testimonials after the signup form */}
-      <Testimonials placement="signup" />
+
 
         <p className="mt-5 text-center text-sm text-neutral-600">
           Not ready yet?{" "}
