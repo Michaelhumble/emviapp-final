@@ -21,15 +21,14 @@ function payLabel(value: unknown) {
   return '';
 }
 
-export function JobCard({ job }: { job: Listing; onRenew?: (job: Job) => void }) {
+export function JobCard({ job, covers }: { job: Listing; covers?: string[]; onRenew?: (job: Job) => void }) {
   const vi = useLanguagePreference() === 'vi';
   const industry = industryFor(job.category);
   const Icon = industry?.icon ?? Briefcase;
   const label = industry ? (vi ? industry.vi : industry.en) : job.category || (vi ? 'Làm đẹp' : 'Beauty');
   const title = (vi && job.vietnamese_title) || job.title;
   const pay = payLabel(job.compensation_details) || payLabel(job.salary_range);
-  const images = [...new Set([...normalizeJobPhotos(job), ...normalizeJobPhotos(job.metadata)])]
-    .filter(url => /^(https:\/\/|\/(?![\/\\]))/i.test(url));
+  const images = covers ?? normalizeJobPhotos(job);
   const [failed, setFailed] = useState<string[]>([]);
   const photo = images.find(url => !failed.includes(url));
   const posted = Date.parse(job.created_at || '');

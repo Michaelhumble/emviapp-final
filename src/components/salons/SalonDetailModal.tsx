@@ -1,3 +1,4 @@
+import { useListingGallery } from '@/hooks/useListingGallery';
 
 import React, { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -7,7 +8,6 @@ import { MapPin, DollarSign, Clock, User, Mail, Phone, ChevronLeft, ChevronRight
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/context/auth';
 import { useNavigate } from 'react-router-dom';
-import ImageWithFallback from '@/components/ui/ImageWithFallback';
 import { supabaseBypass } from '@/types/supabase-bypass';
 import { toast } from 'sonner';
 import ContactInfoGate from "@/components/jobs/ContactInfoGate";
@@ -21,7 +21,7 @@ interface SalonDetailModalProps {
 const SalonDetailModal: React.FC<SalonDetailModalProps> = ({ salon, isOpen, onClose }) => {
   const { isSignedIn, user, userRole } = useAuth();
   const navigate = useNavigate();
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const { images: validImages, currentImageIndex, setCurrentImageIndex, skip } = useListingGallery(salon?.images);
 
   if (!salon) return null;
 
@@ -56,9 +56,7 @@ const SalonDetailModal: React.FC<SalonDetailModalProps> = ({ salon, isOpen, onCl
   };
 
   // Filter valid images
-  const validImages = salon.images?.filter(img => img && img.trim() && img !== 'null' && img !== 'undefined') || [];
   console.log('SalonDetailModal salon data:', salon);
-  console.log('SalonDetailModal validImages:', validImages);
 
   // Navigation functions for image gallery
   const nextImage = () => {
@@ -112,11 +110,10 @@ const SalonDetailModal: React.FC<SalonDetailModalProps> = ({ salon, isOpen, onCl
             <div className="relative">
               {/* Main Image - Mobile optimized height */}
               <div className="relative h-48 sm:h-64 md:h-80 overflow-hidden rounded-lg">
-                <ImageWithFallback
-                  src={validImages[currentImageIndex]}
+                <img
+                  src={validImages[currentImageIndex]} onError={() => skip(validImages[currentImageIndex])}
                   alt={salon.name}
                   className="w-full h-full object-cover"
-                  businessName={salon.name}
                 />
                 
                 {/* Navigation arrows */}
@@ -154,11 +151,10 @@ const SalonDetailModal: React.FC<SalonDetailModalProps> = ({ salon, isOpen, onCl
                         index === currentImageIndex ? 'border-purple-500' : 'border-gray-200'
                       }`}
                     >
-                      <ImageWithFallback
-                        src={imageUrl}
+                      <img
+                        src={imageUrl} onError={() => skip(imageUrl)}
                         alt={`Preview ${index + 1}`}
                         className="w-full h-full object-cover"
-                        businessName={salon.name}
                       />
                       {index === currentImageIndex && (
                         <div className="absolute inset-0 bg-purple-500/20"></div>
@@ -173,7 +169,6 @@ const SalonDetailModal: React.FC<SalonDetailModalProps> = ({ salon, isOpen, onCl
               <div className="text-center text-gray-500">
                 <div className="text-4xl mb-2">📷</div>
                 <div className="font-medium">Photos Coming Soon</div>
-                <div className="text-xs mt-1">Available photos: {validImages.length}</div>
               </div>
             </div>
           )}

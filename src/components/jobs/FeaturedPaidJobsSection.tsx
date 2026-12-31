@@ -8,6 +8,7 @@ import { JobCard } from '@/components/jobs/JobCard';
 
 interface FeaturedPaidJobsSectionProps {
   jobs: Job[];
+  covers?: Map<string, string[]>;
 }
 
 const tierLabel = (tier?: string | null) => {
@@ -18,7 +19,7 @@ const tierLabel = (tier?: string | null) => {
   return '';
 };
 
-const FeaturedPaidJobsSection: React.FC<FeaturedPaidJobsSectionProps> = ({ jobs }) => {
+const FeaturedPaidJobsSection: React.FC<FeaturedPaidJobsSectionProps> = ({ jobs, covers }) => {
   const { isVietnamese } = useTranslation();
   const isMobile = useIsMobile();
   const impressionSent = useRef(false);
@@ -49,7 +50,7 @@ const FeaturedPaidJobsSection: React.FC<FeaturedPaidJobsSectionProps> = ({ jobs 
                 <Badge variant="secondary">{tierLabel((job as any).pricing_tier)}</Badge>
               </div>
             )}
-            <JobCard job={job} onRenew={() => {}} />
+            <JobCard job={job} covers={covers?.get(job.id)} onRenew={() => {}} />
           </div>
         ))}
       </div>

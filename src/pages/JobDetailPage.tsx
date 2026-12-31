@@ -60,6 +60,7 @@ const JobDetailPage = () => {
           .maybeSingle();
         if (data) {
           const j: Job = {
+            ...data,
             id: data.id,
             title: data.title,
             description: data.description,

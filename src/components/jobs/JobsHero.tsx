@@ -123,7 +123,7 @@ const JobsHero: React.FC<JobsHeroProps> = ({ jobsCount, avgRating, citiesCount, 
       <Container className="relative z-10 py-10 sm:py-14 md:py-16">
         <div className="rounded-2xl border border-border/60 bg-card/80 backdrop-blur-sm shadow-xl shadow-black/5">
           <div className="p-6 md:p-10">
-            <img className="premium-jobs-photo" src="/lovable-uploads/cc08b673-f0ae-4542-b752-f595a4a5ac3f.png" alt="Professional nail technician providing premium nail services" width={1920} height={1280} />
+            <img className="premium-jobs-photo" onError={event => { event.currentTarget.hidden = true; }} src="/lovable-uploads/63f55485-a8f5-4822-b8df-4f66e9beb93f.png" alt="Hair stylist working with a client" width={1920} height={1280} />
             {/* 2-column responsive layout */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               {/* Left: Copy */}

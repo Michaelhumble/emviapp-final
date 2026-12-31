@@ -1,3 +1,4 @@
+import { jobCovers } from '@/lib/images';
 import { JobCard } from '@/components/jobs/JobCard';
 import { BeautyCategories } from '@/components/jobs/BeautyIndustries';
 import React from 'react';
@@ -30,6 +31,7 @@ export default function HomepageOpportunities() {
     retry: 1,
   });
   const jobs = selectHomepageJobs(data || []);
+  const covers = jobCovers(jobs);
   return <Tabs id="homepage-marketplace" className="premium-marketplace" value={selected} onValueChange={value => setParams(previous => { const next = new URLSearchParams(previous); if (value === 'jobs') next.delete('marketplace'); else next.set('marketplace', value); return next; }, { replace: true, preventScrollReset: true })}>
     <div className="premium-marketplace-heading"><h2>{vi ? 'Cơ hội tiếp theo của bạn' : 'Your next opportunity'}</h2><TabsList aria-label={vi ? 'Cơ hội' : 'Marketplace'} className="premium-marketplace-tabs"><TabsTrigger value="jobs">{vi ? 'Việc làm mới' : 'Latest Jobs'}</TabsTrigger><TabsTrigger value="salons">{vi ? 'Tiệm sang nhượng' : 'Salons for Sale'}</TabsTrigger></TabsList></div>
     <TabsContent value="jobs" forceMount hidden={selected !== 'jobs'}>
@@ -41,7 +43,7 @@ export default function HomepageOpportunities() {
           {isLoading ? <p role="status" className="pearl-card p-6 text-ink-secondary">{vi ? 'Đang tải tin tuyển dụng…' : 'Loading job opportunities…'}</p>
             : isError ? <div className="pearl-card p-6"><p className="text-ink-secondary">{vi ? 'Chưa tải được tin tuyển dụng. Bạn có thể thử lại hoặc xem trang việc làm.' : 'Job listings could not be loaded. Try again or visit the jobs page.'}</p><Button variant="outline" className="mt-4" onClick={() => refetch()}>{vi ? 'Thử lại' : 'Try again'}</Button></div>
             : jobs.length ? <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-              {jobs.map(job => <JobCard key={job.id} job={job} />)}
+              {jobs.map(job => <JobCard key={job.id} job={job} covers={covers.get(job.id)} />)}
             </div> : <BeautyCategories />}
         </div>
         <div className="mt-6 flex flex-wrap gap-3"><Button asChild><Link to="/jobs">{vi ? 'Xem tất cả việc làm' : 'View All Jobs'}</Link></Button><Button asChild variant="outline"><Link to="/post-job">{vi ? 'Đăng tin tuyển thợ' : 'Post a Job'}</Link></Button></div>

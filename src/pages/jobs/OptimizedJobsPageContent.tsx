@@ -1,3 +1,4 @@
+import { jobCovers } from '@/lib/images';
 /** PROTECTED: Do not modify without explicit approval. */
 import React, { useEffect, useState, Suspense, lazy, useMemo } from 'react';
 import { useOptimizedJobsData } from '@/hooks/useOptimizedJobsData';
@@ -91,6 +92,8 @@ const OptimizedJobsPageContent = () => {
     const featured = new Set(paidJobsToShow.map(job => job.id));
     return sortJobsByTierAndDate(matchingJobs.filter(job => !featured.has(job.id))).slice(0, remainingCap);
   }, [matchingJobs, paidJobsToShow, remainingCap]);
+
+  const covers = useMemo(() => jobCovers([...paidJobsToShow, ...remainingJobs]), [paidJobsToShow, remainingJobs]);
 
   // Metrics & live feed data (scoped to Jobs page only)
   const activeJobsCount = jobs?.length ?? 0;
@@ -300,10 +303,10 @@ const OptimizedJobsPageContent = () => {
                 {!loading && !error && <TabsContent value={activeIndustryTab} className="mt-6">
                   {matchingJobs.length ? <>
                     <div id="featured" className="mb-6">
-                      <FeaturedPaidJobsSection jobs={paidJobsToShow} />
+                      <FeaturedPaidJobsSection jobs={paidJobsToShow} covers={covers} />
                     </div>
                     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                      {remainingJobs.map(job => <JobCard key={job.id} job={job}/>)}
+                      {remainingJobs.map(job => <JobCard key={job.id} job={job} covers={covers.get(job.id)}/>)}
                     </div>
                   </> : <>
                     <p className="mb-5 text-center text-muted-foreground">

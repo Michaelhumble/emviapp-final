@@ -12,18 +12,8 @@ export const heroImages = [
   }
 ];
 
-// Lazy-loaded additional images (loaded after 2s) - Enhanced with new professional photos
+// The carousel loads the next slide while the current one is visible.
 export const lazyHeroImages = [
-  {
-    url: "/lovable-uploads/cc08b673-f0ae-4542-b752-f595a4a5ac3f.png",
-    alt: "Professional nail technician providing premium nail services",
-    industry: "Nail Tech",
-    subtitle: "Join 2,500+ nail technicians building successful careers with EmviApp",
-    cta: {
-      text: "Explore Nail Jobs",
-      link: "/nails"
-    }
-  },
   {
     url: "/lovable-uploads/e030bd9f-ee46-4d04-978e-3cb813d7616c.png", 
     alt: "Skilled nail artist creating beautiful nail designs",
@@ -75,16 +65,6 @@ export const lazyHeroImages = [
     }
   },
   {
-    url: "/lovable-uploads/63f55485-a8f5-4822-b8df-4f66e9beb93f.png",
-    alt: "Professional hair stylist blow-drying client's hair",
-    industry: "Hair Stylist",
-    subtitle: "Build your career in dynamic, creative salon environments that inspire",
-    cta: {
-      text: "Join Hair Professionals",
-      link: "/hair"
-    }
-  },
-  {
     url: "/lovable-uploads/8d0acd08-f148-4639-8ac1-688943a1ba6f.png",
     alt: "Certified massage therapist providing therapeutic treatment",
     industry: "Massage Therapist",
@@ -114,25 +94,4 @@ export const lazyHeroImages = [
       link: "/makeup"
     }
   },
-  // Keep existing images for variety
-  {
-    url: "/lovable-uploads/e84078f4-339e-4231-b027-e8cd67c8e4ae.png",
-    alt: "Nail salon services showcase",
-    industry: "Nail Salon",
-    subtitle: "Discover premium nail salons with career growth opportunities",
-    cta: {
-      text: "Explore Opportunities",
-      link: "/nails"
-    }
-  },
-  {
-    url: "/lovable-uploads/c288ca24-3a79-470f-8bc8-c3abf5371fc1.png",
-    alt: "Hair salon professional workspace",
-    industry: "Hair Salon",
-    subtitle: "Step into professional salon environments built for success",
-    cta: {
-      text: "Start Your Journey",
-      link: "/hair"
-    }
-  }
 ];

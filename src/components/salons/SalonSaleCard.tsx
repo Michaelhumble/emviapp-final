@@ -1,3 +1,4 @@
+import { useListingGallery } from '@/hooks/useListingGallery';
 import React, { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -8,7 +9,6 @@ import { useAuth } from '@/context/auth';
 import { useNavigate } from 'react-router-dom';
 import { supabaseBypass } from '@/types/supabase-bypass';
 import { toast } from 'sonner';
-import ImageWithFallback from '@/components/ui/ImageWithFallback';
 import ContactInfoGate from "@/components/jobs/ContactInfoGate";
 
 interface SalonSaleCardProps {
@@ -28,7 +28,7 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
   const shouldLock = !isSignedIn && (salon.is_featured || salon.is_urgent || salon.contact_phone || salon.contact_email || salon.selected_pricing_tier !== 'basic');
   
   const navigate = useNavigate();
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const { images, currentImageIndex, setCurrentImageIndex, skip } = useListingGallery(salon?.images);
 
   // Check if current user owns this listing
   const isOwner = user && salon.user_id === user.id;
@@ -65,14 +65,12 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
 
   // Navigation functions for image gallery
   const nextImage = () => {
-    const images = salon.images || [];
     if (images.length > 1) {
       setCurrentImageIndex((prev) => (prev + 1) % images.length);
     }
   };
 
   const prevImage = () => {
-    const images = salon.images || [];
     if (images.length > 1) {
       setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
     }
@@ -93,16 +91,6 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
     if (salon.is_urgent) return "URGENT";
     if (salon.is_featured) return "FEATURED";
     return "PREMIUM";
-  };
-
-  // Get the main image to display
-  const getCurrentImage = () => {
-    const images = salon.images || [];
-    if (images.length > 0 && images[currentImageIndex]) {
-      return images[currentImageIndex];
-    }
-    // Fallback to a default salon image
-    return '/lovable-uploads/f7ba1d82-2928-4e73-a61b-112e5aaf5b7e.png';
   };
 
   // Format price
@@ -138,19 +126,20 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
     return salon.city || 'Location not specified';
   };
 
-  const images = salon.images || [];
-  console.log('SalonSaleCard salon:', salon.salon_name, 'images:', images);
 
   return (
     <Card className={`group overflow-hidden bg-card border-border transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 ${className}`}>
       {/* Image Gallery */}
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-        <ImageWithFallback
-          src={getCurrentImage()}
+        {images.length ? <img
+          src={images[currentImageIndex]}
+          loading="lazy" decoding="async"
+          onError={() => skip(images[currentImageIndex])}
           alt={salon.salon_name}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          businessName={salon.salon_name}
-        />
+        /> : <div className="grid size-full place-items-center bg-gradient-to-br from-muted to-primary/10 text-4xl font-semibold text-primary" aria-hidden>
+          {salon.salon_name?.trim().slice(0, 1) || 'E'}
+        </div>}
         
         {/* Gallery Navigation - Mobile optimized */}
         {images.length > 1 && (

@@ -1,3 +1,4 @@
+import { listingPhotos } from '@/lib/images';
 
 import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
@@ -56,11 +57,8 @@ export default function SalonsForSale() {
         // Transform data to include photos in images array
         const transformedSales = (data || []).map((sale: any) => ({
           ...sale,
-          images: sale.salon_sale_photos 
-            ? sale.salon_sale_photos
-                .sort((a: any, b: any) => (a.order_number || 0) - (b.order_number || 0))
-                .map((photo: any) => photo.photo_url)
-            : (sale.images || [])
+          images: listingPhotos([...(sale.salon_sale_photos || [])]
+            .sort((a: any, b: any) => (a.order_number || 0) - (b.order_number || 0)), sale.images, sale.image_urls, sale.image_url)
         }));
 
         setSalonSales(transformedSales);

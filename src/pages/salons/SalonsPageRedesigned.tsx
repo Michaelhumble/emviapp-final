@@ -1,3 +1,4 @@
+import { listingPhotos } from '@/lib/images';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/context/auth';
 import { Button } from '@/components/ui/button';
@@ -92,6 +93,7 @@ const SalonsPageRedesigned = () => {
           // Transform the data to match SalonSale interface
           const transformedData = data.map((item: any) => ({
             ...item,
+            images: listingPhotos(item.images, item.salon_sale_photos, item.image_urls, item.photos, item.image_url),
             user_id: item.user_id || '',
             status: item.status || 'active',
             updated_at: item.updated_at || item.created_at
@@ -149,9 +151,9 @@ const SalonsPageRedesigned = () => {
 
   // Get filtered salons
   const filteredSalons = filterSalons(realSalonListings);
-  const featuredSalons = filteredSalons.filter(s => s.featured);
+  const featuredSalons = filteredSalons.filter(s => s.featured && !s.urgent);
   const urgentSalons = filteredSalons.filter(s => s.urgent);
-  const vietnameseSalons = filteredSalons.filter(s => s.description_vi);
+  const vietnameseSalons = filteredSalons.filter(s => s.description_vi && !s.urgent && !s.featured);
 
   // ✅ FIXED: Categorize salon sales by pricing tier for correct section placement
   const untilSoldSalons = salonSales.filter(salon => salon.selected_pricing_tier === 'annual');
@@ -406,7 +408,7 @@ const SalonsPageRedesigned = () => {
         )}
 
         {/* All Other Salons */}
-        {filteredSalons.filter(s => !s.urgent && !s.description_vi).length > 0 && (
+        {filteredSalons.filter(s => !s.urgent && !s.featured && !s.description_vi).length > 0 && (
           <section className="mb-12">
             <div className="border-t border-gray-200 pt-12 mb-8">
               <div className="flex items-center gap-3 mb-6">
@@ -418,7 +420,7 @@ const SalonsPageRedesigned = () => {
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredSalons.filter(s => !s.urgent && !s.description_vi).map(salon => (
+              {filteredSalons.filter(s => !s.urgent && !s.featured && !s.description_vi).map(salon => (
                 <PremiumSalonCard
                   key={salon.id}
                   salon={salon}

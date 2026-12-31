@@ -1,3 +1,4 @@
+import { useListingGallery } from '@/hooks/useListingGallery';
 import React, { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -30,18 +31,18 @@ const PremiumSalonCard: React.FC<PremiumSalonCardProps> = ({
     salonName: salon.name
   });
   
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const { images, currentImageIndex, setCurrentImageIndex, skip } = useListingGallery(salon?.images);
 
   // Navigation functions for image gallery
   const nextImage = () => {
-    if (salon.images.length > 1) {
-      setCurrentImageIndex((prev) => (prev + 1) % salon.images.length);
+    if (images.length > 1) {
+      setCurrentImageIndex((prev) => (prev + 1) % images.length);
     }
   };
 
   const prevImage = () => {
-    if (salon.images.length > 1) {
-      setCurrentImageIndex((prev) => (prev - 1 + salon.images.length) % salon.images.length);
+    if (images.length > 1) {
+      setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
     }
   };
 
@@ -66,18 +67,19 @@ const PremiumSalonCard: React.FC<PremiumSalonCardProps> = ({
     <Card className={`group relative overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1 shadow-lg border-0 bg-white h-full flex flex-col ${className}`}>
       {/* Image Gallery Section - Always on top, Jobs card style */}
       <div className="relative overflow-hidden">
-        {salon.images.length > 0 ? (
+        {images.length > 0 ? (
           <>
             {/* Main Gallery Image - Mobile optimized height */}
             <div className="relative h-32 sm:h-44 md:h-52 overflow-hidden">
               <img
-                src={salon.images[currentImageIndex]}
+                src={images[currentImageIndex]} loading="lazy" decoding="async" onError={() => skip(images[currentImageIndex])}
                 alt={salon.name}
                 className="w-full h-full object-cover transition-all duration-300 group-hover:scale-105"
               />
               
+              <span className="absolute bottom-2 left-2 rounded bg-foreground/80 px-2 py-1 text-xs text-background">Illustrative photo</span>
               {/* Desktop Gallery Navigation */}
-              {salon.images.length > 1 && (
+              {images.length > 1 && (
                 <>
                   <button
                     onClick={(e) => { e.stopPropagation(); prevImage(); }}
@@ -96,17 +98,17 @@ const PremiumSalonCard: React.FC<PremiumSalonCardProps> = ({
               
               {/* Photo count badge - Mobile optimized */}
               <div className="absolute top-2 right-2 sm:top-3 sm:right-3 bg-black/70 text-white px-1.5 py-0.5 sm:px-2 sm:py-1 rounded text-xs font-medium z-10">
-                📸 {salon.images.length}
+                📸 {images.length}
               </div>
             </div>
             
             {/* Responsive Thumbnail Row - Mobile optimized */}
-            {salon.images.length > 1 && (
+            {images.length > 1 && (
               <div className="px-2 sm:px-3 md:px-4 py-1.5 sm:py-2 bg-gray-50 border-t">
                 <div className="flex gap-2 overflow-x-auto scrollbar-hide">
                   {/* Desktop: Show up to 5 thumbnails */}
                   <div className="hidden lg:flex gap-2 flex-shrink-0">
-                    {salon.images.slice(0, 5).map((imageUrl, index) => (
+                    {images.slice(0, 5).map((imageUrl, index) => (
                       <button
                         key={index}
                         onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(index); }}
@@ -118,23 +120,23 @@ const PremiumSalonCard: React.FC<PremiumSalonCardProps> = ({
                           src={imageUrl}
                           alt={`Preview ${index + 1}`}
                           className="w-full h-full object-cover"
-                          onError={(e) => e.currentTarget.style.display = 'none'}
+                          onError={() => skip(imageUrl)}
                         />
                         {index === currentImageIndex && (
                           <div className="absolute inset-0 bg-purple-500/20"></div>
                         )}
                       </button>
                     ))}
-                    {salon.images.length > 5 && (
+                    {images.length > 5 && (
                       <div className="w-12 h-12 rounded border-2 border-gray-200 bg-gray-100 flex items-center justify-center flex-shrink-0">
-                        <span className="text-gray-600 text-xs font-medium">+{salon.images.length - 5}</span>
+                        <span className="text-gray-600 text-xs font-medium">+{images.length - 5}</span>
                       </div>
                     )}
                   </div>
                   
                   {/* Tablet: Show 3 thumbnails */}
                   <div className="hidden md:flex lg:hidden gap-2 flex-shrink-0">
-                    {salon.images.slice(0, 3).map((imageUrl, index) => (
+                    {images.slice(0, 3).map((imageUrl, index) => (
                       <button
                         key={index}
                         onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(index); }}
@@ -146,23 +148,23 @@ const PremiumSalonCard: React.FC<PremiumSalonCardProps> = ({
                           src={imageUrl}
                           alt={`Preview ${index + 1}`}
                           className="w-full h-full object-cover"
-                          onError={(e) => e.currentTarget.style.display = 'none'}
+                          onError={() => skip(imageUrl)}
                         />
                         {index === currentImageIndex && (
                           <div className="absolute inset-0 bg-purple-500/20"></div>
                         )}
                       </button>
                     ))}
-                    {salon.images.length > 3 && (
+                    {images.length > 3 && (
                       <div className="w-16 h-12 rounded border-2 border-gray-200 bg-gray-100 flex items-center justify-center flex-shrink-0">
-                        <span className="text-gray-600 text-xs font-medium">+{salon.images.length - 3}</span>
+                        <span className="text-gray-600 text-xs font-medium">+{images.length - 3}</span>
                       </div>
                     )}
                   </div>
                   
                   {/* Mobile: Show 2 thumbnails - Smaller size */}
                   <div className="flex md:hidden gap-1.5 overflow-x-auto flex-shrink-0">
-                    {salon.images.slice(0, 2).map((imageUrl, index) => (
+                    {images.slice(0, 2).map((imageUrl, index) => (
                       <button
                         key={index}
                         onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(index); }}
@@ -174,16 +176,16 @@ const PremiumSalonCard: React.FC<PremiumSalonCardProps> = ({
                           src={imageUrl}
                           alt={`Preview ${index + 1}`}
                           className="w-full h-full object-cover"
-                          onError={(e) => e.currentTarget.style.display = 'none'}
+                          onError={() => skip(imageUrl)}
                         />
                         {index === currentImageIndex && (
                           <div className="absolute inset-0 bg-purple-500/20"></div>
                         )}
                       </button>
                     ))}
-                    {salon.images.length > 2 && (
+                    {images.length > 2 && (
                       <div className="w-12 h-8 rounded border-2 border-gray-200 bg-gray-100 flex items-center justify-center flex-shrink-0">
-                        <span className="text-gray-600 text-xs font-medium">+{salon.images.length - 2}</span>
+                        <span className="text-gray-600 text-xs font-medium">+{images.length - 2}</span>
                       </div>
                     )}
                   </div>
@@ -197,7 +199,7 @@ const PremiumSalonCard: React.FC<PremiumSalonCardProps> = ({
             <div className="text-center text-gray-500">
               <div className="text-3xl sm:text-4xl mb-2">📷</div>
               <div className="text-sm font-medium">Photos Coming Soon</div>
-              <div className="text-xs">Owner will add gallery</div>
+              <div className="text-xs">Photo unavailable</div>
             </div>
           </div>
         )}
