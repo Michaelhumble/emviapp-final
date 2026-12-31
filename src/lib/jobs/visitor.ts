@@ -31,7 +31,7 @@ export function matchesOpening(row: Listing, query: string, industry: string) {
 
 // Only resume known hiring destinations. Never navigate to arbitrary input.
 export function hiringReturn(path?: string | null) {
-  if (path === '/post-job' || path === '/my-jobs' || path === '/my-applications') return path
+  if (path === '/activate' || path === '/post-job' || path === '/my-jobs' || path === '/my-applications') return path
   if (path && /^\/my-jobs\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/applicants$/i.test(path)) return path
   return path && /^\/jobs\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(path) ? path : ''
 }

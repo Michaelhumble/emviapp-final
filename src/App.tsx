@@ -80,6 +80,7 @@ const PremiumSignupPage = lazy(() => import("@/pages/auth/PremiumSignupPage"));
 const Onboarding = lazy(() => import("@/pages/Onboarding"));
 const EnhancedPostJob = lazy(() => import("@/pages/enhanced-post-job"));
 const PostJobFree = lazy(() => import("@/pages/PostJobFree"));
+const ActivateOpening = lazy(() => import("@/pages/ActivateOpening"));
 const ManageJobs = lazy(() => import("@/pages/ManageJobs"));
 const JobApplicants = lazy(() => import("@/pages/JobApplicants"));
 const MyApplications = lazy(() => import("@/pages/MyApplications"));
@@ -269,6 +270,7 @@ function App() {
                     
                      {/* Job posting routes - Lazy loaded */}
                      <Route path="/post-job" element={<Suspense fallback={<SimpleLoadingFallback />}><PostJobFree /></Suspense>} />
+                     <Route path="/activate" element={<Suspense fallback={<SimpleLoadingFallback />}><ActivateOpening /></Suspense>} />
                      <Route path="/post-job/nails" element={<Suspense fallback={<SimpleLoadingFallback />}><PostJobFree /></Suspense>} />
                      <Route path="/my-jobs" element={<Suspense fallback={<SimpleLoadingFallback />}><ManageJobs /></Suspense>} />
                      <Route path="/my-jobs/:jobId/applicants" element={<Suspense fallback={<SimpleLoadingFallback />}><JobApplicants /></Suspense>} />
