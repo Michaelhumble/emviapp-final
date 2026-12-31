@@ -7,6 +7,7 @@ if(process.env.VERCEL_ENV==='preview'||process.argv.includes('--local-lab')){
     configFile:false,envFile:false,publicDir:false,plugins:[react()],
     resolve:{alias:{'@':resolve('src')}},
     build:{outDir:'dist',emptyOutDir:false,assetsDir:'lab-assets',
-      rollupOptions:{input:[resolve('marketing-lab.html'),resolve('founder.html'),resolve('phone-test.html')]}}
+      rollupOptions:{input:[resolve('marketing-lab.html'),resolve('founder.html'),resolve('phone-test.html'),resolve('owner.html')]}}
   })
 }
+

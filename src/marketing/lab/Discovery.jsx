@@ -1,3 +1,4 @@
+import InviteDesk from "./InviteDesk"
 import React,{useEffect,useState} from 'react'
 
 export default function Discovery({client,epoch,daily}){
@@ -25,8 +26,9 @@ export default function Discovery({client,epoch,daily}){
         <h2 className="text-xl font-semibold">Nail job discovery</h2></div>
       <button className={button} disabled={busy} onClick={()=>load()}>Refresh leads</button>
     </header>
-    <p className="text-sm text-muted-foreground">Check the source and confirm with the owner before inviting them to post. Saving is private. No messages or public listings are created.</p>
+    <p className="text-sm text-muted-foreground">Check the source, then save a lead to prepare a private invitation. Moving a saved lead out of Saved closes its invitation or active preview. No messages or public listings are created.</p>
     <p role="status" className="text-sm">{error?'Could not refresh. Check founder access and retry.':busy?'Checking…':data?.last?'Last check · '+data.last.day+' Pacific · '+data.last.added+' new':'Waiting for first check'}{!daily?' · Daily research paused':''}</p>
+    {data&&<InviteDesk client={client} epoch={epoch} rows={rows}/>}
     <div className="flex flex-wrap gap-2">{Object.entries(groups).map(([key,name])=>
       <button key={key} aria-pressed={filter===key} onClick={()=>select(key)} className={button+(filter===key?' bg-primary text-primary-foreground':'')}>{name} · {rows.filter(r=>r.decision===key).length}</button>)}</div>
     <div className="grid gap-3 sm:grid-cols-2">{rows.filter(r=>r.decision===filter).map(r=>
@@ -34,7 +36,7 @@ export default function Discovery({client,epoch,daily}){
         <p className="text-sm font-medium text-primary">{r.city}</p>
         <h3 className="text-lg font-semibold">{r.business}</h3>
         <p>{r.role_name}</p>
-        <p className="text-sm text-muted-foreground">Checked {r.day} · {r.posted?'Posted '+r.posted:'Posting date unknown'} · Owner confirmation pending</p>
+        <p className="text-sm text-muted-foreground">Checked {r.day} · {r.posted?'Posted '+r.posted:'Posting date unknown'} · See owner invitations for confirmation status</p>
         <a href={r.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-medium underline">Check {new URL(r.source_url).hostname} ↗</a>
         <div className="flex flex-wrap gap-2">{Object.entries({saved:'Save',review:'Return to review',dismissed:'Dismiss'}).filter(([key])=>key!==r.decision).map(([key,label])=>
           <button key={key} disabled={busy} className={button} onClick={()=>load(r.id,key)}>{label}</button>)}</div>

@@ -1,0 +1,80 @@
+import React,{useState,useEffect} from 'react'
+import {createRoot} from 'react-dom/client'
+import {browserKey} from './prelaunch-key.mjs'
+import {schedules,validDetails,demoReply} from './owner-flow.mjs'
+import './owner.css'
+
+const ticket=location.hash.slice(1)
+const demo=!ticket&&new URLSearchParams(location.search).get('demo')==='1'
+if(ticket)history.replaceState(null,'',location.pathname)
+async function reply(kind,details={}){
+  if(demo)return demoReply(kind,details)
+  if(!/^[0-9a-f]{64}$/.test(ticket))return null
+  const res=await fetch('https://zuzjpgmmszztlcstulgd.supabase.co/rest/v1/rpc/emvi_owner_reply',{
+    method:'POST',credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(12000),
+    headers:{apikey:browserKey,Authorization:'Bearer '+browserKey,'Content-Type':'application/json'},
+    body:JSON.stringify({ticket,kind,details})})
+  if(!res.ok)throw Error()
+  return res.json()
+}
+function Owner(){
+  const [vi,lang]=useState(navigator.language.startsWith('vi'))
+  const t=(a,b)=>vi?b:a
+  const [lead,setLead]=useState(null),[step,go]=useState('load'),[busy,wait]=useState(false),[failed,fail]=useState(false)
+  const [fields,update]=useState({schedule:'',city:'',pay:'',note:''}),[consent,agree]=useState(false)
+  function next(s){go(s);agree(false);fail(false);window.scrollTo(0,0)}
+  async function run(kind){
+    if(busy)return
+    wait(true);fail(false)
+    try{
+      const result=await reply(kind,{...fields,consent})
+      if(!result)return next('invalid')
+      if(kind==='read'){
+        setLead(result);update({...fields,city:result.city.includes('Confirm branch')?'':result.city});next('start')
+      }else next(result.stage)
+    }catch{fail(true)}finally{wait(false)}
+  }
+  useEffect(()=>{run('read')},[])
+  const field=(key,label,tip)=><label>{label}<input type="text" placeholder={tip} maxLength={key==='note'?260:80} value={fields[key]} onChange={e=>update({...fields,[key]:e.target.value})}/></label>
+  const action=(label,fn,disabled=false,plain=false)=><button disabled={busy||disabled} className={plain?'plain':''} onClick={fn}>{label}</button>
+  return <main lang={vi?'vi':'en'}>
+    <header><strong>Emvi<span>.App</span></strong><button className="lang" onClick={()=>lang(!vi)}>{t('Tiếng Việt','English')}</button></header>
+    <aside>{demo?t('Demo · Nothing is saved','Bản thử · Không lưu dữ liệu'):t('Private preview · No public post','Bản xem trước · Không đăng công khai')}</aside>
+    {lead&&<section><small>{t('YOUR SALON','TIỆM CỦA BẠN')}</small><h2>{lead.business}</h2>
+      <div>{fields.city||lead.city} · {vi&&lead.role.toLowerCase()==='nail technician'?'Thợ nail':lead.role}</div>
+      {['review','active'].includes(step)&&<><hr/><b>{schedules[fields.schedule][vi?1:0]}</b>{fields.pay&&<p className="pay">{fields.pay}</p>}{fields.note&&<p>{fields.note}</p>}</>}
+    </section>}
+    {step==='load'&&!failed&&<p role="status">{t('Opening…','Đang mở…')}</p>}
+    {step==='start'&&<>
+      <h1>{t('Still hiring?','Tiệm mình còn cần thợ không?')}</h1>
+      <p>{t('Review a free 30-day listing. No card or subscription.','Xem thử tin tuyển thợ miễn phí trong 30 ngày. Không cần thẻ, không tự gia hạn.')}</p>
+      {action(t('Yes, review my listing','Còn, xem tin của tiệm'),()=>next('edit'))}
+      {action(t('No, we’re all set','Tiệm đã đủ thợ'),()=>next('declining'),false,true)}
+      <p>{t('Wrong salon? Close this page without answering.','Không phải tiệm của bạn? Đóng trang này, không cần trả lời.')}</p></>}
+    {step==='edit'&&<>
+      <h1>{t('What works for your salon?','Tiệm mình cần ca nào?')}</h1>
+      <div className="choices">{Object.entries(schedules).map(([k,v])=><button key={k} aria-pressed={fields.schedule===k} onClick={()=>update({...fields,schedule:k})}>{v[vi?1:0]}</button>)}</div>
+      {field('city',t('City and state','Thành phố và tiểu bang'),'San Jose, CA')}
+      {field('pay',t('Pay · optional','Lương · tùy chọn'),t('Example $25/hour','Ví dụ $25/giờ'))}
+      {field('note',t('One detail · optional','Ghi chú · tùy chọn'),t('Skills or days needed','Tay nghề hoặc ngày cần làm'))}
+      <p>{t('Choose a schedule and enter a city. Leave out links and contact information.','Chọn ca làm và điền thành phố. Không ghi đường dẫn hay thông tin liên lạc.')}</p>
+      {action(t('Preview listing','Xem trước tin'),()=>next('review'),!validDetails(fields))}
+      {action(t('Back','Quay lại'),()=>next('start'),false,true)}</>}
+    {step==='review'&&<>
+      <h1>{t('Ready to confirm?','Thông tin đúng chưa?')}</h1>
+      <label className="check"><input disabled={busy} type="checkbox" checked={consent} onChange={e=>agree(e.target.checked)}/>{t('I can hire for this salon. This job is open and I approve these details for a private test.','Tôi có quyền tuyển thợ cho tiệm này. Tiệm còn cần thợ và tôi đồng ý dùng thông tin trên cho bản thử riêng tư.')}</label>
+      {action(t('Activate free preview · $0','Kích hoạt bản thử · $0'),()=>run('confirm'),!consent)}
+      {action(t('Edit details','Chỉnh sửa'),()=>next('edit'),false,true)}</>}
+    {step==='declining'&&<><h1>{t('Close this invitation?','Đóng lời mời này?')}</h1>
+      {action(t('Yes, we’re no longer hiring','Đúng, tiệm đã đủ thợ'),()=>run('decline'))}
+      {action(t('Go back','Quay lại'),()=>next('start'),false,true)}</>}
+    {step==='invalid'&&<><h1>{t('Link unavailable','Không mở được liên kết')}</h1><p>{t('Reopen the original invitation. It may have expired, been used or been paused. Ask the sender to check its status.','Mở lại lời mời ban đầu. Liên kết có thể đã hết hạn, đã dùng hoặc tạm dừng. Nhờ người gửi kiểm tra lại.')}</p></>}
+    {step==='active'&&<><h1>{t('Free preview activated','Đã kích hoạt bản thử miễn phí')}</h1><p>{t('Private for 30 days. No charge, public listing or automatic renewal.','Bản thử riêng tư trong 30 ngày. Không tính phí, không đăng công khai, không tự gia hạn.')}</p></>}
+    {step==='declined'&&<h1>{t('Invitation closed. Thank you!','Đã đóng lời mời. Cảm ơn bạn!')}</h1>}
+    {busy&&step!=='load'&&<p role="status">{t('Checking…','Đang kiểm tra…')}</p>}
+    {failed&&<p role="alert">{t('Couldn’t confirm the result. Retry or check with the sender.','Chưa xác nhận được kết quả. Thử lại hoặc hỏi người gửi.')}</p>}
+    {failed&&step==='load'&&action(t('Retry','Thử lại'),()=>run('read'))}
+    {demo&&['declined','active'].includes(step)&&action(t('Try again','Thử lại'),()=>location.reload())}
+  </main>
+}
+createRoot(document.getElementById('root')).render(<Owner/>)
