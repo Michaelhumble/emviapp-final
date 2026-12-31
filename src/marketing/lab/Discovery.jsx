@@ -36,6 +36,13 @@ export default function Discovery({client,epoch,daily}){
         <p className="text-sm font-medium text-primary">{r.city}</p>
         <h3 className="text-lg font-semibold">{r.business}</h3>
         <p>{r.role_name}</p>
+        {r.decision==='saved'&&<details className="text-sm">
+          <summary className="cursor-pointer py-3 font-medium">Prepare marketplace draft</summary>
+          <p>Select and copy these three fields into the marketplace operator form when enabled. No contact details or permission transfer.</p>
+          <textarea className="mt-2 w-full rounded-lg border bg-background p-2 text-base" readOnly rows={3}
+            aria-label="Marketplace draft fields" onFocus={e=>e.target.select()}
+            value={JSON.stringify({salon:r.business,city:r.city,role:r.role_name})}/>
+        </details>}
         <p className="text-sm text-muted-foreground">Checked {r.day} · {r.posted?'Posted '+r.posted:'Posting date unknown'} · See owner invitations for confirmation status</p>
         <a href={r.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-medium underline">Check {new URL(r.source_url).hostname} ↗</a>
         <div className="flex flex-wrap gap-2">{Object.entries({saved:'Save',review:'Return to review',dismissed:'Dismiss'}).filter(([key])=>key!==r.decision).map(([key,label])=>
