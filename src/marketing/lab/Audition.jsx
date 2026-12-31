@@ -21,8 +21,8 @@ export default function Audition({client,epoch}){
           const data=await r.json()
           if(c.signal.aborted)return
           if(!r.ok){
-            if(r.status===503){
-              block(data.error||'Voice generation unavailable')
+            if(r.status===503||r.status===409){
+              block(voice+' · '+(data.error||'Voice generation unavailable'))
               if(action==='listen')continue
               break
             }

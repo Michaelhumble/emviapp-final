@@ -60,3 +60,18 @@ test('401 stops the batch without leaking details, retrying or saving',async()=>
   assert.match(result[1],/401/)
   assert.deepEqual(ops,['read','reserve_preview','speech'])
 })
+test('429 distinguishes quota, traffic and spending caps without exposing provider data',async()=>{
+  for(const [code,match] of [['credit_balance_exhausted',/credit balance/],['insufficient_quota',/API credits/],['rate_limit_exceeded',/Temporary/],['organization_spend_limit_exceeded',/Organization/],['secret',/Check API billing/]]){
+    const ops=[]
+    const [status,detail]=await audition(req,env,async(url,arg)=>{
+      const op=JSON.parse(arg.body).op
+      ops.push(op||'speech')
+      if(!op)return {ok:false,status:429,json:async()=>({error:{code,message:'secret'}})}
+      return {ok:true,json:async()=>({state:op==='read'?'empty':'new'})}
+    })
+    assert.equal(status,503)
+    assert.match(detail,match)
+    assert.doesNotMatch(detail,/secret/)
+    assert.deepEqual(ops,['read','reserve_preview','speech'])
+  }
+})

@@ -30,6 +30,24 @@ export async function audition(req,env,send=fetch){
     body:JSON.stringify({model:'gpt-4o-mini-tts',input:greeting,voice,instructions,response_format:'mp3'})
   })
   if(response.status===401)return [503,'OpenAI rejected the preview credential (401). Generation stopped. Check the preview key and project access.']
+  if(response.status===429){
+    let code
+    try{
+      const {error}=await response.json()
+      code=error?.code||error?.type
+    }catch{ /* Never display upstream response content. */ }
+    const reasons=new Map([
+      ['insufficient_quota','Check API credits and spending limits.'],
+      ['credit_balance_exhausted','API credit balance exhausted. Check API billing.'],
+      ['organization_spend_limit_exceeded','Organization spending limit reached.'],
+      ['project_spend_limit_exceeded','Project spending limit reached.'],
+      ['api_key_spend_limit_exceeded','API key spending limit reached.'],
+      ['rate_limit_exceeded','Temporary rate limit reached. Wait before retrying.'],
+      ['slow_down','OpenAI requested slower traffic. Wait before retrying.']
+    ])
+    const reason=reasons.get(code)||'Check API billing, spending limits and rate limits.'
+    return [503,'OpenAI 429 · '+reason+' Generation stopped. No automatic retry.']
+  }
   if(!response.ok)return [502,'OpenAI returned '+response.status+'. No automatic retry.']
   const bytes=Buffer.from(await response.arrayBuffer())
   if(bytes.length<750||bytes.length>450000||!(bytes.toString('ascii',0,3)==='ID3'||(bytes[0]===255&&(bytes[1]&224)===224)))
