@@ -52,17 +52,14 @@ const EditJobPage: React.FC = () => {
     }
 
     try {
-      console.log('🔍 Fetching job data for ID:', jobId);
-      
       const { data, error: fetchError } = await supabase
         .from('jobs')
-        .select('*')
+        .select('id,user_id,title,vietnamese_title,description,vietnamese_description,location,category,compensation_details,requirements,compensation_type,contact_info,metadata')
         .eq('id', jobId)
         .eq('user_id', user.id) // Ensure user owns this job
         .single();
 
       if (fetchError) {
-        console.error('❌ Error fetching job:', fetchError);
         if (fetchError.code === 'PGRST116') {
           setError('Job not found or you do not have permission to edit it');
         } else {
@@ -78,7 +75,6 @@ const EditJobPage: React.FC = () => {
         return;
       }
 
-      console.log('✅ Job data fetched:', data);
       setJobData(data);
       
       // Initialize form with job data
@@ -103,8 +99,7 @@ const EditJobPage: React.FC = () => {
       
       setLoading(false);
       
-    } catch (error) {
-      console.error('💥 Unexpected error fetching job:', error);
+    } catch {
       setError('An unexpected error occurred');
       setLoading(false);
     }
@@ -130,12 +125,10 @@ const EditJobPage: React.FC = () => {
 
   const handleJobUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!jobId || !user) return;
+    if (!jobId || !user || jobData?.id !== jobId || jobData.user_id !== user.id) return;
 
     try {
-      console.log('💾 Updating job with data:', formData);
-      
-      const { error: updateError } = await supabase
+      const { data: saved, error: updateError } = await supabase
         .from('jobs')
         .update({
           title: formData.title,
@@ -155,20 +148,19 @@ const EditJobPage: React.FC = () => {
           updated_at: new Date().toISOString()
         })
         .eq('id', jobId)
-        .eq('user_id', user.id);
+        .eq('user_id', user.id)
+        .select('id')
+        .single();
 
-      if (updateError) {
-        console.error('❌ Error updating job:', updateError);
-        toast.error('Failed to update job');
+      if (updateError || saved?.id !== jobId) {
+        toast.error('Could not confirm the update. Please check your listing.');
         return;
       }
 
-      console.log('✅ Job updated successfully');
       toast.success('Job updated successfully!');
       navigate('/jobs');
       
-    } catch (error) {
-      console.error('💥 Unexpected error updating job:', error);
+    } catch {
       toast.error('An unexpected error occurred');
     }
   };
