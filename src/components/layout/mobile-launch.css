@@ -6,3 +6,34 @@
 @media (min-width: 1024px) {
   .launch-tabs.premium-mobile-nav { display: none; }
 }
+
+@media (max-width: 1023px) {
+  .launch-tabs.premium-mobile-nav button {
+    min-width: 0;
+    min-height: 50px;
+    padding-inline: 1px;
+    font-size: clamp(10px, 2.9vw, 12px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .launch-tabs button[aria-current="page"] {
+    background: hsl(var(--soft-violet));
+    border-radius: 14px;
+    font-weight: 600;
+  }
+  .mobile-account, .mobile-inbox { overflow-wrap: anywhere; }
+  .mobile-account a svg { flex-shrink: 0; }
+  .mobile-inbox :is(a, button, summary) {
+    min-height: 44px;
+    max-width: 100%;
+    white-space: normal;
+    scroll-margin-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+  .mobile-inbox :is(a, button) { display: inline-flex; align-items: center; }
+  .mobile-inbox summary { padding-block: 10px; }
+  .mobile-inbox article { padding: 1rem; }
+  .mobile-inbox article > div { row-gap: 4px; }
+  .mobile-inbox article h2 { min-width: 0; }
+  body:has(.mobile-account, .mobile-inbox) footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}

@@ -1,4 +1,5 @@
-import { hiringLink, hiringReturn } from '@/lib/jobs/visitor';
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
+import { hiringReturn } from '@/lib/jobs/visitor';
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ interface SignInFormProps {
 }
 
 const SignInForm = ({ redirectUrl }: SignInFormProps) => {
+  const vi = useLanguagePreference() === "vi";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -90,55 +92,27 @@ const SignInForm = ({ redirectUrl }: SignInFormProps) => {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Trust Section */}
-      <div className="text-center space-y-4">
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-sm text-gray-600">
-          <div className="flex items-center gap-1">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span>Secure & Private</span>
-          </div>
-          <div className="w-1 h-1 bg-gray-300 rounded-full hidden sm:block"></div>
-          <div className="flex items-center gap-1">
-            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-            <span>100% Free</span>
-          </div>
-          <div className="w-1 h-1 bg-gray-300 rounded-full hidden sm:block"></div>
-          <div className="flex items-center gap-1">
-            <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
-            <span>Industry Trusted</span>
-          </div>
-        </div>
-        
-        <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-lg border border-purple-100">
-          <p className="text-sm text-gray-700 italic">
-            "EmviApp helped me find my dream job in just 3 days! The community is so supportive and genuine."
-          </p>
-          <p className="text-xs text-gray-600 mt-2 font-medium">— Maria S., Nail Technician, Los Angeles</p>
-        </div>
-      </div>
-
-      <Card className="border-0 shadow-xl bg-gradient-to-b from-white to-indigo-50/30 rounded-2xl overflow-hidden max-w-md w-full mx-auto">
-        <CardHeader className="space-y-1 pb-6">
-          <CardTitle className="text-3xl font-bold text-center font-serif text-indigo-900">
-            Welcome Back
+    <Card className="w-full max-w-md mx-auto rounded-2xl border-border shadow-sm">
+        <CardHeader className="pb-4 px-4 sm:px-6">
+          <CardTitle className="text-2xl font-semibold text-center">
+            {vi ? "Chào mừng bạn trở lại" : "Welcome back"}
           </CardTitle>
         </CardHeader>
-
       <form onSubmit={handleSubmit}>
-        <CardContent className="space-y-5">
+        <CardContent className="space-y-4 px-4 pb-2 sm:px-6">
           <div className="space-y-2">
             <Label htmlFor="email" className="text-sm font-medium text-gray-600">
-              Email <span className="sr-only">required</span>
+              Email
             </Label>
             <Input
               id="email"
+              name="email" autoComplete="username" inputMode="email" enterKeyHint="next" autoCapitalize="none" spellCheck={false}
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={loading}
-              className="h-12 px-4 focus:ring-2 focus:ring-primary focus:ring-offset-2"
+              className="h-12 text-base px-4 focus:ring-2 focus:ring-primary focus:ring-offset-2"
               placeholder="your@email.com"
               aria-invalid={false}
             />
@@ -146,49 +120,46 @@ const SignInForm = ({ redirectUrl }: SignInFormProps) => {
           
           <div className="space-y-2">
             <Label htmlFor="password" className="text-sm font-medium text-gray-600">
-              Password <span className="sr-only">required</span>
+              {vi ? "Mật khẩu" : "Password"}
             </Label>
             <Input
               id="password"
+              name="password" autoComplete="current-password" enterKeyHint="go"
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={loading}
-              className="h-12 px-4 focus:ring-2 focus:ring-primary focus:ring-offset-2"
+              className="h-12 text-base px-4 focus:ring-2 focus:ring-primary focus:ring-offset-2"
               placeholder="••••••••"
               aria-invalid={false}
             />
           </div>
         </CardContent>
 
-        <CardFooter className="flex flex-col space-y-4 pt-2 pb-6">
+        <CardFooter className="flex flex-col px-4 pt-2 pb-2 sm:px-6">
           <Button 
             type="submit" 
-            className="w-full h-12 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 focus:ring-2 focus:ring-primary focus:ring-offset-2 motion-reduce:transition-none"
+            className="w-full h-12 bg-primary text-primary-foreground focus:ring-2 focus:ring-primary focus:ring-offset-2 motion-reduce:transition-none"
             disabled={loading}
             aria-describedby={loading ? "signin-loading" : undefined}
           >
             {loading ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin motion-reduce:animate-none" />
-                <span id="signin-loading">Signing In...</span>
+                <span id="signin-loading">{vi ? "Đang đăng nhập…" : "Signing in…"}</span>
               </>
             ) : (
-              "Sign In"
+              vi ? "Đăng nhập" : "Sign in"
             )}
           </Button>
 
-          <div className="text-sm text-center text-gray-500">
-            Don't have an account?{" "}
-            <Link to={hiringLink('/signup', redirectUrl)} className="text-indigo-600 hover:text-indigo-800 font-medium">
-              Sign up
-            </Link>
-          </div>
+          <Link to="/forgot-password" className="inline-flex min-h-11 items-center text-sm font-medium text-primary">
+            {vi ? "Quên mật khẩu?" : "Forgot password?"}
+          </Link>
         </CardFooter>
       </form>
     </Card>
-    </div>
   );
 };
 

@@ -25,17 +25,20 @@ export default function AccountHome({ mode }: { mode: 'salon' | 'artist' | 'cust
     { path: '/profile/edit', icon: User, label: vi ? 'Chỉnh sửa hồ sơ' : 'Edit profile' },
     { path: '/settings', icon: Settings, label: vi ? 'Cài đặt tài khoản' : 'Account settings' },
   ];
-  return <section className="mx-auto max-w-3xl px-5 py-10 sm:py-16">
+  return <section className="mobile-account mx-auto w-full max-w-3xl px-5 py-6 sm:py-16">
     <Helmet><title>{title} | EmviApp</title><meta name="robots" content="noindex,nofollow" /></Helmet>
     <p className="break-words text-muted-foreground">{vi ? 'Xin chào' : 'Welcome back'}{name && ', ' + name}</p>
-    <h1 className="pearl-display mb-7 mt-2 text-4xl">{title}</h1>
-    <Link to={primary.path} className="flex items-center gap-4 rounded-2xl bg-primary p-5 font-semibold text-primary-foreground">
+    <h1 className="pearl-display mb-5 mt-2 text-3xl sm:text-4xl">{title}</h1>
+    <Link to={primary.path} className="flex items-center gap-3 rounded-2xl bg-primary p-4 sm:p-5 font-semibold text-primary-foreground">
       <primary.icon aria-hidden />{vi ? primary.vi : primary.en}<ArrowRight className="ml-auto" aria-hidden />
     </Link>
     <div className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
-      {tools.map(item => <Link key={item.path} to={item.path} className="flex items-center gap-4 p-5 font-medium hover:text-primary">
+      {tools.map(item => <Link key={item.path} to={item.path} className="flex items-center gap-3 p-4 sm:p-5 font-medium hover:text-primary">
         <item.icon aria-hidden className="w-5 text-primary" />{item.label}<ArrowRight aria-hidden className="ml-auto w-4" />
       </Link>)}
     </div>
+    <Link to="/contact" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary lg:hidden">
+      {vi ? 'Liên hệ hỗ trợ' : 'Get help'}
+    </Link>
   </section>;
 }

@@ -54,7 +54,7 @@ const DashboardRouter: React.FC = () => {
       
       if (currentPath === '/dashboard' && targetPath !== '/dashboard') {
         console.log(`🎯 DashboardRouter: Redirecting from /dashboard to ${targetPath}`);
-        navigate(targetPath);
+        navigate(targetPath, { replace: true });
       }
     }
   }, [isSignedIn, userRole, loading, navigate]);

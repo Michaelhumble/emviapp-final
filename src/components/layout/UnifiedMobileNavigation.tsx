@@ -1,11 +1,11 @@
 /** PROTECTED: Do not modify without explicit approval. */
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Home, User } from 'lucide-react';
+import { Home, User, Calendar, ClipboardList } from 'lucide-react';
 import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import { useAuth } from '@/context/auth';
 import { PRIMARY_JOURNEYS, navigationLabel } from '@/config/primaryJourneys';
-import { barHidden } from '@/components/launch/visibility';
+import { barHidden, mobileShortcut, accountTabActive } from '@/components/launch/visibility';
 import { hiringLink } from '@/lib/jobs/visitor';
 import './mobile-launch.css';
 
@@ -15,8 +15,10 @@ const salons = PRIMARY_JOURNEYS.find(item => item.key === 'buySalon')!;
 export default function UnifiedMobileNavigation() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { isSignedIn, loading } = useAuth();
+  const { isSignedIn, loading, userRole } = useAuth();
   const language = useLanguagePreference();
+  const shortcut = mobileShortcut(isSignedIn && !loading ? userRole : null);
+  const ShortcutIcon = shortcut?.path === '/my-bookings' ? Calendar : ClipboardList;
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
     let start = window.scrollY;
@@ -43,8 +45,10 @@ export default function UnifiedMobileNavigation() {
     <button type="button" data-sunshine onClick={() => document.querySelector<HTMLButtonElement>('.sunshine-launcher')?.click()}>
       <span aria-hidden className="sunshine-mark grid h-6 w-6 place-items-center rounded-full text-base">☀️</span>Sunshine
     </button>
-    {tab(salons.path, salons.icon, 'Salons')}
-    <button type="button" disabled={loading} aria-current={active('/dashboard')} onClick={() => navigate(isSignedIn ? '/dashboard' : hiringLink('/signin', location.pathname))}>
+    {shortcut ? <button type="button" aria-current={active(shortcut.path)} onClick={() => navigate(shortcut.path)}>
+      <ShortcutIcon aria-hidden size={21} />{language === 'vi' ? shortcut.vi : shortcut.en}
+    </button> : tab(salons.path, salons.icon, 'Salons')}
+    <button type="button" disabled={loading} aria-current={accountTabActive(location.pathname) ? 'page' : undefined} onClick={() => navigate(isSignedIn ? '/dashboard' : hiringLink('/signin', location.pathname))}>
       <User aria-hidden size={21} />{language === 'vi' ? 'Tài khoản' : 'Account'}
     </button>
   </nav>;

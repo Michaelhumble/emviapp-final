@@ -21,9 +21,9 @@ export function Inbox<T>(props: Props<T>) {
   const vi = useLanguagePreference() === 'vi';
   return <Layout>
     <Helmet><title>{props.title} | EmviApp</title><meta name="robots" content="noindex,nofollow" /></Helmet>
-    <section className="mx-auto max-w-3xl space-y-6 break-words px-5 py-10">
+    <section className="mobile-inbox mx-auto w-full max-w-3xl space-y-4 break-words px-4 py-4 sm:space-y-6 sm:px-5 sm:py-10">
       <Link to={props.back || '/dashboard'} className="text-sm font-medium text-primary">← {props.back ? (vi ? 'Tin đã đăng' : 'My jobs') : (vi ? 'Tài khoản' : 'My account')}</Link>
-      <h1 className="pearl-display text-4xl">{props.title}</h1>
+      <h1 className="pearl-display text-3xl sm:text-4xl">{props.title}</h1>
       {loading ? <p role="status">{vi ? 'Đang tải…' : 'Loading…'}</p>
         : !isSignedIn || !user?.id ? <Button asChild><Link to={hiringLink('/signin', pathname)}>{vi ? 'Đăng nhập để tiếp tục' : 'Sign in to continue'}</Link></Button>
         : <Results {...props} key={user.id + pathname} userId={user.id} vi={vi} />}
