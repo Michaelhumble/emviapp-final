@@ -1,0 +1,15 @@
+{
+  "type":"object",
+  "additionalProperties":false,
+  "required":["salon","city","role","schedule","pay","note","authorized","confirmed"],
+  "properties":{
+    "salon":{"type":"string","description":"Confirmed salon name with corrected spelling, up to 80 characters."},
+    "city":{"type":"string","description":"City and US state only."},
+    "role":{"type":"string","description":"One confirmed open position in the caller's language."},
+    "schedule":{"type":"string","enum":["full","part","both","flex"],"description":"Full time, part time, either, or flexible."},
+    "pay":{"type":"string","description":"Exact offered pay and units, up to 80 characters. Empty if skipped."},
+    "note":{"type":"string","description":"Confirmed skills or workdays only, 260 characters maximum. Empty if skipped."},
+    "authorized":{"type":"boolean","description":"Caller explicitly confirmed authority to hire for this salon."},
+    "confirmed":{"type":"boolean","description":"Explicit yes to saving this exact final read-back for private review."}
+  }
+}

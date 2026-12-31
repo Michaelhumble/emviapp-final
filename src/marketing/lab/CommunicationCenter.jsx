@@ -1,3 +1,4 @@
+import PhoneInbox from './PhoneInbox'
 import FounderCall from './FounderCall'
 import VoiceIntake from './VoiceIntake'
 import React,{useEffect,useRef,useState} from 'react'
@@ -42,6 +43,7 @@ export default function CommunicationCenter({client,epoch,rows,version,select}){
       </div>
       <VoiceIntake client={client} epoch={epoch}/>
       <FounderCall client={client} epoch={epoch}/>
+      <PhoneInbox key={epoch} client={client} epoch={epoch}/>
       <h4 className="font-semibold">Requested callbacks · {s.queue.length}</h4>
       {!s.queue.length&&<p className="text-sm">No calls waiting. {s.ready} saved leads available for invitation review.</p>}
       {!!s.queue.length&&<p className="text-sm">Refresh first. Use only the original verified phone thread for one human call. Skip if uncertain. No AI calls or automatic retries.</p>}

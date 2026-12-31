@@ -14,6 +14,7 @@ export function founderClient(db,browserKey){
         body:JSON.stringify({action,epoch,confirm:action==='call'?'one-ai-call-'+last4:undefined})})
       return response.json()
     },
+    phoneInbox(expected,chosen,decision){return db.rpc("emvi_phone_inbox",{expected,chosen,decision})},
     intakeAudio(expected){return db.rpc('emvi_intake_audio',{expected})},
     communications(expected,request_id,decision){return db.rpc('emvi_communications',{expected,request_id,decision})},
     invites(expected,chosen,action_name,verified){return db.rpc("emvi_invites",{expected,chosen,action_name,verified})},
