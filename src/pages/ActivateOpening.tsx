@@ -10,7 +10,7 @@ import { supabase } from '@/integrations/supabase/client'
 import { hiringLink } from '@/lib/jobs/visitor'
 
 type Invite = {id:string; salon:string; city:string; role:string; summary:string; job:string|null; mine:boolean}
-type Desk = {operator:boolean; items:Invite[]}
+type Desk = {operator:boolean; report?:{published:number;open:number;applications:number;hired:number}; items:Invite[]}
 type Action = 'publish'|'decline'|'issue'|'pause'|'revoke'
 type Run = (op:Action, payload:Record<string,unknown>)=>Promise<boolean>
 const primary='block text-center w-full min-h-12 rounded-xl bg-violet-700 text-white font-semibold px-4 py-3 disabled:opacity-50'
@@ -139,6 +139,13 @@ function Inbox({vi}:{vi:boolean}) {
   return <>
     <p role="status">{busy?(vi?'Đang xử lý…':'Working…'):message}</p>
     <fieldset disabled={busy} className="min-w-0 space-y-5">
+      {desk?.operator&&desk.report&&<div className={panel}>
+        <h2 className="text-xl font-semibold">Invited jobs posted in the past 30 days</h2>
+        <p>{desk.report.published} published · {desk.report.open} open · {desk.report.applications} applications · {desk.report.hired} marked hired</p>
+        <label className="block">Copy totals for the Founder Communication Center
+          <input className={field} readOnly value={JSON.stringify(desk.report)} onFocus={e=>e.target.select()}/>
+        </label>
+      </div>}
       {desk?.operator&&<Operator run={run}/>}
       {desk?.items.map(item=><Review key={item.id} item={item} run={run} vi={vi}/>)}
       {desk&&!desk.items.length&&<p>{vi?'Không có lời mời. Hãy dùng đúng email được mời.':'No invitations here. Check that you signed in with the invited email.'}</p>}

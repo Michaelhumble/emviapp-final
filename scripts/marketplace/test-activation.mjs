@@ -7,6 +7,7 @@ console.log(`begin;
 create schema test_market;
 create table test_market.users(id uuid,email text,email_confirmed_at timestamptz,deleted_at timestamptz);
 create function test_market.uid() returns uuid language sql as $$ select current_setting('test_market.actor')::uuid $$;
+create table test_market.job_applications(id uuid default gen_random_uuid(),job_id uuid,status text);
 create table test_market.jobs(id uuid default gen_random_uuid(),user_id uuid,title text, location text,
  category text, description text, compensation_type text, compensation_details text,metadata jsonb, contact_info jsonb,
  pricing_tier text,payment_status text,status text,expires_at timestamptz,seed_tag text,created_at timestamptz default now());
@@ -46,6 +47,11 @@ begin
  and expires_at=now()+interval '30 days' and description='Hiring this weekend' and contact_info='{"salon_name":"Test salon"}');
  end if;
  end loop;
+ perform set_config('test_market.actor',f::text,true);
+ insert into test_market.job_applications(job_id,status) values(j,'submitted'),(j,'hired'),(gen_random_uuid(),'hired');
+ assert test_market.marketplace_activation('list','{}')->'report' @> '{"published":1,"open":1,"applications":2,"hired":1}'::jsonb;
+ perform set_config('test_market.actor',o::text,true);
+ assert test_market.marketplace_activation('list','{}')->'report'='null'::jsonb;
  perform set_config('test_market.actor',f::text,true);
  perform test_market.marketplace_activation('pause','{}');
  assert (select not enabled from test_activation_private.control);

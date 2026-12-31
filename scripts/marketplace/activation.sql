@@ -47,7 +47,15 @@ begin
  end if;
  if not cfg.enabled then raise exception 'paused'; end if;
  if op='list' then
-   return jsonb_build_object('operator',is_admin,'items',coalesce((
+   return jsonb_build_object('operator',is_admin,'report',case when is_admin then (
+     select jsonb_build_object('type','emvi-30-v1','asOf',now(),
+       'published',count(distinct i.job_id),
+       'open',count(distinct j.id) filter(where j.status='active' and j.seed_tag is null and j.expires_at>now()),
+       'applications',count(a.id),'hired',count(a.id) filter(where a.status::text='hired'))
+     from emvi_activation.invites i left join public.jobs j on j.id=i.job_id
+     left join public.job_applications a on a.job_id=j.id
+     where i.issuer=actor and i.state='published' and i.decided_at>=now()-interval '30 days'
+   ) end,'items',coalesce((
     select jsonb_agg(jsonb_build_object('id',i.id,'salon',i.salon,'city',i.city,
       'role',i.role_name,'summary',i.summary,'state',i.state,'job',i.job_id,
       'mine',i.recipient=email_key) order by i.issued_at desc)
