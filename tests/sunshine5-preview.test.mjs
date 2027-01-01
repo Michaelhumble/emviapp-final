@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { makePreviewHandler } from '../api/sunshine5-preview.ts';
+import { makePreviewHandler } from '../api/sunshine5-preview.mjs';
 import { handler } from '../supabase/functions/sunshine5-core/http.ts';
 const config={environment:'preview',enabled:'true',url:'https://fixture.supabase.co/functions/v1/sunshine5-core-beta',key:'test-only'};
 const handle=handler({enabled:()=>true});
@@ -36,4 +36,12 @@ test('bad endpoint or false upstream write receipt fails closed',async()=>{
   assert.equal((await bad(request())).status,502);
   const fake=makePreviewHandler(config,async()=>Response.json({version:'5.0.0-beta.1',mode:'guidance',saved:true,published:false,reply:'saved',ctaButtons:[]}));
   assert.equal((await fake(request())).status,502);
+});
+test('standalone Vercel ingress contract matches central edge validation',async()=>{
+  const {parseInput}=await import('../supabase/functions/sunshine5-core/brain.ts');
+  const {parsePreviewInput}=await import('../api/sunshine5-preview.mjs');
+  for(const v of [input,{...input,message:'  hello  ',history:[{role:'user',text:'   first  '}]},{...input,call:{}},{...input,channel:'sms'},{...input,history:[{role:'system',text:'invalid'}]},{...input,message:'x'.repeat(1001)},{...input,history:Array(7).fill({role:'user',text:'a'})}]){
+    let a,b;try{a=parseInput(v)}catch{a='reject'}try{b=parsePreviewInput(v)}catch{b='reject'}
+    assert.deepEqual(a,b);
+  }
 });

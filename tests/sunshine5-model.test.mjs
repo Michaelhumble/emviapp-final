@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {betaModelFor,BETA_MODEL,MAX_OUTPUT_TOKENS} from '../supabase/functions/sunshine5-core/betaModel.ts';
 import {handler} from '../supabase/functions/sunshine5-core/http.ts';
-import {makePreviewHandler} from '../api/sunshine5-preview.ts';
+import {makePreviewHandler} from '../api/sunshine5-preview.mjs';
 const token='synthetic-model-test-token-with-32-characters', config={enabled:'true',apiKey:'synthetic-provider-key',token};
 const message={message:'I want to sell my nail salon',history:[],channel:'chat',language:'en'};
 const request=(payload=message,credential=token)=>new Request('https://fixture.supabase.co/functions/v1/sunshine5-core-beta',{method:'POST',headers:{'Content-Type':'application/json',...(credential?{'x-sunshine5-beta-token':credential}:{})},body:JSON.stringify(payload)});
