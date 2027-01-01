@@ -14,6 +14,7 @@ export function founderClient(db,browserKey){
         body:JSON.stringify({action,epoch,confirm:action==='call'?'one-ai-call-'+last4:undefined})})
       return response.json()
     },
+    salesPilot(expected,request_id,operation,verified){return db.rpc('emvi_sales_pilot',{expected,request_id,operation,verified})},
     phoneInbox(expected,chosen,decision){return db.rpc("emvi_phone_inbox",{expected,chosen,decision})},
     intakeAudio(expected){return db.rpc('emvi_intake_audio',{expected})},
     communications(expected,request_id,decision){return db.rpc('emvi_communications',{expected,request_id,decision})},
@@ -67,4 +68,5 @@ export async function founderLogin(auth,identifier,password,code){
   if(level.error||level.data?.currentLevel!=='aal2')throw Error('Authenticator required')
   return session.data.user.id
 }
+
 
