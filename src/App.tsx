@@ -281,8 +281,8 @@ function App() {
                      <Route path="/my-applications" element={<Suspense fallback={<SimpleLoadingFallback />}><MyApplications /></Suspense>} />
 
 
-                     <Route path="/post-job-billion" element={<Suspense fallback={<SimpleLoadingFallback />}><PostJobBillion /></Suspense>} />
-                     <Route path="/post-job-experimental" element={<Suspense fallback={<SimpleLoadingFallback />}><PostJobExperimental /></Suspense>} />
+                     <Route path="/post-job-billion" element={<Navigate to="/post-job" replace />} />
+                     <Route path="/post-job-experimental" element={<Navigate to="/post-job" replace />} />
                     
                      {/* Salon selling routes */}
                      <Route path="/sell-salon" element={<SellSalonPage />} />
@@ -294,7 +294,7 @@ function App() {
                      <Route path="/salon-success" element={<Layout><SalonListingSuccessPage /></Layout>} />
                     
                     {/* Payment routes */}
-                    <Route path="/checkout" element={<CheckoutFallback />} />
+                    <Route path="/checkout" element={<Navigate to="/sell-salon" replace />} />
                     <Route path="/post-success" element={<PostSuccess />} />
                     <Route path="/post-canceled" element={<PostCanceled />} />
                     
@@ -571,3 +571,4 @@ function App() {
 }
 
 export default App;
+

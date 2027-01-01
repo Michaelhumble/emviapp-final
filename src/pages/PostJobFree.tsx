@@ -126,6 +126,7 @@ const PostJobFree: React.FC = () => {
           compensation_type: 'negotiable',
           compensation_details: draft.compensationDetails.trim() || null,
           user_id: user.id,
+          status: "pending",
           contact_info: {
             owner_name: draft.contactName.trim() || null,
             phone: draft.contactPhone.trim() || null,

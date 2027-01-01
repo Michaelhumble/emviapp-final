@@ -60,6 +60,11 @@ const LazyIndex = () => {
       {/* CRITICAL: Above-the-fold content loads immediately */}
       <div className="pearl-homepage">
       <Hero />
+      <aside className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-3 text-center text-sm text-muted-foreground" aria-label={vi ? 'Bản thử nghiệm công khai' : 'Public beta'}>
+        <span className="font-semibold text-primary">{vi ? 'Bản thử nghiệm công khai' : 'Public beta'}</span>
+        <span>{vi ? 'Cùng thử EmviApp và góp ý để tụi mình làm tốt hơn.' : 'Help us improve EmviApp. Explore and share your feedback.'}</span>
+        <Link to="/contact" className="font-medium text-primary underline underline-offset-4">{vi ? 'Gửi góp ý' : 'Share feedback'}</Link>
+      </aside>
       
       <section className="premium-sunshine-banner" aria-labelledby="sunshine-introduction">
         <span className="premium-sun" aria-hidden="true">☀️</span>

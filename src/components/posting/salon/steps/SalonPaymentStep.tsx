@@ -25,7 +25,8 @@ export const SalonPaymentStep = ({ form, photoUploads = [], photoUrls = [], onPa
   const { isLoading, initiatePayment } = useStripe();
   const { user } = useAuth();
   // Activate only after launch reconciliation and a successful Stripe test-mode checkout.
-  const checkoutEnabled = import.meta.env.VITE_SALON_CHECKOUT_ENABLED === "true";
+  const publicBeta = true;
+  const checkoutEnabled = !publicBeta && import.meta.env.VITE_SALON_CHECKOUT_ENABLED === "true";
   const [updating, setUpdating] = React.useState(false);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();

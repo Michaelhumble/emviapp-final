@@ -18,12 +18,12 @@ const ManageJobs = () => {
 
   useEffect(() => {
     const fetchUserJobs = async () => {
-      if (!user?.id) return;
+      if (!user?.id) { setJobs([]); setLoading(false); return; }
 
       try {
         const { data, error } = await supabase
           .from('jobs')
-          .select('*')
+          .select('id,title,location,compensation_type,compensation_details,created_at,expires_at,status,requirements,description,category')
           .eq('user_id', user.id)
           .order('created_at', { ascending: false });
 
@@ -115,6 +115,7 @@ const ManageJobs = () => {
                   <div>
                     <h3 className="text-xl font-semibold">{job.title}</h3>
                     <p className="text-gray-600">{job.location}</p>
+                    {job.status === "pending" && <p className="text-sm text-muted-foreground">Awaiting review</p>}
                     <p className="text-sm text-gray-500 mt-2">
                       Posted: {new Date(job.created_at).toLocaleDateString()}
                       {job.expires_at
@@ -154,3 +155,4 @@ const ManageJobs = () => {
 
 
 export default ManageJobs;
+
