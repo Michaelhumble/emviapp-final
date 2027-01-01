@@ -1,7 +1,9 @@
-import React from 'react'
+import React,{useState} from 'react'
 import { LayoutDashboard, BriefcaseBusiness, Phone, Inbox, FilePenLine, Clapperboard, AudioLines, FlaskConical, BarChart3, ShieldCheck, Sun, ArrowUpRight, ChevronRight, LogOut, OctagonAlert, RefreshCw, CalendarDays, LockKeyhole, TrendingUp, ArrowRight, CheckCircle2, Wallet, Users, CircleDollarSign } from 'lucide-react'
 import './founder-dashboard.css'
 import {buildExecutiveSummary} from './executive-summary.mjs'
+import {FounderReports,useFounderReports} from './FounderReports.jsx'
+import {formatMoney} from './report-metrics.mjs'
 
 const groups=[
   {label:'Workspace',items:[['overview','Overview',LayoutDashboard],['leads','Job discovery',BriefcaseBusiness],['communications','Calls & invitations',Phone]]},
@@ -76,9 +78,12 @@ function PanelHead({title,detail,action,onClick}){
   return <div className="fd-panel-head"><div><h2>{title}</h2>{detail&&<p>{detail}</p>}</div>{action&&<button type="button" className="fd-text-action" onClick={onClick}>{action}<ArrowUpRight size={14}/></button>}</div>
 }
 
-export function DashboardOverview({day,policy,localPaused,leadSummary,communicationSummary,inboxPending,approved,campaignTotals,navigate,onRefresh}){
+export function DashboardOverview({day,policy,localPaused,leadSummary,communicationSummary,inboxPending,approved,campaignTotals,navigate,onRefresh,reportClient}){
   const reviewMode=policy&&!policy.paused&&!localPaused
   const dailyReady=reviewMode&&['research','write','review','daily'].every(x=>policy.permissions.includes(x))
+  const [reportRevision,refreshReport]=useState(0)
+  const reportState=useFounderReports(reportClient,policy?.epoch,!!(reviewMode&&policy.permissions.includes('review')),reportRevision)
+  const reports=reportState.snapshot?.reports
   const x=buildExecutiveSummary({leadSummary,communicationSummary,inboxPending,approved,campaignTotals})
   const next=x.pending[0]
   const last=leadSummary?.last
@@ -97,7 +102,7 @@ export function DashboardOverview({day,policy,localPaused,leadSummary,communicat
         <div className="fd-brief-footer">{x.pending.length?'Review before taking action.':x.allKnown?'No pending items in these queues.':'Refresh to check unavailable queues.'}</div>
       </div>
     </section>
-    <div className="fd-section-heading"><h2>At a glance</h2><button type="button" className="fd-text-action" onClick={onRefresh}><RefreshCw size={14}/> Refresh overview</button></div>
+    <div className="fd-section-heading"><h2>At a glance</h2><button type="button" className="fd-text-action" onClick={()=>{onRefresh();refreshReport(n=>n+1)}}><RefreshCw size={14}/> Refresh overview</button></div>
     <div className="fd-metrics">
       <Metric label="Job leads to review" value={x.review} detail={x.review===null?'Not available':'Pending owner confirmation'} icon={BriefcaseBusiness} go={()=>navigate('leads')}/>
       <Metric label="Requested callbacks" value={x.callbacks} detail={x.callbacks===null?'Not available':'Customer-requested follow-ups'} icon={Phone} go={()=>navigate('communications')}/>
@@ -109,6 +114,7 @@ export function DashboardOverview({day,policy,localPaused,leadSummary,communicat
       <div className="fd-pipeline-grid">{x.pipeline.map((stage,i)=><button key={stage.label} type="button" onClick={()=>navigate(stage.id)} className="fd-stage"><span className="fd-stage-top"><span>{stage.label}</span>{i<3?<ChevronRight size={16}/>:<CheckCircle2 size={16}/>}</span><strong>{stage.number??'—'}</strong><small>{stage.number===null?'Not available':stage.detail}</small></button>)}</div>
       <div className="fd-panel-foot"><span>{last?'Last discovery: '+last.day+' Pacific · '+(Number.isSafeInteger(last.added)&&last.added>=0?last.added+' new':'Count unavailable'):'Discovery check unavailable'}</span><span>Saved includes invited and confirmed previews. Not public listings or customers.</span></div>
     </section>
+    <FounderReports snapshot={reportState.snapshot} status={reportState.status} day={day} navigate={navigate}/>
     <div className="fd-overview-grid">
       <section className="fd-panel fd-operations">
         <PanelHead title="Sunshine operations" detail="Your AI workflows and founder tools."/>
@@ -123,7 +129,7 @@ export function DashboardOverview({day,policy,localPaused,leadSummary,communicat
       </section>
       <section className="fd-panel fd-business">
         <PanelHead title="Business performance" detail="Verified results, never estimated." action="Results" onClick={()=>navigate('results')}/>
-        <div className="fd-financial-rows">{[[CircleDollarSign,'Revenue'],[Users,'Customer conversion'],[Wallet,'AI & marketing spend']].map(([Icon,label])=><div key={label}><span className="fd-work-icon"><Icon size={18}/></span><strong>{label}</strong><span className="fd-disconnected">Not connected</span></div>)}</div>
+        <div className="fd-financial-rows">{[[CircleDollarSign,'Reported revenue',reports?.growth.numbers.revenue_cents==null?null:formatMoney(reports.growth.numbers.revenue_cents)],[Users,'Verified customers',reports?.growth.numbers.verified_customers??null],[Wallet,'Reported AI spend',reports?.cost.numbers.spend_cents==null?null:formatMoney(reports.cost.numbers.spend_cents)]].map(([Icon,label,value])=><div key={label}><span className="fd-work-icon"><Icon size={18}/></span><strong>{label}</strong><span className="fd-disconnected">{value??'Not connected'}</span></div>)}</div>
         <div className="fd-outcomes"><h3><TrendingUp size={17}/> Manual campaign totals</h3>{x.outcomes?<div className="fd-outcome-grid">{x.outcomes.map(o=><div key={o.label}><b>{o.number??'—'}</b><span>{o.label}</span></div>)}</div>:<p>No manual results recorded in this tab.</p>}<p>These are manually entered campaign results, not live marketplace analytics.</p></div>
       </section>
     </div>

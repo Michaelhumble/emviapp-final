@@ -185,7 +185,7 @@ export default function Desk({uid,supabase,sandbox=false,founder=false,section=n
     else document.getElementById('hq-editor')?.scrollIntoView({block:'center'})
   }
   return <div className={separated?'fd-desk space-y-5':'mx-auto max-w-6xl space-y-6'}>
-    {separated&&section==='overview'&&Overview&&<Overview day={day} policy={policy} localPaused={localPaused}
+    {separated&&section==='overview'&&Overview&&<Overview day={day} policy={policy} localPaused={localPaused} reportClient={supabase}
       leadSummary={leadAllowed&&leadSummary?.epoch===policy?.epoch?leadSummary:null}
       communicationSummary={leadAllowed&&communicationSummary?.epoch===policy?.epoch?communicationSummary:null}
       campaignTotals={Object.values(records).some(x=>x.metrics)?totals:null}
