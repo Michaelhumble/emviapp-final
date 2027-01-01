@@ -4,6 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "founder.emvi.app" }], "destination": "/founder.html", "permanent": false },
     { "source": "/favicon.ico", "destination": "/emvi-heart-icon.png", "permanent": true },
     {
       "source": "/(.*)",
