@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { OPEN_SUNSHINE_EVENT } from '@/lib/sunshine/open';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
-import { X, Loader2, Settings } from 'lucide-react';
+import { X, Loader2, Settings, Mic } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { SmartChatButton } from './SmartChatButton';
 import { MobileChatInput } from './MobileChatInput';
@@ -10,6 +10,7 @@ import { getAnswer, languageFor, starterButtons } from './sunshineHelp';
 import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import { SunshineDraft } from './SunshineDraft';
 import { guidedAnswer } from './sunshineHiring';
+import { sunshine5Answer } from './sunshine5Client';
 import { fields, freshness, type Preferences } from './sunshineSearch';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/auth';
@@ -19,6 +20,7 @@ interface Message {
   isUser: boolean;
   timestamp: Date;
   draft?: string;
+  mode?: 'guidance' | 'model' | 'rehearsal';
   suggestions?: string[];
   ctaButtons?: Array<{
     label: string;
@@ -41,12 +43,15 @@ const SunshineSession: React.FC = () => {
     window.addEventListener(OPEN_SUNSHINE_EVENT, open);
     return () => window.removeEventListener(OPEN_SUNSHINE_EVENT, open);
   }, []);
+  const privateBeta = import.meta.env.VITE_SUNSHINE5_PREVIEW === 'true';
+  const [localRehearsal, setLocalRehearsal] = useState(false);
   const siteLanguage = useLanguagePreference();
   const [language, setLanguage] = useState(siteLanguage);
   useEffect(() => setLanguage(siteLanguage), [siteLanguage]);
   const prefs = useRef<Preferences | undefined>(undefined);
   const vi = language === 'vi';
   const [messages, setMessages] = useState<Message[]>([]);
+  const latestReply = [...messages].reverse().find(message => !message.isUser);
   const pending = useRef(false);
   const session = useRef(0);
   const [inputMessage, setInputMessage] = useState('');
@@ -184,6 +189,12 @@ const SunshineSession: React.FC = () => {
     setShowSettings(false);
   };
 
+  const switchRehearsal = () => {
+    if (!privateBeta || pending.current) return;
+    reset();
+    setLocalRehearsal(value => !value);
+  };
+
   const handleSendMessage = async (input: string) => {
     const text = input.trim();
     if (!text || pending.current) return;
@@ -197,6 +208,28 @@ const SunshineSession: React.FC = () => {
     setInputMessage('');
     setIsLoading(true);
     try {
+      if (privateBeta || import.meta.env.VITE_SUNSHINE5_ENABLED === 'true') {
+        const answer = await sunshine5Answer(text, lang, messages, async body => {
+          if (privateBeta) {
+            if (localRehearsal) {
+              const { rehearseSunshine } = await import('./sunshine5Rehearsal');
+              return rehearseSunshine(body);
+            }
+            const response = await fetch('/api/sunshine5-preview', {
+              method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body),
+              cache:'no-store', credentials:'same-origin', signal:AbortSignal.timeout(15000),
+            });
+            return response.ok ? response.json() : null;
+          }
+          const { data, error } = await supabase.functions.invoke('sunshine5-core', { body });
+          return error ? null : data;
+        });
+        if (turn === session.current) {
+          const mode = privateBeta && localRehearsal && answer.mode ? 'rehearsal' as const : answer.mode;
+          setMessages(prev => [...prev, { id: id + '-reply', ...answer, mode, isUser: false, timestamp: new Date() }]);
+        }
+        return;
+      }
       const guided = await guidedAnswer(text, lang, prefs.current, async city => {
         // The existing visitor client enforces grants and RLS. Never escalate a failed read.
         const { data, error } = await supabase.from('jobs').select(fields)
@@ -263,7 +296,7 @@ const SunshineSession: React.FC = () => {
               <div className="flex items-center gap-2">
                 <img className="h-12 w-12 shrink-0 rounded-full object-contain" alt="" src="/images/little-sunshine-2.png" />
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-bold leading-tight">Little Sunshine</h3>
+                  <h3 className="text-base font-bold leading-tight">Little Sunshine{privateBeta ? " 5.0" : ""}</h3>
                   <button type="button" disabled={isLoading} onClick={() => setLanguage(vi ? 'en' : 'vi')}
                     className="text-sm underline underline-offset-2">{vi ? 'English' : 'Tiếng Việt'}</button>
                 </div>
@@ -272,6 +305,18 @@ const SunshineSession: React.FC = () => {
                 <button type="button" onClick={() => setIsOpen(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg"
                   aria-label={vi ? 'Đóng' : 'Close chat'}><X size={20} /></button>
               </div>
+              {privateBeta && <div className="mt-2 space-y-1 text-xs leading-snug text-obsidian" role="note">
+                <p>{vi ? 'Bản thử riêng: chỉ hướng dẫn và tạo bản nháp để xem. Không nhập thông tin riêng tư; không đăng tin thật.'
+                    : 'Private test: guidance and draft previews only. Use fictional details; nothing is posted.'}</p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span role="status">{localRehearsal ? (vi?'Thử hướng dẫn ngay trên máy; chưa kết nối giọng nói':'Local shared-guidance rehearsal; voice not connected') : latestReply ? latestReply.mode==='model' ? (vi?'Đã kết nối AI':'Shared AI connected') : latestReply.mode==='guidance' ? (vi?'Đã kết nối hướng dẫn':'Shared guidance connected') : (vi?'Chưa kết nối được':'Connection unavailable') : (vi?'Sẵn sàng thử':'Ready to test')}</span>
+                  <a className="inline-flex min-h-11 items-center gap-1 font-medium underline underline-offset-2" href="https://dashboard.retellai.com/org_2J34BqJketokHghO/agents/agent_6e2131dd6ce8fe07151998aa1b?test_panel=open&test_mode=audio" target="_blank" rel="noopener noreferrer"><Mic size={15} aria-hidden="true"/>{vi?'Thử giọng nói':'Test voice'}</a>
+                </div>
+                <button type="button" disabled={isLoading} onClick={switchRehearsal} className="min-h-10 rounded-lg border border-platinum bg-white px-3 font-medium disabled:opacity-50" aria-pressed={localRehearsal}>
+                  {localRehearsal ? (vi?'Trở lại thử kết nối AI':'Return to connected test') : (vi?'Thử hướng dẫn không kết nối':'Try local rehearsal')}
+                </button>
+                {localRehearsal && <p>{vi?'Chỉ dùng dữ liệu giả. Không gửi, lưu, gọi hay tính phí.':'Fictional details only. No messages, calls, saves or charges.'}</p>}
+              </div>}
               {showSettings && <div className="mt-2 space-y-2 text-sm">
                 <p>{vi ? 'Vị trí nút chat' : 'Chat button position'}</p>
                 <div className="flex flex-wrap gap-2">
@@ -399,3 +444,4 @@ const SunshineSession: React.FC = () => {
 };
 
 export default SmartChatSystem;
+

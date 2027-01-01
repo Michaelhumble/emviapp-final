@@ -187,3 +187,7 @@ schedule = "0 3 * * 0"
 
 [functions.social-generate]
 verify_jwt = true
+
+
+[functions.sunshine5-core]
+verify_jwt = true
