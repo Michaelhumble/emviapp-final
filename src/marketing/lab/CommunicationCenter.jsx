@@ -4,7 +4,7 @@ import VoiceIntake from './VoiceIntake'
 import React,{useEffect,useRef,useState} from 'react'
 import {summarize,readTotals} from './communication.mjs'
 
-export default function CommunicationCenter({client,epoch,rows,version,select,goToLeads}){
+export default function CommunicationCenter({client,epoch,rows,version,select,goToLeads,onSummary}){
   const [desk,set]=useState(null),[busy,wait]=useState(false),[msg,say]=useState('')
   const [report,show]=useState(undefined)
   const seq=useRef(0)
@@ -29,6 +29,11 @@ export default function CommunicationCenter({client,epoch,rows,version,select,go
     return ()=>{seq.current++;clearInterval(timer);window.removeEventListener('focus',focus)}
   },[epoch,rows,version,client])
   const s=desk&&summarize(rows,desk)
+  useEffect(()=>{
+    const summary=desk&&summarize(rows,desk)
+    onSummary?.(summary?{epoch,callbacks:summary.queue.length,waiting:summary.waiting,active:summary.active,ready:summary.ready,checked:desk.checked}:null)
+  },[desk,rows,epoch,onSummary])
+  useEffect(()=>()=>onSummary?.(null),[onSummary])
   return <section className="space-y-4 rounded-2xl border border-violet-200 bg-violet-50/50 p-4">
     <header className="flex flex-wrap items-center justify-between gap-2">
       <h3 className="text-lg font-semibold">Founder Communication Center</h3>

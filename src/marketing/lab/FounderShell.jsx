@@ -1,6 +1,7 @@
 import React from 'react'
-import { LayoutDashboard, BriefcaseBusiness, Phone, Inbox, FilePenLine, Clapperboard, AudioLines, FlaskConical, BarChart3, ShieldCheck, Sun, ArrowUpRight, ChevronRight, LogOut, OctagonAlert } from 'lucide-react'
+import { LayoutDashboard, BriefcaseBusiness, Phone, Inbox, FilePenLine, Clapperboard, AudioLines, FlaskConical, BarChart3, ShieldCheck, Sun, ArrowUpRight, ChevronRight, LogOut, OctagonAlert, RefreshCw, CalendarDays, LockKeyhole, TrendingUp, ArrowRight, CheckCircle2, Wallet, Users, CircleDollarSign } from 'lucide-react'
 import './founder-dashboard.css'
+import {buildExecutiveSummary} from './executive-summary.mjs'
 
 const groups=[
   {label:'Workspace',items:[['overview','Overview',LayoutDashboard],['leads','Job discovery',BriefcaseBusiness],['communications','Calls & invitations',Phone]]},
@@ -10,7 +11,7 @@ const groups=[
 ]
 const entries=groups.flatMap(group=>group.items)
 const descriptions={
-  overview:'Your private EmviApp workspace.',
+  overview:'Your private business overview.',
   leads:'Review sources, save promising openings or dismiss them.',
   communications:'Review requested callbacks, phone drafts and private invitations.',
   inbox:'Review the latest bilingual drafts before approving.',
@@ -22,7 +23,7 @@ const descriptions={
   controls:'Manage permissions, pause work and review recent decisions.'
 }
 export function FounderBrand(){
-  return <div className="fd-brand"><span className="fd-brand-icon"><Sun size={24} strokeWidth={2.2}/></span><div><strong>Emvi<span>App</span></strong><small>Founder workspace</small></div></div>
+  return <div className="fd-brand"><span className="fd-brand-icon"><Sun size={24} strokeWidth={2.2}/></span><div><strong>Emvi<span>App</span></strong><small>Mission Control</small></div></div>
 }
 export default function FounderShell({screen,navigate,status,busy,message,stop,exit,children}){
   const current=entries.find(([id])=>id===screen)||entries[0]
@@ -55,7 +56,7 @@ export default function FounderShell({screen,navigate,status,busy,message,stop,e
       {message&&<div className="fd-alert" role="alert">{message}</div>}
       <div className="fd-content">
         <section className="fd-page-heading" aria-label="Current workspace">
-          <div><h1>{current[1]}</h1><p>{descriptions[screen]}</p></div>
+          <div><h1>{screen==='overview'?'Founder HQ':current[1]}</h1><p>{descriptions[screen]}</p></div>
           <span className="fd-secure"><ShieldCheck size={16}/> Founder only</span>
         </section>
         {children}
@@ -70,44 +71,71 @@ function Metric({label,value,detail,icon:Icon,go}){
     <span className="fd-metric-label">{label}</span><strong>{value??'—'}</strong><small>{detail}</small>
   </button>
 }
-export function DashboardOverview({day,policy,localPaused,leadSummary,inboxPending,approved,navigate,onRefresh}){
+
+function PanelHead({title,detail,action,onClick}){
+  return <div className="fd-panel-head"><div><h2>{title}</h2>{detail&&<p>{detail}</p>}</div>{action&&<button type="button" className="fd-text-action" onClick={onClick}>{action}<ArrowUpRight size={14}/></button>}</div>
+}
+
+export function DashboardOverview({day,policy,localPaused,leadSummary,communicationSummary,inboxPending,approved,campaignTotals,navigate,onRefresh}){
   const reviewMode=policy&&!policy.paused&&!localPaused
   const dailyReady=reviewMode&&['research','write','review','daily'].every(x=>policy.permissions.includes(x))
+  const x=buildExecutiveSummary({leadSummary,communicationSummary,inboxPending,approved,campaignTotals})
+  const next=x.pending[0]
+  const last=leadSummary?.last
+  const dateLabel=/^\d{4}-\d{2}-\d{2}$/.test(day)?new Date(day+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}):day
   return <div className="fd-overview">
-    <div className="fd-welcome">
-      <div><p className="fd-welcome-date">{day} · Pacific</p><h2>Welcome back, Michael.</h2><p>Review your team's private work, then decide what happens next.</p></div>
-      <div className="fd-welcome-actions"><button type="button" onClick={()=>navigate('inbox')}>Review AI inbox <ChevronRight size={17}/></button><button type="button" onClick={()=>navigate('test')}>Open Sunshine Test Center <ChevronRight size={17}/></button></div>
-    </div>
-    <div className="fd-section-heading"><h2>Attention needed</h2><button type="button" className="fd-text-action" onClick={onRefresh}>Refresh overview</button></div>
+    <section className="fd-welcome fd-executive-hero">
+      <div className="fd-hero-main">
+        <div className="fd-welcome-date"><CalendarDays size={14}/>{dateLabel} · Pacific</div>
+        <h2>Welcome back,<br/><em>Michael.</em></h2>
+        <p>Run EmviApp from one place. See what Sunshine has prepared and decide what moves forward.</p>
+        <div className="fd-welcome-actions"><button type="button" onClick={()=>navigate(next?.id||'inbox')}>{next?'Review '+next.label.toLowerCase():'Review AI inbox'} <ArrowRight size={17}/></button><button type="button" onClick={()=>navigate('test')}><Sun size={16}/> Test Sunshine <ChevronRight size={16}/></button></div>
+      </div>
+      <div className="fd-briefing">
+        <div className="fd-brief-heading"><Sun size={20}/><div><strong>Sunshine briefing</strong><small>Today's priorities</small></div></div>
+        {x.tasks.map(task=><button key={task.id} type="button" onClick={()=>navigate(task.id)}><span>{task.label}<small>{task.number===null?'Not available':task.description}</small></span><b>{task.number??'—'}</b><ChevronRight size={15}/></button>)}
+        <div className="fd-brief-footer">{x.pending.length?'Review before taking action.':x.allKnown?'No pending items in these queues.':'Refresh to check unavailable queues.'}</div>
+      </div>
+    </section>
+    <div className="fd-section-heading"><h2>At a glance</h2><button type="button" className="fd-text-action" onClick={onRefresh}><RefreshCw size={14}/> Refresh overview</button></div>
     <div className="fd-metrics">
-      <Metric label="Job leads to review" value={leadSummary?.review} detail={leadSummary?'Pending owner confirmation':'Waiting for lead access'} icon={BriefcaseBusiness} go={()=>navigate('leads')}/>
-      <Metric label="AI drafts to review" value={inboxPending} detail="Daily inbox · private" icon={Inbox} go={()=>navigate('inbox')}/>
-      <Metric label="Saved job leads" value={leadSummary?.saved} detail="Available for invitation review" icon={Phone} go={()=>navigate('communications')}/>
-      <Metric label="Current approvals" value={approved} detail="Test approvals, not publications" icon={ShieldCheck} go={()=>navigate('controls')}/>
+      <Metric label="Job leads to review" value={x.review} detail={x.review===null?'Not available':'Pending owner confirmation'} icon={BriefcaseBusiness} go={()=>navigate('leads')}/>
+      <Metric label="Requested callbacks" value={x.callbacks} detail={x.callbacks===null?'Not available':'Customer-requested follow-ups'} icon={Phone} go={()=>navigate('communications')}/>
+      <Metric label="AI drafts to review" value={x.drafts} detail={x.drafts===null?'Not available':'Daily inbox · private'} icon={Inbox} go={()=>navigate('inbox')}/>
+      <Metric label="Current approvals" value={x.approvals} detail={x.approvals===null?'Not available':'Test approvals, not publications'} icon={ShieldCheck} go={()=>navigate('controls')}/>
     </div>
+    <section className="fd-panel fd-pipeline">
+      <PanelHead title="Owner acquisition" detail="Follow private opportunities from discovery to owner confirmation." action="Open leads" onClick={()=>navigate('leads')}/>
+      <div className="fd-pipeline-grid">{x.pipeline.map((stage,i)=><button key={stage.label} type="button" onClick={()=>navigate(stage.id)} className="fd-stage"><span className="fd-stage-top"><span>{stage.label}</span>{i<3?<ChevronRight size={16}/>:<CheckCircle2 size={16}/>}</span><strong>{stage.number??'—'}</strong><small>{stage.number===null?'Not available':stage.detail}</small></button>)}</div>
+      <div className="fd-panel-foot"><span>{last?'Last discovery: '+last.day+' Pacific · '+(Number.isSafeInteger(last.added)&&last.added>=0?last.added+' new':'Count unavailable'):'Discovery check unavailable'}</span><span>Saved includes invited and confirmed previews. Not public listings or customers.</span></div>
+    </section>
     <div className="fd-overview-grid">
-      <section className="fd-panel">
-        <h2>Sunshine operations</h2>
+      <section className="fd-panel fd-operations">
+        <PanelHead title="Sunshine operations" detail="Your AI workflows and founder tools."/>
         {[
-          ['Communications','Phone drafts, callbacks and invitations',Phone,'communications'],
-          ['Test Center','Chat and voice rehearsal · fictional data',FlaskConical,'test'],
-          ['Daily AI inbox','Bilingual drafts waiting for your review',Inbox,'inbox'],
-          ['Sunshine Studios','Story scripts and feedback',Clapperboard,'studio'],
-          ['Campaign editor','Research and prepare campaign copy',FilePenLine,'content']
+          ['Sales & communication','Phone drafts, requested callbacks and invitations',Phone,'communications'],
+          ['Test Center','Rehearse chat and voice with fictional customers',FlaskConical,'test'],
+          ['Daily AI inbox','Review private bilingual drafts',Inbox,'inbox'],
+          ['Sunshine Studios','Original story scripts and feedback',Clapperboard,'studio'],
+          ['Campaign editor','Research and prepare marketing copy',FilePenLine,'content'],
+          ['Voice studio','Review Vietnamese voices and auditions',AudioLines,'voice']
         ].map(([label,note,Icon,id])=><button type="button" className="fd-work-row" key={id} onClick={()=>navigate(id)}><span className="fd-work-icon"><Icon size={19}/></span><span><strong>{label}</strong><small>{note}</small></span><ChevronRight size={17}/></button>)}
       </section>
-      <section className="fd-panel fd-safety-card">
-        <h2>Workspace status</h2>
-        <dl>
-          <div><dt>Founder engine</dt><dd><span className={'fd-status-pill '+(reviewMode?'ready':'locked')}>{!policy?'Locked':policy.paused?'Stopped':localPaused?'Browser paused':'Review mode'}</span></dd></div>
-          <div><dt>Daily research & drafts</dt><dd><span className={'fd-status-pill '+(dailyReady?'ready':'locked')}>{dailyReady?'Permitted':'Not enabled'}</span></dd></div>
-          <div><dt>Public publishing</dt><dd>Off</dd></div>
-          <div><dt>Automatic paid generation</dt><dd>Off</dd></div>
-          <div><dt>Environment</dt><dd>Private Prelaunch</dd></div>
-        </dl>
-        <p>Permissions and the emergency stop remain under your control.</p>
-        <button className="fd-outline-action" type="button" onClick={()=>navigate('controls')}>Manage founder controls <ChevronRight size={16}/></button>
+      <section className="fd-panel fd-business">
+        <PanelHead title="Business performance" detail="Verified results, never estimated." action="Results" onClick={()=>navigate('results')}/>
+        <div className="fd-financial-rows">{[[CircleDollarSign,'Revenue'],[Users,'Customer conversion'],[Wallet,'AI & marketing spend']].map(([Icon,label])=><div key={label}><span className="fd-work-icon"><Icon size={18}/></span><strong>{label}</strong><span className="fd-disconnected">Not connected</span></div>)}</div>
+        <div className="fd-outcomes"><h3><TrendingUp size={17}/> Manual campaign totals</h3>{x.outcomes?<div className="fd-outcome-grid">{x.outcomes.map(o=><div key={o.label}><b>{o.number??'—'}</b><span>{o.label}</span></div>)}</div>:<p>No manual results recorded in this tab.</p>}<p>These are manually entered campaign results, not live marketplace analytics.</p></div>
       </section>
     </div>
+    <section className="fd-panel fd-safety-card fd-safety-wide">
+      <PanelHead title="Founder control" detail="Private by design. You decide when to enable work." action="Manage controls" onClick={()=>navigate('controls')}/>
+      <dl>
+        <div><dt>Founder engine</dt><dd><span className={'fd-status-pill '+(reviewMode?'ready':'locked')}>{!policy?'Locked':policy.paused?'Stopped':localPaused?'Browser paused':'Review mode'}</span></dd></div>
+        <div><dt>Daily research & drafts</dt><dd><span className={'fd-status-pill '+(dailyReady?'ready':'locked')}>{dailyReady?'Permitted':'Not enabled'}</span></dd></div>
+        <div><dt>Public publishing</dt><dd>Off</dd></div>
+        <div><dt>Automatic paid generation</dt><dd>Off</dd></div>
+      </dl>
+      <p><LockKeyhole size={14}/> Private Prelaunch · Emergency stop remains available above.</p>
+    </section>
   </div>
 }

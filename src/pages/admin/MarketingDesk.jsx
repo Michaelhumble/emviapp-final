@@ -45,6 +45,7 @@ export default function Desk({uid,supabase,sandbox=false,founder=false,section=n
   const [inboxMessage,note]=useState('Checking for new pairs…')
   const [reload,refresh]=useState(0)
   const [leadSummary,setLeadSummary]=useState(null)
+  const [communicationSummary,setCommunicationSummary]=useState(null)
   const [leadReload,refreshLeads]=useState(0)
   const separated=founder&&!!section
   const showSection=(...names)=>!separated||names.includes(section)
@@ -185,7 +186,9 @@ export default function Desk({uid,supabase,sandbox=false,founder=false,section=n
   }
   return <div className={separated?'fd-desk space-y-5':'mx-auto max-w-6xl space-y-6'}>
     {separated&&section==='overview'&&Overview&&<Overview day={day} policy={policy} localPaused={localPaused}
-      leadSummary={leadAllowed?leadSummary:null}
+      leadSummary={leadAllowed&&leadSummary?.epoch===policy?.epoch?leadSummary:null}
+      communicationSummary={leadAllowed&&communicationSummary?.epoch===policy?.epoch?communicationSummary:null}
+      campaignTotals={Object.values(records).some(x=>x.metrics)?totals:null}
       inboxPending={ready&&(!inboxMessage||inboxMessage==='No pairs saved yet.')?inbox.filter(x=>!records[x.id]?.approved).length:null}
       approved={policy?.active?.length??null} navigate={navigate} onRefresh={()=>{controls.request();refresh(n=>n+1);refreshLeads(n=>n+1)}}/>}
     <div hidden={!showSection('controls')} className="space-y-4">
@@ -199,7 +202,7 @@ export default function Desk({uid,supabase,sandbox=false,founder=false,section=n
     </div>
     <div hidden={!showSection('leads','communications')}>
       {leadAllowed?<Discovery key={"discovery"+policy.epoch} client={supabase} epoch={policy.epoch} daily={policy.permissions.includes("daily")}
-        section={separated?section:null} navigate={navigate} onSummary={setLeadSummary} refreshToken={leadReload}/>:separated&&lockedPanel(section==='leads'?'Job discovery is locked':'Communications are locked')}
+        section={separated?section:null} navigate={navigate} onSummary={setLeadSummary} onCommunicationSummary={setCommunicationSummary} refreshToken={leadReload}/>:separated&&lockedPanel(section==='leads'?'Job discovery is locked':'Communications are locked')}
     </div>
     <div hidden={!showSection('studio')}>
       {reviewAllowed?<Studio key={'studio'+policy.epoch} client={supabase} epoch={policy.epoch}/>:separated&&lockedPanel('Sunshine Studios is locked')}

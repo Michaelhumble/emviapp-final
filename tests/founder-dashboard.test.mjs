@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {buildExecutiveSummary} from '../src/marketing/lab/executive-summary.mjs'
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8')
 const shell=read('src/marketing/lab/FounderShell.jsx')
 const founder=read('src/marketing/lab/founder.jsx')
@@ -16,7 +17,7 @@ test('all ten private workspaces have desktop and mobile navigation',()=>{
   assert.match(css,/\.fd-topbar\{position:sticky/)
 })
 test('overview navigation is wired to real gated counts instead of invented figures',()=>{
-  assert.match(desk,/leadSummary=\{leadAllowed\?leadSummary:null\}/)
+  assert.match(desk,/leadSummary=\{leadAllowed&&leadSummary\?\.epoch===policy\?\.epoch\?leadSummary:null\}/)
   assert.match(desk,/inbox.filter\(x=>!records\[x.id\]\?\.approved\).length/)
   assert.match(desk,/approved=\{policy\?\.active\?\.length\?\?null\}/)
   assert.match(shell,/value\?\?'—'/)
@@ -37,4 +38,23 @@ test('search and pagination do not change stored lead decisions',()=>{
   assert.match(leads,/matched.slice\(currentPage\*pageSize,\(currentPage\+1\)\*pageSize\)/)
   assert.match(leads,/onClick=\{\(\)=>load\(r.id,key\)\}/)
   assert.match(leads,/onChange=\{e=>\{setSearch\(e.target.value\);setPage\(0\)\}\}/)
+})
+
+test('executive dashboard preserves unknowns and real zero counts',()=>{
+  const unknown=buildExecutiveSummary({})
+  assert.equal(unknown.review,null)
+  assert.equal(unknown.callbacks,null)
+  assert.equal(unknown.outcomes,null)
+  assert.equal(unknown.allKnown,false)
+  assert.equal(unknown.pending.length,0)
+  const known=buildExecutiveSummary({leadSummary:{review:19,saved:2},communicationSummary:{callbacks:0,waiting:1,active:1},inboxPending:4,approved:0,campaignTotals:{visits:10,signups:0,posts:0,applications:0,hires:0}})
+  assert.equal(known.callbacks,0)
+  assert.equal(known.approvals,0)
+  assert.deepEqual(known.pending.map(x=>x.id),['leads','inbox'])
+  assert.deepEqual(known.pipeline.map(x=>x.number),[19,2,1,1])
+  assert.equal(known.allKnown,true)
+  assert.equal(known.outcomes[0].number,10)
+  assert.equal(known.outcomes[1].number,0)
+  assert.match(desk,/communicationSummary=\{leadAllowed&&communicationSummary\?\.epoch===policy\?\.epoch/)
+  assert.match(shell,/Not connected/)
 })

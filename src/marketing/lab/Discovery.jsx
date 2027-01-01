@@ -2,7 +2,7 @@ import CommunicationCenter from "./CommunicationCenter"
 import InviteDesk from "./InviteDesk"
 import React,{useEffect,useState} from 'react'
 
-export default function Discovery({client,epoch,daily,section=null,navigate,onSummary,refreshToken=0}){
+export default function Discovery({client,epoch,daily,section=null,navigate,onSummary,onCommunicationSummary,refreshToken=0}){
   const [data,setData]=useState(null)
   const [version,bump]=useState(0)
   const [filter,select]=useState('review')
@@ -33,8 +33,9 @@ export default function Discovery({client,epoch,daily,section=null,navigate,onSu
   const leadView=!section||section==='leads'
   const communicationView=!section||section==='communications'
   useEffect(()=>{
-    onSummary?.(data?{review:data.leads.filter(r=>r.decision==='review').length,saved:data.leads.filter(r=>r.decision==='saved').length}:null)
-  },[data,onSummary])
+    onSummary?.(data?{review:data.leads.filter(r=>r.decision==='review').length,saved:data.leads.filter(r=>r.decision==='saved').length,epoch,last:data.last?{day:data.last.day,added:data.last.added}:null}:null)
+  },[data,onSummary,epoch])
+  useEffect(()=>()=>onSummary?.(null),[onSummary])
   function goToLeads(key){
     selectFilter(key)
     if(section&&navigate){navigate('leads');requestAnimationFrame(()=>document.getElementById('lead-filters')?.scrollIntoView({block:'start'}))}
@@ -51,7 +52,7 @@ export default function Discovery({client,epoch,daily,section=null,navigate,onSu
     <p role="status" className="text-sm">{error?'Could not refresh. Check founder access and retry.':busy?'Checking…':data?.last?'Last check · '+data.last.day+' Pacific · '+data.last.added+' new':'Waiting for first check'}{!daily?' · Daily research paused':''}</p>
     </div>
     <div hidden={!communicationView} className="space-y-4">
-      {data?<><CommunicationCenter client={client} epoch={epoch} rows={rows} version={version} select={select} goToLeads={goToLeads}/>
+      {data?<><CommunicationCenter client={client} epoch={epoch} rows={rows} version={version} select={select} goToLeads={goToLeads} onSummary={onCommunicationSummary}/>
         <InviteDesk client={client} epoch={epoch} rows={rows} onChange={()=>bump(n=>n+1)}/></>:<div><p role="status">{busy?'Checking…':error?'Could not load communications. Check founder access.':'Waiting for discovery data.'}</p><button className={button} disabled={busy} onClick={()=>load()}>Refresh</button></div>}
     </div>
     <div hidden={!leadView} className="space-y-4">
