@@ -21,6 +21,11 @@ const SalonsPageRedesigned = () => {
   const vi = useLanguagePreference() === 'vi';
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const cityParam = searchParams.get('city');
+  const cityParts = cityParam && /^[a-z0-9-]+-[a-z]{2}$/i.test(cityParam) ? cityParam.toLowerCase().split('-') : [];
+  const cityFilter = cityParts.slice(0,-1).join(' ');
+  const stateFilter = cityParts[cityParts.length-1];
+  const cityLabel = cityFilter ? cityFilter.replace(/\b\w/g, c => c.toUpperCase())+', '+stateFilter.toUpperCase() : '';
   const requestId = useRef(0);
   const openedListing = useRef<string | null>(null);
   
@@ -46,7 +51,7 @@ const SalonsPageRedesigned = () => {
       setSalonSales([]);
       try {
         const data = await reviewedSalons(50);
-        if (!controller.signal.aborted) setSalonSales(data);
+        if (!controller.signal.aborted) setSalonSales(cityLabel ? data.filter(s => s.city?.toLowerCase()===cityFilter && s.state?.toLowerCase()===stateFilter) : data);
       } catch {
         if (!controller.signal.aborted) setLoadError(true);
       } finally {
@@ -55,7 +60,7 @@ const SalonsPageRedesigned = () => {
     };
     void fetchSalonSales();
     return () => controller.abort();
-  }, [isSignedIn]);
+  }, [isSignedIn, cityLabel, cityFilter, stateFilter]);
 
   const handleViewSalonSaleDetails = useCallback(async (salon: SalonSale) => {
     const currentRequest = ++requestId.current;
@@ -109,7 +114,7 @@ const SalonsPageRedesigned = () => {
       <SalonsPageSEO salons={salonSales} />
       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-purple-50">
       <div className="max-w-6xl mx-auto px-4 py-8" id="listings">
-        <h1 className="font-playfair text-4xl font-semibold text-foreground md:text-5xl">{vi ? 'Sang nhượng tiệm' : 'Beauty salons for sale'}</h1>
+        <h1 className="font-playfair text-4xl font-semibold text-foreground md:text-5xl">{vi ? 'Sang nhượng tiệm' : 'Beauty salons for sale'}{cityLabel ? (vi ? ' tại ' : ' in ')+cityLabel : ''}</h1>
         {salonSales.length > 0 && <h2 className="my-6 text-2xl font-semibold">{vi ? 'Tin đang đăng' : 'Current listings'}</h2>}
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><LoadingSkeleton count={3} /></div>

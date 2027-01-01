@@ -57,6 +57,8 @@ const PostJobFree: React.FC = () => {
 
   const [draft, setDraft] = useState<JobDraft>(() => loadJobDraft() ?? emptyJobDraft);
   const [publishing, setPublishing] = useState(false);
+  const [attempted, setAttempted] = useState(false);
+  const [submissionError, setSubmissionError] = useState('');
   const [needsAccount, setNeedsAccount] = useState(false);
   const [published, setPublished] = useState<{ id: string; title: string } | null>(null);
   const [startedTracked, setStartedTracked] = useState(false);
@@ -97,6 +99,8 @@ const PostJobFree: React.FC = () => {
   }, [draft]);
 
   const publish = async () => {
+    setAttempted(true);
+    setSubmissionError('');
     if (missing.length) {
       toast.error(`Please add: ${missing.join(', ')}`);
       return;
@@ -144,7 +148,7 @@ const PostJobFree: React.FC = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err: any) {
       console.error('Failed to publish job', err);
-      toast.error(err?.message || 'Could not publish your job. Please try again.');
+      setSubmissionError('Could not submit your job. Your draft is saved; please try again.');
     } finally {
       setPublishing(false);
     }
@@ -182,6 +186,7 @@ const PostJobFree: React.FC = () => {
                   onClick={() => {
                     setPublished(null);
                     setDraft(emptyJobDraft);
+                    setAttempted(false);
                     clearJobDraft();
                   }}
                 >
@@ -365,6 +370,8 @@ const PostJobFree: React.FC = () => {
           </CardContent>
         </Card>
 
+        {attempted && missing.length > 0 && <Alert variant="destructive" className="mt-6" role="alert"><AlertDescription>Please add or correct: {missing.join(', ')}.</AlertDescription></Alert>}
+        {submissionError && <Alert variant="destructive" className="mt-6" role="alert"><AlertDescription>{submissionError}</AlertDescription></Alert>}
         {needsAccount && (
           <Alert className="mt-6">
             <AlertDescription className="space-y-3">

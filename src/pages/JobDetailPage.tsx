@@ -1,4 +1,5 @@
 import { JobCover } from '@/components/marketplace/JobCover';
+import { specialty } from '@/lib/marketplace/reviewedListings';
 import { reviewedJobs } from '@/lib/marketplace/reviewApi';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
@@ -82,8 +83,8 @@ const JobDetailPage = () => {
   };
 
   const handleViewMoreFromIndustry = () => {
-    const industry = job?.category || suggestIndustry || 'nails';
-    navigate(`/${industry}`);
+    const industry = specialty(job?.category || suggestIndustry || 'nails');
+    navigate('/jobs?industry=' + encodeURIComponent(industry));
   };
 
   const handleApply = () => {

@@ -70,3 +70,13 @@ test('Stripe signature verification rejects empty secrets, malformed timestamps,
   assert.equal(await verifyStripeSignature(body,'t='+ts+',v1='+'0'.repeat(64)+',v1='+hash,secret,now),true);
   assert.match(read('supabase/functions/stripe-webhook/index.ts'),/session.payment_status !== 'paid'/);
 });
+test('footer city links use supported routes and listings cannot be invented by a city landing',()=>{
+  const popular=read('src/components/layout/PopularLinks.tsx');
+  for(const [,href] of popular.matchAll(/href: '(\/[^']+)'/g)) assert.match(href,/^\/(jobs\/[^/]+\/[a-z-]+|salons\?city=[a-z-]+)$/);
+  const page=read('src/pages/jobs/CityRoleJobLanding.tsx');
+  assert.match(page,/ReviewedSpecialtyPage/);
+  assert.doesNotMatch(page,/topSalons|JobPosting|generateCityRoleContent/);
+  assert.match(read('src/components/marketplace/ReviewedSpecialtyPage.tsx'),/job.location/);
+  assert.match(read('src/pages/salons/SalonsPageRedesigned.tsx'),/cityFilter/);
+  assert.match(read('src/pages/PostJobFree.tsx'),/attempted && missing.length > 0/);
+});
