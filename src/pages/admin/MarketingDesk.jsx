@@ -23,7 +23,7 @@ const input='w-full rounded-lg border bg-background p-2 text-sm'
 const fields='id,title,category,location,updated_at,status,created_at,expires_at,seed_tag'
 const metrics=['visits','signups','posts','applications','hires']
 
-export default function Desk({uid,supabase,sandbox=false,founder=false}){
+export default function Desk({uid,supabase,sandbox=false,founder=false,section=null,navigate,onEngineStatus,Overview}){
   const storage=sandbox?sessionStorage:localStorage
   const key=(sandbox?'emvi:lab:v1:':'emvi:marketing:v1:')+uid
   const [state,set]=useState(()=>{
@@ -42,8 +42,20 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
   const policy=controls.policy
   const paused=localPaused||!policy||policy.paused
   const [inbox,setInbox]=useState([])
-  const [inboxMessage,note]=useState('')
+  const [inboxMessage,note]=useState('Checking for new pairs…')
   const [reload,refresh]=useState(0)
+  const [leadSummary,setLeadSummary]=useState(null)
+  const [leadReload,refreshLeads]=useState(0)
+  const separated=founder&&!!section
+  const showSection=(...names)=>!separated||names.includes(section)
+  const leadAllowed=founder&&!paused&&policy?.permissions.includes('review')&&policy.permissions.includes('research')
+  const reviewAllowed=founder&&!paused&&policy?.permissions.includes('review')
+  useEffect(()=>{
+    onEngineStatus?.(!policy?'locked':policy.paused?'stopped':localPaused?'local':'review')
+  },[policy,localPaused,onEngineStatus])
+  useEffect(()=>{
+    if(separated)document.querySelectorAll('.fd-desk [hidden] audio').forEach(a=>a.pause())
+  },[section,separated])
   const ready=!!policy&&founder
   useEffect(()=>{
     if(!ready){setInbox([]);return}
@@ -125,7 +137,7 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
       signal.throwIfAborted()
       const additions=queue.filter(x=>!stories.includes(x))
       if(save({...state,stories:[...additions,...stories],pair:{day,ids:queue.map(x=>x.id)}})){
-        filterBy('All');choose(queue[0].id)
+        openEditor(queue[0].id)
         say('Daily pair ready. '+additions.length+' new drafts. Existing edits are preserved.')
       }
     })
@@ -133,15 +145,13 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
   function addStory(draft){
     const previous=stories.find(x=>x.en===draft.en&&x.vi===draft.vi&&x.owner===draft.owner)
     if(previous){
-      filterBy('All')
-      choose(previous.id)
+      openEditor(previous.id)
       say('Opened the existing story. Your edits and original source snapshot are unchanged.')
       return
     }
     const story={...draft,id:createStoryId(draft.owner)}
     if(save({...state,stories:[story,...stories]})){
-      filterBy('All')
-      choose(story.id)
+      openEditor(story.id)
       say('New bilingual draft ready for review below. Saved in this browser only.')
     }
   }
@@ -166,18 +176,38 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
     return result
   }
   const shown=list.filter(x=>filter==='All'||(filter==='Stories'?!!x.evidence:filter==='Approved'?records[x.id]?.approved:filter==='Owners'?x.owner:filter==='Techs'?!x.owner&&!x.id.startsWith('j'):!records[x.id]?.approved))
-  return <div className="mx-auto max-w-6xl space-y-6">
+  const lockReason=!policy?'Founder status unavailable. Check access in Founder controls.':paused?'Work is paused. Check the controls before resuming.':'This workspace requires the relevant founder permissions.'
+  const lockedPanel=(title)=><div className="fd-locked-panel"><h2>{title}</h2><p>{lockReason}</p><Button variant="outline" onClick={()=>navigate('controls')}>Open Founder controls</Button></div>
+  function openEditor(id){
+    filterBy('All');choose(id)
+    if(separated){navigate('content');requestAnimationFrame(()=>document.getElementById('hq-editor')?.scrollIntoView({block:'start'}))}
+    else document.getElementById('hq-editor')?.scrollIntoView({block:'center'})
+  }
+  return <div className={separated?'fd-desk space-y-5':'mx-auto max-w-6xl space-y-6'}>
+    {separated&&section==='overview'&&Overview&&<Overview day={day} policy={policy} localPaused={localPaused}
+      leadSummary={leadAllowed?leadSummary:null}
+      inboxPending={ready&&(!inboxMessage||inboxMessage==='No pairs saved yet.')?inbox.filter(x=>!records[x.id]?.approved).length:null}
+      approved={policy?.active?.length??null} navigate={navigate} onRefresh={()=>{controls.request();refresh(n=>n+1);refreshLeads(n=>n+1)}}/>}
+    <div hidden={!showSection('controls')} className="space-y-4">
     <header className="flex flex-wrap items-center justify-between gap-4">
-      <div><p className="text-primary font-semibold">EmviApp / San Jose pilot</p>
-      <h1 className="text-3xl font-semibold tracking-tight">Marketing HQ</h1>
+      <div>{!separated&&<><p className="text-primary font-semibold">EmviApp / San Jose pilot</p><h1 className="text-3xl font-semibold tracking-tight">Marketing HQ</h1></>}
       <p className="text-sm text-muted-foreground">{sandbox?'Sandbox · Saved in this tab':'Admin · Saved on this browser'} · Daily paid AI off · Publishing off</p></div>
-      <Button className={busy?"fixed right-4 top-4 z-50":""} variant={localPaused?'default':'outline'} onClick={()=>{controller.current?.abort();say('');save({...state,paused:!localPaused})}}>{localPaused?'Resume this browser':'Pause this browser'}</Button>
+      <Button className={!separated&&busy?"fixed right-4 top-4 z-50":""} variant={localPaused?'default':'outline'} onClick={()=>{controller.current?.abort();say('');save({...state,paused:!localPaused})}}>{localPaused?'Resume this browser':'Pause this browser'}</Button>
     </header>
     <ControlCenter practice={sandbox&&!founder} founder={founder} controls={controls} localStop={()=>{controller.current?.abort();save({...state,paused:true})}}/>
     {localPaused&&<p role="status">This browser is paused independently. Resume locally after checking founder controls.</p>}
-    {founder&&!paused&&policy.permissions.includes("review")&&policy.permissions.includes("research")&&<Discovery key={"discovery"+policy.epoch} client={supabase} epoch={policy.epoch} daily={policy.permissions.includes("daily")}/>}
-    {founder&&!paused&&policy.permissions.includes('review')&&<Studio key={'studio'+policy.epoch} client={supabase} epoch={policy.epoch}/>}
-    {founder&&!paused&&policy.permissions.includes('review')&&<Audition key={policy.epoch} client={supabase} epoch={policy.epoch}/>}
+    </div>
+    <div hidden={!showSection('leads','communications')}>
+      {leadAllowed?<Discovery key={"discovery"+policy.epoch} client={supabase} epoch={policy.epoch} daily={policy.permissions.includes("daily")}
+        section={separated?section:null} navigate={navigate} onSummary={setLeadSummary} refreshToken={leadReload}/>:separated&&lockedPanel(section==='leads'?'Job discovery is locked':'Communications are locked')}
+    </div>
+    <div hidden={!showSection('studio')}>
+      {reviewAllowed?<Studio key={'studio'+policy.epoch} client={supabase} epoch={policy.epoch}/>:separated&&lockedPanel('Sunshine Studios is locked')}
+    </div>
+    <div hidden={!showSection('voice')}>
+      {reviewAllowed?<Audition key={policy.epoch} client={supabase} epoch={policy.epoch}/>:separated&&lockedPanel('Voice studio is locked')}
+    </div>
+    <div hidden={!showSection('inbox')}>
     {founder&&<section className={box}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-semibold">Daily AI inbox</h2>
@@ -186,33 +216,34 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
       <p className="text-sm">{!ready?'Locked':policy.paused?'Stopped':!['research','write','review','daily'].every(x=>policy.permissions.includes(x))?'Waiting for all four permissions':'Ready for the morning check'} · Private drafts only</p>
       <p className="text-sm text-muted-foreground">The morning task checks your permissions around 8 AM Pacific. Enable all four boxes and resume to allow research and writing. The last seven pairs stay here. Edits stay in this tab.</p>
       <p role="status">{inboxMessage}</p>
-      {inbox.map(x=><button key={x.id} disabled={paused||busy} className="block w-full rounded-lg border p-3 text-left disabled:opacity-60" onClick={()=>{
-        filterBy('All');choose(x.id);document.getElementById('hq-editor')?.scrollIntoView({block:'center'})
-      }}>
+      {inbox.map(x=><button key={x.id} disabled={paused||busy} className="block w-full rounded-lg border p-3 text-left disabled:opacity-60" onClick={()=>openEditor(x.id)}>
         <strong>{x.day} · {x.owner?'Owner':'Technician'} · {x.topic}</strong>
         <span className="block">{records[x.id]?.approved?'Approved for test':'Needs review'}</span>
       </button>)}
     </section>}
-    <fieldset disabled={paused||busy} className="space-y-5 min-w-0">
+    </div>
+    {separated&&showSection('content','results')&&paused&&lockedPanel('Editing is paused')}
+    <fieldset disabled={paused||busy} hidden={!showSection('content','results')} className="space-y-5 min-w-0">
+      <div hidden={!showSection('content')} className="space-y-5">
       <section className={box}>
         <h2 className="text-lg font-semibold">Today’s bilingual drafts · {day} Pacific</h2>
         <p className="text-sm">One owner story and one technician story. Each uses a different hiring topic. Review both languages before approving.</p>
         <div className="flex flex-wrap gap-2">
-          {pair.length===2?pair.map(x=><Button key={x.id} variant="outline" onClick={()=>{filterBy('All');choose(x.id)}}>{x.owner?'Owner':'Tech'} · {x.topic} · {records[x.id]?.approved?'Approved':'Review'}</Button>):<>
+          {pair.length===2?pair.map(x=><Button key={x.id} variant="outline" onClick={()=>openEditor(x.id)}>{x.owner?'Owner':'Tech'} · {x.topic} · {records[x.id]?.approved?'Approved':'Review'}</Button>):<>
             <Button onClick={()=>prepare(false)}>Prepare guided pair</Button>
             <Button variant="outline" onClick={()=>prepare(true)}>Prepare with on-device AI</Button>
           </>}
         </div>
         <p className="text-sm text-muted-foreground">Guided copy rotates through prepared examples. AI requires a compatible installed model. Matching stories reopen with previous edits. Nothing is scheduled.</p>
         <h2 className="font-semibold">Daily shortlist · {day} Pacific</h2>
-        <div className="flex flex-wrap gap-2">{picks.map(x=><Button key={x.id} variant="secondary" onClick={()=>{filterBy('All');choose(x.id)}}>{x.owner?'Owner':'Tech'} · {x.topic}</Button>)}
+        <div className="flex flex-wrap gap-2">{picks.map(x=><Button key={x.id} variant="secondary" onClick={()=>openEditor(x.id)}>{x.owner?'Owner':'Tech'} · {x.topic}</Button>)}
         {!picks.length&&'All originals reviewed.'}</div>
         <p className="text-sm text-muted-foreground">Rotates untested drafts first, then uses posts or applications per visit. Refreshes while this page is open.</p>
         <details><summary className="cursor-pointer font-medium">Next seven days · suggested drafts</summary>
           <p className="py-2 text-sm text-muted-foreground">Suggestions adjust with your reviews. Nothing is scheduled for publication.</p>
           {plan.map(({day,items})=><div key={day} className="flex flex-wrap items-center gap-2 border-t py-2">
             <time className="text-sm tabular-nums">{day}</time>
-            {items.map(x=><Button key={x.id} variant="secondary" onClick={()=>{filterBy('All');choose(x.id)}}>{x.owner?'Owner':'Tech'} · {x.topic}</Button>)}
+            {items.map(x=><Button key={x.id} variant="secondary" onClick={()=>openEditor(x.id)}>{x.owner?'Owner':'Tech'} · {x.topic}</Button>)}
             {!items.length&&'No remaining drafts'}
           </div>)}
         </details>
@@ -226,7 +257,7 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
         {jobs.map(j=><button className="block text-left text-primary underline" key={j.id} onClick={()=>choose(promote(j).id)}>Review {j.title} · {j.location}</button>)}</>}
       </section>
       <StoryStudio sandbox={sandbox} key={sample?.briefs[0].asOf||'national'} briefs={sample?.briefs||researchBrief([])} run={run} addStory={addStory}/>
-      <div className="grid gap-5 md:grid-cols-[17rem_1fr]">
+      <div className="fd-editor-grid grid gap-5 md:grid-cols-[17rem_minmax(0,1fr)]">
         <aside className={box}>
           <select aria-label="Filter drafts" className={input} value={filter} onChange={e=>filterBy(e.target.value)}>
             {['All','Stories','Owners','Techs','Pending','Approved'].map(x=><option key={x}>{x}</option>)}
@@ -284,9 +315,12 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
           {!sandbox&&!job&&<EnglishReview key={item.id+'-'+r.platform+'-'+r.approved} item={item} record={r} run={run} verify={verify} say={say}/>}
         </article>
       </div>
+      </div>
+      <div hidden={!showSection('results')} className="space-y-5">
       <section className={box}>
         <h2 className="font-semibold">Campaign results · manual totals</h2>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">{metrics.map(k=><div className="rounded-xl bg-muted p-3" key={k}><strong className="block text-2xl">{totals[k]??'—'}</strong>{k}</div>)}</div>
+        {separated&&<label className="block">Campaign<select aria-label="Campaign to update" className={input} value={item.id} onChange={e=>choose(e.target.value)}>{list.map(x=><option key={x.id} value={x.id}>{x.topic}</option>)}</select></label>}
         <p>Update lifetime counts for {item.topic} across channels. Use confirmed outcomes only.</p>
         <form key={item.id+JSON.stringify(r.metrics)} className="flex flex-wrap gap-3 items-end" onSubmit={e=>{
           e.preventDefault()
@@ -332,6 +366,7 @@ export default function Desk({uid,supabase,sandbox=false,founder=false}){
           },'backup')}>{revision?'Replace backup':'Create cloud backup'}</Button>
         </div>
       </section>}
+      </div>
     </fieldset>
     {(busy||notice)&&<p role="status" className="sticky bottom-4 rounded-xl border bg-card p-3 text-card-foreground shadow-sm">{busy?'Working…':notice}</p>}
   </div>

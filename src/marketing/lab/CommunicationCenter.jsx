@@ -4,7 +4,7 @@ import VoiceIntake from './VoiceIntake'
 import React,{useEffect,useRef,useState} from 'react'
 import {summarize,readTotals} from './communication.mjs'
 
-export default function CommunicationCenter({client,epoch,rows,version,select}){
+export default function CommunicationCenter({client,epoch,rows,version,select,goToLeads}){
   const [desk,set]=useState(null),[busy,wait]=useState(false),[msg,say]=useState('')
   const [report,show]=useState(undefined)
   const seq=useRef(0)
@@ -38,7 +38,7 @@ export default function CommunicationCenter({client,epoch,rows,version,select}){
     {s&&<>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {[[s.review,'To review','review'],[s.saved,'Saved','saved'],[s.waiting,'Invited','saved'],[s.active,'Confirmed previews','saved']].map(([n,label,key])=>
-          <button key={label} className="rounded-xl border bg-background p-3 text-left text-sm" onClick={()=>{select(key);document.getElementById('lead-filters')?.scrollIntoView({block:'center'})}}>
+          <button key={label} className="rounded-xl border bg-background p-3 text-left text-sm" onClick={()=>{if(goToLeads)goToLeads(key);else{select(key);document.getElementById('lead-filters')?.scrollIntoView({block:'center'})}}}>
             <b className="block text-2xl">{n}</b>{label}</button>)}
       </div>
       <VoiceIntake client={client} epoch={epoch}/>

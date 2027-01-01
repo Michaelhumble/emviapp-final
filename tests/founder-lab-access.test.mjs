@@ -20,7 +20,7 @@ test('existing MFA and status check precede founder UI; no durable auth tokens',
   assert.match(source,/persistSession:false/)
   assert.match(source,/await founderLogin\(db\.auth,[\s\S]+?await control\(client,'status'\)[\s\S]+?setUid\(id\)/)
   assert.match(source,/if\(lock\.current\|\|!uid\)return/)
-  assert.match(source,/uid\?\(!busy&&\(labEpoch\?<FounderLab\/>/)
+  assert.match(source,/if\(uid&&!setup\)return <FounderShell[\s\S]*?screen==='test'&&labEpoch&&<FounderLab\/>/)
   assert.match(source,/setLabEpoch\(null\);labCheck\.current\?\.abort\(\);[\s\S]*?report\('Waiting for stop confirmation/)
   assert.match(source,/await confirmedStop\(client\)/)
 })
