@@ -10,6 +10,7 @@ import { getAnswer, languageFor, starterButtons } from './sunshineHelp';
 import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import { SunshineDraft } from './SunshineDraft';
 import { guidedAnswer } from './sunshineHiring';
+import { sunshine5Answer } from './sunshine5Client';
 import { fields, freshness, type Preferences } from './sunshineSearch';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/auth';
@@ -197,6 +198,16 @@ const SunshineSession: React.FC = () => {
     setInputMessage('');
     setIsLoading(true);
     try {
+      if (import.meta.env.VITE_SUNSHINE5_ENABLED === 'true') {
+        const answer = await sunshine5Answer(text, lang, messages, async body => {
+          const { data, error } = await supabase.functions.invoke('sunshine5-core', { body });
+          return error ? null : data;
+        });
+        if (turn === session.current) {
+          setMessages(prev => [...prev, { id: id + '-reply', ...answer, isUser: false, timestamp: new Date() }]);
+        }
+        return;
+      }
       const guided = await guidedAnswer(text, lang, prefs.current, async city => {
         // The existing visitor client enforces grants and RLS. Never escalate a failed read.
         const { data, error } = await supabase.from('jobs').select(fields)
@@ -399,3 +410,4 @@ const SunshineSession: React.FC = () => {
 };
 
 export default SmartChatSystem;
+
