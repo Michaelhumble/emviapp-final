@@ -1,8 +1,7 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send } from 'lucide-react';
 import TextareaAutosize from 'react-textarea-autosize';
-import { useKeyboardVisible } from '@/utils/mobileLayoutManager';
 import { MOBILE_LAYOUT } from '@/utils/mobileLayoutManager';
 
 interface MobileChatInputProps {
@@ -24,15 +23,6 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
 }) => {
   const prompt = language === 'vi' ? 'Hỏi Little Sunshine…' : 'Ask Little Sunshine…';
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const isKeyboardVisible = useKeyboardVisible();
-
-  // Auto-focus when keyboard opens
-  useEffect(() => {
-    if (isKeyboardVisible && textareaRef.current) {
-      // Scroll to show input when keyboard opens
-      textareaRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }, [isKeyboardVisible]);
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -83,7 +73,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
       className="relative shrink-0 bg-white border-t border-gray-100"
       style={{
 
-        paddingBottom: isKeyboardVisible ? 'env(safe-area-inset-bottom)' : '0px',
+        paddingBottom: '0px',
         boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.1)',
       }}
       animate={{
@@ -102,7 +92,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
       <div className="absolute inset-0 bg-gradient-to-t from-white via-white/95 to-white/80 backdrop-blur-md" />
       
       {/* Input container */}
-      <div className="relative z-10 p-4">
+      <div className="relative z-10 p-3">
         <div className="flex items-end space-x-3">
           {/* Textarea with auto-resize */}
           <div className="min-w-0 flex-1">
@@ -115,7 +105,7 @@ export const MobileChatInput: React.FC<MobileChatInputProps> = ({
               disabled={isLoading}
               maxRows={4}
               minRows={1}
-              className="w-full px-4 py-4 rounded-2xl border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-300 text-base bg-white/90 backdrop-blur-sm transition-all duration-200 resize-none"
+              className="w-full px-3 py-3 rounded-2xl border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-300 text-base bg-white/90 backdrop-blur-sm transition-all duration-200 resize-none"
               style={{
                 fontSize: '16px', // Prevents zoom on iOS
                 lineHeight: '1.4',

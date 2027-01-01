@@ -55,7 +55,7 @@ const Hero = () => {
     <>
       <section className="premium-hero">
         <div className="premium-hero-photo" aria-label={allImages[currentImageIndex].alt}>
-          {allImages.map((image, index) => <img key={`${image.url}-${index}`} src={image.url} alt={image.alt} aria-hidden={index !== currentImageIndex} className={index === currentImageIndex ? 'active' : ''} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" width={1920} height={1280} />)}
+          {allImages.map((image, index) => ({ image, index })).filter(({ index }) => index === currentImageIndex || index === (currentImageIndex + 1) % allImages.length || index === (currentImageIndex - 1 + allImages.length) % allImages.length).map(({ image, index }) => <img key={`${image.url}-${index}`} src={image.url} alt={image.alt} aria-hidden={index !== currentImageIndex} className={index === currentImageIndex ? 'active' : ''} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === currentImageIndex ? 'high' : 'low'} decoding="async" width={1920} height={1280} />)}
         </div>
         <div className="premium-hero-content"><HeroContent language={language} /></div>
         <div className="premium-photo-controls" aria-label={language === 'vi' ? 'Chọn ảnh' : 'Photo selection'}>{allImages.map((image, index) => ({ image, index })).filter(({ index }) => index >= Math.max(0, Math.min(currentImageIndex - 2, allImages.length - 5)) && index < Math.max(0, Math.min(currentImageIndex - 2, allImages.length - 5)) + 5).map(({ image, index }) => <button key={`${image.url}-control-${index}`} onClick={() => handleDotClick(index)} aria-label={`View slide ${index + 1}`} aria-current={index === currentImageIndex ? 'true' : undefined}><span /></button>)}</div>

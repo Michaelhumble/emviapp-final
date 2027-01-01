@@ -50,18 +50,17 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
 
   return (
     <Card 
-      className="h-full hover:shadow-lg transition-all duration-200 hover:scale-[1.02] border border-gray-200 bg-white"
+      className="emvi-job-card flex h-full min-w-0 flex-col border border-border bg-card transition-shadow duration-200 md:hover:shadow-lg"
       data-job-id={job.id}
-      style={{ width: '100%', height: '100%', aspectRatio: '3/4' }}
     >
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-2">
+      <CardHeader className="p-4 pb-3 sm:p-6 sm:pb-3">
+        <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-lg text-gray-900 truncate">
+            <h3 className="break-words text-lg font-semibold leading-snug text-foreground">
               {job.title || 'Untitled Job'}
             </h3>
-            <p className="text-sm text-gray-600 truncate">
-              {job.company || job.contact_info?.owner_name || 'Company Name'}
+            <p className="break-words text-sm text-muted-foreground">
+              {job.company || job.contact_info?.owner_name || 'Employer'}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -73,10 +72,10 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
             {getPriorityBadge(job.pricing_tier || 'free')}
           </div>
         </div>
-        <div className="flex items-center gap-4 text-sm text-gray-500 mt-2">
-          <div className="flex items-center gap-1">
-            <MapPin className="h-4 w-4" />
-            <span className="truncate">{job.location || 'Location TBD'}</span>
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+          <div className="flex min-w-0 items-center gap-1">
+            <MapPin className="h-4 w-4 shrink-0" />
+            <span className="break-words">{job.location || 'Location TBD'}</span>
           </div>
           <div className="flex items-center gap-1">
             <Clock className="h-4 w-4" />
@@ -85,7 +84,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
         </div>
       </CardHeader>
 
-      <CardContent className="py-2">
+      <CardContent className="flex-1 px-4 py-2 sm:px-6">
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1 text-green-600">
@@ -95,7 +94,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
           </div>
 
           {job.description && (
-            <p className="text-sm text-gray-600 line-clamp-2">
+            <p className="line-clamp-3 break-words text-sm text-muted-foreground">
               {job.description}
             </p>
           )}
@@ -117,12 +116,12 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
         </div>
       </CardContent>
 
-      <CardFooter className="pt-3 border-t">
+      <CardFooter className="mt-auto border-t p-4 sm:p-6 sm:pt-3">
         <div className="w-full space-y-3">
           <p className="text-sm text-muted-foreground">Apply free through EmviApp.</p>
-          <div className="flex gap-2 w-full">
+          <div className="grid w-full grid-cols-2 gap-2">
             <Button 
-              className="flex-1 touch-manipulation min-h-[44px]" 
+              className="min-h-12 w-full px-2 touch-manipulation" 
               size="sm"
               onClick={() => navigate(detailPath, { state: { fromGlobalJobs: true } })}
             >
@@ -131,7 +130,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
             <Button 
               variant="outline" 
               size="sm"
-              className="touch-manipulation min-h-[44px]"
+              className="min-h-12 w-full px-2 touch-manipulation"
               disabled={isExpired}
               onClick={() => navigate(detailPath + "?apply=1", { state: { fromGlobalJobs: true } })}
             >

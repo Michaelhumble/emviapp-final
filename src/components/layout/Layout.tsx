@@ -6,7 +6,6 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import FallbackBoundary from '@/components/error-handling/FallbackBoundary';
 import { PerformanceProvider } from '@/components/performance/PerformanceProvider';
-import { useIsMobile } from "@/hooks/use-mobile";
 import { useLocation } from 'react-router-dom';
 import UnifiedMobileNavigation from '@/components/layout/UnifiedMobileNavigation';
 
@@ -18,19 +17,18 @@ interface LayoutProps {
 }
 
 const Layout: React.FC<LayoutProps> = ({ children, hideNavbar = false, hideFooter = false, hideMobileNav = false }) => {
-  const isMobile = useIsMobile();
   const location = useLocation();
   
   // Show mobile bottom navbar only if not explicitly hidden
   const premium = ['/', '/jobs', '/salons', '/post-job', '/sell-salon'].includes(location.pathname);
-  const showMobileNav = isMobile && !hideMobileNav;
+  const showMobileNav = !hideMobileNav;
 
   return (
     <PerformanceProvider>
-      <div data-premium={premium ? "true" : undefined} className={`${premium ? "premium-experience " : ""}min-h-screen flex flex-col w-full max-w-full overflow-x-hidden`}>
-        {!hideNavbar && <Navbar />}
+      <div data-premium={premium ? "true" : undefined} className={`${premium ? "premium-experience " : ""}${showMobileNav ? "emvi-mobile-dock-layout " : ""}min-h-screen flex flex-col w-full max-w-full overflow-x-hidden`}>
+        {!hideNavbar && <Navbar scrollOnMobile />}
         
-        <main className={`flex-grow w-full max-w-full ${!hideNavbar ? 'pt-16' : ''} ${showMobileNav ? 'pb-16' : ''}`}>
+        <main className={`flex-grow w-full max-w-full ${!hideNavbar ? 'lg:pt-16' : ''}`}>
           {children}
         </main>
         

@@ -28,7 +28,7 @@ import { PRIMARY_JOURNEYS, JOURNEY_ICON_STROKE, navigationLabel } from '@/config
 import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import { cn } from '@/lib/utils';
 
-const Navbar = () => {
+const Navbar = ({ scrollOnMobile = false }: { scrollOnMobile?: boolean }) => {
   // 🔐 SINGLE SOURCE OF TRUTH: Use only centralized auth state
   // NO local state needed - AuthProvider handles all auth state management
   const { isSignedIn } = useAuth();
@@ -38,12 +38,12 @@ const Navbar = () => {
   const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(`${path}/`);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-40 bg-card border-b border-border w-full max-w-full">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full max-w-full">
-        <div className="flex justify-between items-center h-16 gap-3">
+    <nav className={cn("emvi-site-header top-0 left-0 right-0 z-40 bg-card border-b border-border w-full max-w-full", scrollOnMobile ? "relative lg:fixed" : "fixed")}>
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full">
+        <div className="flex justify-between items-center h-16 gap-2 sm:gap-3">
           {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link to="/" className="flex items-center rounded-lg">
+          <div className="min-w-0 flex-shrink">
+            <Link to="/" className="flex min-w-0 items-center rounded-lg" aria-label="EmviApp home">
               <Logo size="small" showText={true} />
             </Link>
           </div>
@@ -77,7 +77,7 @@ const Navbar = () => {
               </button>
               <div className="absolute top-full right-0 pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
                 <div className="rounded-xl border border-border bg-popover p-2 shadow-pearl-lift">
-                  {NAV_ITEMS.filter(i => i.location === 'top').map(item => (
+                  {NAV_ITEMS.filter(i => i.location === 'top' && i.key !== 'community').map(item => (
                     <Link
                       key={item.key}
                       to={item.path}
@@ -86,19 +86,13 @@ const Navbar = () => {
                       {navigationLabel(item.label, language)}
                     </Link>
                   ))}
-                  <Link
-                    to="/press"
-                    className="flex min-h-[40px] items-center rounded-lg px-3 font-inter text-sm text-foreground hover:bg-muted"
-                  >
-                    {navigationLabel("Press", language)}
-                  </Link>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Right side items */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             {/* Language Toggle */}
             <LanguageToggle />
             
