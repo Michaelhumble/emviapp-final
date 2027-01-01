@@ -28,11 +28,6 @@ const NewSignUp = () => {
     e.preventDefault();
     setLoading(true);
 
-    console.log('=== SIGN UP ATTEMPT ===');
-    console.log('Full Name:', fullName);
-    console.log('Email:', email);
-    console.log('Role:', role);
-    console.log('Password length:', password.length);
 
     // Validate all fields
     if (!fullName.trim()) {
@@ -72,21 +67,12 @@ const NewSignUp = () => {
       }
     };
 
-    console.log('=== SUPABASE SIGNUP PAYLOAD ===');
-    console.log(JSON.stringify(signUpPayload, null, 2));
 
     try {
       const { data, error } = await supabase.auth.signUp(signUpPayload);
 
-      console.log('=== SUPABASE RESPONSE ===');
-      console.log('Data:', data);
-      console.log('Error:', error);
 
       if (error) {
-        console.error('=== SUPABASE ERROR DETAILS ===');
-        console.error('Message:', error.message);
-        console.error('Status:', error.status);
-        console.error('Error object:', error);
         
         toast.error(`Sign up failed: ${error.message}`);
         setLoading(false);
@@ -94,10 +80,6 @@ const NewSignUp = () => {
       }
 
       if (data?.user) {
-        console.log('=== USER CREATED SUCCESSFULLY ===');
-        console.log('User ID:', data.user.id);
-        console.log('User email:', data.user.email);
-        console.log('User metadata:', data.user.user_metadata);
         
         toast.success('Account created successfully! Redirecting...');
         
@@ -140,19 +122,13 @@ const NewSignUp = () => {
         }
         
         setTimeout(() => {
-          console.log('🔄 [SIGN UP] Navigating to:', targetUrl);
           navigate(targetUrl, { replace: true });
         }, 1500);
       } else {
-        console.error('=== NO USER RETURNED ===');
         toast.error('Account creation failed - no user returned');
         setLoading(false);
       }
     } catch (err: any) {
-      console.error('=== CATCH BLOCK ERROR ===');
-      console.error('Error:', err);
-      console.error('Error message:', err.message);
-      console.error('Error stack:', err.stack);
       
       toast.error(`Unexpected error: ${err.message || 'Unknown error'}`);
       setLoading(false);
@@ -275,3 +251,4 @@ const NewSignUp = () => {
 };
 
 export default NewSignUp;
+

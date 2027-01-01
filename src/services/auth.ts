@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { getAuthCallbackUrl } from "@/utils/getBaseUrl";
 import { AUTH_CONFIG } from "@/utils/authConfig";
+import { sanitizeRedirect } from "@/utils/redirectSanitizer";
 
 export async function signInWithEmail(email: string, password: string) {
   try {
@@ -64,13 +65,14 @@ export async function signOut() {
 
 function getRedirectTo() {
   const origin = typeof window !== "undefined" ? window.location.origin : "";
-  return `${origin}/auth/callback`;
+  const raw = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("redirect") : null;
+  return `${origin}/auth/callback${raw ? "?next=" + encodeURIComponent(sanitizeRedirect(raw)) : ""}`;
 }
 
 // OAuth providers
 export async function signInWithGoogle(redirectTo?: string, selectedRole?: string) {
   try {
-    await supabase.auth.signInWithOAuth({
+    const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
         redirectTo: getRedirectTo(),
@@ -82,6 +84,7 @@ export async function signInWithGoogle(redirectTo?: string, selectedRole?: strin
       },
     });
     
+    if (error) throw error;
     return { success: true };
   } catch (error: any) {
     console.error('❌ [GOOGLE AUTH] Complete error details:', error);
@@ -99,7 +102,7 @@ export async function signInWithGoogle(redirectTo?: string, selectedRole?: strin
 // Facebook OAuth
 export async function signInWithFacebook(redirectTo?: string, selectedRole?: string) {
   try {
-    await supabase.auth.signInWithOAuth({
+    const { error } = await supabase.auth.signInWithOAuth({
       provider: "facebook",
       options: {
         redirectTo: getRedirectTo(),
@@ -110,6 +113,7 @@ export async function signInWithFacebook(redirectTo?: string, selectedRole?: str
       },
     });
     
+    if (error) throw error;
     return { success: true };
   } catch (error: any) {
     console.error('❌ [FACEBOOK AUTH] Complete error details:', error);
@@ -175,3 +179,4 @@ export async function verifyPhoneOtp(phone: string, token: string) {
     return { success: false, error };
   }
 }
+

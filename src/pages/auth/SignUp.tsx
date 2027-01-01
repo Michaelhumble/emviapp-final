@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,16 +11,19 @@ import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import Logo from "@/components/ui/Logo";
 import { SocialAuthButtons } from "@/components/auth/SocialAuthButtons";
-import Testimonials from "@/components/trust/Testimonials";
+import { authEntryPath, sanitizeRedirect } from "@/utils/redirectSanitizer";
 
 const SignUp = () => {
   const navigate = useNavigate();
+  const { search } = useLocation();
+  const requestedRedirect = new URLSearchParams(search).get("redirect");
+  const redirect = requestedRedirect ? sanitizeRedirect(requestedRedirect) : null;
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<'customer' | 'artist' | 'salon_owner' | 'freelancer'>('customer');
   const [loading, setLoading] = useState(false);
-  const [showPhoneSignUp, setShowPhoneSignUp] = useState(false);
+
 
   const handleEmailSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,12 +42,17 @@ const SignUp = () => {
             full_name: fullName,
             role: role
           },
-          emailRedirectTo: `${window.location.origin}/auth/callback`
+          emailRedirectTo: `${window.location.origin}/auth/callback${redirect ? "?next=" + encodeURIComponent(redirect) : ""}`
         }
       });
 
       if (error) throw error;
 
+      // Supabase may return a user without a session while email confirmation is pending.
+      if (!data.session) {
+        toast.info('Check your email for a confirmation link or sign in if you already have an account.');
+        return;
+      }
       if (data.user) {
         // Insert profile with role
         await supabase.from('profiles').insert({
@@ -67,7 +75,8 @@ const SignUp = () => {
         toast.success('Account created successfully!');
         
         // Route directly to correct dashboard
-        routeByRole(role);
+        if (redirect) navigate(redirect, { replace: true });
+        else routeByRole(role);
       }
     } catch (error: any) {
       console.error('Sign-up error:', error);
@@ -78,8 +87,7 @@ const SignUp = () => {
   };
 
   const handlePhoneClick = () => {
-    setShowPhoneSignUp(true);
-    toast.info('Phone signup coming soon!');
+    toast.info('Phone signup is not enabled yet. Please use email.');
   };
 
   const routeByRole = (userRole: string) => {
@@ -105,7 +113,7 @@ const SignUp = () => {
         <title>Join Our Beauty Community | EmviApp</title>
         <meta name="description" content="Create your EmviApp account and join the beauty community" />
         <meta name="robots" content="noindex, nofollow" />
-        <link rel="canonical" href="https://emviapp-final.vercel.app/auth/signup" />
+        <link rel="canonical" href="https://www.emvi.app/auth/signup" />
       </Helmet>
 
       {/* Minimal per-page header */}
@@ -214,7 +222,7 @@ const SignUp = () => {
             Already have an account?{' '}
             <button 
               type="button"
-              onClick={() => navigate('/auth/signin')}
+              onClick={() => navigate(authEntryPath("/signin", redirect))}
               className="text-indigo-600 hover:text-indigo-700 underline"
             >
               Sign in
@@ -223,8 +231,6 @@ const SignUp = () => {
         </CardContent>
       </Card>
 
-      {/* Add testimonials after the signup form */}
-      <Testimonials placement="signup" />
 
         <p className="mt-5 text-center text-sm text-neutral-600">
           Not ready yet?{" "}
