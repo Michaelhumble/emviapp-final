@@ -44,8 +44,13 @@ const patterns: [Intent, RegExp][] = [
   ['find', /\b(find (?:me )?(?:a )?(?:(?:weekend|part time|full time|nail|beauty) )*(?:jobs?|work)|looking for (?:a )?(?:(?:weekend|part time|full time|nail|beauty) )*(?:jobs?|work)|need (?:a )?(?:nail )?job|browse jobs|job openings|tim viec|kiem viec|xin viec|kiem (?:cho|tiem) lam)\b/],
   ['valuation', /\b(salon (?:worth|valuation|value)|worth (?:of )?(?:my |the )?salon|how much is (?:my |the )?salon worth|dinh gia (?:cai )?tiem|tiem (?:nay |em |anh |chi )?tri gia)\b/],
 ];
+// Both transports recognize the same callback requests. This is guidance, not a booking receipt.
+const callbackRequest = /\b(?:call(?:ing)? (?:me|us) (?:back|later|tomorrow)|call (?:me|us) at|callback|call back|(?:don t|do not|never|stop) call(?:ing)? (?:me|us)|goi lai|goi (?:anh|chi|em|minh) sau|hen (?:gio|lich) goi|dat lich goi)\b/;
+const callbackDecline = /\b(?:cancel|stop|never|don t|do not|no more|withdraw|huy|dung goi|khong (?:can|muon) (?:em )?goi|thoi dung goi)\b/;
+const isCallbackTurn = (text:string) => callbackRequest.test(fold(text));
 function matches(text: string): Intent[] {
   const w = fold(text);
+  if (isCallbackTurn(text)) return [];
   // Ambiguous negation or a correction is resolved conversationally, not by an automatic action.
   if (/\b(don t|do not|not interested|khong muon|khong can|thoi khong|cancel|forget|stop)\b/.test(w)) return ['clarify'];
   if (/^(jobs?|viec lam)$/.test(w)) return ['find'];
@@ -104,7 +109,7 @@ function sellerContext(input: Input): {city?:string; type?:string; price?:string
       if (goals.length !== 1 || goals[0] !== 'sell') { active = false; delete state.city; delete state.type; delete state.price; continue; }
       active = true;
     }
-    if (!active || privateInput.test(t.text)) continue;
+    if (!active || privateInput.test(t.text) || isCallbackTurn(t.text)) continue;
     const w = fold(t.text);
     const type = w.match(/\b(nail|hair|barber|lash|spa|skincare)\b/)?.[1];
     if (type) state.type = type;
@@ -144,7 +149,7 @@ export async function runBrain(input: Input, model?: (policy: string, context: s
   const intent = intentFor(input);
   const answer: Answer = { version: VERSION, intent, language, reply: copy[intent][language === 'vi' ? 1 : 0],
     ctaButtons: buttons(intent, language), mode: 'guidance', saved: false, published: false };
-  const conversation = [...input.history.filter(t => t.role === 'user').map(t=>t.text), input.message];
+  const conversation = [...input.history.filter(t => t.role === 'user').map(t=>t.text), input.message].filter(t=>!isCallbackTurn(t));
   const intake = collectIntake(conversation,intent,matches,s=>privateInput.test(s)||privateInput.test(fold(s)));
   if (intent === 'sell') answer.reply = sellerGuidance(input, language) ?? answer.reply;
   else answer.reply=guidance(intent,intake,language==='vi') ?? answer.reply;
@@ -193,6 +198,13 @@ export async function runBrain(input: Input, model?: (policy: string, context: s
   }
   // Both transports give the same truthful answer about unavailable actions.
   // Keep contacts, SMS and checkout outside the conversation engine.
+  if (isCallbackTurn(input.message)) {
+    delete answer.draft;
+    answer.reply = callbackDecline.test(fold(input.message))
+      ? language==='vi'?'Dạ, em hiểu mình không muốn nhận cuộc gọi. Bản thử này chưa đặt lịch hay gọi cho mình. Nếu đã gửi yêu cầu qua mẫu riêng, mình vào đó để hủy nha.':'Of course. No call has been booked or placed by this preview. If you requested one through the separate callback form, use that form to withdraw it.'
+      : language==='vi'?'Dạ được, lúc nào tiện mình nói tiếp nha. Mình có thể chọn gọi lại sớm nhất khi có thể hoặc chọn ngày giờ phù hợp. Bản thử này chưa xác minh số hay đặt lịch được; mình cũng có thể nói tiếp ngay ở đây.':'Absolutely. When you’re ready, choose a call as soon as available or a date and time that works for you. This preview cannot verify a number or book a call yet. You can also continue right here.';
+    return answer;
+  }
   if (textLinkRequest.test(fold(input.message))) {
     answer.reply=language==='vi'?'Dạ, em có thể giúp mình chuẩn bị nội dung để xem lại. Bản thử này chưa gửi tin nhắn hay tạo link riêng được, nên mình đừng nhập số điện thoại ở đây nha.':'I can help prepare the details for you to review. This preview cannot send a text or create a private link yet, so please don’t enter your phone number here.';
     return answer;

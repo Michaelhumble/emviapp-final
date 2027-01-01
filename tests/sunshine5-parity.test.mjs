@@ -72,3 +72,23 @@ test('browser rehearsal is explicit and invokes only the pure shared brain',()=>
   const r=readFileSync(new URL('../src/components/chat/sunshine5Rehearsal.ts',import.meta.url),'utf8');
   assert.match(r,/runBrain\(parseInput\(input\)\)/);assert.doesNotMatch(r,/fetch\(|supabase\.from|localStorage|sessionStorage/);
 });
+test('same bilingual callback guidance in both transports, while keeping hiring context',async()=>{
+  const a=await run('Can you call me back tomorrow?','en',hiring);
+  assert.equal(a.intent,'hire');assert.match(a.reply,/cannot verify a number or book a call/);assert.equal(a.draft,undefined);
+  const b=await run('Em gọi lại cho chị được không?','vi',[user('Chị cần hai thợ nail full-time ở San Jose')]);
+  assert.equal(b.intent,'hire');assert.match(b.reply,/chưa xác minh số hay đặt lịch/);
+  const c=await run('Please cancel my callback','en',[...hiring,user('Call me back tomorrow')]);
+  assert.match(c.reply,/withdraw/);assert.equal(c.intent,'hire');
+  const d=await run('Write a job post','en',[...hiring,user('Call me back tomorrow'),user('Cancel my callback')]);
+  assert.match(d.draft,/City: San Jose/);assert.match(d.draft,/2 nail technicians/);
+});
+test('a voice-shaped follow-up can continue the same chat history without repeating roles',async()=>{
+  const chat=await rehearseSunshine({message:'I need two nail technicians full-time in San Jose',language:'en',history:[],channel:'chat'});
+  const history=[user('I need two nail technicians full-time in San Jose'),ai(chat.reply)];
+  const r=await voice(new Request('https://test.invalid/shared',{method:'POST',body:JSON.stringify({message:'One more pedicure specialist',language:'en',history,channel:'voice'})}));
+  const next=await r.json();
+  assert.match(next.reply,/2 nail technicians \(full-time\)/);assert.match(next.reply,/1 pedicure specialist/);assert.match(next.reply,/San Jose/);
+  const draft=await rehearseSunshine({message:'Write a job post',language:'en',history:[...history,user('One more pedicure specialist'),ai(next.reply)],channel:'chat'});
+  assert.match(draft.draft,/2 nail technicians/);assert.match(draft.draft,/1 pedicure specialist/);assert.match(draft.draft,/City: San Jose/);
+  assert.equal(draft.saved,false);
+});
