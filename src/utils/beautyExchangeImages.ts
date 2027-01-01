@@ -6,74 +6,74 @@
 
 // Nail salon images
 export const nailSalonImages = [
-  "/lovable-uploads/17e65a2b-10a7-4b2a-a839-340a80da6903.png",
-  "/lovable-uploads/0d50d1e2-4ac5-4520-8d66-dffc59da9302.png",
-  "/lovable-uploads/b4f26c5f-97b6-4a68-9acf-1b370937ef1a.png",
-  "/lovable-uploads/323c0530-2a0b-45ee-9065-646dee476f89.png",
-  "/lovable-uploads/a59ea036-184e-4057-b4ba-8a0f2ab2c365.png"
+  "/lovable-uploads/17e65a2b-10a7-4b2a-a839-340a80da6903.webp",
+  "/lovable-uploads/0d50d1e2-4ac5-4520-8d66-dffc59da9302.webp",
+  "/lovable-uploads/b4f26c5f-97b6-4a68-9acf-1b370937ef1a.webp",
+  "/lovable-uploads/323c0530-2a0b-45ee-9065-646dee476f89.webp",
+  "/lovable-uploads/a59ea036-184e-4057-b4ba-8a0f2ab2c365.webp"
 ];
 
 // Hair salon images
 export const hairSalonImages = [
-  "/lovable-uploads/565dbac0-48b7-4aaf-b1ad-7c97ca38e1e9.png",
-  "/lovable-uploads/d62af349-7eeb-443d-b168-7036cabfd2ac.png",
-  "/lovable-uploads/b8f0c457-76d8-46e9-9ee6-4869928cbea6.png",
-  "/lovable-uploads/05372b9b-5a24-4f86-82c8-e0681ed539eb.png", 
-  "/lovable-uploads/402f947b-3877-4d57-8ced-7191eb207b9d.png"
+  "/lovable-uploads/565dbac0-48b7-4aaf-b1ad-7c97ca38e1e9.webp",
+  "/lovable-uploads/d62af349-7eeb-443d-b168-7036cabfd2ac.webp",
+  "/lovable-uploads/b8f0c457-76d8-46e9-9ee6-4869928cbea6.webp",
+  "/lovable-uploads/05372b9b-5a24-4f86-82c8-e0681ed539eb.webp", 
+  "/lovable-uploads/402f947b-3877-4d57-8ced-7191eb207b9d.webp"
 ];
 
 // Barber shop images
 export const barberShopImages = [
-  "/lovable-uploads/fb41198f-fd0f-4562-8338-ee94ac01a8f8.png",
-  "/lovable-uploads/0bbbfeba-7132-4060-9a23-404a7859b082.png", 
-  "/lovable-uploads/4edfaa59-6542-4bad-9e6b-1cd0d7ae9113.png",
-  "/lovable-uploads/234cc568-7237-4f55-9ae3-272a74508d1c.png",
-  "/lovable-uploads/e65d38e6-6072-4b4b-b6ed-0a81c2e1a44e.png"
+  "/lovable-uploads/fb41198f-fd0f-4562-8338-ee94ac01a8f8.webp",
+  "/lovable-uploads/0bbbfeba-7132-4060-9a23-404a7859b082.webp", 
+  "/lovable-uploads/4edfaa59-6542-4bad-9e6b-1cd0d7ae9113.webp",
+  "/lovable-uploads/234cc568-7237-4f55-9ae3-272a74508d1c.webp",
+  "/lovable-uploads/e65d38e6-6072-4b4b-b6ed-0a81c2e1a44e.webp"
 ];
 
 // Tattoo studio images
 export const tattooStudioImages = [
-  "/lovable-uploads/bd8f013b-6b07-4709-858e-11495dc92392.png",
-  "/lovable-uploads/df471a22-e51f-4d40-8752-7e13301e2bab.png",
-  "/lovable-uploads/8fe0f798-c1eb-4d74-8a75-eca70a89d788.png",
-  "/lovable-uploads/d259b63a-0997-4651-899c-7fcec1139110.png",
-  "/lovable-uploads/77824612-935e-4ff6-8f80-029815b2c423.png"
+  "/lovable-uploads/bd8f013b-6b07-4709-858e-11495dc92392.webp",
+  "/lovable-uploads/df471a22-e51f-4d40-8752-7e13301e2bab.webp",
+  "/lovable-uploads/8fe0f798-c1eb-4d74-8a75-eca70a89d788.webp",
+  "/lovable-uploads/d259b63a-0997-4651-899c-7fcec1139110.webp",
+  "/lovable-uploads/77824612-935e-4ff6-8f80-029815b2c423.webp"
 ];
 
 // Makeup studio images
 export const makeupStudioImages = [
-  "/lovable-uploads/48f65a5e-bec1-4e38-99d1-97f39828966f.png", 
-  "/lovable-uploads/d9de8f5a-114b-43b3-9619-3000f44606f4.png",
-  "/lovable-uploads/9453e535-ed4c-4eb1-b021-b738636a2e08.png",
-  "/lovable-uploads/f7db7a14-49cf-4e93-b23b-f7db51cb4f03.png",
-  "/lovable-uploads/7cd30557-735c-45a6-8f90-d561717a92ff.png"
+  "/lovable-uploads/48f65a5e-bec1-4e38-99d1-97f39828966f.webp", 
+  "/lovable-uploads/d9de8f5a-114b-43b3-9619-3000f44606f4.webp",
+  "/lovable-uploads/9453e535-ed4c-4eb1-b021-b738636a2e08.webp",
+  "/lovable-uploads/f7db7a14-49cf-4e93-b23b-f7db51cb4f03.webp",
+  "/lovable-uploads/7cd30557-735c-45a6-8f90-d561717a92ff.webp"
 ];
 
 // Skincare clinic images
 export const skincareClinicImages = [
-  "/lovable-uploads/07a52895-c8c1-4314-8dff-23302713a94c.png",
-  "/lovable-uploads/fe23ecb0-d76c-40b7-bd8d-dff3795aa7ab.png",
-  "/lovable-uploads/ed3cbc66-4a05-4cd5-af76-fb80fed1c0f7.png",
-  "/lovable-uploads/5f0aa367-9d6b-448b-83d8-021e4cb082af.png",
-  "/lovable-uploads/23674144-d433-4b00-a740-88128dc02396.png"
+  "/lovable-uploads/07a52895-c8c1-4314-8dff-23302713a94c.webp",
+  "/lovable-uploads/fe23ecb0-d76c-40b7-bd8d-dff3795aa7ab.webp",
+  "/lovable-uploads/ed3cbc66-4a05-4cd5-af76-fb80fed1c0f7.webp",
+  "/lovable-uploads/5f0aa367-9d6b-448b-83d8-021e4cb082af.webp",
+  "/lovable-uploads/23674144-d433-4b00-a740-88128dc02396.webp"
 ];
 
 // Eyebrow & Lash images - Updated with new uploaded images
 export const eyebrowLashImages = [
-  "/lovable-uploads/5164a78a-4b28-49b1-8f83-f833c77aff12.png",
-  "/lovable-uploads/0003b2e9-4b56-4284-9fd7-56772930e035.png",
-  "/lovable-uploads/28b74b08-4367-4e39-bcda-447b1be445eb.png",
-  "/lovable-uploads/aaf764c4-1580-4842-844a-3aa4beb87245.png",
-  "/lovable-uploads/7fa90fdd-d4e6-4d07-9d3b-b00811006d23.png"
+  "/lovable-uploads/5164a78a-4b28-49b1-8f83-f833c77aff12.webp",
+  "/lovable-uploads/0003b2e9-4b56-4284-9fd7-56772930e035.webp",
+  "/lovable-uploads/28b74b08-4367-4e39-bcda-447b1be445eb.webp",
+  "/lovable-uploads/aaf764c4-1580-4842-844a-3aa4beb87245.webp",
+  "/lovable-uploads/7fa90fdd-d4e6-4d07-9d3b-b00811006d23.webp"
 ];
 
 // Massage studio images - Using images from massageSalonImages.ts for placeholders
 export const massageStudioImages = [
-  "/lovable-uploads/c540558f-09db-483f-b844-bacb8824f789.png", // Gold-accented luxury spa room
-  "/lovable-uploads/ada4c504-75cf-45ce-a673-c81a22b9dbe3.png", // Contemporary spa
-  "/lovable-uploads/ca09b67d-f8b2-497c-bfd9-ac6ec0a491c7.png", // Blue-themed spa
-  "/lovable-uploads/72f0f6c8-5793-4750-993d-f250b495146d.png", // Blue room with massage tables
-  "/lovable-uploads/e4558475-4b40-4bb4-b3ae-7ade4595c1eb.png"  // Dual massage room
+  "/lovable-uploads/c540558f-09db-483f-b844-bacb8824f789.webp", // Gold-accented luxury spa room
+  "/lovable-uploads/ada4c504-75cf-45ce-a673-c81a22b9dbe3.webp", // Contemporary spa
+  "/lovable-uploads/ca09b67d-f8b2-497c-bfd9-ac6ec0a491c7.webp", // Blue-themed spa
+  "/lovable-uploads/72f0f6c8-5793-4750-993d-f250b495146d.webp", // Blue room with massage tables
+  "/lovable-uploads/e4558475-4b40-4bb4-b3ae-7ade4595c1eb.webp"  // Dual massage room
 ];
 
 // Standardized card destinations for all listing types

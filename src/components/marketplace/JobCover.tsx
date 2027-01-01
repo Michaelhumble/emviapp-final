@@ -3,8 +3,8 @@ import { specialty } from '@/lib/marketplace/reviewedListings';
 import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 
 const examples: Record<string, string> = {
-  skincare: '/lovable-uploads/a2f35b0f-1ec9-4fe2-84ae-182f79438143.png',
-  hair: '/lovable-uploads/a779fd52-67f9-4a9a-8870-8db61030a29e.png',
+  skincare: '/lovable-uploads/a2f35b0f-1ec9-4fe2-84ae-182f79438143.webp',
+  hair: '/lovable-uploads/a779fd52-67f9-4a9a-8870-8db61030a29e.webp',
 };
 
 export function JobCover({ job }: { job: {

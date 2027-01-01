@@ -1,7 +1,7 @@
-// CRITICAL: Pink-glove hero image loads first for <1s first paint
+// First hero image is prioritized; remaining photos are loaded on demand.
 export const heroImages = [
   {
-    url: "/lovable-uploads/cc08b673-f0ae-4542-b752-f595a4a5ac3f.png",
+    url: "/lovable-uploads/cc08b673-f0ae-4542-b752-f595a4a5ac3f.webp",
     alt: "Professional nail technician providing premium nail services",
     industry: "Beauty Platform",
     subtitle: "Connecting salons, artists & customers through intelligent AI-powered technology.",
@@ -15,7 +15,7 @@ export const heroImages = [
 // Lazy-loaded additional images (loaded after 2s) - Enhanced with new professional photos
 export const lazyHeroImages = [
   {
-    url: "/lovable-uploads/e030bd9f-ee46-4d04-978e-3cb813d7616c.png", 
+    url: "/lovable-uploads/e030bd9f-ee46-4d04-978e-3cb813d7616c.webp", 
     alt: "Skilled nail artist creating beautiful nail designs",
     industry: "Nail Artist",
     subtitle: "Connect with top salons seeking talented nail artists nationwide",
@@ -25,7 +25,7 @@ export const lazyHeroImages = [
     }
   },
   {
-    url: "/lovable-uploads/42b126ea-7506-4219-8eb6-a25cf3911e7f.png",
+    url: "/lovable-uploads/42b126ea-7506-4219-8eb6-a25cf3911e7f.webp",
     alt: "Master barber providing precision straight razor shave",
     industry: "Barber",
     subtitle: "Join 800+ barbers in high-paying, flexible positions across America",
@@ -35,7 +35,7 @@ export const lazyHeroImages = [
     }
   },
   {
-    url: "/lovable-uploads/464a507f-05a9-44b0-acde-777fa14dec55.png",
+    url: "/lovable-uploads/464a507f-05a9-44b0-acde-777fa14dec55.webp",
     alt: "Professional makeup artist tools and brush collection",
     industry: "Makeup Artist",
     subtitle: "Connect with studios and clients seeking makeup expertise and artistry",
@@ -45,7 +45,7 @@ export const lazyHeroImages = [
     }
   },
   {
-    url: "/lovable-uploads/63f55485-a8f5-4822-b8df-4f66e9beb93f.png",
+    url: "/lovable-uploads/63f55485-a8f5-4822-b8df-4f66e9beb93f.webp",
     alt: "Professional hair stylist blow-drying client's hair",
     industry: "Hair Stylist",
     subtitle: "Build your career in dynamic, creative salon environments that inspire",
@@ -55,7 +55,7 @@ export const lazyHeroImages = [
     }
   },
   {
-    url: "/lovable-uploads/8d0acd08-f148-4639-8ac1-688943a1ba6f.png",
+    url: "/lovable-uploads/8d0acd08-f148-4639-8ac1-688943a1ba6f.webp",
     alt: "Certified massage therapist providing therapeutic treatment",
     industry: "Massage Therapist",
     subtitle: "Join 400+ massage therapists in wellness and spa careers that heal",
@@ -65,7 +65,7 @@ export const lazyHeroImages = [
     }
   },
   {
-    url: "/lovable-uploads/7c18f201-be52-4f44-b6c9-d218478dcc4b.png",
+    url: "/lovable-uploads/7c18f201-be52-4f44-b6c9-d218478dcc4b.webp",
     alt: "Skilled barber using professional clippers",
     industry: "Barber",
     subtitle: "Master your craft in established barbershops with growing clientele",
@@ -75,7 +75,7 @@ export const lazyHeroImages = [
     }
   },
   {
-    url: "/lovable-uploads/e6ed0fca-cd5a-4406-b63c-57ac2b310f7f.png",
+    url: "/lovable-uploads/e6ed0fca-cd5a-4406-b63c-57ac2b310f7f.webp",
     alt: "Professional makeup artist applying flawless makeup",
     industry: "Makeup Artist", 
     subtitle: "Transform lives through artistry and beauty expertise in premium settings",
@@ -86,7 +86,7 @@ export const lazyHeroImages = [
   },
   // Keep existing images for variety
   {
-    url: "/lovable-uploads/e84078f4-339e-4231-b027-e8cd67c8e4ae.png",
+    url: "/lovable-uploads/e84078f4-339e-4231-b027-e8cd67c8e4ae.webp",
     alt: "Nail salon services showcase",
     industry: "Nail Salon",
     subtitle: "Discover premium nail salons with career growth opportunities",
@@ -96,7 +96,7 @@ export const lazyHeroImages = [
     }
   },
   {
-    url: "/lovable-uploads/c288ca24-3a79-470f-8bc8-c3abf5371fc1.png",
+    url: "/lovable-uploads/c288ca24-3a79-470f-8bc8-c3abf5371fc1.webp",
     alt: "Hair salon professional workspace",
     industry: "Hair Salon",
     subtitle: "Step into professional salon environments built for success",
