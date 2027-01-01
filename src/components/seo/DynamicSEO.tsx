@@ -9,6 +9,8 @@ interface DynamicSEOProps {
   type?: 'website' | 'article' | 'profile' | 'business';
   author?: string;
   publishedTime?: string;
+  modifiedTime?: string;
+  locale?: 'en_US' | 'vi_VN';
   tags?: string[];
   structuredData?: object;
   canonicalUrl?: string;
@@ -23,6 +25,8 @@ const DynamicSEO: React.FC<DynamicSEOProps> = ({
   type = 'website',
   author,
   publishedTime,
+  modifiedTime,
+  locale = 'en_US',
   tags = [],
   structuredData,
   canonicalUrl,
@@ -37,7 +41,7 @@ const DynamicSEO: React.FC<DynamicSEOProps> = ({
       {/* Basic Meta Tags */}
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      <meta name="keywords" content={`beauty jobs, nail technician, hair stylist, barber jobs, makeup artist, esthetician, massage therapist, salon opportunities, beauty careers, premium beauty platform, ${tags.join(', ')}`} />
+      {type !== 'article' && <meta name="keywords" content={`beauty jobs, nail technician, hair stylist, barber jobs, makeup artist, esthetician, massage therapist, salon opportunities, beauty careers, premium beauty platform, ${tags.join(', ')}`} />}
       <meta name="author" content={author || 'EmviApp'} />
       
       {/* Robots */}
@@ -51,7 +55,7 @@ const DynamicSEO: React.FC<DynamicSEOProps> = ({
       <meta property="og:url" content={url} />
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={siteName} />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={locale} />
       
       {/* Twitter Cards */}
       <meta name="twitter:card" content="summary_large_image" />
@@ -93,6 +97,7 @@ const DynamicSEO: React.FC<DynamicSEOProps> = ({
       {type === 'article' && publishedTime && (
         <meta property="article:published_time" content={publishedTime} />
       )}
+      {type === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
       {type === 'article' && author && (
         <meta property="article:author" content={author} />
       )}

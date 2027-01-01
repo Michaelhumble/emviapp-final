@@ -90,10 +90,11 @@ function ArticleCover({ article, hero = false }: { article: BlogArticle; hero?: 
 
 // Do not display an automatically refreshed date as a genuine publication date.
 function ArticleDate({ article, language }: { article: BlogArticle; language: Language }) {
-  if (article.id === 'ai-marketing-beauty-industry' || article.pinned) return null;
-  const date = new Date(article.publishedAt);
+  if (article.id === 'ai-marketing-beauty-industry' && !article.updatedAt) return null;
+  const value = article.updatedAt || article.publishedAt;
+  const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  return <time dateTime={article.publishedAt}>{new Intl.DateTimeFormat(language === 'vi' ? 'vi-VN' : 'en-US', {
+  return <time dateTime={value}>{article.updatedAt ? (language === 'vi' ? 'Cập nhật ' : 'Updated ') : ''}{new Intl.DateTimeFormat(language === 'vi' ? 'vi-VN' : 'en-US', {
     year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
   }).format(date)}</time>;
 }

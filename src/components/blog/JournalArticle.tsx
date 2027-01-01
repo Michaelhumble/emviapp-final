@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, ChevronRight, Link2, Check } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
 import DynamicSEO from '@/components/seo/DynamicSEO';
 import { articleLanguage, getArticleById } from '@/data/blogArticles';
 import JournalCover from './JournalCover';
@@ -48,7 +47,7 @@ export default function JournalArticle({articleId, children}: {articleId: string
   const vi = articleLanguage(article) === 'vi';
   const canonical = BASE + article.url;
   // The legacy pinned article has a generated date, not a verified publication date.
-  const date = article.pinned || article.id === 'ai-marketing-beauty-industry' ||
+  const date = article.id === 'ai-marketing-beauty-industry' ||
     Number.isNaN(Date.parse(article.publishedAt)) ? undefined : article.publishedAt;
   const image = article.image ? new URL(article.image, BASE).href : undefined;
   const schema = {
@@ -57,9 +56,15 @@ export default function JournalArticle({articleId, children}: {articleId: string
     mainEntityOfPage: {'@type': 'WebPage', '@id': canonical},
     inLanguage: vi ? 'vi' : 'en', articleSection: article.category,
     ...(image ? {image} : {}), ...(date ? {datePublished: date} : {}),
+    ...(article.updatedAt ? {dateModified: article.updatedAt} : {}),
     author: {'@type': 'Organization', name: article.author},
-    publisher: {'@type': 'Organization', name: 'EmviApp'}
+    publisher: {'@type': 'Organization', name: 'EmviApp', url: BASE}
   };
+
+  const owner = article.journey === 'hire' || (!article.journey && ['hiring-recruitment', 'salon-management', 'tuyen-dung', 'quan-ly-salon'].includes(article.categorySlug));
+  const salon = article.journey === 'salons' || ['mua-ban-salon', 'business-guide'].includes(article.categorySlug);
+  const primary = owner ? {path: '/post-job', label: vi ? 'Đăng tin tuyển thợ' : 'Post a job'} : salon ? {path: '/salons', label: vi ? 'Xem tiệm' : 'Explore salons'} : {path: '/jobs', label: vi ? 'Tìm việc' : 'Find beauty jobs'};
+  const secondary = owner ? {path: '/jobs', label: vi ? 'Xem tin tuyển dụng' : 'Browse jobs'} : salon ? {path: '/sell-salon', label: vi ? 'Đăng bán tiệm' : 'List a salon'} : {path: '/blog', label: vi ? 'Đọc thêm hướng dẫn' : 'Explore more guides'};
 
   const copyLink = async () => {
     try { await navigator.clipboard.writeText(canonical); setCopied(true); }
@@ -70,7 +75,7 @@ export default function JournalArticle({articleId, children}: {articleId: string
     <>
       <DynamicSEO title={article.title} description={article.description} image={image}
         url={canonical} canonicalUrl={canonical} type="article" author={article.author}
-        publishedTime={date} tags={article.tags} structuredData={[schema, {
+        publishedTime={date} modifiedTime={article.updatedAt} locale={vi ? 'vi_VN' : 'en_US'} tags={article.tags} structuredData={[schema, {
           '@context': 'https://schema.org', '@type': 'BreadcrumbList',
           itemListElement: [
             {'@type': 'ListItem', position: 1, name: 'EmviApp', item: BASE},
@@ -78,7 +83,6 @@ export default function JournalArticle({articleId, children}: {articleId: string
             {'@type': 'ListItem', position: 3, name: article.title, item: canonical}
           ]
         }]} />
-      <Helmet><meta property="og:locale" content={vi ? 'vi_VN' : 'en_US'} /></Helmet>
       <div className="journal-article" lang={vi ? 'vi' : 'en'}>
         <div className="journal-wrap">
           <nav aria-label={vi ? 'Đường dẫn' : 'Breadcrumb'} className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground py-6">
@@ -95,6 +99,7 @@ export default function JournalArticle({articleId, children}: {articleId: string
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                   <span className="font-semibold text-foreground">{article.author}</span>
                   {date && <><span aria-hidden="true">·</span><time dateTime={date}>{dateLabel(date, vi)}</time></>}
+                  {article.updatedAt && <><span aria-hidden="true">·</span><span>{vi ? 'Cập nhật' : 'Updated'} <time dateTime={article.updatedAt}>{dateLabel(article.updatedAt, vi)}</time></span></>}
                   {article.readTime && <><span aria-hidden="true">·</span><span>{article.readTime}</span></>}
                 </div>
                 <button type="button" onClick={copyLink} className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 font-medium hover:text-primary focus-visible:ring-2 focus-visible:ring-ring">
@@ -114,13 +119,22 @@ export default function JournalArticle({articleId, children}: {articleId: string
                 </aside>
               )}
               <div className="journal-reading">
-                {date && new Date(date).getUTCFullYear() < 2027 && <p className="journal-archive-note">{vi ? 'Bài viết lưu trữ. Số liệu, giá cả và các ví dụ cũ chưa được xác minh lại.' : 'From the archive. Earlier statistics, prices and examples have not been independently reverified.'}</p>}
+                {!article.updatedAt && <p className="journal-archive-note">{vi ? 'Bài viết lưu trữ. Số liệu, giá cả và các ví dụ cũ chưa được xác minh lại.' : 'From the archive. Earlier statistics, prices and examples have not been independently reverified.'}</p>}
                 <div ref={body} className="journal-content">{children}</div>
+                {article.sources && article.sources.length > 0 && <section aria-labelledby="journal-sources" className="journal-content mt-9 border-t border-border pt-5">
+                  <h2 id="journal-sources">{vi ? 'Nguồn tham khảo' : 'Sources and further reading'}</h2>
+                  <p className="text-sm text-muted-foreground">{vi ? 'Nguồn được xem khi cập nhật bài viết; các số liệu có thể thay đổi.' : 'Sources consulted for this revision; published figures and requirements can change.'}</p>
+                  <ul>{article.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul>
+                </section>}
+                <details className="my-6 text-sm text-muted-foreground border-y border-border py-4">
+                  <summary className="cursor-pointer font-medium text-foreground">{vi ? 'Về nội dung của EmviApp Journal' : 'About our editorial standards'}</summary>
+                  <p className="mt-3 leading-relaxed">{vi ? 'EmviApp Journal sử dụng AI để hỗ trợ nghiên cứu và soạn bài. Ví dụ minh họa không phải lời kể của khách hàng. Chúng tôi không cam kết thu nhập, việc làm hay kết quả kinh doanh. Nếu thấy thông tin cần sửa, xin liên hệ với chúng tôi.' : 'EmviApp Journal uses AI-assisted research and writing. Illustrated examples are not customer testimonials. We do not guarantee earnings, jobs or business outcomes. Please tell us if information needs a correction.'} <Link to="/contact" className="text-primary underline">{vi ? 'Góp ý' : 'Suggest a correction'}</Link>.</p>
+                </details>
                 <div className="journal-next-step">
                   <h2 className="font-playfair text-2xl md:text-3xl font-semibold">{vi ? 'Bước tiếp theo của bạn' : 'Put your next step in motion.'}</h2>
                   <div className="flex flex-wrap gap-3 mt-5">
-                    <Link to="/jobs" className="journal-action">{vi ? 'Tìm việc' : 'Find beauty jobs'}<ArrowUpRight className="h-4 w-4" /></Link>
-                    <Link to="/salons" className="journal-action journal-action-secondary">{vi ? 'Xem tiệm' : 'Explore salons'}<ArrowUpRight className="h-4 w-4" /></Link>
+                    <Link to={primary.path} className="journal-action">{primary.label}<ArrowUpRight className="h-4 w-4" /></Link>
+                    <Link to={secondary.path} className="journal-action journal-action-secondary">{secondary.label}<ArrowUpRight className="h-4 w-4" /></Link>
                   </div>
                 </div>
               </div>

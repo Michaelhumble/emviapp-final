@@ -62,6 +62,9 @@ export interface BlogArticle {
   categorySlug: string;
   tags: string[];
   image: string;
+  updatedAt?: string;
+  sources?: {url: string; label: string}[];
+  journey?: 'jobs' | 'hire' | 'salons';
   featured?: boolean;
   trending?: boolean;
   pinned?: boolean;
@@ -321,11 +324,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'ultimate-nail-tech-salary-guide-by-state-2025',
     slug: 'ultimate-nail-tech-salary-guide-by-state-2025',
-    title: 'Ultimate Nail Tech Salary Guide by State (2025)',
-    description: 'Complete nail technician salary breakdown by state, city, and experience level. Discover the highest-paying locations and career advancement opportunities in 2025.',
-    author: 'EmviApp Team',
+    title: "Nail Technician Pay by State: How to Read Wage Data and Compare Offers",
+    description: "Use official wage estimates to compare state-level nail technician pay, understand what the numbers mean and ask better questions about an offer.",
+    author: "EmviApp Journal",
     publishedAt: '2025-02-01',
-    readTime: '16 min read',
+    readTime: "3 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — National nail technician profile"},{"url":"https://www.bls.gov/oes/","label":"U.S. Bureau of Labor Statistics — Occupational Employment and Wage Statistics"}],
     category: 'Career Guide',
     categorySlug: 'career-guide',
     tags: ['nail technician salary', 'beauty careers', 'nail tech pay', 'state salary comparison', 'career growth'],
@@ -448,11 +454,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'beauty-jobs-usa-2025',
     slug: 'beauty-jobs-usa-2025',
-    title: 'Beauty Jobs USA 2025: Salaries, Demand & Where to Apply',
-    description: 'Complete guide to beauty industry careers in America. Salary ranges, top hiring markets, application strategies, and insider tips for landing your dream beauty job.',
-    author: 'EmviApp Editorial',
+    title: "Beauty Jobs in the USA: A Practical Career and Job Search Guide",
+    description: "Explore nail, hair, barber, skincare, lash, makeup and spa roles, and learn how to compare beauty job openings.",
+    author: "EmviApp Journal",
     publishedAt: '2025-09-14',
-    readTime: '11 min read',
+    readTime: "3 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Manicurists and pedicurists"},{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"U.S. Bureau of Labor Statistics — Barbers, hairstylists and cosmetologists"},{"url":"https://www.bls.gov/ooh/personal-care-and-service/skincare-specialists.htm","label":"U.S. Bureau of Labor Statistics — Skincare specialists"}],
     category: 'Career Guide',
     categorySlug: 'career-guide',
     tags: ['beauty jobs', 'career guide', 'USA', 'salary'],
@@ -485,11 +494,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'tim-viec-nail-california-bi-quyet-nguoi-viet',
     slug: 'tim-viec-nail-california-bi-quyet-nguoi-viet',
-    title: 'Tìm Việc Nail Ở California: Bí Quyết Cho Người Việt',
-    description: "Gợi ý cách tìm việc nail ở California, chọn khu vực phù hợp và chuẩn bị trước khi liên hệ chủ tiệm.",
-    author: 'Chị Kim Nguyễn - 20 năm kinh nghiệm',
+    title: "Tìm việc nail ở California: Cách chọn tiệm phù hợp",
+    description: "Gợi ý thực tế cho thợ nail người Việt khi tìm việc ở San Jose, khu Bay Area và các thành phố khác tại California.",
+    author: "EmviApp Journal",
     publishedAt: '2025-01-23',
-    readTime: '12 min read',
+    readTime: "3 phút đọc",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"Bureau of Labor Statistics — Nghề làm nail"},{"url":"https://barbercosmo.ca.gov/forms_pubs/publications/faqs","label":"California Board of Barbering and Cosmetology — Câu hỏi thường gặp và tra cứu giấy phép"}],
     category: 'Việc Làm Nail',
     categorySlug: 'viec-lam-nail',
     tags: ['việc làm nail California', 'việc làm thợ nail', 'người Việt California', 'tìm việc nail nhanh', 'lương thợ nail'],
@@ -519,14 +531,17 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'dang-tin-tuyen-tho-nail-mien-phi-emviapp',
     slug: 'dang-tin-tuyen-tho-nail-mien-phi-emviapp',
-    title: 'Đăng Tin Tuyển Thợ Nail Miễn Phí Ở EmviApp',
-    description: "Cách chuẩn bị tin tuyển thợ nail rõ ràng, ghi công việc và giờ giấc để người tìm việc dễ hiểu.",
-    author: 'EmviApp Team',
+    title: "Cách đăng tin tuyển thợ nail rõ ràng trên EmviApp",
+    description: "Mẫu tin tuyển thợ nail cho chủ tiệm: ghi rõ số lượng, tay nghề, khu vực và ca làm để ứng viên dễ trao đổi.",
+    author: "EmviApp Journal",
     publishedAt: '2025-01-23',
-    readTime: '10 min read',
+    readTime: "3 phút đọc",
+    updatedAt: '2027-01-01',
+    journey: 'hire',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"Bureau of Labor Statistics — Công việc và ca làm trong nghề nail"}],
     category: 'Tuyển Dụng',
     categorySlug: 'tuyen-dung',
-    tags: ['tuyển thợ nail', 'đăng tin miễn phí', 'việc nail người Việt', 'EmviApp tuyển dụng', 'tuyển nail tech'],
+    tags: ['tuyển thợ nail', 'đăng tin tuyển dụng', 'việc nail người Việt', 'EmviApp tuyển dụng'],
     image: salonStaffManagementImage,
     featured: true,
     trending: true,
@@ -777,14 +792,17 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'side-hustle-six-figures-nail-technicians',
     slug: 'side-hustle-six-figures-nail-technicians',
-    title: 'From Side Hustle to Six Figures: Real Stories of Nail Technicians Growing with EmviApp',
-    description: "An archived discussion of independent nail careers, business planning and potential career paths.",
-    author: 'EmviApp Editorial Team',
+    title: "From Nail Side Work to a Sustainable Beauty Career: A Planning Guide",
+    description: "A realistic way to plan a growing independent nail career, set boundaries, track appointments and evaluate your next step without income promises.",
+    author: "EmviApp Journal",
     publishedAt: '2025-01-20',
-    readTime: '20 min read',
-    category: 'Success Stories',
-    categorySlug: 'success-stories', 
-    tags: ['nail technician success stories', 'six figure nail business', 'nail artist career growth', 'beauty entrepreneur stories', 'nail tech income potential'],
+    readTime: "3 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Nail technician work and self-employment"}],
+    category: 'Career Growth',
+    categorySlug: 'career-growth', 
+    tags: ['nail technician career', 'independent nail work', 'career planning', 'beauty business'],
     image: '',
     featured: true,
     trending: true,
@@ -1019,11 +1037,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'nail-tech-salary-by-city-2025',
     slug: 'nail-tech-salary-by-city-2025',
-    title: 'Nail Tech Salary by City 2025: Complete US Guide',
-    description: 'Comprehensive guide to nail technician salaries across major US cities in 2025. Compare wages, tips, and total compensation packages.',
-    author: 'EmviApp Team',
+    title: "Nail Technician Pay by City: A Job Offer Comparison Checklist",
+    description: "Compare nail technician job offers across cities using official area wage data, actual schedules, travel time and work-related expenses.",
+    author: "EmviApp Journal",
     publishedAt: '2025-01-01',
-    readTime: '8 min read',
+    readTime: "3 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/oes/","label":"U.S. Bureau of Labor Statistics — Occupational Employment and Wage Statistics"},{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Manicurists and pedicurists"}],
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ['nail technician salary', 'beauty careers', 'compensation', 'job market'],
@@ -1036,11 +1057,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'nail-salon-interview-questions-answers',
     slug: 'nail-salon-interview-questions-answers',
-    title: 'Nail Salon Interview Questions & Answers: Complete Guide',
-    description: "Prepare for interviews with common nail technician questions and practical ways to describe your experience.",
-    author: 'EmviApp Team',
+    title: "Nail Salon Interview Questions: How to Prepare and What to Ask",
+    description: "A practical interview guide for nail technicians, from showing your portfolio to discussing shifts, services and salon expectations.",
+    author: "EmviApp Journal",
     publishedAt: '2025-01-01',
-    readTime: '7 min read',
+    readTime: "3 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Manicurists and pedicurists"}],
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ['job interviews', 'nail technician', 'career tips', 'interview preparation'],
@@ -1087,11 +1111,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'hire-nail-technicians-interview-questions',
     slug: 'hire-nail-technicians-interview-questions',
-    title: '15 Interview Questions to Hire Great Nail Technicians (2025 Guide)',
-    description: 'Master nail tech hiring with expert interview questions and insights. Get proven questions, red flags to watch for, and what top answers reveal about candidates.',
-    author: 'EmviApp Team',
+    title: "Hiring Nail Technicians: 12 Interview Questions for Salon Owners",
+    description: "A role-specific interview checklist with practical questions and a simple, consistent way to compare candidates.",
+    author: "EmviApp Journal",
     publishedAt: '2025-08-28',
-    readTime: '8 min read',
+    readTime: "3 min read",
+    updatedAt: '2027-01-01',
+    journey: 'hire',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Nail technician duties"}],
     category: 'Hiring & Recruitment',
     categorySlug: 'hiring-recruitment',
     tags: ['nail technician hiring', 'interview questions', 'recruitment', 'salon management', 'hiring process'],
@@ -1222,7 +1249,8 @@ export const getTrendingArticles = (): BlogArticle[] => {
 
 export const getRecentArticles = (limit?: number): BlogArticle[] => {
   const sorted = [...BLOG_ARTICLES].sort((a, b) => 
-    new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+    (b.updatedAt ? Date.parse(b.updatedAt) : b.id === 'ai-marketing-beauty-industry' ? 0 : Date.parse(b.publishedAt)) -
+    (a.updatedAt ? Date.parse(a.updatedAt) : a.id === 'ai-marketing-beauty-industry' ? 0 : Date.parse(a.publishedAt))
   );
   return limit ? sorted.slice(0, limit) : sorted;
 };

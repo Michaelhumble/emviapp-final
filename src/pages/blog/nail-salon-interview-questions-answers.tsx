@@ -1,55 +1,12 @@
 import JournalArticle from '@/components/blog/JournalArticle';
-import React from 'react';
-import Layout from '@/components/layout/Layout';
-import BaseSEO from '@/components/seo/BaseSEO';
-import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/components/seo/jsonld';
-import { Container } from '@/components/ui/container';
-import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 
-const NailSalonInterviewQA: React.FC = () => {
-  const postData = {
-    title: "50+ Nail Salon Interview Questions & Answers (2025 Guide)",
-    description: "Ace your nail technician job interview with these common questions and expert answers. Preparation tips for salon interviews.",
-    author: "EmviApp Team",
-    datePublished: "2025-01-01",
-    dateModified: "2025-01-01",
-    url: "https://www.emvi.app/blog/nail-salon-interview-questions-answers",
-    image: "https://www.emvi.app/og-nail-interview.jpg"
-  };
-
-  const breadcrumbData = [
-    { name: "Home", url: "https://www.emvi.app" },
-    { name: "Blog", url: "https://www.emvi.app/blog" },
-    { name: "Career", url: "https://www.emvi.app/blog/category/career" },
-    { name: postData.title, url: postData.url }
-  ];
-
-  return (
-    <JournalArticle articleId="nail-salon-interview-questions-answers">
-          <section className="py-12 bg-white">
-            <Container>
-              <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl font-bold mb-6">Common Interview Questions</h2>
-                <div className="space-y-6">
-                  <div className="border-l-4 border-primary pl-6">
-                    <h3 className="font-semibold mb-2">Why do you want to work as a nail technician?</h3>
-                    <p className="text-muted-foreground">Focus on your passion for beauty, helping clients feel confident, and artistic creativity.</p>
-                  </div>
-                  <div className="border-l-4 border-primary pl-6">
-                    <h3 className="font-semibold mb-2">What's your experience with different nail techniques?</h3>
-                    <p className="text-muted-foreground">Mention specific techniques like gel application, nail art, extensions, and any specializations.</p>
-                  </div>
-                  <div className="border-l-4 border-primary pl-6">
-                    <h3 className="font-semibold mb-2">How do you handle difficult clients?</h3>
-                    <p className="text-muted-foreground">Emphasize patience, active listening, and finding solutions to meet client needs.</p>
-                  </div>
-                </div>
-              </div>
-            </Container>
-          </section>
-    </JournalArticle>
-  );
-};
-
-export default NailSalonInterviewQA;
+export default function EditorialGuide() {
+  return <JournalArticle articleId="nail-salon-interview-questions-answers">
+    <p>You've found a salon that looks promising. Now comes the conversation that tells you whether the job will actually fit your life. A strong interview is not about memorizing perfect answers. It's about making it easy for the owner to understand what you can do — and for you to understand what the salon expects.</p>
+<h2>Prepare a small, honest portfolio</h2><p>Choose a few photographs of work you performed yourself, with any necessary permission. Include a basic manicure, a more detailed service if you offer one, and a close-up that shows your finish. Explain what you did, what took extra time and how you checked the result.</p>
+<h2>Questions you may hear</h2><dl><dt><strong>What services are you comfortable doing?</strong></dt><dd>List the services you can perform confidently and those you are still learning. For example: “I'm comfortable with gel manicures and pedicures; I'm practicing more advanced designs.” This is an illustrative answer, not a script you must copy.</dd><dt><strong>How do you handle a busy appointment book?</strong></dt><dd>Describe how you communicate when an appointment runs long and ask who handles arrivals and schedule changes.</dd><dt><strong>How do you respond when a client is unhappy?</strong></dt><dd>Explain how you listen, clarify what the client expected, and involve the salon's manager when needed.</dd><dt><strong>How do you prepare between appointments?</strong></dt><dd>Explain your actual routine and ask about the salon's process and supplies.</dd></dl>
+<h2>What you should ask the owner</h2><ul><li>Which services are needed most, and who assigns appointments?</li><li>What hours, days and start date are expected?</li><li>How are pay, tips, product expenses and cancellations handled?</li><li>Who supplies tools, products and training?</li><li>What is the next step, and can I review the offer in writing?</li></ul><p>The Bureau of Labor Statistics describes nail work as including client communication and cleaning work areas as well as providing services. That is why both technique and everyday salon teamwork belong in an interview.</p>
+<h2>After the interview</h2><p>Write down the important details while they're fresh. If a second salon calls, compare the same questions rather than choosing based only on the first pay figure you heard. Use the <Link to="/blog/nail-tech-salary-by-city-2025">offer comparison checklist</Link> to organize your notes. When ready, <Link to="/jobs">browse job listings on EmviApp</Link>.</p>
+  </JournalArticle>;
+}
