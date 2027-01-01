@@ -21,6 +21,8 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     rollupOptions: {
+      // Founder rehearsal is buildable only on Vercel Preview, never the production build.
+      ...(process.env.VERCEL_ENV === 'preview' ? { input: { main: path.resolve(__dirname, 'index.html'), sunshineLab: path.resolve(__dirname, 'sunshine-lab.html') } } : {}),
       output: {
         manualChunks: {
           // Core React libraries
