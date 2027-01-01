@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { OPEN_SUNSHINE_EVENT } from '@/lib/sunshine/open';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
-import { X, Loader2, Settings } from 'lucide-react';
+import { X, Loader2, Settings, Mic } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { SmartChatButton } from './SmartChatButton';
 import { MobileChatInput } from './MobileChatInput';
@@ -20,6 +20,7 @@ interface Message {
   isUser: boolean;
   timestamp: Date;
   draft?: string;
+  mode?: 'guidance' | 'model';
   suggestions?: string[];
   ctaButtons?: Array<{
     label: string;
@@ -49,6 +50,7 @@ const SunshineSession: React.FC = () => {
   const prefs = useRef<Preferences | undefined>(undefined);
   const vi = language === 'vi';
   const [messages, setMessages] = useState<Message[]>([]);
+  const latestReply = [...messages].reverse().find(message => !message.isUser);
   const pending = useRef(false);
   const session = useRef(0);
   const [inputMessage, setInputMessage] = useState('');
@@ -291,10 +293,14 @@ const SunshineSession: React.FC = () => {
                 <button type="button" onClick={() => setIsOpen(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg"
                   aria-label={vi ? 'Đóng' : 'Close chat'}><X size={20} /></button>
               </div>
-              {privateBeta && <p className="mt-2 text-xs leading-snug text-obsidian" role="note">
-                {vi ? 'Bản thử riêng: chỉ hướng dẫn và tạo bản nháp để xem. Không nhập thông tin riêng tư; không đăng tin thật.'
-                    : 'Private test: guidance and draft previews only. Use fictional details; nothing is posted.'}
-              </p>}
+              {privateBeta && <div className="mt-2 space-y-1 text-xs leading-snug text-obsidian" role="note">
+                <p>{vi ? 'Bản thử riêng: chỉ hướng dẫn và tạo bản nháp để xem. Không nhập thông tin riêng tư; không đăng tin thật.'
+                    : 'Private test: guidance and draft previews only. Use fictional details; nothing is posted.'}</p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span role="status">{latestReply ? latestReply.mode==='model' ? (vi?'Đã kết nối AI':'Shared AI connected') : latestReply.mode==='guidance' ? (vi?'Đã kết nối hướng dẫn':'Shared guidance connected') : (vi?'Chưa kết nối được':'Connection unavailable') : (vi?'Sẵn sàng thử':'Ready to test')}</span>
+                  <a className="inline-flex min-h-11 items-center gap-1 font-medium underline underline-offset-2" href="https://dashboard.retellai.com/org_2J34BqJketokHghO/agents/agent_6e2131dd6ce8fe07151998aa1b?test_panel=open&test_mode=audio" target="_blank" rel="noopener noreferrer"><Mic size={15} aria-hidden="true"/>{vi?'Thử giọng nói':'Test voice'}</a>
+                </div>
+              </div>}
               {showSettings && <div className="mt-2 space-y-2 text-sm">
                 <p>{vi ? 'Vị trí nút chat' : 'Chat button position'}</p>
                 <div className="flex flex-wrap gap-2">

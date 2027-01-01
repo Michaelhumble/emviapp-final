@@ -7,7 +7,7 @@ export const headers = {
   'Cache-Control': 'no-store',
 };
 const json = (status: number, data: unknown) => new Response(JSON.stringify(data), { status, headers });
-export function handler(options: { enabled: () => boolean; model?: (policy: string, context: string) => Promise<string|null>; readJobs?: JobReader }) {
+export function handler(options: { enabled: () => boolean; model?: (policy: string, context: string) => Promise<string|null>; readJobs?: JobReader; modelFor?: (request: Request) => Promise<((policy: string,context: string)=>Promise<string|null>)|undefined> }) {
   return async (req: Request) => {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (req.method !== 'POST') return json(405, { error: 'method_not_allowed' });
@@ -26,7 +26,7 @@ export function handler(options: { enabled: () => boolean; model?: (policy: stri
       }
       buffer += decoder.decode();
       const data = parseInput(JSON.parse(buffer));
-      return json(200, await runBrain(data, options.model, options.readJobs));
+      return json(200, await runBrain(data, options.modelFor ? await options.modelFor(req) : options.model, options.readJobs));
     } catch { return json(400, { error: 'invalid_request' }); }
   };
 }

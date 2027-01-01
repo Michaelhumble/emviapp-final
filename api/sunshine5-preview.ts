@@ -6,11 +6,11 @@ import { MAX_BODY_BYTES, parseInput } from '../supabase/functions/sunshine5-core
 
 const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 const json = (status: number, data: unknown) => new Response(JSON.stringify(data), {status,headers});
-type Config = { environment?:string; enabled?:string; url?:string; key?:string };
+type Config = { environment?:string; enabled?:string; url?:string; key?:string; modelToken?:string };
 type Parsed = ReturnType<typeof parseInput>;
 
 export function makePreviewHandler(conf: Config, requester: typeof fetch = fetch) {
-  async function invoke(input: Parsed) {
+  async function invoke(input: Parsed, useModel = true) {
     const target = new URL(conf.url!);
     // Fixed server configuration only, no user-provided URL, no redirects.
     if (target.protocol !== 'https:' || !/^[a-z0-9]+\.supabase\.co$/.test(target.hostname) ||
@@ -18,11 +18,11 @@ export function makePreviewHandler(conf: Config, requester: typeof fetch = fetch
       throw Error('bad_config');
     }
     const response = await requester(target, {method:'POST', redirect:'error',
-      headers:{'Content-Type':'application/json', Authorization:'Bearer '+conf.key, apikey:conf.key!},
+      headers:{'Content-Type':'application/json', Authorization:'Bearer '+conf.key, apikey:conf.key!, ...(useModel && conf.modelToken ? {'x-sunshine5-beta-token':conf.modelToken} : {})},
       body:JSON.stringify(input), signal:AbortSignal.timeout(12000)});
     if (!response.ok) throw Error('upstream_unavailable');
     const data = await response.json();
-    if (data.version !== '5.0.0-beta.1' || data.mode !== 'guidance' || data.saved !== false ||
+    if (data.version !== '5.0.0-beta.1' || !['guidance','model'].includes(data.mode) || data.saved !== false ||
         data.published !== false || typeof data.reply !== 'string' || !Array.isArray(data.ctaButtons)) throw Error('invalid_upstream');
     return data;
   }
@@ -34,7 +34,7 @@ export function makePreviewHandler(conf: Config, requester: typeof fetch = fetch
       // Fixed synthetic check, usable by an authorized preview inspector (no user input).
       try {
         const input = {message:'Anh muốn sang tiệm nail.',language:'vi' as const, history:[]};
-        const [chat,voice] = await Promise.all([invoke({...input,channel:'chat'}),invoke({...input,channel:'voice'})]);
+        const [chat,voice] = await Promise.all([invoke({...input,channel:'chat'},false),invoke({...input,channel:'voice'},false)]);
         const parity = JSON.stringify(chat) === JSON.stringify(voice);
         return json(parity && chat.intent === 'sell' ? 200 : 502, {version:chat.version,chatIntent:chat.intent,voiceIntent:voice.intent,parity,mode:chat.mode,saved:false,published:false});
       } catch { return json(502,{error:'shared_brain_unavailable'}); }
@@ -64,6 +64,6 @@ export function makePreviewHandler(conf: Config, requester: typeof fetch = fetch
 export default {
   fetch: makePreviewHandler({
     environment:process.env.VERCEL_ENV, enabled:process.env.SUNSHINE5_PREVIEW_ENABLED,
-    url:process.env.SUNSHINE5_PREVIEW_URL, key:process.env.SUNSHINE5_PREVIEW_ANON_KEY,
+    url:process.env.SUNSHINE5_PREVIEW_URL, key:process.env.SUNSHINE5_PREVIEW_ANON_KEY, modelToken:process.env.SUNSHINE5_BETA_MODEL_TOKEN,
   }),
 };
