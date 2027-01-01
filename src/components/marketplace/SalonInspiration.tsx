@@ -8,6 +8,7 @@ import {
   makeupStudioImages, skincareClinicImages, eyebrowLashImages, massageStudioImages,
 } from '@/utils/beautyExchangeImages';
 
+const collectionKeys = ['nails','hair','skincare','barber','brows-lashes','makeup','massage','tattoo'] as const;
 const collections = [
   ['Nail salons', 'Tiệm nail', nailSalonImages],
   ['Hair salons', 'Tiệm tóc', hairSalonImages],
@@ -69,7 +70,7 @@ function PhotoSeries({ label, images, vi, start }: {
   </figure>;
 }
 
-export default function SalonInspiration({ sale = false, start = 0 }: { sale?: boolean; start?: number }) {
+export default function SalonInspiration({ sale = false, start = 0, only }: { sale?: boolean; start?: number; only?: typeof collectionKeys[number] }) {
   const vi = useLanguagePreference() === 'vi';
   const heading = sale ? (vi ? 'Để tiệm mình tỏa sáng ở đây' : 'Your salon belongs here')
     : (vi ? 'Ai sẽ ngồi vào chiếc ghế kế bên bạn?' : 'Who’s joining your team next?');
@@ -84,10 +85,10 @@ export default function SalonInspiration({ sale = false, start = 0 }: { sale?: b
           : (vi ? 'Cho thợ thấy chỗ làm, kể một chút về đồng nghiệp và tay nghề tiệm đang cần.' : 'Share a photo of the workspace, introduce the team and tell artists what you need.')}</p>
         <p className="mt-2 text-sm text-muted-foreground">{vi ? 'Đây là ảnh minh họa. Các tiệm trong ảnh không đăng tin tại đây.' : 'These photos are for inspiration only. They don’t represent current listings.'}</p>
       </div>
-      <Button asChild className="min-h-12 rounded-full px-6"><Link to={sale ? '/sell-salon' : '/post-job'}>{action}<ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
+      <Button asChild className="min-h-12 rounded-full px-6"><Link to={sale ? '/sell-salon' : only ? '/post-job?industry=' + only : '/post-job'}>{action}<ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
     </div>
     <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-6">
-      {collections.map(([en, vn, images]) => <PhotoSeries key={en} label={vi ? vn : en} images={images} vi={vi} start={start} />)}
+      {collections.filter((_, index) => !only || collectionKeys[index] === only).map(([en, vn, images]) => <PhotoSeries key={en} label={vi ? vn : en} images={images} vi={vi} start={start} />)}
     </div>
   </section>;
 }

@@ -20,9 +20,9 @@ test('placeholder sales and unscreened rows never enter the preview', () => {
     assert.equal(hasReviewedSalonContact({id:'unreviewed', status:'active', salon_name, city:'Austin',state:'TX',is_private:false,asking_price:100000}),false);
   }
   for (const path of ['pages/salons/SalonsPageRedesigned.tsx','components/home/SalonsForSale.tsx','utils/salonSales.ts'])
-    assert.match(read('src/'+path),/filter\(hasReviewedSalonContact\)/);
+    assert.match(read('src/'+path),/reviewedSalons\(/);
   for (const path of ['pages/JobDetailPage.tsx','components/home/HomepageOpportunities.tsx','hooks/useOptimizedJobsData.ts'])
-    assert.match(read('src/'+path),/hasReviewedJobContact/);
+    assert.match(read('src/'+path),/reviewedJobs\(/);
 });
 test('gallery has eight collections of distinct files and no mock destinations', () => {
   const gallery = read('src/components/marketplace/SalonInspiration.tsx');

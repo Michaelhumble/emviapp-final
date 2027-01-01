@@ -1,11 +1,10 @@
 import SalonInspiration from '@/components/marketplace/SalonInspiration';
-import { hasReviewedSalonContact } from '@/lib/marketplace/reviewedListings';
+import { reviewedSalons } from '@/lib/marketplace/reviewApi';
 import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from '@/context/auth';
 import { Button } from '@/components/ui/button';
 import type { RealSalonListing } from '@/data/salons/realSalonListings';
-import { PUBLIC_SALON_COLUMNS } from '@/lib/salons/publicSalonColumns';
 import SalonSaleCard from '@/components/salons/SalonSaleCard';
 import SalonDetailModal from '@/components/salons/SalonDetailModal';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -46,19 +45,8 @@ const SalonsPageRedesigned = () => {
       setLoadError(false);
       setSalonSales([]);
       try {
-        const now = new Date().toISOString();
-        const { data, error } = await supabase.from('salon_sales')
-          .select(PUBLIC_SALON_COLUMNS)
-          .eq('status', 'active')
-          .is('seed_tag', null)
-          .or(`expires_at.is.null,expires_at.gt.${now}`)
-          .order('is_featured', { ascending: false })
-          .order('created_at', { ascending: false })
-          .limit(50)
-          .abortSignal(controller.signal);
-        if (controller.signal.aborted) return;
-        if (error) throw error;
-        setSalonSales(((data || []) as unknown as SalonSale[]).filter(hasReviewedSalonContact));
+        const data = await reviewedSalons(50);
+        if (!controller.signal.aborted) setSalonSales(data);
       } catch {
         if (!controller.signal.aborted) setLoadError(true);
       } finally {

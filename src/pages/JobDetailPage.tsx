@@ -1,5 +1,5 @@
 import { JobCover } from '@/components/marketplace/JobCover';
-import { hasReviewedJobContact } from '@/lib/marketplace/reviewedListings';
+import { reviewedJobs } from '@/lib/marketplace/reviewApi';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -50,7 +50,10 @@ const JobDetailPage = () => {
           .abortSignal(controller.signal)
           .maybeSingle();
         if (controller.signal.aborted) return;
-        if (!error && data && hasReviewedJobContact(data) && isPublicFeedEligible(data)) setJob(mapPublicJob(data) as Job);
+        if (!error && data && isPublicFeedEligible(data)) {
+          const approved = await reviewedJobs([data]);
+          if (!controller.signal.aborted && approved.length) setJob(mapPublicJob(data) as Job);
+        }
       } catch {
         if (!controller.signal.aborted) setJob(null);
       } finally {

@@ -4,7 +4,7 @@ import { useAuth } from '@/context/auth';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Shield, Building } from 'lucide-react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 interface SalonOwnerGuardProps {
   children: React.ReactNode;
@@ -44,7 +44,7 @@ const SalonOwnerGuard: React.FC<SalonOwnerGuardProps> = ({ children }) => {
             </p>
             <div className="space-y-2">
               <Button asChild className="w-full">
-                <Link to="/auth/signin">
+                <Link to="/signin?redirect=%2Fsell-salon">
                   Sign In
                 </Link>
               </Button>

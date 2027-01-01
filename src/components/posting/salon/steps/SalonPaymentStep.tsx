@@ -5,6 +5,7 @@ import { SalonFormValues } from "../salonFormSchema";
 import SalonPricingPlans from "../SalonPricingPlans";
 import { SalonPricingTier, SalonPricingOptions } from "@/utils/posting/salonPricing";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/context/auth";
 import { useStripe } from "@/hooks/useStripe";
 import { CreditCard, Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -22,6 +23,10 @@ interface SalonPaymentStepProps {
 
 export const SalonPaymentStep = ({ form, photoUploads = [], photoUrls = [], onPaymentComplete, isEditMode = false, editId }: SalonPaymentStepProps) => {
   const { isLoading, initiatePayment } = useStripe();
+  const { user } = useAuth();
+  // Activate only after launch reconciliation and a successful Stripe test-mode checkout.
+  const checkoutEnabled = import.meta.env.VITE_SALON_CHECKOUT_ENABLED === "true";
+  const [updating, setUpdating] = React.useState(false);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const isDebugMode = searchParams.has('debug_payment');
@@ -45,6 +50,8 @@ export const SalonPaymentStep = ({ form, photoUploads = [], photoUrls = [], onPa
   };
 
   const handleUpdateListing = async () => {
+    if (!user?.id || !editId || updating || !(await form.trigger())) return;
+    setUpdating(true);
     const formData = form.getValues();
     
     try {
@@ -83,7 +90,7 @@ export const SalonPaymentStep = ({ form, photoUploads = [], photoUrls = [], onPa
       // Combine existing and new photo URLs
       const allPhotoUrls = [...photoUrls, ...uploadedPhotoUrls];
 
-      const { error } = await supabaseBypass
+      const { data, error } = await supabaseBypass
         .from('salon_sales')
         .update({
           salon_name: formData.salonName,
@@ -129,19 +136,22 @@ export const SalonPaymentStep = ({ form, photoUploads = [], photoUrls = [], onPa
           images: allPhotoUrls, // Include updated photo URLs
           updated_at: new Date().toISOString()
         })
-        .eq('id' as any, editId);
+        .eq('id' as any, editId)
+        .eq('user_id', user.id).select('id').single();
 
-      if (error) throw error;
+      if (error || !data) throw error || new Error('Listing unavailable');
 
-      toast.success('Listing updated successfully!');
+      toast.success('Changes saved. Your listing will be reviewed again.');
       navigate('/salons');
     } catch (error) {
       console.error('Error updating listing:', error);
       toast.error('Failed to update listing');
-    }
+    } finally { setUpdating(false); }
   };
 
   const handleContinueToPayment = async () => {
+    if (!checkoutEnabled || !user?.id || isLoading) return;
+    if (!(await form.trigger())) { setPreflightError('Please go back and correct the highlighted fields.'); return; }
     // Clear any previous preflight error
     setPreflightError(null);
     
@@ -240,11 +250,11 @@ export const SalonPaymentStep = ({ form, photoUploads = [], photoUrls = [], onPa
       <div className="flex flex-col items-center gap-4 pt-6">
         <Button
           onClick={isEditMode ? handleUpdateListing : handleContinueToPayment}
-          disabled={!isValidSelection || isLoading}
+          disabled={!isValidSelection || isLoading || updating || (!isEditMode && !checkoutEnabled)}
           size="lg"
           className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-4 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {isLoading ? (
+          {isLoading || updating ? (
             <>
               <Loader2 className="mr-2 h-5 w-5 animate-spin" />
               Processing...
@@ -252,11 +262,12 @@ export const SalonPaymentStep = ({ form, photoUploads = [], photoUrls = [], onPa
           ) : (
             <>
               <CreditCard className="mr-2 h-5 w-5" />
-              {isEditMode ? 'Update Listing' : 'Pay & Publish Listing'}
+              {isEditMode ? 'Update Listing' : 'Continue to secure payment'}
             </>
           )}
         </Button>
         
+        {!isEditMode && !checkoutEnabled && <p role="status" className="max-w-md text-center text-sm text-muted-foreground">You can review pricing here. Payments will open once the checkout and listing review checks are complete.</p>}
         {preflightError && (
           <div className="bg-red-50 border-2 border-red-300 rounded-lg p-4 max-w-md">
             <p className="text-red-700 text-sm font-medium text-center">

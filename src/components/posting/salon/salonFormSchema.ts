@@ -1,5 +1,6 @@
 
 import { z } from "zod";
+import { plausibleOwnerName, plausibleBusinessPhone } from "@/lib/marketplace/contactQuality";
 
 export const salonFormSchema = z.object({
   // Identity fields
@@ -17,8 +18,8 @@ export const salonFormSchema = z.object({
   hideExactAddress: z.boolean().default(false),
 
   // Financial/Business details
-  askingPrice: z.string().min(1, 'Asking price is required'),
-  monthlyRent: z.string().min(1, 'Monthly rent is required'),
+  askingPrice: z.string().trim().refine(v => Number.isFinite(Number(v)) && Number(v) > 0, 'Enter a positive asking price'),
+  monthlyRent: z.string().trim().refine(v => v !== '' && Number.isFinite(Number(v)) && Number(v) >= 0, 'Enter monthly rent, or 0 if none'),
   monthlyRevenue: z.string().optional(),
   monthlyProfit: z.string().optional(),
   numberOfStaff: z.string().optional(),
@@ -38,9 +39,9 @@ export const salonFormSchema = z.object({
   otherNotes: z.string().optional(),
   
   // Contact Information
-  contactName: z.string().min(1, 'Contact name is required'),
+  contactName: z.string().trim().refine(plausibleOwnerName, 'Enter the owner or authorized contact name'),
   contactEmail: z.string().email('Valid email is required'),
-  contactPhone: z.string().min(1, 'Phone number is required'),
+  contactPhone: z.string().trim().refine(plausibleBusinessPhone, 'Enter a valid phone number with country code if outside the US'),
   contactFacebook: z.string().optional(),
   contactZalo: z.string().optional(),
   contactNotes: z.string().optional(),

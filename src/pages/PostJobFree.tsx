@@ -20,6 +20,7 @@ import { CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/context/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { plausibleOwnerName, plausibleBusinessPhone } from '@/lib/marketplace/contactQuality';
 import { track } from '@/lib/telemetry';
 import {
   JobDraft,
@@ -62,11 +63,12 @@ const PostJobFree: React.FC = () => {
 
   // Prefill category from /post-job/nails
   useEffect(() => {
-    if (location.pathname.includes('/nails') && !draft.category) {
-      setDraft((d) => ({ ...d, category: 'Nail Tech' }));
-    }
+    const industry = new URLSearchParams(location.search).get('industry');
+    const categories: Record<string, string> = { nails: 'Nail Tech', hair: 'Hair Stylist', barber: 'Barber', massage: 'Massage', skincare: 'Esthetician', makeup: 'Makeup Artist', 'brows-lashes': 'Lash Tech', tattoo: 'Tattoo' };
+    const category = location.pathname.includes('/nails') ? 'Nail Tech' : industry && categories[industry];
+    if (category) setDraft(d => d.category ? d : { ...d, category });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
 
   // Persist the draft as it is typed (client-side only).
   useEffect(() => {
@@ -89,6 +91,8 @@ const PostJobFree: React.FC = () => {
     if (!draft.salonName.trim()) m.push('Salon name');
     if (!draft.location.trim()) m.push('City / location');
     if (draft.description.trim().length < 20) m.push('Job description (at least 20 characters)');
+    if (!plausibleOwnerName(draft.contactName)) m.push('Owner / contact name');
+    if (!plausibleBusinessPhone(draft.contactPhone)) m.push('Valid contact phone (include country code outside the US)');
     return m;
   }, [draft]);
 
@@ -134,7 +138,7 @@ const PostJobFree: React.FC = () => {
 
       if (error) throw error;
 
-      track('free_job_published', { job_id: data.id });
+      track('free_job_submitted', { job_id: data.id });
       clearJobDraft();
       setPublished({ id: data.id, title: data.title });
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -158,7 +162,7 @@ const PostJobFree: React.FC = () => {
     return (
       <Layout>
         <Helmet>
-          <title>Your job is live | EmviApp</title>
+          <title>Job submitted | EmviApp</title>
           <meta name="robots" content="noindex,follow" />
         </Helmet>
         <div className="container max-w-2xl mx-auto py-16 px-4">
@@ -166,11 +170,10 @@ const PostJobFree: React.FC = () => {
             <CardContent className="p-10 space-y-6">
               <CheckCircle2 className="h-14 w-14 text-emerald-500 mx-auto" />
               <div>
-                <h1 className="text-3xl font-semibold mb-2">Your job is live!</h1>
-                <p className="text-muted-foreground">{published.title}</p>
+                <h1 className="text-3xl font-semibold mb-2">Your job has been submitted!</h1>
+                <p className="text-muted-foreground">{published.title}</p><p className="text-sm text-muted-foreground">We review owner contact details before showing your opening in the marketplace. You can manage your submission from My Jobs.</p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Button onClick={() => navigate(`/jobs/${published.id}`)}>View job</Button>
                 <Button variant="outline" onClick={() => navigate('/my-jobs')}>
                   Manage my jobs
                 </Button>
@@ -211,7 +214,7 @@ const PostJobFree: React.FC = () => {
           <h1 className="text-3xl md:text-4xl font-semibold mb-2">Post a Job — Free</h1>
           <p className="text-muted-foreground">
             Takes about two minutes. No payment, no credit card. You only need an account when
-            you publish.
+            you submit.
           </p>
         </div>
 
@@ -332,7 +335,7 @@ const PostJobFree: React.FC = () => {
             </p>
             <div className="grid gap-5 sm:grid-cols-3">
               <div className="space-y-2">
-                <Label htmlFor="cname">Contact name</Label>
+                <Label htmlFor="cname">Owner / contact name *</Label>
                 <Input
                   id="cname"
                   value={draft.contactName}
@@ -340,9 +343,11 @@ const PostJobFree: React.FC = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="cphone">Phone</Label>
+                <Label htmlFor="cphone">Phone *</Label>
                 <Input
                   id="cphone"
+                  type="tel"
+                  autoComplete="tel"
                   value={draft.contactPhone}
                   onChange={(e) => update('contactPhone', e.target.value)}
                 />
@@ -363,7 +368,7 @@ const PostJobFree: React.FC = () => {
         {needsAccount && (
           <Alert className="mt-6">
             <AlertDescription className="space-y-3">
-              <p className="font-medium">Your job is ready. Create a free account to publish it.</p>
+              <p className="font-medium">Your job is ready. Create a free account to submit it for review.</p>
               <p className="text-sm text-muted-foreground">
                 Your draft is saved — you'll come right back to it.
               </p>
@@ -387,7 +392,7 @@ const PostJobFree: React.FC = () => {
             disabled={publishing || authLoading}
           >
             {publishing && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-            Publish job — Free
+            Submit job — Free
           </Button>
           <span className="text-sm text-muted-foreground">
             No payment, no credit card, no subscription.

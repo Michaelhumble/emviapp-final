@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { useAuth } from '@/context/auth';
+import { useForm, type FieldPath } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useSearchParams } from 'react-router-dom';
 import { Form } from '@/components/ui/form';
@@ -19,6 +20,7 @@ import { supabaseBypass } from '@/types/supabase-bypass';
 import { toast } from 'sonner';
 
 const SalonListingWizard = () => {
+  const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const editId = searchParams.get('edit');
   const isEditMode = !!editId;
@@ -27,6 +29,7 @@ const SalonListingWizard = () => {
   const [photoUploads, setPhotoUploads] = useState<File[]>([]);
   const [photoUrls, setPhotoUrls] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
+  const [editFailed, setEditFailed] = useState(false);
   const totalSteps = 8;
 
   const form = useForm<SalonFormValues>({
@@ -79,14 +82,16 @@ const SalonListingWizard = () => {
   // Load existing data when in edit mode
   useEffect(() => {
     const loadSalonData = async () => {
-      if (!isEditMode || !editId) return;
+      if (!isEditMode || !editId || !user?.id) return;
       
       setLoading(true);
+      setEditFailed(false);
       try {
         const { data: salon, error } = await supabaseBypass
           .from('salon_sales')
           .select('*')
           .eq('id', editId)
+          .eq('user_id', user.id)
           .single();
           
         if (error) throw error;
@@ -146,19 +151,30 @@ const SalonListingWizard = () => {
         }
       } catch (error) {
         console.error('Error loading salon data:', error);
-        toast.error('Failed to load listing data');
+        setEditFailed(true);
+        toast.error('Unable to load a listing owned by your account.');
       } finally {
         setLoading(false);
       }
     };
     
     loadSalonData();
-  }, [isEditMode, editId, form]);
+  }, [isEditMode, editId, user?.id, form]);
 
-  const nextStep = () => {
-    if (currentStep < totalSteps) {
-      setCurrentStep(currentStep + 1);
+  const requiredByStep: Record<number, FieldPath<SalonFormValues>[]> = {
+    1: ['salonName', 'businessType'],
+    2: ['address', 'city', 'state', 'zipCode'],
+    3: ['askingPrice', 'monthlyRent'],
+    4: ['contactName', 'contactPhone', 'contactEmail'],
+    7: ['salonName','businessType','address','city','state','zipCode','askingPrice','monthlyRent','contactName','contactPhone','contactEmail'],
+  };
+  const nextStep = async () => {
+    const fields = requiredByStep[currentStep];
+    if (fields && !(await form.trigger(fields, { shouldFocus: true }))) {
+      toast.error('Please check the highlighted fields before continuing.');
+      return;
     }
+    if (currentStep < totalSteps) setCurrentStep(step => Math.min(step + 1, totalSteps));
   };
 
   const prevStep = () => {
@@ -169,7 +185,7 @@ const SalonListingWizard = () => {
 
   const handlePaymentComplete = () => {
     // Payment completed - could redirect or show success
-    console.log('Payment completed successfully');
+    // Checkout initiation is not payment confirmation.
   };
 
   const renderStep = () => {
@@ -220,6 +236,7 @@ const SalonListingWizard = () => {
   const isLastStep = currentStep === totalSteps;
   const isPreviewStep = currentStep === 7;
 
+  if (isEditMode && (loading || !user || editFailed)) return <div className="mx-auto max-w-lg p-6 text-center" role="status">{editFailed ? 'Unable to access this listing.' : 'Loading your listing…'}</div>;
   return (
     <PostWizardLayout currentStep={currentStep} totalSteps={totalSteps}>
       <Form {...form}>
@@ -232,7 +249,7 @@ const SalonListingWizard = () => {
               </h2>
             </div>
             <p className="text-xl text-gray-600 mb-4 max-w-2xl mx-auto leading-relaxed">
-              Join the <span className="font-semibold text-purple-600">most trusted marketplace</span> for salon owners. 
+              Introduce your business to prospective salon owners. 
               Your success story starts here.
             </p>
             <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl p-4 border border-purple-200 max-w-lg mx-auto">
@@ -248,17 +265,17 @@ const SalonListingWizard = () => {
             </div>
           </div>
 
-          <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-2xl border border-gray-200 p-10 mb-10">
+          <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-2xl border border-gray-200 p-4 sm:p-7 lg:p-10 mb-10">
             {renderStep()}
           </div>
 
-          <div className="flex justify-between items-center">
+          <div className="flex flex-wrap justify-between items-center gap-3">
             <Button
               type="button"
               variant="outline"
               onClick={prevStep}
               disabled={currentStep === 1}
-              className="flex items-center gap-2 h-12 px-6 text-base border-2 border-gray-300 hover:border-purple-400 hover:bg-purple-50 transition-all duration-300 disabled:opacity-50"
+              className="flex items-center gap-2 h-12 px-3 sm:px-6 text-sm sm:text-base border-2 border-gray-300 hover:border-purple-400 hover:bg-purple-50 transition-all duration-300 disabled:opacity-50"
             >
               <ArrowLeft className="h-4 w-4" />
               Previous Step
@@ -268,7 +285,7 @@ const SalonListingWizard = () => {
               <Button
                 type="button"
                 onClick={nextStep}
-                className="flex items-center gap-2 h-12 px-8 text-base bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                className="flex items-center gap-2 h-12 px-3 sm:px-8 text-sm sm:text-base bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
               >
                 {isPreviewStep ? (
                   <>

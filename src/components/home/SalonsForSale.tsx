@@ -1,16 +1,14 @@
-import { hasReviewedSalonContact } from '@/lib/marketplace/reviewedListings';
+import { reviewedSalons } from '@/lib/marketplace/reviewApi';
 
 import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
-import { supabaseBypass } from '@/types/supabase-bypass';
 import { SalonSale } from '@/types/salonSale';
 import SalonSaleCard from '@/components/salons/SalonSaleCard';
 import { Link, useNavigate } from 'react-router-dom';
 import ValidatedLink from '@/components/common/ValidatedLink';
 import { useAuth } from '@/context/auth';
-import { PUBLIC_SALON_COLUMNS } from '@/lib/salons/publicSalonColumns';
 
 // Use real salon listings data
 
@@ -24,40 +22,7 @@ export default function SalonsForSale() {
   useEffect(() => {
     const fetchSalonSales = async () => {
       try {
-        let query = supabaseBypass
-          .from('salon_sales')
-          .select(`
-            ${PUBLIC_SALON_COLUMNS},
-            salon_sale_photos(
-              id,
-              photo_url,
-              order_number
-            )
-          `)
-          .eq('status', 'active')
-          .is('seed_tag', null)
-          .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`);
-
-        query = query.order('created_at', { ascending: false }).limit(6);
-
-        const { data, error } = await query;
-
-        if (error) {
-          console.error('Error fetching salon sales:', error);
-          return;
-        }
-
-        // Transform data to include photos in images array
-        const transformedSales = (data || []).filter(hasReviewedSalonContact).map((sale: any) => ({
-          ...sale,
-          images: sale.salon_sale_photos?.length 
-            ? sale.salon_sale_photos
-                .sort((a: any, b: any) => (a.order_number || 0) - (b.order_number || 0))
-                .map((photo: any) => photo.photo_url)
-            : (sale.images || [])
-        }));
-
-        setSalonSales(transformedSales);
+        setSalonSales(await reviewedSalons(6));
       } catch (error) {
         console.error('Error loading salon sales:', error);
       } finally {
@@ -81,7 +46,7 @@ export default function SalonsForSale() {
             <Link to="/salons">
               <Button variant="outline">View All Listings</Button>
             </Link>
-            <ValidatedLink to="/posting/salon" listingId="salon-owners" listingType="page" fallbackRoute="/signin?redirect=%2Fposting%2Fsalon">
+            <ValidatedLink to="/sell-salon" listingId="salon-owners" listingType="page" fallbackRoute="/signin?redirect=%2Fsell-salon">
               <Button>List Your Salon</Button>
             </ValidatedLink>
           </div>

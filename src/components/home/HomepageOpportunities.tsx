@@ -1,4 +1,4 @@
-import { hasReviewedJobContact } from '@/lib/marketplace/reviewedListings';
+import { reviewedJobs } from '@/lib/marketplace/reviewApi';
 import SalonInspiration from '@/components/marketplace/SalonInspiration';
 import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -26,7 +26,7 @@ export default function HomepageOpportunities() {
         .or(`expires_at.gt.${new Date(now).toISOString()},and(expires_at.is.null,created_at.gt.${new Date(now - 30 * 86400000).toISOString()})`)
         .order('created_at', { ascending: false }).limit(50);
       if (error) throw error;
-      return (data || []).filter(hasReviewedJobContact);
+      return reviewedJobs(data || []);
     },
     staleTime: 60000, refetchInterval: 60000,
     retry: 1,
