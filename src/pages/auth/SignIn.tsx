@@ -39,16 +39,6 @@ const SignIn = () => {
         <SocialAuthButtons mode="signin" onPhoneClick={() => setPhoneDialogOpen(true)} variant="compact" showDiagnostics={false} />
         <PhoneOtpDialog open={phoneDialogOpen} onOpenChange={setPhoneDialogOpen} />
         
-        <div className="text-center text-sm mt-4">
-          Don't have an account?{' '}
-          <a 
-            href="/auth/signup" 
-            className="text-indigo-600 hover:text-indigo-700 underline focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
-          >
-            Sign up
-          </a>
-        </div>
-
         {statusMessage && (
           <AriaLiveRegion message={statusMessage} priority="polite" />
         )}
@@ -58,3 +48,4 @@ const SignIn = () => {
 };
 
 export default SignIn;
+

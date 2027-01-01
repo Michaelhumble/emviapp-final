@@ -1,3 +1,6 @@
+import { JobCover } from '@/components/marketplace/JobCover';
+import { specialty } from '@/lib/marketplace/reviewedListings';
+import { reviewedJobs } from '@/lib/marketplace/reviewApi';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -7,7 +10,7 @@ import { Job } from '@/types/job';
 import { ArrowLeft, MapPin, Briefcase, Clock, User, ExternalLink, PlusCircle } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { supabaseBypass } from '@/types/supabase-bypass';
-import WhatYouMissedSection from '@/components/jobs/WhatYouMissedSection';
+
 import { normalizeJobPhotos } from '@/lib/images';
 import JobPhotoGallery from '@/components/jobs/JobPhotoGallery';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
@@ -48,7 +51,10 @@ const JobDetailPage = () => {
           .abortSignal(controller.signal)
           .maybeSingle();
         if (controller.signal.aborted) return;
-        if (!error && data && isPublicFeedEligible(data)) setJob(mapPublicJob(data) as Job);
+        if (!error && data && isPublicFeedEligible(data)) {
+          const approved = await reviewedJobs([data]);
+          if (!controller.signal.aborted && approved.length) setJob(mapPublicJob(data) as Job);
+        }
       } catch {
         if (!controller.signal.aborted) setJob(null);
       } finally {
@@ -77,8 +83,8 @@ const JobDetailPage = () => {
   };
 
   const handleViewMoreFromIndustry = () => {
-    const industry = job?.category || suggestIndustry || 'nails';
-    navigate(`/${industry}`);
+    const industry = specialty(job?.category || suggestIndustry || 'nails');
+    navigate('/jobs?industry=' + encodeURIComponent(industry));
   };
 
   const handleApply = () => {
@@ -354,11 +360,7 @@ const JobDetailPage = () => {
             <div className="lg:col-span-2">
               {/* Photo Gallery */}
               <div className="bg-white rounded-lg border border-gray-200 p-4 mb-6">
-                <JobPhotoGallery 
-                  urls={photos} 
-                  jobTitle={job.title}
-                  category={job.category}
-                />
+                {photos.length ? <JobPhotoGallery urls={photos} jobTitle={job.title} category={job.category} /> : <JobCover job={job} />}
               </div>
 
               <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
@@ -382,14 +384,6 @@ const JobDetailPage = () => {
                       {job.requirements}
                     </div>
                   </div>
-                </div>
-              )}
-
-              {/* Recently filled mini-row */}
-              {isExpired && (
-                <div className="mb-6">
-                  <h3 className="text-xl font-semibold mb-3">Recently filled</h3>
-                  <WhatYouMissedSection title="" maxJobs={4} />
                 </div>
               )}
 

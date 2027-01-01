@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { OPEN_SUNSHINE_EVENT } from '@/lib/sunshine/open';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { X, Loader2, Settings } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -35,6 +36,11 @@ const SmartChatSystem: React.FC = () => {
 
 const SunshineSession: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener(OPEN_SUNSHINE_EVENT, open);
+    return () => window.removeEventListener(OPEN_SUNSHINE_EVENT, open);
+  }, []);
   const siteLanguage = useLanguagePreference();
   const [language, setLanguage] = useState(siteLanguage);
   useEffect(() => setLanguage(siteLanguage), [siteLanguage]);
@@ -46,14 +52,35 @@ const SunshineSession: React.FC = () => {
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [chatPreference, setChatPreference] = useState<'left' | 'right' | 'auto'>(() => {
-    return (localStorage.getItem('chat-button-preference') as 'left' | 'right' | 'auto') || 'auto';
+    try {
+      const saved = localStorage.getItem('chat-button-preference');
+      return saved === 'left' || saved === 'right' ? saved : 'auto';
+    } catch { return 'auto'; }
   });
   const [showSettings, setShowSettings] = useState(false);
   
   const chatContainerRef = useRef<HTMLDivElement>(null);
+  const chatSurfaceRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const location = useLocation();
   const { isSignedIn, userRole } = useAuth();
+  useEffect(() => {
+    if (!isOpen || !isMobile || !window.visualViewport) return;
+    const viewport = window.visualViewport;
+    const update = () => {
+      const surface = chatSurfaceRef.current;
+      if (!surface) return;
+      surface.style.setProperty('--sunshine-top', viewport.offsetTop + 'px');
+      surface.style.setProperty('--sunshine-height', viewport.height + 'px');
+    };
+    update();
+    viewport.addEventListener('resize', update);
+    viewport.addEventListener('scroll', update);
+    return () => {
+      viewport.removeEventListener('resize', update);
+      viewport.removeEventListener('scroll', update);
+    };
+  }, [isOpen, isMobile]);
 
   // Build route-aware + role-aware initial CTAs
   const getInitialCTAs = (
@@ -79,7 +106,7 @@ const SunshineSession: React.FC = () => {
       );
     } else if (/^\/jobs\/[^/]+$/.test(path) && !/^\/jobs\/in\//.test(path)) {
       ctas.push(
-        { label: 'Apply Now', route: `${path}?action=apply`, variant: 'primary' },
+        { label: 'Apply Now', route: `${path}?apply=1`, variant: 'primary' },
         { label: 'Contact', route: '/contact', variant: 'secondary' }
       );
     } else if (path === '/salons') {
@@ -131,8 +158,8 @@ const SunshineSession: React.FC = () => {
   const pageButtons = getInitialCTAs(location.pathname, isSignedIn, userRole ?? undefined);
   const greeting: Message = {
     id: 'welcome', isUser: false, timestamp: new Date(),
-    text: vi ? 'Dạ, Sunshine đây! Mình đang tìm việc hay cần tuyển thợ?'
-      : 'Hi, I’m Little Sunshine! Looking for work or hiring?',
+    text: vi ? 'Dạ, Sunshine đây! Hôm nay mình cần tìm việc, tuyển thợ hay mua bán tiệm? Kể Sunshine nghe nha!'
+      : 'Hi, I’m Little Sunshine! Tell me what you’re looking for — work, wonderful people for your team, or your next salon. Let’s find your next step together.',
     suggestions: vi ? ['Tìm việc', 'Tuyển thợ'] : ['Find work', 'Hire staff'],
     ctaButtons: !vi && pageButtons.length ? pageButtons : starterButtons(language).slice(2),
   };
@@ -146,7 +173,7 @@ const SunshineSession: React.FC = () => {
 
   // Save preference changes
   useEffect(() => {
-    localStorage.setItem('chat-button-preference', chatPreference);
+    try { localStorage.setItem('chat-button-preference', chatPreference); } catch { /* Storage may be unavailable in private browsing. */ }
   }, [chatPreference]);
   const reset = () => {
     session.current++;
@@ -204,19 +231,21 @@ const SunshineSession: React.FC = () => {
         onClick={() => setIsOpen(true)}
         isOpen={isOpen}
         userPreferredSide={chatPreference}
+        language={language}
       />
 
       {/* Professional Chat Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            ref={chatSurfaceRef}
             onKeyDown={event => { if (event.key === 'Escape') setIsOpen(false); }}
             initial={{ scale: 0.8, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.8, opacity: 0, y: 20 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             role="dialog" aria-label="Little Sunshine"
-            className={`fixed flex flex-col overflow-hidden ${isMobile ? 'inset-x-2 top-2 h-[calc(100dvh-1rem)]' : 'bottom-6 right-6'} z-[10000] ${isMobile ? 'w-auto h-auto' : 'w-96 h-[600px]'} max-h-[calc(100dvh-1rem)]`}
+            className={`fixed flex flex-col overflow-hidden ${isMobile ? 'emvi-sunshine-mobile inset-x-2 w-auto' : 'emvi-sunshine-desktop bottom-6 right-6 w-96 h-[600px]'} z-[10000]`}
             style={{
               background: 'linear-gradient(145deg, #ffffff 0%, #fefefe 100%)',
               borderRadius: '28px',
@@ -239,8 +268,8 @@ const SunshineSession: React.FC = () => {
                     className="text-sm underline underline-offset-2">{vi ? 'English' : 'Tiếng Việt'}</button>
                 </div>
                 <button type="button" aria-expanded={showSettings} onClick={() => setShowSettings(!showSettings)}
-                  className="p-2" aria-label={vi ? 'Cài đặt' : 'Chat settings'}><Settings size={18} /></button>
-                <button type="button" onClick={() => setIsOpen(false)} className="p-2"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-lg" aria-label={vi ? 'Cài đặt' : 'Chat settings'}><Settings size={18} /></button>
+                <button type="button" onClick={() => setIsOpen(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg"
                   aria-label={vi ? 'Đóng' : 'Close chat'}><X size={20} /></button>
               </div>
               {showSettings && <div className="mt-2 space-y-2 text-sm">

@@ -2,45 +2,44 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { authEntryPath, sanitizeRedirect } from "@/utils/redirectSanitizer";
 
 export default function OAuthCallback() {
   const nav = useNavigate();
   const [msg, setMsg] = useState("Completing sign-in…");
 
   useEffect(() => {
+    let cancelled = false;
+    let retry: ReturnType<typeof setTimeout> | undefined;
     const finish = async () => {
+      const url = new URL(window.location.href);
+      const requested = url.searchParams.get("next") || url.searchParams.get("redirect");
+      const next = requested ? sanitizeRedirect(requested) : "/";
+      const code = url.searchParams.get("code");
       try {
-        const url = new URL(window.location.href);
-        const next = url.searchParams.get("next") || "/";
-        const code = url.searchParams.get("code");
-        const error_desc = url.searchParams.get("error_description");
-        
-        if (error_desc) throw new Error(decodeURIComponent(error_desc));
-
-        // PKCE flow: if we have ?code=, exchange for a session
-        if (code) {
-          // Works with supabase-js v2 for PKCE OAuth
-          const { data, error } = await supabase.auth.exchangeCodeForSession(window.location.href);
-          if (error) throw error;
-          if (!data?.session) throw new Error("No session returned");
-        } else {
-          // Non-PKCE fallback (hash flow)
-          const { data, error } = await supabase.auth.getSession();
-          if (error) throw error;
-          if (!data?.session) throw new Error("No session available");
+        if (url.searchParams.has("error") || url.searchParams.has("error_description")) throw new Error("Sign-in did not complete");
+        // The Supabase client can already exchange PKCE codes during initialization.
+        const { data, error } = await supabase.auth.getSession();
+        if (!data?.session) {
+          if (!code) throw error || new Error("No session available");
+          const result = await supabase.auth.exchangeCodeForSession(code);
+          if (result.error || !result.data.session) throw result.error || new Error("No session available");
         }
-
-        // Clean the URL (remove code, etc.) and go home or `next`
-        window.history.replaceState({}, "", next);
-        nav(next, { replace: true });
-      } catch (e: any) {
-        setMsg(`Sign-in error: ${e?.message || e}`);
-        toast.error(`Sign-in failed: ${e?.message || e}`);
-        // small delay then back to signin
-        setTimeout(() => nav("/auth/signin", { replace: true }), 1500);
+        if (!cancelled) {
+          window.history.replaceState({}, "", next);
+          nav(next, { replace: true });
+        }
+      } catch {
+        if (!cancelled) {
+          setMsg("Sign-in did not complete. Please try again.");
+          toast.error("Sign-in failed. Please try again.");
+          window.history.replaceState({}, "", "/auth/callback");
+          retry = setTimeout(() => nav(authEntryPath("/signin", requested), { replace: true }), 1500);
+        }
       }
     };
-    finish();
+    void finish();
+    return () => { cancelled = true; if (retry) clearTimeout(retry); };
   }, [nav]);
 
   return (

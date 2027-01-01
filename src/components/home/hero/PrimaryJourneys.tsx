@@ -40,7 +40,7 @@ const PrimaryJourneys = ({ language }: PrimaryJourneysProps) => {
               </span>
             </span>
             <span className="premium-service-description">{language === 'vi' ? ['Tìm cơ hội mới trong ngành làm đẹp.', 'Tìm người có tay nghề cho tiệm của bạn.', 'Biến ước mơ thành cơ hội làm chủ.', 'Tự tin bước sang chặng đường mới.'][PRIMARY_JOURNEYS.indexOf(journey)] : ['Discover your next opportunity in beauty.', 'Find skilled professionals for your team.', 'Turn your ambition into ownership.', 'Start your next chapter with confidence.'][PRIMARY_JOURNEYS.indexOf(journey)]}</span></span>
-            <img className="premium-service-photo" src={['/lovable-uploads/cc08b673-f0ae-4542-b752-f595a4a5ac3f.png', '/lovable-uploads/e030bd9f-ee46-4d04-978e-3cb813d7616c.png', '/lovable-uploads/c288ca24-3a79-470f-8bc8-c3abf5371fc1.png', '/lovable-uploads/e84078f4-339e-4231-b027-e8cd67c8e4ae.png'][PRIMARY_JOURNEYS.indexOf(journey)]} alt="" loading="lazy" width={480} height={280} />
+            <img className="premium-service-photo" src={['/lovable-uploads/cc08b673-f0ae-4542-b752-f595a4a5ac3f.webp', '/lovable-uploads/e030bd9f-ee46-4d04-978e-3cb813d7616c.webp', '/lovable-uploads/c288ca24-3a79-470f-8bc8-c3abf5371fc1.webp', '/lovable-uploads/e84078f4-339e-4231-b027-e8cd67c8e4ae.webp'][PRIMARY_JOURNEYS.indexOf(journey)]} alt="" loading="lazy" decoding="async" fetchPriority="low" width={480} height={280} />
             <ArrowUpRight
               aria-hidden="true"
               size={18}

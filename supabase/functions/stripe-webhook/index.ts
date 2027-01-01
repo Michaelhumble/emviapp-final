@@ -3,62 +3,7 @@ import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.24.0";
 import Stripe from "https://esm.sh/stripe@12.1.1";
 
-// Async webhook signature verification for Edge Functions
-async function verifyStripeSignature(payload: string, signature: string, secret: string): Promise<boolean> {
-  try {
-    const elements = signature.split(',');
-    const signatureHash = elements.find(el => el.startsWith('v1='))?.split('=')[1];
-    const timestamp = elements.find(el => el.startsWith('t='))?.split('=')[1];
-    
-    if (!signatureHash || !timestamp) {
-      console.error('❌ [STRIPE-WEBHOOK] Missing signature hash or timestamp');
-      return false;
-    }
-    
-    // Validate timestamp (prevent replay attacks)
-    const webhookTimestamp = parseInt(timestamp, 10);
-    const currentTime = Math.floor(Date.now() / 1000);
-    const timeDifference = Math.abs(currentTime - webhookTimestamp);
-    
-    // Reject if timestamp is more than 5 minutes old
-    if (timeDifference > 300) {
-      console.error('❌ [STRIPE-WEBHOOK] Timestamp too old:', timeDifference, 'seconds');
-      return false;
-    }
-    
-    // Create the signed payload
-    const signedPayload = `${timestamp}.${payload}`;
-    
-    // Convert secret to key using async crypto
-    const key = await crypto.subtle.importKey(
-      'raw',
-      new TextEncoder().encode(secret),
-      { name: 'HMAC', hash: 'SHA-256' },
-      false,
-      ['sign']
-    );
-    
-    // Generate signature using async crypto
-    const signature_bytes = await crypto.subtle.sign(
-      'HMAC',
-      key,
-      new TextEncoder().encode(signedPayload)
-    );
-    
-    // Convert to hex
-    const expectedSignature = Array.from(new Uint8Array(signature_bytes))
-      .map(b => b.toString(16).padStart(2, '0'))
-      .join('');
-    
-    const isValid = expectedSignature === signatureHash;
-    console.log(isValid ? '✅ [STRIPE-WEBHOOK] Signature matches' : '❌ [STRIPE-WEBHOOK] Signature mismatch');
-    
-    return isValid;
-  } catch (error) {
-    console.error('❌ [STRIPE-WEBHOOK] Signature verification error:', error);
-    return false;
-  }
-}
+import { verifyStripeSignature } from "./verifySignature.ts";
 
 serve(async (req) => {
   const corsHeaders = {
@@ -114,8 +59,13 @@ serve(async (req) => {
       });
 
     // Handle successful checkout
-    if (event.type === 'checkout.session.completed') {
+    if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
       const session = event.data.object;
+      if (session.payment_status !== 'paid') {
+        return new Response(JSON.stringify({ received: true, waiting_for_payment: true }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        });
+      }
       const metadata = session.metadata || {};
       const durationMonths = Number(metadata.duration_months || 1);
       
@@ -236,8 +186,8 @@ serve(async (req) => {
             expires_at: expiresAt.toISOString()
           };
           
-          console.log('🔥 [STRIPE-WEBHOOK] Creating salon with data:', JSON.stringify(salonData, null, 2));
-          console.log('📸 [STRIPE-WEBHOOK] Images to transfer:', pendingSalon.images);
+          console.log('[STRIPE-WEBHOOK] Creating reviewed payment listing');
+
           
           const { data: newSalon, error: salonError } = await supabase
             .from('salon_sales')
@@ -256,8 +206,8 @@ serve(async (req) => {
               .eq('id', pendingSalonId);
               
           } else {
-            console.log('✅ [STRIPE-WEBHOOK] SALON SUCCESSFULLY CREATED:', newSalon);
-            console.log('✅ [STRIPE-WEBHOOK] PAID SALON NOW VISIBLE ON SALONS PAGE');
+            console.log('[STRIPE-WEBHOOK] Salon record created');
+            console.log('[STRIPE-WEBHOOK] Awaiting contact review');
             console.log('🏆 [STRIPE-WEBHOOK] SALON ID:', newSalon?.id);
             console.log('🏆 [STRIPE-WEBHOOK] SALON NAME:', newSalon?.salon_name);
             console.log('🏆 [STRIPE-WEBHOOK] PRICING TIER:', newSalon?.selected_pricing_tier);

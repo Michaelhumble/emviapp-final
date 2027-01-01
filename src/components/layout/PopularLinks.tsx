@@ -4,18 +4,18 @@
  */
 
 const POPULAR_LINKS = [
-  { label: 'Nail Tech Houston', href: '/nail-tech/houston-tx' },
-  { label: 'Hair Stylist LA', href: '/hair-stylist/los-angeles-ca' },
-  { label: 'Barber NYC', href: '/barber/new-york-ny' },
-  { label: 'Nail Jobs Miami', href: '/jobs/miami-fl' },
-  { label: 'Salons Dallas', href: '/salons/dallas-tx' },
-  { label: 'Hair Phoenix', href: '/hair-stylist/phoenix-az' },
-  { label: 'Nail Tech Chicago', href: '/nail-tech/chicago-il' },
-  { label: 'Barber Atlanta', href: '/barber/atlanta-ga' },
-  { label: 'Makeup Artist LA', href: '/makeup/los-angeles-ca' },
-  { label: 'Esthetician NYC', href: '/skincare/new-york-ny' },
-  { label: 'Lash Tech Miami', href: '/brows-lashes/miami-fl' },
-  { label: 'Nail Salons Vegas', href: '/salons/las-vegas-nv' }
+  { label: 'Nail Tech Houston', href: '/jobs/nail-tech/houston-tx' },
+  { label: 'Hair Stylist LA', href: '/jobs/hair-stylist/los-angeles-ca' },
+  { label: 'Barber NYC', href: '/jobs/barber/new-york-ny' },
+  { label: 'Nail Jobs Miami', href: '/jobs/nail-tech/miami-fl' },
+  { label: 'Salons Dallas', href: '/salons?city=dallas-tx' },
+  { label: 'Hair Phoenix', href: '/jobs/hair-stylist/phoenix-az' },
+  { label: 'Nail Tech Chicago', href: '/jobs/nail-tech/chicago-il' },
+  { label: 'Barber Atlanta', href: '/jobs/barber/atlanta-ga' },
+  { label: 'Makeup Artist LA', href: '/jobs/makeup-artist/los-angeles-ca' },
+  { label: 'Esthetician NYC', href: '/jobs/esthetician/new-york-ny' },
+  { label: 'Lash Tech Miami', href: '/jobs/brows-lashes/miami-fl' },
+  { label: 'Nail Salons Vegas', href: '/salons?city=las-vegas-nv' }
 ];
 
 export default function PopularLinks({ language = 'en', compact = false }: { language?: 'en' | 'vi'; compact?: boolean }) {

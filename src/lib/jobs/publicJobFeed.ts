@@ -31,9 +31,9 @@ export function freshnessFilter(now = Date.now()): string {
 export function mapPublicJob(row: any) {
   return {
     id: row.id,
-    title: row.title,
+    title: /^estatician$/i.test(row.title) ? 'Esthetician' : row.title,
     description: row.description,
-    company: row.title,
+    company: '',
     location: row.location,
     compensation_type: row.compensation_type,
     compensation_details: row.compensation_details,

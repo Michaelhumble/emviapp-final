@@ -1,3 +1,4 @@
+import { reviewedJobs } from '@/lib/marketplace/reviewApi';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Job } from '@/types/job';
@@ -7,7 +8,7 @@ import { freshnessFilter, preparePublicFeed } from '@/lib/jobs/publicJobFeed';
 
 const REFRESH_INTERVAL_MS = 60_000;
 
-export function useOptimizedJobsData(params?: { isSignedIn: boolean; limit?: number }) {
+export function useOptimizedJobsData(params?: { isSignedIn?: boolean; limit?: number }) {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -39,7 +40,8 @@ export function useOptimizedJobsData(params?: { isSignedIn: boolean; limit?: num
 
       if (controller.signal.aborted || requestRef.current !== controller) return;
       if (fetchError) throw fetchError;
-      const nextJobs: Job[] = preparePublicFeed(data || []);
+      const nextJobs: Job[] = preparePublicFeed(await reviewedJobs(data || []));
+      if (controller.signal.aborted || requestRef.current !== controller) return;
       setJobs(previous => JSON.stringify(previous) === JSON.stringify(nextJobs) ? previous : nextJobs);
     } catch {
       if (controller.signal.aborted || requestRef.current !== controller) return;

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
+import { openSunshine } from "@/lib/sunshine/open";
 import Hero from "@/components/home/Hero";
 import { useAuth } from "@/context/auth";
 import RoleSelectionModal from "@/components/auth/RoleSelectionModal";
@@ -59,11 +60,16 @@ const LazyIndex = () => {
       {/* CRITICAL: Above-the-fold content loads immediately */}
       <div className="pearl-homepage">
       <Hero />
+      <aside className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-3 text-center text-sm text-muted-foreground" aria-label={vi ? 'Bản thử nghiệm công khai' : 'Public beta'}>
+        <span className="font-semibold text-primary">{vi ? 'Bản thử nghiệm công khai' : 'Public beta'}</span>
+        <span>{vi ? 'Cùng thử EmviApp và góp ý để tụi mình làm tốt hơn.' : 'Help us improve EmviApp. Explore and share your feedback.'}</span>
+        <Link to="/contact" className="font-medium text-primary underline underline-offset-4">{vi ? 'Gửi góp ý' : 'Share feedback'}</Link>
+      </aside>
       
       <section className="premium-sunshine-banner" aria-labelledby="sunshine-introduction">
         <span className="premium-sun" aria-hidden="true">☀️</span>
         <div><h2 id="sunshine-introduction">{vi ? 'Gặp gỡ' : 'Meet'} <em>Little Sunshine</em></h2><strong>{vi ? 'Người bạn đồng hành trong ngành làm đẹp.' : 'Your beauty industry companion.'}</strong><p>{vi ? 'Trò chuyện về bước tiếp theo của bạn bằng tiếng Anh hoặc tiếng Việt.' : 'Ask questions about your next move in English or Vietnamese.'}</p></div>
-        <Button variant="outline" aria-label={vi ? 'Trò chuyện với Sunshine' : 'Ask Sunshine'} onClick={() => document.querySelector<HTMLButtonElement>('.sunshine-launcher')?.click()}><span>{vi ? 'Trò chuyện với Little Sunshine' : 'Chat with Little Sunshine'}</span><ArrowRight aria-hidden="true" /></Button>
+        <Button variant="outline" aria-label={vi ? 'Trò chuyện với Sunshine' : 'Ask Sunshine'} onClick={openSunshine}><span>{vi ? 'Trò chuyện với Little Sunshine' : 'Chat with Little Sunshine'}</span><ArrowRight aria-hidden="true" /></Button>
       </section>
       <section className="premium-trust" aria-label={vi ? 'Cách EmviApp đồng hành' : 'Our approach'}>
         {[{ icon: Briefcase, en: 'Built for the Beauty Industry', vi: 'Dành cho ngành làm đẹp', text: vi ? 'Việc làm, đội ngũ và cơ hội làm chủ.' : 'Jobs, teams and salon ownership.' }, { icon: Shield, en: 'Privacy and Trust', vi: 'Riêng tư & Tin cậy', text: vi ? 'Giữ thông tin riêng khỏi phần xem trước công khai.' : 'Keep private details out of public previews.' }, { icon: Zap, en: 'Simple and Fast', vi: 'Đơn giản & Nhanh gọn', text: vi ? 'Bốn lối vào rõ ràng để bắt đầu.' : 'Four clear ways to get started.' }, { icon: Heart, en: 'Growing Together', vi: 'Cùng nhau phát triển', text: vi ? 'Vì tay nghề và chặng đường mới của bạn.' : 'For your talent and your next chapter.' }].map(item => <div key={item.en}><item.icon aria-hidden="true" strokeWidth={1.75} /><div><strong>{vi ? item.vi : item.en}</strong><p>{item.text}</p></div></div>)}

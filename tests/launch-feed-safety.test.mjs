@@ -129,13 +129,13 @@ test('public salon pages use the public field allowlist and current listing card
   const columns=readFileSync(new URL('../src/lib/salons/publicSalonColumns.ts',import.meta.url),'utf8');
   for(const name of ['contact_phone','contact_email','monthly_revenue','address','payment_intent_id']) assert.ok(!columns.includes("'" + name + "'"));
   const page=readFileSync(new URL('../src/pages/salons/SalonsPageRedesigned.tsx',import.meta.url),'utf8');
-  assert.match(page,/select\(PUBLIC_SALON_COLUMNS\)/);
+  assert.match(page,/reviewedSalons\(50\)/);
   assert.match(page,/<SalonSaleCard/);
   assert.doesNotMatch(page,/import \{ realSalonListings|PremiumSalonHero|SuccessStories/);
   assert.match(page,/searchParams.get\('listing'\)/);
   const home=readFileSync(new URL('../src/components/home/SalonsForSale.tsx',import.meta.url),'utf8');
   assert.doesNotMatch(home,/Recently sold|onViewDetails=\{\(\) => \{\}\}/);
-  assert.match(home,/PUBLIC_SALON_COLUMNS/);
+  assert.match(home,/reviewedSalons\(6\)/);
 });
 test('artist directory uses actual records rather than inflated social proof', () => {
   const page=readFileSync(new URL('../src/pages/Artists.tsx',import.meta.url),'utf8');

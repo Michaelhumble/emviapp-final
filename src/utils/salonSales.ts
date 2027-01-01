@@ -1,24 +1,12 @@
+import { reviewedSalons } from '@/lib/marketplace/reviewApi';
 
 import { supabase } from "@/integrations/supabase/client";
 import { SalonSale, SalonSaleFormValues } from "@/types/salonSale";
 import { toast } from "sonner";
-import { PUBLIC_SALON_COLUMNS } from "@/lib/salons/publicSalonColumns";
 
 export async function fetchSalonSales() {
   try {
-    const { data, error } = await supabase
-      .from('salon_sales')
-      .select(`${PUBLIC_SALON_COLUMNS}, photos:salon_sale_photos(id, salon_sale_id, photo_url, order_number, created_at)`)
-      .eq('status', 'active')
-      .order('is_featured', { ascending: false })
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      console.error('Error fetching salon sales:', error);
-      return [];
-    }
-
-    return data as unknown as SalonSale[];
+    return await reviewedSalons(50);
   } catch (error) {
     console.error('Exception when fetching salon sales:', error);
     return [];
@@ -27,35 +15,16 @@ export async function fetchSalonSales() {
 
 export async function fetchSalonSaleById(id: string) {
   try {
-    // Signed-out details use the public projection; RLS governs signed-in reads.
     const { data: sessionData } = await supabase.auth.getSession();
-    const detailColumns = sessionData.session ? '*' : PUBLIC_SALON_COLUMNS;
-    const { data: salonSale, error } = await supabase
-      .from('salon_sales')
-      .select(detailColumns)
-      .eq('id', id)
-      .single();
-
-    if (error) {
-      console.error('Error fetching salon sale:', error);
-      return null;
+    const ownerId = sessionData.session?.user.id;
+    if (ownerId) {
+      const { data: owned } = await supabase.from('salon_sales').select('*').eq('id', id).eq('user_id', ownerId).maybeSingle();
+      if (owned) {
+        const { data: photos } = await supabase.from('salon_sale_photos').select('*').eq('salon_sale_id', id).order('order_number', { ascending: true });
+        return { ...owned as unknown as SalonSale, photos: photos || [] };
+      }
     }
-
-    // Then fetch photos for this salon sale
-    const { data: photos, error: photoError } = await supabase
-      .from('salon_sale_photos')
-      .select('*')
-      .eq('salon_sale_id', id)
-      .order('order_number', { ascending: true });
-
-    if (photoError) {
-      console.error('Error fetching salon sale photos:', photoError);
-    }
-
-    return {
-      ...salonSale as unknown as SalonSale,
-      photos: photos || []
-    };
+    return (await reviewedSalons(1, id))[0] || null;
   } catch (error) {
     console.error('Exception when fetching salon sale:', error);
     return null;
