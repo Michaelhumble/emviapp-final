@@ -20,7 +20,7 @@ interface Message {
   isUser: boolean;
   timestamp: Date;
   draft?: string;
-  mode?: 'guidance' | 'model';
+  mode?: 'guidance' | 'model' | 'rehearsal';
   suggestions?: string[];
   ctaButtons?: Array<{
     label: string;
@@ -44,6 +44,7 @@ const SunshineSession: React.FC = () => {
     return () => window.removeEventListener(OPEN_SUNSHINE_EVENT, open);
   }, []);
   const privateBeta = import.meta.env.VITE_SUNSHINE5_PREVIEW === 'true';
+  const [localRehearsal, setLocalRehearsal] = useState(false);
   const siteLanguage = useLanguagePreference();
   const [language, setLanguage] = useState(siteLanguage);
   useEffect(() => setLanguage(siteLanguage), [siteLanguage]);
@@ -188,6 +189,12 @@ const SunshineSession: React.FC = () => {
     setShowSettings(false);
   };
 
+  const switchRehearsal = () => {
+    if (!privateBeta || pending.current) return;
+    reset();
+    setLocalRehearsal(value => !value);
+  };
+
   const handleSendMessage = async (input: string) => {
     const text = input.trim();
     if (!text || pending.current) return;
@@ -204,6 +211,10 @@ const SunshineSession: React.FC = () => {
       if (privateBeta || import.meta.env.VITE_SUNSHINE5_ENABLED === 'true') {
         const answer = await sunshine5Answer(text, lang, messages, async body => {
           if (privateBeta) {
+            if (localRehearsal) {
+              const { rehearseSunshine } = await import('./sunshine5Rehearsal');
+              return rehearseSunshine(body);
+            }
             const response = await fetch('/api/sunshine5-preview', {
               method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body),
               cache:'no-store', credentials:'same-origin', signal:AbortSignal.timeout(15000),
@@ -214,7 +225,8 @@ const SunshineSession: React.FC = () => {
           return error ? null : data;
         });
         if (turn === session.current) {
-          setMessages(prev => [...prev, { id: id + '-reply', ...answer, isUser: false, timestamp: new Date() }]);
+          const mode = privateBeta && localRehearsal && answer.mode ? 'rehearsal' as const : answer.mode;
+          setMessages(prev => [...prev, { id: id + '-reply', ...answer, mode, isUser: false, timestamp: new Date() }]);
         }
         return;
       }
@@ -297,9 +309,13 @@ const SunshineSession: React.FC = () => {
                 <p>{vi ? 'Bản thử riêng: chỉ hướng dẫn và tạo bản nháp để xem. Không nhập thông tin riêng tư; không đăng tin thật.'
                     : 'Private test: guidance and draft previews only. Use fictional details; nothing is posted.'}</p>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span role="status">{latestReply ? latestReply.mode==='model' ? (vi?'Đã kết nối AI':'Shared AI connected') : latestReply.mode==='guidance' ? (vi?'Đã kết nối hướng dẫn':'Shared guidance connected') : (vi?'Chưa kết nối được':'Connection unavailable') : (vi?'Sẵn sàng thử':'Ready to test')}</span>
+                  <span role="status">{localRehearsal ? (vi?'Thử hướng dẫn ngay trên máy; chưa kết nối giọng nói':'Local shared-guidance rehearsal; voice not connected') : latestReply ? latestReply.mode==='model' ? (vi?'Đã kết nối AI':'Shared AI connected') : latestReply.mode==='guidance' ? (vi?'Đã kết nối hướng dẫn':'Shared guidance connected') : (vi?'Chưa kết nối được':'Connection unavailable') : (vi?'Sẵn sàng thử':'Ready to test')}</span>
                   <a className="inline-flex min-h-11 items-center gap-1 font-medium underline underline-offset-2" href="https://dashboard.retellai.com/org_2J34BqJketokHghO/agents/agent_6e2131dd6ce8fe07151998aa1b?test_panel=open&test_mode=audio" target="_blank" rel="noopener noreferrer"><Mic size={15} aria-hidden="true"/>{vi?'Thử giọng nói':'Test voice'}</a>
                 </div>
+                <button type="button" disabled={isLoading} onClick={switchRehearsal} className="min-h-10 rounded-lg border border-platinum bg-white px-3 font-medium disabled:opacity-50" aria-pressed={localRehearsal}>
+                  {localRehearsal ? (vi?'Trở lại thử kết nối AI':'Return to connected test') : (vi?'Thử hướng dẫn không kết nối':'Try local rehearsal')}
+                </button>
+                {localRehearsal && <p>{vi?'Chỉ dùng dữ liệu giả. Không gửi, lưu, gọi hay tính phí.':'Fictional details only. No messages, calls, saves or charges.'}</p>}
               </div>}
               {showSettings && <div className="mt-2 space-y-2 text-sm">
                 <p>{vi ? 'Vị trí nút chat' : 'Chat button position'}</p>

@@ -1,4 +1,4 @@
-import { collectIntake, guidance, roleSummary } from './intake.ts';
+import { collectIntake, correctionRequest, guidance, roleSummary } from './intake.ts';
 import { preferences, rankJobs, services, schedules, type SearchJob, type Preferences } from './search.ts';
 /** Shared, channel-neutral EmviApp conversation policy. No secrets, database access or write tools. */
 export const VERSION = '5.0.0-beta.1';
@@ -40,7 +40,7 @@ export function languageFor(text: string, preferred: Language): Language {
 const patterns: [Intent, RegExp][] = [
   ['sell', /\b(sell(?:ing)? (?:my |our |a |the |this )?(?:nail |hair |beauty )?(?:salon|shop|spa)|list (?:my |our |a )?(?:salon|shop|spa)|sang (?:cai )?tiem|ban (?:cai )?tiem)\b/],
   ['buy', /\b(buy(?:ing)? (?:my |a |the |another )?(?:nail |hair |beauty )?(?:salon|shop|spa)|salons? for sale|mua (?:cai )?tiem|tim tiem sang)\b/],
-  ['hire', /\b(hire|hiring|recruit(?:ing)?|post (?:a )?jobs?|job (?:ad|posting)|tuyen (?:them )?tho|tim tho|can (?:them )?(?:(?:\d+|mot|hai|ba) )?tho|need (?:a |one |two |three |\d+ )?(?:nail )?(?:techs?|technicians?|stylists?|staff|employees?)|need (?:one|two|three|\d+) (?:full time|part time|pedicure)(?: |$))\b/],
+  ['hire', /\b(hire|hiring|recruit(?:ing)?|post (?:a )?jobs?|job (?:ad|posting)|tuyen (?:them )?tho|tim tho|can (?:them )?(?:(?:\d+|mot|hai|ba) )?tho|need (?:a |one |two |three |\d+ )?(?:nail )?(?:techs?|technicians?|stylists?|staff|employees?|estheticians?|aestheticians?|barbers?|managers?|receptionists?|massage therapists?|makeup artists?|lash artists?)|need (?:one|two|three|\d+) (?:full time|part time|pedicure)(?: |$))\b/],
   ['find', /\b(find (?:me )?(?:a )?(?:(?:weekend|part time|full time|nail|beauty) )*(?:jobs?|work)|looking for (?:a )?(?:(?:weekend|part time|full time|nail|beauty) )*(?:jobs?|work)|need (?:a )?(?:nail )?job|browse jobs|job openings|tim viec|kiem viec|xin viec|kiem (?:cho|tiem) lam)\b/],
   ['valuation', /\b(salon (?:worth|valuation|value)|worth (?:of )?(?:my |the )?salon|how much is (?:my |the )?salon worth|dinh gia (?:cai )?tiem|tiem (?:nay |em |anh |chi )?tri gia)\b/],
 ];
@@ -124,7 +124,9 @@ function sellerGuidance(input: Input, language: Language): string | undefined {
   if (!price) return language === 'vi' ? `Em hiểu rồi, tiệm ${type} ở ${city}. Mình đã có giá sang dự tính chưa?` : `Got it, a ${type} salon in ${city}. Do you have an asking price in mind yet?`;
   return language === 'vi' ? `Em ghi nhận trong cuộc trò chuyện: tiệm ${type} ở ${city}, giá sang dự tính ${price}. Mình có thể soạn nội dung để xem lại trước khi gửi mẫu sang tiệm. Chưa lưu hay đăng nha.` : `So far: a ${type} salon in ${city}, asking ${price}. We can prepare text for you to review in the salon sale form. Nothing has been saved or published.`;
 }
-const requestDraft = /\b(draft|write (?:a |my |the )?(?:job post|job ad|listing|ad|post)|create (?:a |my )?(?:listing|draft)|soan (?:giup |cho )?(?:tin|bai)|tao (?:ban nhap|tin))\b/;
+const requestDraft = /\b(draft|write (?:a |my |the )?(?:job post|job ad|listing|ad|post)|create (?:a |my )?(?:listing|draft)|show me (?:the listing|what it looks like)|let me review|soan (?:giup |cho )?(?:tin|bai)|tao (?:ban nhap|tin)|xem (?:ban nhap|tin)|cho (?:anh |chi |em |minh )?xem)\b/;
+const textLinkRequest = /\b(?:sms|text (?:me|the link)|send (?:me |the )?(?:a |the )?(?:text|link)|nhan tin|gui (?:anh |chi |em |minh )?(?:mot )?(?:duong link|link|tin nhan))\b/;
+const checkoutRequest = /\b(?:checkout|pay now|purchase (?:a |the )?(?:promotion|package)|credit card|thanh toan|tra tien|mua goi)\b/;
 function draftTemplate(intent: Intent, lang: Language): string | undefined {
   if (intent === 'hire') return lang === 'vi'
     ? 'TUYỂN THỢ — BẢN NHÁP\nThành phố: [điền]\nVị trí và số lượng: [điền từng vị trí]\nDịch vụ: [điền]\nLịch làm: [điền]\nLương: [điền]\nXem lại và gửi qua mẫu tuyển thợ.'
@@ -146,14 +148,22 @@ export async function runBrain(input: Input, model?: (policy: string, context: s
   const intake = collectIntake(conversation,intent,matches,s=>privateInput.test(s)||privateInput.test(fold(s)));
   if (intent === 'sell') answer.reply = sellerGuidance(input, language) ?? answer.reply;
   else answer.reply=guidance(intent,intake,language==='vi') ?? answer.reply;
-  if (intent==='hire' && /\b(?:actually|instead|correction|change (?:it|that)|sua lai|doi lai)\b/.test(fold(input.message))) {
-    answer.reply=language==='vi'?'Dạ, em muốn cập nhật cho đúng. Mình nói lại giúp em từng vị trí, số lượng và lịch làm hiện tại nha.':'Of course — I want to get the change right. Could you restate each current role, count and schedule?';
+  const correcting = intent==='hire' && correctionRequest.test(fold(input.message));
+  if (correcting) {
+    const summary=roleSummary(intake.roles,language==='vi');
+    if (intake.corrected) answer.reply=language==='vi'?`Dạ, em đổi lịch như mình nói rồi, trong bản nháp cuộc trò chuyện thôi nha: ${summary}. Các vị trí khác giữ nguyên. Mình coi lại đúng chưa?`:`Got it — in this conversation draft only: ${summary}. The other roles are unchanged. Does that look right?`;
+    else answer.reply=language==='vi'?'Dạ, em muốn sửa cho đúng. Mình muốn đổi lịch hay số lượng của vị trí nào vậy? Các vị trí khác em giữ nguyên nha.':'Of course. Which role’s schedule or count should change? I’ll keep the other roles as they were.';
   }
 
   if (/\b(lo lam|lo lang|cang thang|buon lam|so lam|met moi|worried|anxious|overwhelmed|scared|stressed|nervous)\b/.test(fold(input.message))) {
     answer.reply=(language==='vi'?'Em nghe mình nói đang lo, mình cứ từ từ nha. ':'I hear you. It can feel overwhelming, so let’s take this one step at a time. ')+answer.reply;
   }
-  let draft = requestDraft.test(fold(input.message)) && draftTemplate(intent, language);
+  const last = input.history.at(-1);
+  // An affirmative response to a draft-review offer only creates copy for review,
+  // never authorizes a database write, publication, SMS or purchase.
+  const acceptsDraft = /^(?:yes(?: please)?|sure|ok(?:ay)?|da|duoc|da duoc|vang|soan di|lam di)$/.test(fold(input.message)) &&
+    last?.role==='assistant' && /(?:draft to review|soan ban nhap de xem lai)/.test(fold(last.text));
+  let draft = (requestDraft.test(fold(input.message)) || acceptsDraft) && draftTemplate(intent, language);
   if (draft && intent === 'sell') {
     const {city,type,price} = sellerContext(input);
     const markers = language === 'vi' ? ['Thành phố:', 'Loại tiệm:', 'Giá sang:'] : ['City:', 'Salon type:', 'Asking price:'];
@@ -165,7 +175,11 @@ export async function runBrain(input: Input, model?: (policy: string, context: s
     if(intake.pay) draft=draft.replace(vi?'Lương: [điền]':'Pay: [fill in]',(vi?'Lương: ':'Pay: ')+intake.pay);
     if(intake.roles.length) draft=draft.replace(vi?'Vị trí và số lượng: [điền từng vị trí]':'Roles and counts: [fill each role]',(vi?'Vị trí và số lượng: ':'Roles and counts: ')+roleSummary(intake.roles,vi));
   }
-  if (draft) answer.draft = draft;
+  if (draft) {
+    answer.draft = draft;
+    const pay= intent==='hire' && intake.pay;
+    answer.reply=language==='vi'?`Dạ, em soạn bản nháp theo thông tin mình vừa nói nè.${pay?` Mức mình nêu là ${pay}.`:''} Mình coi lại, sửa chỗ nào cần sửa nha. Chưa lưu hay đăng tin.`:`Here’s the draft using the details you shared.${pay?` Your stated pay: ${pay}.`:''} Review and correct anything you need. Nothing has been saved or posted.`;
+  }
 
   if (privateInput.test(fold(input.message)) || privateInput.test(input.message)) {
     answer.reply = language === 'vi' ? 'Mình đừng gửi mật khẩu, thông tin thẻ hay liên hệ riêng trong đây nha. Em có thể hướng dẫn mình qua mẫu phù hợp để điền an toàn.' : 'Please keep passwords, payment details and private contact information out of chat. I can guide you to the appropriate secure form.';
@@ -177,6 +191,17 @@ export async function runBrain(input: Input, model?: (policy: string, context: s
     answer.intent='help'; answer.ctaButtons=buttons('help',language); answer.draft=undefined;
     answer.reply=copy.help[language==='vi'?1:0]; return answer;
   }
+  // Both transports give the same truthful answer about unavailable actions.
+  // Keep contacts, SMS and checkout outside the conversation engine.
+  if (textLinkRequest.test(fold(input.message))) {
+    answer.reply=language==='vi'?'Dạ, em có thể giúp mình chuẩn bị nội dung để xem lại. Bản thử này chưa gửi tin nhắn hay tạo link riêng được, nên mình đừng nhập số điện thoại ở đây nha.':'I can help prepare the details for you to review. This preview cannot send a text or create a private link yet, so please don’t enter your phone number here.';
+    return answer;
+  }
+  if (checkoutRequest.test(fold(input.message))) {
+    answer.reply=language==='vi'?'Bản thử này chưa nhận thanh toán nha. Khi tính năng đó sẵn sàng, mình chỉ thanh toán qua trang bảo mật trên EmviApp; không gửi thông tin thẻ trong cuộc trò chuyện.':'Payments aren’t available in this rehearsal. When checkout is available, use EmviApp’s secure checkout; never share card details in a conversation.';
+    return answer;
+  }
+  if (correcting || draft) return answer;
   if (intent === 'find' && readJobs) {
     // Replay only user turns, discard old goals at a change of intent.
     let prefs: Preferences | undefined;
@@ -217,3 +242,4 @@ export async function runBrain(input: Input, model?: (policy: string, context: s
   } catch { /* fail to clear, free guidance; no duplicate model call */ }
   return answer;
 }
+

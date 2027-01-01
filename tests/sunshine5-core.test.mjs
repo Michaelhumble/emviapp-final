@@ -144,10 +144,11 @@ test('implicit and passive false receipts are rejected',async()=>{
 test('explicit pay follow-up is remembered, does not repeat pay question and can draft',async()=>{
   const h=[{role:'user',text:'I need two full-time and one pedicure in San Jose'},{role:'assistant',text:'Would you like to include pay?'},{role:'user',text:'$100/day and 60%'}];
   const a=await run('Write a job post','chat','en',h);
-  assert.match(a.draft,/Pay: \$100\/day, 60%/);assert.match(a.reply,/stated pay \$100\/day, 60%/);assert.doesNotMatch(a.reply,/include pay/);
+  assert.match(a.draft,/Pay: \$100\/day, 60%/);assert.match(a.reply,/stated pay: \$100\/day, 60%/);assert.doesNotMatch(a.reply,/include pay/);
 });
 test('shared guidance acknowledges stated worry without inventing feelings',async()=>{
   const a=await run('Em lo lắm, em muốn tìm việc làm nail ở San Jose','chat','vi');
   const b=await run('Em lo lắm, em muốn tìm việc làm nail ở San Jose','voice','vi');
   assert.deepEqual(a,b);assert.match(a.reply,/Em nghe mình nói đang lo/);assert.match(a.reply,/San Jose/);
 });
+

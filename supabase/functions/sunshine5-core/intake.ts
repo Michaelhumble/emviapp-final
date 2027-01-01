@@ -1,7 +1,7 @@
 // Pure intake for the four supported journeys. User turns only, no persistence or authorization.
 import { fold, preferences, services, schedules, type Preferences } from './search.ts';
 type Role = { count: number; specialty: string; schedule?:string };
-type Intake = { city?:string; salonType?:string; money?:string; pay?:string; roles:Role[]; prefs?:Preferences };
+type Intake = { city?:string; salonType?:string; money?:string; pay?:string; roles:Role[]; prefs?:Preferences; corrected?:boolean };
 const numbers: Record<string,number> = {one:1,two:2,three:3,four:4,five:5,mot:1,hai:2,ba:3,bon:4,nam:5};
 const cityStop = /\b(yes|no|ok|okay|please|thanks?|hello|hi|unknown|unsure|maybe|not|know|later|need|want|what|how|draft|listing|salon|nail|hair|work|job|pedicure|weekend|full|part|tiem|tho|tuyen|sang|mua|can|muon|lam|gia|soan|tin|khong|em|anh|chi|duoc|roi|chua|dung)\b/;
 export function cityIn(text:string, bare=false) {
@@ -27,22 +27,40 @@ function rolesIn(text:string):Role[] {
     if(!m)return [];
     const count=numbers[m[1]] ?? Number(m[1]);
     const content=m[0];
-    const isRole=/\b(techs?|technicians?|stylists?|staff|employees?|specialists?|artists?|barbers?|tho|pedicures?|pedi|chan|manicures?|nail|lash|toc|noi mi)\b/.test(content);
+    const isRole=/\b(techs?|technicians?|stylists?|staff|employees?|specialists?|artists?|barbers?|estheticians?|aestheticians?|therapists?|receptionists?|managers?|tho|pedicures?|pedi|chan|manicures?|nails?|lash|toc|noi mi|massage|makeup|da)\b/.test(content);
     // "two full-time and one pedicure" is a common shorthand within an established hire intent.
     const schedule=/\b(full ?time|toan thoi gian)\b/.test(content)?'full-time':/\b(part ?time|ban thoi gian)\b/.test(content)?'part-time':/\b(weekends?|cuoi tuan)\b/.test(content)?'weekends':undefined;
     if(!isRole&&!schedule)return [];
-    const specialty=/\b(pedicures?|pedi|chan)\b/.test(content)?'pedicure':/\b(acrylic|bot)\b/.test(content)?'acrylic':/\b(gel)\b/.test(content)?'gel':/\b(hair|stylists?|toc)\b/.test(content)?'hair':/\b(lash|noi mi)\b/.test(content)?'lash':/\b(barbers?)\b/.test(content)?'barber':/\b(nails?)\b/.test(content)?'nail':'beauty technician';
+    const specialty=/\b(pedicures?|pedi|chan)\b/.test(content)?'pedicure':/\b(acrylic|bot)\b/.test(content)?'acrylic':/\b(gel)\b/.test(content)?'gel':/\b(hair|stylists?|toc)\b/.test(content)?'hair':/\b(lash|noi mi)\b/.test(content)?'lash':/\b(barbers?)\b/.test(content)?'barber':/\b(estheticians?|aestheticians?|skincare|cham soc da)\b/.test(content)?'skincare':/\b(massage)\b/.test(content)?'massage':/\b(makeup|trang diem)\b/.test(content)?'makeup':/\b(managers?|quan ly)\b/.test(content)?'manager':/\b(receptionists?|le tan)\b/.test(content)?'receptionist':/\b(nails?|manicures?)\b/.test(content)?'nail':'beauty technician';
     return [{count,specialty,schedule}];
   });
+}
+// Only change an explicitly identified schedule when it belongs to exactly one role.
+// Ambiguous corrections are left unchanged and clarified in the conversation.
+export const correctionRequest = /\b(?:actually|instead|correction|change|switch|update|sua lai|doi lai|doi|chuyen)\b/;
+function changeSchedule(words:string,roles:Role[]):boolean {
+  const m = words.match(/\b(?:change|switch|doi|chuyen|sua lai)\b.*?\b(full time|part time|weekends?|cuoi tuan)\s+(?:to|into|thanh|sang|qua)\s+(full time|part time|weekends?|cuoi tuan)\b/);
+  if (!m) return false;
+  const schedule = (value:string) => value === 'full time' ? 'full-time' : value === 'part time' ? 'part-time' : 'weekends';
+  const before = schedule(m[1]), after = schedule(m[2]);
+  const matches = roles.filter(r => r.schedule === before);
+  if (matches.length !== 1 || before === after) return false;
+  matches[0].schedule = after;
+  return true;
 }
 export function collectIntake(turns:string[], intent:string, goalsFor:(s:string)=>string[], isPrivate:(s:string)=>boolean):Intake {
   let state:Intake={roles:[]}; let active=false;
   for(const t of turns){
+    state.corrected = false;
     const goals=goalsFor(t);
     if(goals.length&&(goals.length!==1||goals[0]!==intent)){active=false;state={roles:[]};continue;}
     if(goals.length===1)active=true;
     if(!active||isPrivate(t))continue;
     const words=fold(t);
+    if(intent==='hire' && correctionRequest.test(words)) {
+      state.corrected=changeSchedule(words,state.roles);
+      continue;
+    }
     const sensitiveOrNegation=/\b(don t|do not|not|khong|huy|cancel|forget|instead|rather than|actually|correction|change|sua lai|doi lai)\b/.test(words);
     if(sensitiveOrNegation)continue;
     const roles=intent==='hire'?rolesIn(t):[];
@@ -63,8 +81,8 @@ export function collectIntake(turns:string[], intent:string, goalsFor:(s:string)
   }
   return state;
 }
-const roleVi:Record<string,string>={pedicure:'thợ làm chân',acrylic:'thợ bột',gel:'thợ gel',hair:'thợ tóc',lash:'thợ nối mi',barber:'thợ barber',nail:'thợ nail','beauty technician':'thợ làm đẹp'};
-const roleEn:Record<string,string>={pedicure:'pedicure specialist',acrylic:'acrylic technician',gel:'gel technician',hair:'hair stylist',lash:'lash artist',barber:'barber',nail:'nail technician','beauty technician':'beauty technician'};
+const roleVi:Record<string,string>={pedicure:'thợ làm chân',acrylic:'thợ bột',gel:'thợ gel',hair:'thợ tóc',lash:'thợ nối mi',barber:'thợ barber',nail:'thợ nail',skincare:'thợ chăm sóc da',massage:'thợ massage',makeup:'thợ trang điểm',manager:'quản lý',receptionist:'lễ tân','beauty technician':'thợ làm đẹp'};
+const roleEn:Record<string,string>={pedicure:'pedicure specialist',acrylic:'acrylic technician',gel:'gel technician',hair:'hair stylist',lash:'lash artist',barber:'barber',nail:'nail technician',skincare:'esthetician',massage:'massage therapist',makeup:'makeup artist',manager:'manager',receptionist:'receptionist','beauty technician':'beauty technician'};
 const scheduleVi:Record<string,string>={'full-time':'full-time','part-time':'part-time',weekends:'cuối tuần'};
 export function roleSummary(roles:Role[],vi:boolean){
   return roles.map(r=>vi?`${r.count} ${roleVi[r.specialty] ?? r.specialty}${r.schedule?' ('+scheduleVi[r.schedule]+')':''}`:`${r.count} ${roleEn[r.specialty]??r.specialty}${r.count===1?'':'s'}${r.schedule?' ('+r.schedule+')':''}`).join(vi?' và ':', ');
@@ -92,3 +110,4 @@ export function guidance(intent:string,state:Intake,vi:boolean):string|undefined
     if(location&&skill)return vi?`Mình muốn tìm việc ${skill} ở ${location}${shift?', lịch '+shift:''}. Em chưa kiểm tra tin thật trong bản thử này; mình có thể mở trang việc làm để xem.`:`You're looking for ${skill} work in ${location}${shift?', '+shift:''}. I haven't checked live openings in this beta; open the jobs page to browse.`;
   }
 }
+
