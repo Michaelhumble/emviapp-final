@@ -42,6 +42,7 @@ const SunshineSession: React.FC = () => {
     window.addEventListener(OPEN_SUNSHINE_EVENT, open);
     return () => window.removeEventListener(OPEN_SUNSHINE_EVENT, open);
   }, []);
+  const privateBeta = import.meta.env.VITE_SUNSHINE5_PREVIEW === 'true';
   const siteLanguage = useLanguagePreference();
   const [language, setLanguage] = useState(siteLanguage);
   useEffect(() => setLanguage(siteLanguage), [siteLanguage]);
@@ -198,8 +199,15 @@ const SunshineSession: React.FC = () => {
     setInputMessage('');
     setIsLoading(true);
     try {
-      if (import.meta.env.VITE_SUNSHINE5_ENABLED === 'true') {
+      if (privateBeta || import.meta.env.VITE_SUNSHINE5_ENABLED === 'true') {
         const answer = await sunshine5Answer(text, lang, messages, async body => {
+          if (privateBeta) {
+            const response = await fetch('/api/sunshine5-preview', {
+              method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body),
+              cache:'no-store', credentials:'same-origin', signal:AbortSignal.timeout(15000),
+            });
+            return response.ok ? response.json() : null;
+          }
           const { data, error } = await supabase.functions.invoke('sunshine5-core', { body });
           return error ? null : data;
         });
@@ -274,7 +282,7 @@ const SunshineSession: React.FC = () => {
               <div className="flex items-center gap-2">
                 <img className="h-12 w-12 shrink-0 rounded-full object-contain" alt="" src="/images/little-sunshine-2.png" />
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-bold leading-tight">Little Sunshine</h3>
+                  <h3 className="text-base font-bold leading-tight">Little Sunshine{privateBeta ? " 5.0" : ""}</h3>
                   <button type="button" disabled={isLoading} onClick={() => setLanguage(vi ? 'en' : 'vi')}
                     className="text-sm underline underline-offset-2">{vi ? 'English' : 'Tiếng Việt'}</button>
                 </div>
@@ -283,6 +291,10 @@ const SunshineSession: React.FC = () => {
                 <button type="button" onClick={() => setIsOpen(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg"
                   aria-label={vi ? 'Đóng' : 'Close chat'}><X size={20} /></button>
               </div>
+              {privateBeta && <p className="mt-2 text-xs leading-snug text-obsidian" role="note">
+                {vi ? 'Bản thử riêng: chỉ hướng dẫn và tạo bản nháp để xem. Không nhập thông tin riêng tư; không đăng tin thật.'
+                    : 'Private test: guidance and draft previews only. Use fictional details; nothing is posted.'}
+              </p>}
               {showSettings && <div className="mt-2 space-y-2 text-sm">
                 <p>{vi ? 'Vị trí nút chat' : 'Chat button position'}</p>
                 <div className="flex flex-wrap gap-2">
