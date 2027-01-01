@@ -88,3 +88,15 @@ test('job reader failure never claims a search succeeded', async () => {
   const a=await runBrain(parseInput(body('Find a job in Oakland')),undefined,async()=>{throw Error('denied')});
   assert.match(a.reply,/couldn’t check/);assert.deepEqual(a.ctaButtons,[{route:'/jobs',label:'Find a job'}]);
 });
+test('seller remembers explicit city and salon type and asks for the price', async () => {
+  const h=[{role:'user',text:'Anh muốn sang tiệm nail'},{role:'assistant',text:'Tiệm ở thành phố nào?'}];
+  const a=await run('San Jose','voice','vi',h);
+  assert.match(a.reply,/San Jose/); assert.match(a.reply,/giá sang dự tính/);
+  assert.doesNotMatch(a.reply,/thành phố nào/);
+});
+test('seller draft uses explicit safe details but never writes', async () => {
+  const h=[{role:'user',text:'I want to sell my nail salon'},{role:'assistant',text:'What city?'},{role:'user',text:'San Jose'},{role:'assistant',text:'Price?'},{role:'user',text:'$150000'}];
+  const a=await run('Write a listing','chat','en',h);
+  assert.match(a.draft,/City: San Jose/); assert.match(a.draft,/Salon type: nail/); assert.match(a.draft,/Asking price: \$150000/);
+  assert.match(a.draft,/Lease details: \[fill in\]/); assert.equal(a.saved,false);
+});

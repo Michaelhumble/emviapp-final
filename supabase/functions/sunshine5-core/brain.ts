@@ -92,6 +92,37 @@ const copy: Record<Intent,[string,string]> = {
   help: ['I’m Little Sunshine, EmviApp’s AI assistant. I can help you find beauty jobs, hire staff, buy or sell a salon, and understand how to use EmviApp. What would make your day easier?',
     'Em là Little Sunshine, trợ lý AI của EmviApp nè. Em có thể giúp mình tìm việc ngành làm đẹp, tuyển thợ, mua hoặc sang tiệm, và hướng dẫn dùng EmviApp. Hôm nay em giúp mình việc gì nha?'],
 };
+/** Small deterministic seller intake for the no-model/degraded path. Only explicit, safe fields. */
+function sellerContext(input: Input): {city?:string; type?:string; price?:string} {
+  const state: {city?:string; type?:string; price?:string} = {};
+  let active = false;
+  for (const t of [...input.history, {role:'user' as const,text:input.message}]) {
+    if (t.role !== 'user') continue;
+    const goals = matches(t.text);
+    if (goals.length) {
+      if (goals.length !== 1 || goals[0] !== 'sell') { active = false; delete state.city; delete state.type; delete state.price; continue; }
+      active = true;
+    }
+    if (!active || privateInput.test(t.text)) continue;
+    const w = fold(t.text);
+    const type = w.match(/\b(nail|hair|barber|lash|spa|skincare)\b/)?.[1];
+    if (type) state.type = type;
+    const place = t.text.match(/(?:\b(?:in|city)[: ]+|(?:ở|tại|thành phố)[: ]+)([\p{L}][\p{L} .'-]{1,45})(?=,|;|[.!?]|$)/iu)?.[1]?.trim()
+      ?? (!goals.length && !state.city && /^[\p{L}][\p{L} .'-]{1,35}$/u.test(t.text) ? t.text.trim() : undefined);
+    if (place && place.split(/\s+/).length <= 4 && !/\b(hi|hello|yes|no|please|thanks|thank|salon|nail|hair|tiem|tho|gia|draft|listing|soan|tin|can|muon|okay|ok|full|part|sure|dung|duoc|em|anh|chi|i|my|is|not|don|know|later|maybe|what|how|help)\b/.test(fold(place))) state.city = place;
+    // Only store an explicit price with a currency marker; do not infer currency or convert.
+    const price = t.text.match(/(?:\$\s*(?:\d{1,3}(?:,\d{3}){1,2}|\d{1,9})(?:\.\d{1,2})?(?!\d)|\b\d{1,6}(?:\.\d{1,2})?\s*(?:k\s*usd|trieu dong|triệu đồng|USD|VND|đô la)\b)/iu)?.[0];
+    if (price) state.price = price;
+  }
+  return state;
+}
+function sellerGuidance(input: Input, language: Language): string | undefined {
+  const {city,type,price} = sellerContext(input);
+  if (!city) return undefined;
+  if (!type) return language === 'vi' ? `Tiệm ở ${city} ha mình. Tiệm nail, tóc, spa hay loại khác vậy?` : `Got it, ${city}. Is it a nail salon, hair salon, spa, or another type?`;
+  if (!price) return language === 'vi' ? `Em hiểu rồi, tiệm ${type} ở ${city}. Mình đã có giá sang dự tính chưa?` : `Got it, a ${type} salon in ${city}. Do you have an asking price in mind yet?`;
+  return language === 'vi' ? `Em ghi nhận trong cuộc trò chuyện: tiệm ${type} ở ${city}, giá sang dự tính ${price}. Mình có thể soạn nội dung để xem lại trước khi gửi mẫu sang tiệm. Chưa lưu hay đăng nha.` : `So far: a ${type} salon in ${city}, asking ${price}. We can prepare text for you to review in the salon sale form. Nothing has been saved or published.`;
+}
 const requestDraft = /\b(draft|write (?:a |my |the )?(?:listing|ad|post)|create (?:a |my )?(?:listing|draft)|soan (?:giup |cho )?(?:tin|bai)|tao (?:ban nhap|tin))\b/;
 function draftTemplate(intent: Intent, lang: Language): string | undefined {
   if (intent === 'hire') return lang === 'vi'
@@ -110,7 +141,13 @@ export async function runBrain(input: Input, model?: (policy: string, context: s
   const intent = intentFor(input);
   const answer: Answer = { version: VERSION, intent, language, reply: copy[intent][language === 'vi' ? 1 : 0],
     ctaButtons: buttons(intent, language), mode: 'guidance', saved: false, published: false };
-  const draft = requestDraft.test(fold(input.message)) && draftTemplate(intent, language);
+  if (intent === 'sell') answer.reply = sellerGuidance(input, language) ?? answer.reply;
+  let draft = requestDraft.test(fold(input.message)) && draftTemplate(intent, language);
+  if (draft && intent === 'sell') {
+    const {city,type,price} = sellerContext(input);
+    const markers = language === 'vi' ? ['Thành phố:', 'Loại tiệm:', 'Giá sang:'] : ['City:', 'Salon type:', 'Asking price:'];
+    [city,type,price].forEach((value,i) => { if (value && typeof draft === 'string') draft = draft.replace(markers[i] + (language === 'vi' ? ' [điền]' : ' [fill in]'), markers[i] + ' ' + value); });
+  }
   if (draft) answer.draft = draft;
   if (privateInput.test(fold(input.message)) || privateInput.test(input.message)) {
     answer.reply = language === 'vi' ? 'Mình đừng gửi mật khẩu, thông tin thẻ hay liên hệ riêng trong đây nha. Em có thể hướng dẫn mình qua mẫu phù hợp để điền an toàn.' : 'Please keep passwords, payment details and private contact information out of chat. I can guide you to the appropriate secure form.';
