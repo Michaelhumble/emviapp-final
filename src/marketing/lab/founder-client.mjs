@@ -15,6 +15,7 @@ export function founderClient(db,browserKey){
       return response.json()
     },
     salesPilot(expected,request_id,operation,verified){return db.rpc('emvi_sales_pilot',{expected,request_id,operation,verified})},
+    phoneHandoff(expected,chosen,operation,verified){return db.rpc('emvi_phone_handoff',{expected,chosen,operation,verified})},
     phoneInbox(expected,chosen,decision){return db.rpc("emvi_phone_inbox",{expected,chosen,decision})},
     intakeAudio(expected){return db.rpc('emvi_intake_audio',{expected})},
     communications(expected,request_id,decision){return db.rpc('emvi_communications',{expected,request_id,decision})},

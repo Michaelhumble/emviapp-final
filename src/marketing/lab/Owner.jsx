@@ -1,3 +1,4 @@
+import {validRole,demoPhoneReply} from './phone-handoff.mjs'
 import {consentCopy,PILOT_CONSENT_VERSION} from './sales-pilot.mjs'
 import {mountIntake} from './intake-ui.mjs'
 import React,{useState,useEffect,useRef} from 'react'
@@ -7,11 +8,19 @@ import {schedules,validDetails,demoReply} from './owner-flow.mjs'
 import './owner.css'
 
 const ticket=location.hash.slice(1)
-const demo=!ticket&&new URLSearchParams(location.search).get('demo')==='1'
+const demoMode=!ticket?new URLSearchParams(location.search).get('demo'):null
+const phoneMode=ticket.startsWith('phone.')||demoMode==='phone'
+const demo=demoMode==='1'||demoMode==='phone'
 if(ticket)history.replaceState(null,'',location.pathname)
 async function reply(kind,details={},lang='en'){
   const callback=['read','request','cancel'].includes(kind)
-  if(demo)return demoReply(kind,details)
+  if(demo)return phoneMode?demoPhoneReply(kind,details,validDetails):demoReply(kind,details)
+  if(phoneMode){
+    if(!/^phone\.[0-9a-f]{64}$/.test(ticket)||!['read','confirm','decline'].includes(kind))return null
+    const res=await fetch('https://zuzjpgmmszztlcstulgd.supabase.co/rest/v1/rpc/emvi_phone_owner_review',{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(12000),headers:{apikey:browserKey,Authorization:'Bearer '+browserKey,'Content-Type':'application/json'},body:JSON.stringify({ticket:ticket.slice(6),kind,details})})
+    if(!res.ok)throw Error()
+    return res.json()
+  }
   if(!/^[0-9a-f]{64}$/.test(ticket))return null
   const res=await fetch('https://zuzjpgmmszztlcstulgd.supabase.co/rest/v1/rpc/'+(kind==='audio'?'emvi_owner_intake_audio':callback?'emvi_callback_reply':'emvi_owner_reply'),{
     method:'POST',credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(12000),
@@ -41,7 +50,7 @@ function Owner(){
   const [vi,lang]=useState(navigator.language.startsWith('vi'))
   const t=(a,b)=>vi?b:a
   const [lead,setLead]=useState(null),[step,go]=useState('load'),[busy,wait]=useState(false),[failed,fail]=useState(false)
-  const [fields,update]=useState({schedule:'',city:'',pay:'',note:''}),[consent,agree]=useState(false)
+  const [fields,update]=useState({schedule:'',city:'',pay:'',note:'',...(phoneMode?{role:''}:{})}),[consent,agree]=useState(false)
   function next(s){go(s);agree(false);fail(false);window.scrollTo(0,0)}
   async function run(kind){
     if(busy)return
@@ -53,14 +62,14 @@ function Owner(){
         if(!Array.isArray(result)||result.length!==12)throw Error()
         setClips(result);next('interview')
       }else if(kind==='read'){
-        setLead(result);update({...fields,city:result.city.includes('Confirm branch')?'':result.city});next('start')
+        setLead(result);update(phoneMode?{role:result.role,schedule:result.schedule,city:result.city,pay:result.pay,note:result.note}:{...fields,city:result.city.includes('Confirm branch')?'':result.city});next(phoneMode?'edit':'start')
       }else if(kind==='request'||kind==='cancel'){
         setLead({...lead,...result});next('start')
       }else next(result.stage)
     }catch{fail(true)}finally{wait(false)}
   }
   useEffect(()=>{run('read')},[])
-  useEffect(()=>{if(step==='start'&&!demo){let active=true;pilotReply('read',vi?'vi':'en').then(result=>{if(active)setPilot(result)}).catch(()=>{if(active)setPilot(null)});return ()=>{active=false}}},[step,vi])
+  useEffect(()=>{if(step==='start'&&!demo&&!phoneMode){let active=true;pilotReply('read',vi?'vi':'en').then(result=>{if(active)setPilot(result)}).catch(()=>{if(active)setPilot(null)});return ()=>{active=false}}},[step,vi])
   async function runPilot(operation){
     if(busy)return
     wait(true);fail(false)
@@ -76,7 +85,7 @@ function Owner(){
     <header><strong>Emvi<span>.App</span></strong><button className="lang" disabled={busy||step==='interview'} onClick={()=>{agree(false);lang(!vi)}}>{t('Tiếng Việt','English')}</button></header>
     <aside>{demo?t('Demo · Nothing is saved','Bản thử · Không lưu dữ liệu'):t('Private preview · No public post','Bản xem trước · Không đăng công khai')}</aside>
     {lead&&<section><small>{t('YOUR SALON','TIỆM CỦA BẠN')}</small><h2>{lead.business}</h2>
-      <div>{fields.city||lead.city} · {vi&&lead.role.toLowerCase()==='nail technician'?'Thợ nail':lead.role}</div>
+      <div>{fields.city||lead.city} · {phoneMode?fields.role:vi&&lead.role.toLowerCase()==='nail technician'?'Thợ nail':lead.role}</div>
       {['review','active'].includes(step)&&<><hr/><b>{schedules[fields.schedule][vi?1:0]}</b>{fields.pay&&<p className="pay">{fields.pay}</p>}{fields.note&&<p>{fields.note}</p>}</>}
     </section>}
     {step==='load'&&!failed&&<p role="status">{t('Opening…','Đang mở…')}</p>}
@@ -90,13 +99,13 @@ function Owner(){
       <h1>{t('Still hiring?','Tiệm mình còn cần thợ không?')}</h1>
       <p>{t('Review a free 30-day listing. No card or subscription.','Xem thử tin tuyển thợ miễn phí trong 30 ngày. Không cần thẻ, không tự gia hạn.')}</p>
       {action(t('Yes, review my listing','Còn, xem tin của tiệm'),()=>next('edit'))}
-      {!demo&&action(t('Fill with Sunshine’s voice','Điền tin cùng Sunshine'),()=>run('audio'),false,true)}
+      {!demo&&!phoneMode&&action(t('Fill with Sunshine’s voice','Điền tin cùng Sunshine'),()=>run('audio'),false,true)}
       {action(t('No, we’re all set','Tiệm đã đủ thợ'),()=>next('declining'),false,true)}
-      {lead.callback==='requested'?<>
+      {!phoneMode&&(lead.callback==='requested'?<>
         <p role="status">{t('One human callback requested. Confirming or declining this listing cancels the request.','Đã xin gọi lại một lần. Khi xác nhận hoặc từ chối tin, yêu cầu sẽ tự hủy.')}</p>
         {action(t('Cancel callback','Hủy yêu cầu gọi lại'),()=>run('cancel'),false,true)}
       </>:lead.callback?<p>{t('Callback request closed.','Yêu cầu gọi lại đã đóng.')}</p>:
-        action(t('Need help? Ask for a call','Cần giúp? Nhờ gọi lại'),()=>next('help'),false,true)}
+        action(t('Need help? Ask for a call','Cần giúp? Nhờ gọi lại'),()=>next('help'),false,true))}
       {pilot?.state==='available'&&action(t('Join the optional AI callback pilot','Tham gia thử nghiệm AI gọi lại'),()=>next('ai-help'),false,true)}
       {['requested','approved'].includes(pilot?.state)&&<>
         <p role="status">{t('AI callback pilot request recorded. No call has been scheduled.','Đã ghi nhận yêu cầu thử AI gọi lại. Chưa có lịch gọi.')}</p>
@@ -120,24 +129,26 @@ function Owner(){
       {action(t('Back','Quay lại'),()=>next('start'),false,true)}
     </>}
     {step==='edit'&&<>
-      <h1>{t('What works for your salon?','Tiệm mình cần ca nào?')}</h1>
+      <h1>{phoneMode?t('Review Sunshine’s hiring draft','Xem bản nháp Sunshine vừa soạn'):t('What works for your salon?','Tiệm mình cần ca nào?')}</h1>
+      {phoneMode&&<p>{t('Your conversation is already filled in. Edit any position, headcount or schedule before confirming.','Thông tin mình vừa trao đổi đã được điền sẵn. Sửa vị trí, số thợ hoặc lịch làm nếu cần trước khi xác nhận nha.')}</p>}
+      {phoneMode&&field('role',t('Positions and headcount','Vị trí và số thợ'),t('Nail technician','Thợ nail'))}
       <div className="choices">{Object.entries(schedules).map(([k,v])=><button key={k} aria-pressed={fields.schedule===k} onClick={()=>update({...fields,schedule:k})}>{v[vi?1:0]}</button>)}</div>
       {field('city',t('City and state','Thành phố và tiểu bang'),'San Jose, CA')}
       {field('pay',t('Pay · optional','Lương · tùy chọn'),t('Example $25/hour','Ví dụ $25/giờ'))}
       {field('note',t('One detail · optional','Ghi chú · tùy chọn'),t('Skills or days needed','Tay nghề hoặc ngày cần làm'))}
       <p>{t('Choose a schedule and enter a city. Leave out links and contact information.','Chọn ca làm và điền thành phố. Không ghi đường dẫn hay thông tin liên lạc.')}</p>
-      {action(t('Preview listing','Xem trước tin'),()=>next('review'),!validDetails(fields))}
+      {action(t('Preview listing','Xem trước tin'),()=>next('review'),!validDetails(fields)||(phoneMode&&!validRole(fields.role)))}
       {action(t('Back','Quay lại'),()=>next('start'),false,true)}</>}
     {step==='review'&&<>
       <h1>{t('Ready to confirm?','Thông tin đúng chưa?')}</h1>
       <label className="check"><input disabled={busy} type="checkbox" checked={consent} onChange={e=>agree(e.target.checked)}/>{t('I can hire for this salon. This job is open and I approve these details for a private test.','Tôi có quyền tuyển thợ cho tiệm này. Tiệm còn cần thợ và tôi đồng ý dùng thông tin trên cho bản thử riêng tư.')}</label>
-      {action(t('Activate free preview · $0','Kích hoạt bản thử · $0'),()=>run('confirm'),!consent)}
+      {action(phoneMode?t('Confirm my private draft','Xác nhận bản nháp'):t('Activate free preview · $0','Kích hoạt bản thử · $0'),()=>run('confirm'),!consent)}
       {action(t('Edit details','Chỉnh sửa'),()=>next('edit'),false,true)}</>}
     {step==='declining'&&<><h1>{t('Close this invitation?','Đóng lời mời này?')}</h1>
       {action(t('Yes, we’re no longer hiring','Đúng, tiệm đã đủ thợ'),()=>run('decline'))}
       {action(t('Go back','Quay lại'),()=>next('start'),false,true)}</>}
     {step==='invalid'&&<><h1>{t('Link unavailable','Không mở được liên kết')}</h1><p>{t('Reopen the original invitation. It may have expired, been used or been paused. Ask the sender to check its status.','Mở lại lời mời ban đầu. Liên kết có thể đã hết hạn, đã dùng hoặc tạm dừng. Nhờ người gửi kiểm tra lại.')}</p></>}
-    {step==='active'&&<><h1>{t('Free preview activated','Đã kích hoạt bản thử miễn phí')}</h1><p>{t('Private for 30 days. No charge, public listing or automatic renewal.','Bản thử riêng tư trong 30 ngày. Không tính phí, không đăng công khai, không tự gia hạn.')}</p></>}
+    {step==='active'&&<><h1>{phoneMode?t('Draft confirmed','Đã xác nhận bản nháp'):t('Free preview activated','Đã kích hoạt bản thử miễn phí')}</h1><p>{phoneMode?t('Thank you. This is a private confirmation for EmviApp review. Nothing was published or charged.','Cảm ơn anh chị. Đây là xác nhận riêng để EmviApp kiểm tra. Chưa đăng công khai hay tính phí.'):t('Private for 30 days. No charge, public listing or automatic renewal.','Bản thử riêng tư trong 30 ngày. Không tính phí, không đăng công khai, không tự gia hạn.')}</p></>}
     {step==='declined'&&<h1>{t('Invitation closed. Thank you!','Đã đóng lời mời. Cảm ơn bạn!')}</h1>}
     {busy&&step!=='load'&&<p role="status">{t('Checking…','Đang kiểm tra…')}</p>}
     {failed&&<p role="alert">{t('Couldn’t confirm the result. Retry or check with the sender.','Chưa xác nhận được kết quả. Thử lại hoặc hỏi người gửi.')}</p>}
