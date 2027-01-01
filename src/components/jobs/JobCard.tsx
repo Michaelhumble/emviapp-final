@@ -4,9 +4,12 @@ import { Job } from '@/types/job';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
-import { MapPin, Clock, DollarSign, Star } from 'lucide-react';
+import { MapPin, Clock } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { getStableKey } from '@/utils/getStableKey';
+import { JobCover } from '@/components/marketplace/JobCover';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
+
 
 interface JobCardProps {
   job: Job;
@@ -15,13 +18,14 @@ interface JobCardProps {
 
 export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
   const navigate = useNavigate();
+  const vi = useLanguagePreference() === 'vi';
   const detailPath = `/jobs/${encodeURIComponent(job.id)}`;
   
   const formatSalary = (salary: any) => {
     if (typeof salary === 'number') return `$${salary.toLocaleString()}`;
     if (typeof salary === 'string') return salary;
     if (salary?.min && salary?.max) return `$${salary.min.toLocaleString()} - $${salary.max.toLocaleString()}`;
-    return 'Competitive';
+    return job.compensation_type || '';
   };
 
   const getPriorityBadge = (tier: string) => {
@@ -29,7 +33,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
       'diamond': { label: 'Diamond', color: 'bg-purple-600 text-white' },
       'gold': { label: 'Gold', color: 'bg-yellow-500 text-white' },
       'premium': { label: 'Premium', color: 'bg-blue-600 text-white' },
-      'free': { label: 'Standard', color: 'bg-gray-500 text-white' }
+      'free': { label: vi ? 'Thông thường' : 'Standard', color: 'bg-gray-500 text-white' }
     };
     
     const config = tiers[tier as keyof typeof tiers] || tiers.free;
@@ -53,15 +57,13 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
       className="emvi-job-card flex h-full min-w-0 flex-col border border-border bg-card transition-shadow duration-200 md:hover:shadow-lg"
       data-job-id={job.id}
     >
+      <JobCover job={job} />
       <CardHeader className="p-4 pb-3 sm:p-6 sm:pb-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex-1 min-w-0">
             <h3 className="break-words text-lg font-semibold leading-snug text-foreground">
-              {job.title || 'Untitled Job'}
+              {vi && job.vietnamese_title ? job.vietnamese_title : job.title}
             </h3>
-            <p className="break-words text-sm text-muted-foreground">
-              {job.company || job.contact_info?.owner_name || 'Employer'}
-            </p>
           </div>
           <div className="flex items-center gap-2">
             {isExpired && (
@@ -69,7 +71,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
                 Expired
               </Badge>
             )}
-            {getPriorityBadge(job.pricing_tier || 'free')}
+            {job.pricing_tier && job.pricing_tier !== 'free' && getPriorityBadge(job.pricing_tier)}
           </div>
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
@@ -88,14 +90,14 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1 text-green-600">
-              <DollarSign className="h-4 w-4" />
+
               <span className="font-semibold">{formatSalary(job.compensation_details || job.salary_range)}</span>
             </div>
           </div>
 
           {job.description && (
             <p className="line-clamp-3 break-words text-sm text-muted-foreground">
-              {job.description}
+              {vi && job.vietnamese_description ? job.vietnamese_description : job.description}
             </p>
           )}
 
@@ -118,14 +120,14 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
 
       <CardFooter className="mt-auto border-t p-4 sm:p-6 sm:pt-3">
         <div className="w-full space-y-3">
-          <p className="text-sm text-muted-foreground">Apply free through EmviApp.</p>
+          <p className="text-sm text-muted-foreground">{vi ? 'Ứng tuyển miễn phí trên EmviApp.' : 'Apply free through EmviApp.'}</p>
           <div className="grid w-full grid-cols-2 gap-2">
             <Button 
               className="min-h-12 w-full px-2 touch-manipulation" 
               size="sm"
               onClick={() => navigate(detailPath, { state: { fromGlobalJobs: true } })}
             >
-              View Details
+              {vi ? 'Chi tiết' : 'View Details'}
             </Button>
             <Button 
               variant="outline" 
@@ -134,7 +136,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
               disabled={isExpired}
               onClick={() => navigate(detailPath + "?apply=1", { state: { fromGlobalJobs: true } })}
             >
-              Apply
+              {vi ? 'Ứng tuyển' : 'Apply'}
             </Button>
           </div>
         </div>

@@ -15,16 +15,6 @@ export const heroImages = [
 // Lazy-loaded additional images (loaded after 2s) - Enhanced with new professional photos
 export const lazyHeroImages = [
   {
-    url: "/lovable-uploads/cc08b673-f0ae-4542-b752-f595a4a5ac3f.png",
-    alt: "Professional nail technician providing premium nail services",
-    industry: "Nail Tech",
-    subtitle: "Join 2,500+ nail technicians building successful careers with EmviApp",
-    cta: {
-      text: "Explore Nail Jobs",
-      link: "/nails"
-    }
-  },
-  {
     url: "/lovable-uploads/e030bd9f-ee46-4d04-978e-3cb813d7616c.png", 
     alt: "Skilled nail artist creating beautiful nail designs",
     industry: "Nail Artist",
@@ -52,26 +42,6 @@ export const lazyHeroImages = [
     cta: {
       text: "Explore Makeup Careers",
       link: "/makeup"
-    }
-  },
-  {
-    url: "/lovable-uploads/a2f35b0f-1ec9-4fe2-84ae-182f79438143.png",
-    alt: "Licensed esthetician providing relaxing facial treatment",
-    industry: "Esthetician",
-    subtitle: "Join 600+ skincare professionals building wellness careers with purpose",
-    cta: {
-      text: "Find Skincare Jobs",
-      link: "/skincare"
-    }
-  },
-  {
-    url: "/lovable-uploads/a779fd52-67f9-4a9a-8870-8db61030a29e.png",
-    alt: "Expert hair stylist creating beautiful hairstyles",
-    industry: "Hair Stylist",
-    subtitle: "Connect with 1,200+ hair stylists thriving in top salons nationwide",
-    cta: {
-      text: "Explore Hair Careers",
-      link: "/hair"
     }
   },
   {

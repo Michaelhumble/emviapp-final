@@ -1,3 +1,4 @@
+import { hasReviewedSalonContact } from '@/lib/marketplace/reviewedListings';
 
 import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
@@ -47,7 +48,7 @@ export default function SalonsForSale() {
         }
 
         // Transform data to include photos in images array
-        const transformedSales = (data || []).map((sale: any) => ({
+        const transformedSales = (data || []).filter(hasReviewedSalonContact).map((sale: any) => ({
           ...sale,
           images: sale.salon_sale_photos?.length 
             ? sale.salon_sale_photos

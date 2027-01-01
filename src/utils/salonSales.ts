@@ -1,3 +1,4 @@
+import { hasReviewedSalonContact } from '@/lib/marketplace/reviewedListings';
 
 import { supabase } from "@/integrations/supabase/client";
 import { SalonSale, SalonSaleFormValues } from "@/types/salonSale";
@@ -18,7 +19,7 @@ export async function fetchSalonSales() {
       return [];
     }
 
-    return data as unknown as SalonSale[];
+    return (data as unknown as SalonSale[]).filter(hasReviewedSalonContact);
   } catch (error) {
     console.error('Exception when fetching salon sales:', error);
     return [];
@@ -41,6 +42,7 @@ export async function fetchSalonSaleById(id: string) {
       return null;
     }
 
+    if (!salonSale || (sessionData.session?.user.id !== salonSale.user_id && !hasReviewedSalonContact(salonSale as unknown as SalonSale))) return null;
     // Then fetch photos for this salon sale
     const { data: photos, error: photoError } = await supabase
       .from('salon_sale_photos')

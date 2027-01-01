@@ -142,7 +142,7 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
   return (
     <Card className={`group overflow-hidden bg-card border-border transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 ${className}`}>
       {/* Image Gallery */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+      {getCurrentImage() && <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <ListingPhoto
           src={getCurrentImage()}
           alt={salon.salon_name}
@@ -183,7 +183,7 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
         <Badge className={`absolute top-2 sm:top-3 right-2 sm:right-3 text-xs ${getBadgeStyle()}`}>
           {getBadgeText()}
         </Badge>
-      </div>
+      </div>}
 
       <CardContent className="p-4 sm:p-6 space-y-3 sm:space-y-4">
         {/* Header */}

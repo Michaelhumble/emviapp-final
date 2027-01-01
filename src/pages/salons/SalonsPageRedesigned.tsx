@@ -1,3 +1,6 @@
+import SalonInspiration from '@/components/marketplace/SalonInspiration';
+import { hasReviewedSalonContact } from '@/lib/marketplace/reviewedListings';
+import { useLanguagePreference } from '@/hooks/useLanguagePreference';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from '@/context/auth';
 import { Button } from '@/components/ui/button';
@@ -16,6 +19,7 @@ import FAQAccordion from '@/components/faq/FAQAccordion';
 
 const SalonsPageRedesigned = () => {
   const { isSignedIn } = useAuth();
+  const vi = useLanguagePreference() === 'vi';
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const requestId = useRef(0);
@@ -54,7 +58,7 @@ const SalonsPageRedesigned = () => {
           .abortSignal(controller.signal);
         if (controller.signal.aborted) return;
         if (error) throw error;
-        setSalonSales((data || []) as unknown as SalonSale[]);
+        setSalonSales(((data || []) as unknown as SalonSale[]).filter(hasReviewedSalonContact));
       } catch {
         if (!controller.signal.aborted) setLoadError(true);
       } finally {
@@ -116,25 +120,21 @@ const SalonsPageRedesigned = () => {
     <>
       <SalonsPageSEO salons={salonSales} />
       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-purple-50">
-      <section className="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-800 text-white px-6 py-12 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold">Beauty Salons for Sale</h1>
-        <p className="mt-4 text-lg">Explore available salon listings and contact the seller to confirm details.</p>
-        <Button size="lg" className="mt-6" onClick={() => navigate('/sell-salon')}>List Your Salon</Button>
-      </section>
-      <div className="max-w-7xl mx-auto px-6 py-8" id="listings">
-        <h2 className="text-3xl font-bold mb-6">Current Listings</h2>
+      <div className="max-w-6xl mx-auto px-4 py-8" id="listings">
+        <h1 className="font-playfair text-4xl font-semibold text-foreground md:text-5xl">{vi ? 'Sang nhượng tiệm' : 'Beauty salons for sale'}</h1>
+        {salonSales.length > 0 && <h2 className="my-6 text-2xl font-semibold">{vi ? 'Tin đang đăng' : 'Current listings'}</h2>}
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><LoadingSkeleton count={3} /></div>
         ) : loadError ? (
           <p role="alert" className="text-muted-foreground py-8">Unable to load listings. Please refresh to try again.</p>
         ) : salonSales.length === 0 ? (
-          <p className="text-muted-foreground py-8">No current salon listings are available.</p>
+          <p className="text-muted-foreground py-8">{vi ? 'Hiện chưa có tin sang tiệm nào đủ thông tin để đăng.' : 'No salon sales are ready to show right now.'}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {salonSales.map(salon => <SalonSaleCard key={salon.id} salon={salon} onViewDetails={() => void handleViewSalonSaleDetails(salon)} />)}
           </div>
         )}
-        <div className="mt-10" />
+        <SalonInspiration sale start={0} />
         {/* Guides & Resources Section */}
         <section className="mb-12 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-lg p-8">
           <h2 className="text-3xl font-bold text-center mb-8">Guides & Resources for Salon Owners</h2>

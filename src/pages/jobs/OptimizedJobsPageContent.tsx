@@ -1,9 +1,10 @@
+import SalonInspiration from '@/components/marketplace/SalonInspiration';
+import { specialty } from '@/lib/marketplace/reviewedListings';
 /** PROTECTED: Do not modify without explicit approval. */
 import React, { useEffect, useState, Suspense, lazy, useMemo } from 'react';
 import { useOptimizedJobsData } from '@/hooks/useOptimizedJobsData';
 import RouteErrorBoundary from '@/components/error-handling/RouteErrorBoundary';
 
-import JobEmptyState from '@/components/jobs/JobEmptyState';
 import JobLoadingState from '@/components/jobs/JobLoadingState';
 import { useAuth } from '@/context/auth';
 import { Job } from '@/types/job';
@@ -91,7 +92,7 @@ const OptimizedJobsPageContent = () => {
   const filteredFreeJobs = useMemo(() => {
     if (activeIndustryTab === 'all') return freeJobs;
     return freeJobs.filter((job: any) =>
-      job.category?.toLowerCase() === activeIndustryTab ||
+      specialty(job.category) === activeIndustryTab ||
       job.industry?.toLowerCase() === activeIndustryTab
     );
   }, [freeJobs, activeIndustryTab]);
@@ -252,6 +253,98 @@ const OptimizedJobsPageContent = () => {
         {/* JOBS HERO (Above the fold) */}
         <JobsHero jobsCount={loading || error ? undefined : jobs.length} />
 
+        {/* Inline error (non-blocking) */}
+        {error && (
+          <div className="container mx-auto px-4 py-6">
+            <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
+              <p className="text-destructive">Error loading jobs: {error}</p>
+              <div className="mt-3">
+                <Button onClick={refresh} variant="outline">Try Again</Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Optional loading state placeholder (below hero only) */}
+        {loading && (
+          <div className="container mx-auto px-4 py-8">
+            <JobLoadingState />
+          </div>
+        )}
+
+        {/* Featured Paid Jobs (Paid tiers) */}
+        <div id="featured" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+          {paidJobsToShow.length > 0 && (
+            <FeaturedPaidJobsSection jobs={paidJobsToShow} />
+          )}
+        </div>
+
+
+        {/* JOBS SECTION - All Jobs / Free */}
+        <div id="browse" />
+        <section id="jobs-section" className="w-full py-12 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <header className="text-center mb-8">
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Latest Beauty Jobs</h2>
+              <p className="mt-2 text-muted-foreground">Find your next opportunity in the beauty industry</p>
+            </header>
+            {/* Removed FOMO message - same content for all users */}
+            {false && !isSignedIn && fomoEnabled !== false && (
+              <div className="mb-6 rounded-lg border bg-muted/30 p-4 text-sm text-muted-foreground">
+                Browse current openings.
+              </div>
+            )}
+            
+            {/* Industry Tabs */}
+            <div className="mb-8">
+              <Tabs value={activeIndustryTab} onValueChange={setActiveIndustryTab} className="w-full">
+                <TabsList className="mt-6 flex justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto sm:overflow-visible whitespace-nowrap sm:whitespace-normal flex-nowrap sm:flex-wrap rounded-none bg-transparent p-0 h-auto shadow-none border-0">
+                  {industryTabs.map((tab) => {
+                    const Icon = tab.icon;
+                    return (
+                      <TabsTrigger
+                        key={tab.id}
+                        value={tab.id}
+                        data-active={activeIndustryTab === tab.id}
+                        className="inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-sm hover:bg-muted/50 data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[state=active]:bg-primary/10 data-[state=active]:text-primary"
+                      >
+                        <Icon className="h-4 w-4" />
+                        <span className="hidden md:inline">{tab.label}</span>
+                        <span className="md:hidden">{tab.label.split(' ')[0]}</span>
+                      </TabsTrigger>
+                    );
+                  })}
+                </TabsList>
+
+                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto text-center mt-6 sm:mt-5">
+                  {filteredFreeJobs.length} job{filteredFreeJobs.length !== 1 ? 's' : ''} available
+                </p>
+
+                {industryTabs.map((tab) => (
+                  <TabsContent key={tab.id} value={tab.id} className="mt-0">
+
+                    {/* Free jobs feed (cap adjusted after paid) */}
+                    {filteredFreeJobs.length === 0 ? (
+                      loading || error ? null : <p className="py-4 text-center text-muted-foreground">No current openings in this selection.</p>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        {sortedFilteredFreeJobsLimited.map((job) => (
+                          <JobCard 
+                            key={job.id}
+                            job={job as Job} 
+                            onRenew={handleRenew}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </TabsContent>
+                ))}
+              </Tabs>
+            </div>
+            <SalonInspiration start={2} />
+          </div>
+        </section>
+
         {/* SEO Intro Content */}
         <section className="py-8 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -352,97 +445,6 @@ const OptimizedJobsPageContent = () => {
             })}
           </div>
         </div>
-
-        {/* Inline error (non-blocking) */}
-        {error && (
-          <div className="container mx-auto px-4 py-6">
-            <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
-              <p className="text-destructive">Error loading jobs: {error}</p>
-              <div className="mt-3">
-                <Button onClick={refresh} variant="outline">Try Again</Button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Optional loading state placeholder (below hero only) */}
-        {loading && (
-          <div className="container mx-auto px-4 py-8">
-            <JobLoadingState />
-          </div>
-        )}
-
-        {/* Featured Paid Jobs (Paid tiers) */}
-        <div id="featured" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-          {paidJobsToShow.length > 0 && (
-            <FeaturedPaidJobsSection jobs={paidJobsToShow} />
-          )}
-        </div>
-
-
-        {/* JOBS SECTION - All Jobs / Free */}
-        <div id="browse" />
-        <section id="jobs-section" className="w-full py-12 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <header className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Latest Beauty Jobs</h2>
-              <p className="mt-2 text-muted-foreground">Find your next opportunity in the beauty industry</p>
-            </header>
-            {/* Removed FOMO message - same content for all users */}
-            {false && !isSignedIn && fomoEnabled !== false && (
-              <div className="mb-6 rounded-lg border bg-muted/30 p-4 text-sm text-muted-foreground">
-                Browse current openings.
-              </div>
-            )}
-            
-            {/* Industry Tabs */}
-            <div className="mb-8">
-              <Tabs value={activeIndustryTab} onValueChange={setActiveIndustryTab} className="w-full">
-                <TabsList className="mt-6 flex justify-center gap-2 sm:gap-3 overflow-x-auto sm:overflow-visible whitespace-nowrap sm:whitespace-normal flex-nowrap sm:flex-wrap rounded-none bg-transparent p-0 h-auto shadow-none border-0">
-                  {industryTabs.map((tab) => {
-                    const Icon = tab.icon;
-                    return (
-                      <TabsTrigger
-                        key={tab.id}
-                        value={tab.id}
-                        data-active={activeIndustryTab === tab.id}
-                        className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm hover:bg-muted/50 data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[state=active]:bg-primary/10 data-[state=active]:text-primary"
-                      >
-                        <Icon className="h-4 w-4" />
-                        <span className="hidden md:inline">{tab.label}</span>
-                        <span className="md:hidden">{tab.label.split(' ')[0]}</span>
-                      </TabsTrigger>
-                    );
-                  })}
-                </TabsList>
-
-                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto text-center mt-6 sm:mt-5">
-                  {filteredFreeJobs.length} job{filteredFreeJobs.length !== 1 ? 's' : ''} available
-                </p>
-
-                {industryTabs.map((tab) => (
-                  <TabsContent key={tab.id} value={tab.id} className="mt-0">
-
-                    {/* Free jobs feed (cap adjusted after paid) */}
-                    {filteredFreeJobs.length === 0 ? (
-                      <JobEmptyState />
-                    ) : (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                        {sortedFilteredFreeJobsLimited.map((job) => (
-                          <JobCard 
-                            key={job.id}
-                            job={job as Job} 
-                            onRenew={handleRenew}
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </TabsContent>
-                ))}
-              </Tabs>
-            </div>
-          </div>
-        </section>
 
         {/* LAZY LOADED SECTIONS - Below the fold */}
         <Suspense fallback={<div className="py-8" />}>          

@@ -1,3 +1,4 @@
+import { hasReviewedJobContact } from '@/lib/marketplace/reviewedListings';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Job } from '@/types/job';
@@ -39,7 +40,7 @@ export function useOptimizedJobsData(params?: { isSignedIn: boolean; limit?: num
 
       if (controller.signal.aborted || requestRef.current !== controller) return;
       if (fetchError) throw fetchError;
-      const nextJobs: Job[] = preparePublicFeed(data || []);
+      const nextJobs: Job[] = preparePublicFeed((data || []).filter(hasReviewedJobContact));
       setJobs(previous => JSON.stringify(previous) === JSON.stringify(nextJobs) ? previous : nextJobs);
     } catch {
       if (controller.signal.aborted || requestRef.current !== controller) return;
