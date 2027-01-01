@@ -106,7 +106,7 @@ const BlogArticleLayout: React.FC<BlogArticleLayoutProps> = ({
                 </div>
               </div>
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 bg-gradient-to-r from-primary via-purple-600 to-pink-600 bg-clip-text text-transparent">
+              <h1 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight mb-6 bg-gradient-to-r from-primary via-purple-600 to-pink-600 bg-clip-text text-transparent">
                 {article.title}
               </h1>
 

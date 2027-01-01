@@ -218,7 +218,7 @@ const DynamicBlogCategory = () => {
           <div className="text-center max-w-4xl mx-auto mb-12">
             <div className="flex items-center justify-center gap-3 mb-6">
               <Tag className={`h-8 w-8 ${categoryStyle.color}`} />
-              <h1 className={`text-4xl md:text-5xl font-bold bg-gradient-to-r ${categoryStyle.gradient} bg-clip-text text-transparent`}>
+              <h1 className={`font-playfair text-4xl md:text-5xl font-semibold bg-gradient-to-r ${categoryStyle.gradient} bg-clip-text text-transparent`}>
                 {currentCategory.name}
               </h1>
             </div>
@@ -264,7 +264,7 @@ const DynamicBlogCategory = () => {
                         {article.readTime}
                       </div>
                     </div>
-                    <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors">
+                    <h3 className="font-playfair text-2xl font-semibold mb-4 group-hover:text-primary transition-colors">
                       {article.title}
                     </h3>
                     <p className="text-muted-foreground leading-relaxed mb-4">

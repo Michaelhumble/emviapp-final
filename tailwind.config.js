@@ -1,5 +1,4 @@
 
-const { fontFamily } = require('tailwindcss/defaultTheme');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -20,9 +19,10 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', ...fontFamily.sans],
-        inter: ['Inter', ...fontFamily.sans],
-        playfair: ['Playfair Display', 'serif'],
+        sans: ['var(--emvi-font-ui)'],
+        inter: ['var(--emvi-font-ui)'],
+        serif: ['var(--emvi-font-display)'],
+        playfair: ['var(--emvi-font-display)'],
       },
       colors: {
         'champagne': 'hsl(var(--premium-gold))',

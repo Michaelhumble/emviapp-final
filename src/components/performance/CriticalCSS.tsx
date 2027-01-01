@@ -14,7 +14,7 @@ export default function CriticalCSS({ criticalStyles }: CriticalCSSProps) {
     /* Reset and base styles */
     *, *::before, *::after { box-sizing: border-box; }
     html { line-height: 1.15; -webkit-text-size-adjust: 100%; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { margin: 0; font-family: var(--emvi-font-ui, Inter, system-ui, -apple-system, 'Segoe UI', sans-serif); }
     
     /* Critical layout styles */
     .header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }

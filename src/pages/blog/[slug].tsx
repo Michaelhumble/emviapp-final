@@ -169,7 +169,7 @@ const BlogArticlePage: React.FC = () => {
         {relatedArticles.length > 0 && (
           <Container className="py-16">
             <div className="border-t border-gray-200 pt-16">
-              <h2 className="text-3xl font-bold text-center mb-4">Related Articles</h2>
+              <h2 className="font-playfair text-3xl font-semibold text-center mb-4">Related Articles</h2>
               <p className="text-gray-600 text-center mb-12">
                 Continue exploring {article.category.toLowerCase()} insights and expert tips
               </p>

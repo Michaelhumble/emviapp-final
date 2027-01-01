@@ -80,7 +80,7 @@ const BlogArticleCard: React.FC<BlogArticleCardProps> = ({
         </div>
 
         {/* Title */}
-        <h3 className={`font-bold leading-tight mb-3 group-hover:text-primary transition-colors ${
+        <h3 className={`font-playfair font-semibold leading-tight mb-3 group-hover:text-primary transition-colors ${
           isFeatured ? 'text-2xl' : isCompact ? 'text-lg' : 'text-xl'
         }`}>
           <Link to={article.url} className="block">

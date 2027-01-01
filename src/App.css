@@ -347,5 +347,5 @@ textarea:focus {
 }
 
 .font-playfair {
-  font-family: 'Playfair Display', serif !important;
+  font-family: var(--emvi-font-display);
 }

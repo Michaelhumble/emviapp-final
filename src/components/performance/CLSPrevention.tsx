@@ -24,18 +24,6 @@ export default function CLSPrevention() {
       });
     };
 
-    // Prevent shifts from web fonts
-    const preventFontShifts = () => {
-      // Use font-display: swap in CSS combined with preload
-      const fontLink = document.createElement('link');
-      fontLink.rel = 'preload';
-      fontLink.as = 'font';
-      fontLink.href = '/fonts/Inter-var.woff2';
-      fontLink.type = 'font/woff2';
-      fontLink.crossOrigin = 'anonymous';
-      document.head.appendChild(fontLink);
-    };
-
     // Prevent shifts from dynamic content
     const preventDynamicShifts = () => {
       const dynamicContainers = document.querySelectorAll('[data-dynamic]') as NodeListOf<HTMLElement>;
@@ -98,7 +86,6 @@ export default function CLSPrevention() {
 
     // Apply all CLS prevention techniques
     reserveImageSpace();
-    preventFontShifts();
     preventDynamicShifts();
     preventAdShifts();
     observeLayoutShifts();
@@ -131,13 +118,8 @@ export default function CLSPrevention() {
         height: auto;
       }
       
-      /* Prevent font loading shifts */
-      @font-face {
-        font-family: 'Inter';
-        font-display: swap;
-        src: url('/fonts/Inter-var.woff2') format('woff2-variations');
-      }
-      
+      /* Fonts are loaded once by index.html. */
+
       /* Aspect ratio containers to prevent shifts */
       .aspect-video {
         aspect-ratio: 16 / 9;

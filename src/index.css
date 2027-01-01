@@ -1,8 +1,14 @@
+@import './styles/prose-enhanced.css';
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* EmviApp brand typography: functional UI and editorial display. */
+:root {
+  --emvi-font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --emvi-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
 
 /* Bottom Sheet Animation */
 @keyframes slide-in-bottom {
@@ -23,7 +29,6 @@
   font-variant-numeric: tabular-nums;
 }
 @import './styles/chat-premium.css';
-@import './styles/prose-enhanced.css';
 @import './styles/gradient-text.css';
 @import './styles/affiliates.css';
 @import './styles/marketing.css';
@@ -280,7 +285,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: var(--emvi-font-ui);
     font-weight: 400;
     color: hsl(var(--foreground));
     line-height: 1.6;
@@ -290,10 +295,13 @@
     font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   }
   
+  /* Form controls stay functional even inside an editorial section. */
+  button, input, select, textarea { font-family: var(--emvi-font-ui); }
+
   /* Premium Typography system */
   h1, h2, h3, h4, h5, h6 {
     /* Inter for functional headings; Playfair Display is opt-in via .font-playfair */
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: var(--emvi-font-ui);
     font-weight: 600;
     color: hsl(var(--foreground));
     line-height: 1.2;
@@ -303,14 +311,14 @@
   
   /* Chat premium typography */
   .chat-premium {
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--emvi-font-ui);
     font-weight: 500;
     letter-spacing: -0.01em;
     font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   }
   
   .chat-luxury {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--emvi-font-display);
     font-weight: 500;
     letter-spacing: -0.005em;
     font-feature-settings: "kern" 1, "liga" 1, "dlig" 1;
@@ -657,7 +665,7 @@
 @layer components {
   /* Editorial display heading (Playfair Display, EN + VI diacritics) */
   .pearl-display {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--emvi-font-display);
     font-weight: 600;
     letter-spacing: -0.015em;
     line-height: 1.08;
@@ -809,8 +817,8 @@ body:has([data-emvi-mobile-menu]) .sunshine-launcher-wrap {
     letter-spacing: -0.02em;
     line-height: 1.2;
   }
-  .pearl-refined h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.75rem, 3vw, 2.5rem); }
-  .pearl-refined h3 { font-family: 'Inter', sans-serif; font-size: clamp(1.125rem, 2vw, 1.5rem); }
+  .pearl-refined h2 { font-family: var(--emvi-font-display); font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  .pearl-refined h3 { font-family: var(--emvi-font-ui); font-size: clamp(1.125rem, 2vw, 1.5rem); }
   .pearl-refined p.text-primary { color: hsl(var(--ink-secondary)); }
   .pearl-refined :is(p,blockquote) { font-size: 1rem; line-height: 1.7; }
   .pearl-refined :is(button,a[role="button"]) {
@@ -818,7 +826,7 @@ body:has([data-emvi-mobile-menu]) .sunshine-launcher-wrap {
     height: auto;
     white-space: normal;
     text-wrap: pretty;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--emvi-font-ui);
     font-size: 0.9375rem;
   }
   .pearl-refined button.bg-card:not([data-state]):not([aria-pressed]) {
@@ -953,8 +961,8 @@ body:has(.premium-experience) .footer-obsidian { padding-right: 0; background-im
 .premium-sunshine-banner { max-width:calc(1320px - 8vw); margin:26px auto; padding:18px 30px; display:flex; align-items:center; gap:26px; border:1px solid hsl(var(--premium-cosmic)/.45); border-radius:20px; background:linear-gradient(110deg,hsl(var(--premium-lavender)),hsl(var(--background)),hsl(var(--premium-lavender))); }
 .premium-sun { width:142px; height:142px; display:grid; place-items:center; font-size:clamp(28px,5vw,70px); line-height:1; background:var(--gradient-sunshine); border-radius:50%; flex:none; box-shadow:var(--shadow-sunshine); animation:premium-sun-float 5s ease-in-out infinite; }
 .premium-sunshine-banner > div { flex:1; }
-.premium-sunshine-banner h2 { font-family:Inter,sans-serif; font-size:27px; color:hsl(var(--primary)); font-weight:600; line-height:1.2; }
-.premium-sunshine-banner h2 em { font-family:'Playfair Display',Georgia,serif; }
+.premium-sunshine-banner h2 { font-family: var(--emvi-font-ui); font-size:27px; color:hsl(var(--primary)); font-weight:600; line-height:1.2; }
+.premium-sunshine-banner h2 em { font-family: var(--emvi-font-display); }
 .premium-sunshine-banner strong { display:block; margin:5px 0; font-size:15px; }
 .premium-sunshine-banner p { font-size:14px; color:hsl(var(--ink-secondary)); }
 .premium-sunshine-banner button { white-space:normal; height:auto; min-height:44px; }
@@ -965,7 +973,7 @@ body:has(.premium-experience) .footer-obsidian { padding-right: 0; background-im
 .premium-trust p { font-size:12px; margin-top:3px; color:hsl(var(--ink-secondary)); }
 .premium-marketplace { max-width:1320px; margin:auto; padding:32px 4vw; border-top:1px solid hsl(var(--border)); scroll-margin-top:85px; }
 .premium-marketplace-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
-.premium-marketplace-heading h2 { font-family:'Playfair Display',Georgia,serif; font-size:34px; line-height:1.15; font-weight:600; }
+.premium-marketplace-heading h2 { font-family: var(--emvi-font-display); font-size:34px; line-height:1.15; font-weight:600; }
 .premium-marketplace-tabs { border-radius:25px; background:hsl(var(--soft-violet)); height:auto; padding:4px; flex:none; }
 .premium-marketplace-tabs button { min-height:44px; border-radius:22px; color:hsl(var(--primary)); }
 .premium-marketplace-tabs button[data-state=active] { background:hsl(var(--primary)); color:hsl(var(--primary-foreground)); }
@@ -988,7 +996,7 @@ body:has(.premium-experience) .footer-obsidian { padding-right: 0; background-im
 .premium-service-intro img { position:absolute; inset:0 0 0 auto; width:55%; height:100%; object-fit:cover; }
 .premium-service-intro::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,hsl(var(--background)) 28%,hsl(var(--background)/0) 75%); }
 .premium-service-intro > div { position:relative; z-index:1; max-width:580px; }
-.premium-service-intro h2 { font-family:'Playfair Display',Georgia,serif; font-size:48px; font-weight:600; line-height:1.1; }
+.premium-service-intro h2 { font-family: var(--emvi-font-display); font-size:48px; font-weight:600; line-height:1.1; }
 .premium-service-intro p { margin-top:18px; max-width:460px; font-size:16px; }
 .premium-service-intro .premium-eyebrow { margin:0 0 12px; }
 .premium-service-intro button,.premium-service-intro a { margin-top:22px; }
@@ -1261,4 +1269,13 @@ body:has([data-emvi-mobile-menu]) .emvi-consent { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .emvi-mobile-menu, .emvi-mobile-menu-scrim { animation: none; }
+}
+
+
+/* Legacy editorial templates use the same headline face as the Journal.
+   Keep general marketplace and account headings in Inter; explicit font utilities
+   can still override this low-specificity default. */
+:where(main:has(.prose)) h1,
+:where(article:has(h1)) :is(h1, h2) {
+  font-family: var(--emvi-font-display);
 }

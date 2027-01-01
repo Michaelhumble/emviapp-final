@@ -6,11 +6,11 @@ interface LCPOptimizerProps {
   criticalCSS?: string;
 }
 
+const NO_EXTRA_FONTS: string[] = [];
+
 export default function LCPOptimizer({ 
   criticalImages = [], 
-  preloadFonts = [
-    'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap'
-  ],
+  preloadFonts = NO_EXTRA_FONTS,
   criticalCSS 
 }: LCPOptimizerProps) {
   
@@ -25,8 +25,10 @@ export default function LCPOptimizer({
       document.head.appendChild(link);
     });
 
-    // Preload critical fonts
+    // Brand fonts already load from index.html; optional extra stylesheets
+    // are only added when not already loaded.
     preloadFonts.forEach(href => {
+      if (Array.from(document.querySelectorAll<HTMLLinkElement>('link[href]')).some(link => link.href === new URL(href, document.baseURI).href)) return;
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'style';
@@ -97,9 +99,6 @@ export default function LCPOptimizer({
       {criticalCSS && (
         <style dangerouslySetInnerHTML={{ __html: criticalCSS }} />
       )}
-      
-      {/* Resource hints */}
-      <link rel="preload" href="/fonts/Inter-var.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       
       {/* Optimize viewport for mobile */}
       <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
