@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { useOptimizedJobsData } from '@/hooks/useOptimizedJobsData';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import JobLoadingState from '@/components/jobs/JobLoadingState';
@@ -20,6 +19,7 @@ import { Helmet } from 'react-helmet-async';
 import { jobPostingJsonLd, type JobPostingData } from "@/lib/seo/jsonld";
 import { SITE_BASE_URL } from '@/config/seo';
 import { PUBLIC_JOB_COLUMNS } from '@/lib/jobs/publicJobColumns';
+import { isPublicFeedEligible, mapPublicJob } from '@/lib/jobs/publicJobFeed';
 import ApplyFreeDialog from '@/components/jobs/ApplyFreeDialog';
 import { takePendingApplication } from '@/lib/jobs/applicationDraft';
 
@@ -28,61 +28,45 @@ const JobDetailPage = () => {
   const jobId = params.jobId || params.id || params.cityState;
   const navigate = useNavigate();
   const location = useLocation();
-  const { jobs, loading } = useOptimizedJobsData();
+  const [loading, setLoading] = useState(true);
   const [job, setJob] = useState<Job | null>(null);
   const [applyOpen, setApplyOpen] = useState(false);
 
-  // Restore an application the visitor started before signing up/in.
+  // Fetch the exact record directly; do not wait for an unrelated marketplace feed.
   useEffect(() => {
-    const pending = takePendingApplication();
-    if (pending && pending === jobId) setApplyOpen(true);
-  }, [jobId]);
-
-
-  // Get state from navigation (if coming from global jobs page)
-  const { fromGlobalJobs, suggestIndustry } = location.state || {};
-
-  useEffect(() => {
-    if (jobs.length > 0 && jobId) {
-      const foundJob = jobs.find(j => j.id === jobId);
-      setJob(foundJob || null);
-    }
-  }, [jobs, jobId]);
-
-  // Fallback: if not found in hook, fetch directly by id so expired jobs still render
-  useEffect(() => {
+    const controller = new AbortController();
+    setJob(null);
+    setApplyOpen(false);
+    setLoading(true);
+    if (!jobId) { setLoading(false); return () => controller.abort(); }
     const fetchById = async () => {
-      if (!job && jobId && !loading) {
-        const { data } = await (supabaseBypass as any)
+      try {
+        const { data, error } = await (supabaseBypass as any)
           .from('jobs')
           .select(PUBLIC_JOB_COLUMNS)
           .eq('id', jobId)
+          .abortSignal(controller.signal)
           .maybeSingle();
-        if (data) {
-          const j: Job = {
-            id: data.id,
-            title: data.title,
-            description: data.description,
-            company: data.title,
-            location: data.location,
-            compensation_details: data.compensation_details,
-            salary_range: data.compensation_details,
-            specialties: [],
-            category: data.category,
-            status: data.status,
-            pricing_tier: data.pricing_tier || 'free',
-            created_at: data.created_at,
-            updated_at: data.updated_at,
-            user_id: data.user_id,
-            expires_at: data.expires_at,
-            contact_info: typeof data.contact_info === 'object' ? (data.contact_info as any) : {},
-          };
-          setJob(j);
-        }
+        if (controller.signal.aborted) return;
+        if (!error && data && isPublicFeedEligible(data)) setJob(mapPublicJob(data) as Job);
+      } catch {
+        if (!controller.signal.aborted) setJob(null);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
-    fetchById();
-  }, [job, jobId, loading]);
+    void fetchById();
+    return () => controller.abort();
+  }, [jobId]);
+
+  // Open the existing application dialog only after a current listing is resolved.
+  useEffect(() => {
+    if (!job || job.id !== jobId || !isPublicFeedEligible(job)) return;
+    const pending = takePendingApplication();
+    if (pending === jobId || new URLSearchParams(location.search).get('apply') === '1') setApplyOpen(true);
+  }, [job, jobId, location.search]);
+
+  const { fromGlobalJobs, suggestIndustry } = location.state || {};
 
   const handleBack = () => {
     if (fromGlobalJobs) {
@@ -98,7 +82,7 @@ const JobDetailPage = () => {
   };
 
   const handleApply = () => {
-    setApplyOpen(true);
+    if (job && job.id === jobId && isPublicFeedEligible(job)) setApplyOpen(true);
   };
 
 
@@ -127,7 +111,7 @@ const JobDetailPage = () => {
   // when a job resolves after the loading/not-found states).
   const photos = useMemo(() => (job ? normalizeJobPhotos(job) : []), [job]);
 
-  if (loading) {
+  if (loading || (job && job.id !== jobId)) {
     return <JobLoadingState />;
   }
 
@@ -202,7 +186,7 @@ const JobDetailPage = () => {
   const title = `${job.title} - ${job.location || 'Beauty Job'} | EmviApp`;
   const description = job.description 
     ? `${job.description.slice(0, 140)}... Apply now on EmviApp.`
-    : `Apply for ${job.title} position in ${job.location || 'multiple locations'}. Join thousands of beauty professionals on EmviApp.`;
+    : `Apply for ${job.title} position in ${job.location || 'multiple locations'}. Explore current beauty-industry openings on EmviApp.`;
 
   // Build JobPosting JSON-LD props
   const jobData: JobPostingData = {
@@ -510,7 +494,7 @@ const JobDetailPage = () => {
         </div>
 
         <ApplyFreeDialog
-          open={applyOpen}
+          open={applyOpen && isActive}
           onOpenChange={setApplyOpen}
           jobId={job.id}
           jobTitle={job.title || 'This job'}

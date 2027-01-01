@@ -91,3 +91,36 @@ test('draft quarantine migration is restrictive, read-only and contains owner ex
   assert.match(source,/expires_at > now\(\)/);
   assert.doesNotMatch(source,/^\s*(delete|update|truncate|drop)\s/im);
 });
+
+test('draft salon search RPC no longer bypasses RLS, respects visibility and bounds page size', () => {
+  const source=readFileSync(new URL('../docs/launch-gates/search_salon_sales_optimized.draft.sql',import.meta.url),'utf8');
+  assert.match(source,/security invoker/);
+  assert.match(source,/set search_path = ''/);
+  assert.match(source,/from public\.salon_sales/);
+  assert.match(source,/s\.is_private is false or auth\.uid\(\) is not null/);
+  assert.match(source,/s\.seed_tag is null/);
+  assert.match(source,/s\.expires_at > now\(\)/);
+  assert.match(source,/least\(greatest\(coalesce\(page_limit,20\),1\),50\)/);
+});
+
+test('job cards have a working detail and apply route, not a placeholder handler', () => {
+  const source=readFileSync(new URL('../src/components/jobs/JobCard.tsx',import.meta.url),'utf8');
+  assert.match(source,/navigate\(detailPath,/);
+  assert.match(source,/navigate\(detailPath \+ "\?apply=1"/);
+  assert.match(source,/disabled=\{isExpired\}/);
+  assert.doesNotMatch(source,/Handle apply/);
+});
+test('detail route fetches exact public job and only opens apply for eligible listing', () => {
+  const source=readFileSync(new URL('../src/pages/JobDetailPage.tsx',import.meta.url),'utf8');
+  assert.match(source,/\.eq\('id', jobId\)/);
+  assert.match(source,/\.abortSignal\(controller.signal\)/);
+  assert.match(source,/isPublicFeedEligible\(data\)/);
+  assert.match(source,/get\('apply'\) === '1'/);
+  assert.match(source,/open=\{applyOpen && isActive\}/);
+  assert.doesNotMatch(source,/useOptimizedJobsData\(/);
+});
+
+test('explicit QA markers are excluded without blocking names like Qatar', () => {
+  assert.equal(isPublicFeedEligible({...valid,title:' QA-fixture'},now),false);
+  assert.equal(isPublicFeedEligible({...valid,title:'Qatar Salon'},now),true);
+});

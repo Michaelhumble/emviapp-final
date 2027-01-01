@@ -1,13 +1,11 @@
 import React from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '@/context/auth';
+import { useNavigate } from 'react-router-dom';
 import { Job } from '@/types/job';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { MapPin, Clock, DollarSign, Star } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
-import JobCardContact from '@/components/jobs/JobCardContact';
 import { getStableKey } from '@/utils/getStableKey';
 
 interface JobCardProps {
@@ -17,8 +15,7 @@ interface JobCardProps {
 
 export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
   const navigate = useNavigate();
-  const location = useLocation();
-  const { isSignedIn } = useAuth();
+  const detailPath = `/jobs/${encodeURIComponent(job.id)}`;
   
   const formatSalary = (salary: any) => {
     if (typeof salary === 'number') return `$${salary.toLocaleString()}`;
@@ -122,31 +119,12 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
 
       <CardFooter className="pt-3 border-t">
         <div className="w-full space-y-3">
-          {/* Contact Information - Conditional based on auth */}
-          {isSignedIn ? (
-            <JobCardContact 
-              phoneNumber={job.contact_info?.phone} 
-              email={job.contact_info?.email}
-              contactName={job.contact_info?.owner_name || job.company}
-            />
-          ) : (
-            <div className="text-sm">
-              <button
-                type="button"
-                data-testid="signin-to-view-contact"
-                className="text-primary hover:underline"
-                onClick={() => navigate('/signin', { state: { redirectTo: location.pathname } })}
-                aria-label="Sign in to view contact information"
-              >
-                Sign in to view contact info
-              </button>
-            </div>
-          )}
-          
+          <p className="text-sm text-muted-foreground">Apply free through EmviApp.</p>
           <div className="flex gap-2 w-full">
             <Button 
               className="flex-1 touch-manipulation min-h-[44px]" 
               size="sm"
+              onClick={() => navigate(detailPath, { state: { fromGlobalJobs: true } })}
             >
               View Details
             </Button>
@@ -154,7 +132,8 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onRenew }) => {
               variant="outline" 
               size="sm"
               className="touch-manipulation min-h-[44px]"
-              onClick={() => {/* Handle apply */}}
+              disabled={isExpired}
+              onClick={() => navigate(detailPath + "?apply=1", { state: { fromGlobalJobs: true } })}
             >
               Apply
             </Button>

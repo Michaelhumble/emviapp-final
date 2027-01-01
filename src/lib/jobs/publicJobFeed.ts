@@ -3,13 +3,14 @@
  * Eligibility is not evidence of owner verification. */
 export const LEGACY_JOB_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 
-type Listing = { id?: unknown; status?: unknown; seed_tag?: unknown; created_at?: unknown; expires_at?: unknown };
+type Listing = { id?: unknown; title?: unknown; status?: unknown; seed_tag?: unknown; created_at?: unknown; expires_at?: unknown };
 
 const dateMillis = (value: unknown): number =>
   typeof value === 'string' && value.trim() !== '' ? Date.parse(value) : NaN;
 
 export function isPublicFeedEligible(job: Listing, now = Date.now()): boolean {
   if (typeof job.id !== 'string' || !job.id || job.status !== 'active' || job.seed_tag != null) return false;
+  if (typeof job.title === 'string' && /^\s*QA([\s_-]|$)/i.test(job.title)) return false;
   const created = dateMillis(job.created_at);
   if (!Number.isFinite(created) || created > now) return false;
   if (job.expires_at != null) {
