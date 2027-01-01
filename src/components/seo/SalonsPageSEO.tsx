@@ -30,7 +30,7 @@ const SalonsPageSEO: React.FC<SalonsPageSEOProps> = ({
   const pageText = currentPage > 1 ? ` - Page ${currentPage}` : '';
   
   const title = `Beauty Salons${locationText} | EmviApp${pageText}`;
-  const description = `Find premium beauty salons${locationText} on EmviApp. Connect with top nail salons, hair salons, and beauty establishments. ${salons.length} verified salons available.`;
+  const description = `Find premium beauty salons${locationText} on EmviApp. Connect with top nail salons, hair salons, and beauty establishments. ${salons.length} listings shown. Availability may change.`;
 
   // Generate ItemList structured data for visible salons
   const itemListSchema = {

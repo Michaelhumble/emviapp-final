@@ -8,7 +8,7 @@ import { useAuth } from '@/context/auth';
 import { useNavigate } from 'react-router-dom';
 import { supabaseBypass } from '@/types/supabase-bypass';
 import { toast } from 'sonner';
-import ImageWithFallback from '@/components/ui/ImageWithFallback';
+import ListingPhoto from './ListingPhoto';
 import ContactInfoGate from "@/components/jobs/ContactInfoGate";
 
 interface SalonSaleCardProps {
@@ -25,7 +25,7 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
   const { isSignedIn, user, userRole } = useAuth();
   
   // Smart lock detection: Only lock premium listings or those with contact info
-  const shouldLock = !isSignedIn && (salon.is_featured || salon.is_urgent || salon.contact_phone || salon.contact_email || salon.selected_pricing_tier !== 'basic');
+  const shouldLock = !isSignedIn;
   
   const navigate = useNavigate();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -92,7 +92,7 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
   const getBadgeText = () => {
     if (salon.is_urgent) return "URGENT";
     if (salon.is_featured) return "FEATURED";
-    return "PREMIUM";
+    return "LISTED";
   };
 
   // Get the main image to display
@@ -101,8 +101,7 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
     if (images.length > 0 && images[currentImageIndex]) {
       return images[currentImageIndex];
     }
-    // Fallback to a default salon image
-    return '/lovable-uploads/f7ba1d82-2928-4e73-a61b-112e5aaf5b7e.png';
+    return undefined;
   };
 
   // Format price
@@ -139,17 +138,15 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
   };
 
   const images = salon.images || [];
-  console.log('SalonSaleCard salon:', salon.salon_name, 'images:', images);
 
   return (
     <Card className={`group overflow-hidden bg-card border-border transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 ${className}`}>
       {/* Image Gallery */}
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-        <ImageWithFallback
+        <ListingPhoto
           src={getCurrentImage()}
           alt={salon.salon_name}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          businessName={salon.salon_name}
         />
         
         {/* Gallery Navigation - Mobile optimized */}
@@ -286,7 +283,7 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
               🔒 Sign in to view contact info
             </div>
           </div>
-        ) : (
+        ) : (salon.contact_name || salon.contact_phone || salon.contact_email) ? (
           <div className="bg-gradient-to-r from-green-50 to-blue-50 border border-green-200/50 rounded-lg p-3 space-y-2 mb-3">
             <div className="text-xs font-semibold text-gray-700 mb-2 flex items-center gap-1">
               <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
@@ -316,17 +313,10 @@ const SalonSaleCard: React.FC<SalonSaleCardProps> = ({
               )}
             </div>
           </div>
-        )}
+        ) : null}
 
-        {/* FOMO & Social Proof Elements */}
+        {/* Listing plan and expiration */}
         <div className="space-y-2 mb-3">
-          {/* Views/Popularity indicator */}
-          <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            <span>👀 Viewed 42 times</span>
-            <span>💾 8 saves</span>
-            <span>📅 3 scheduled visits</span>
-          </div>
-          
           {/* Plan badge and days remaining */}
           <div className="flex items-center justify-between">
             <Badge 

@@ -124,3 +124,32 @@ test('explicit QA markers are excluded without blocking names like Qatar', () =>
   assert.equal(isPublicFeedEligible({...valid,title:' QA-fixture'},now),false);
   assert.equal(isPublicFeedEligible({...valid,title:'Qatar Salon'},now),true);
 });
+
+test('public salon pages use the public field allowlist and current listing cards', () => {
+  const columns=readFileSync(new URL('../src/lib/salons/publicSalonColumns.ts',import.meta.url),'utf8');
+  for(const name of ['contact_phone','contact_email','monthly_revenue','address','payment_intent_id']) assert.ok(!columns.includes("'" + name + "'"));
+  const page=readFileSync(new URL('../src/pages/salons/SalonsPageRedesigned.tsx',import.meta.url),'utf8');
+  assert.match(page,/select\(PUBLIC_SALON_COLUMNS\)/);
+  assert.match(page,/<SalonSaleCard/);
+  assert.doesNotMatch(page,/import \{ realSalonListings|PremiumSalonHero|SuccessStories/);
+  assert.match(page,/searchParams.get\('listing'\)/);
+  const home=readFileSync(new URL('../src/components/home/SalonsForSale.tsx',import.meta.url),'utf8');
+  assert.doesNotMatch(home,/Recently sold|onViewDetails=\{\(\) => \{\}\}/);
+  assert.match(home,/PUBLIC_SALON_COLUMNS/);
+});
+test('artist directory uses actual records rather than inflated social proof', () => {
+  const page=readFileSync(new URL('../src/pages/Artists.tsx',import.meta.url),'utf8');
+  assert.match(page,/<ArtistForHireCard/);
+  assert.doesNotMatch(page,/10K\+|4\.9\/5|require\(/);
+  assert.match(page,/Verification is not universal/);
+});
+
+test('salon cards and modal do not misrepresent photos or fabricated engagement', () => {
+  const card=readFileSync(new URL('../src/components/salons/SalonSaleCard.tsx',import.meta.url),'utf8');
+  const modal=readFileSync(new URL('../src/components/salons/SalonDetailModal.tsx',import.meta.url),'utf8');
+  const photo=readFileSync(new URL('../src/components/salons/ListingPhoto.tsx',import.meta.url),'utf8');
+  assert.doesNotMatch(card,/Viewed 42 times|8 saves|3 scheduled visits|lovable-uploads/);
+  assert.match(card,/<ListingPhoto/);assert.match(modal,/<ListingPhoto/);
+  assert.match(photo,/Photo unavailable/);
+  assert.doesNotMatch(modal,/console.log\('SalonDetailModal salon data/);
+});

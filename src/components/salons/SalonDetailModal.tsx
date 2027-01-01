@@ -1,13 +1,13 @@
 
 import React, { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { RealSalonListing } from '@/data/salons/realSalonListings';
+import type { RealSalonListing } from '@/data/salons/realSalonListings';
 import { Button } from '@/components/ui/button';
 import { MapPin, DollarSign, Clock, User, Mail, Phone, ChevronLeft, ChevronRight, Edit, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/context/auth';
 import { useNavigate } from 'react-router-dom';
-import ImageWithFallback from '@/components/ui/ImageWithFallback';
+import ListingPhoto from './ListingPhoto';
 import { supabaseBypass } from '@/types/supabase-bypass';
 import { toast } from 'sonner';
 import ContactInfoGate from "@/components/jobs/ContactInfoGate";
@@ -57,8 +57,6 @@ const SalonDetailModal: React.FC<SalonDetailModalProps> = ({ salon, isOpen, onCl
 
   // Filter valid images
   const validImages = salon.images?.filter(img => img && img.trim() && img !== 'null' && img !== 'undefined') || [];
-  console.log('SalonDetailModal salon data:', salon);
-  console.log('SalonDetailModal validImages:', validImages);
 
   // Navigation functions for image gallery
   const nextImage = () => {
@@ -112,11 +110,10 @@ const SalonDetailModal: React.FC<SalonDetailModalProps> = ({ salon, isOpen, onCl
             <div className="relative">
               {/* Main Image - Mobile optimized height */}
               <div className="relative h-48 sm:h-64 md:h-80 overflow-hidden rounded-lg">
-                <ImageWithFallback
+                <ListingPhoto
                   src={validImages[currentImageIndex]}
                   alt={salon.name}
                   className="w-full h-full object-cover"
-                  businessName={salon.name}
                 />
                 
                 {/* Navigation arrows */}
@@ -154,12 +151,11 @@ const SalonDetailModal: React.FC<SalonDetailModalProps> = ({ salon, isOpen, onCl
                         index === currentImageIndex ? 'border-purple-500' : 'border-gray-200'
                       }`}
                     >
-                      <ImageWithFallback
+                      <ListingPhoto
                         src={imageUrl}
                         alt={`Preview ${index + 1}`}
                         className="w-full h-full object-cover"
-                        businessName={salon.name}
-                      />
+                            />
                       {index === currentImageIndex && (
                         <div className="absolute inset-0 bg-purple-500/20"></div>
                       )}

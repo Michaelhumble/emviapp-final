@@ -2,12 +2,13 @@
 import { supabase } from "@/integrations/supabase/client";
 import { SalonSale, SalonSaleFormValues } from "@/types/salonSale";
 import { toast } from "sonner";
+import { PUBLIC_SALON_COLUMNS } from "@/lib/salons/publicSalonColumns";
 
 export async function fetchSalonSales() {
   try {
     const { data, error } = await supabase
       .from('salon_sales')
-      .select('*, photos:salon_sale_photos(*)')
+      .select(`${PUBLIC_SALON_COLUMNS}, photos:salon_sale_photos(id, salon_sale_id, photo_url, order_number, created_at)`)
       .eq('status', 'active')
       .order('is_featured', { ascending: false })
       .order('created_at', { ascending: false });
@@ -17,7 +18,7 @@ export async function fetchSalonSales() {
       return [];
     }
 
-    return data as SalonSale[];
+    return data as unknown as SalonSale[];
   } catch (error) {
     console.error('Exception when fetching salon sales:', error);
     return [];
@@ -26,10 +27,12 @@ export async function fetchSalonSales() {
 
 export async function fetchSalonSaleById(id: string) {
   try {
-    // First fetch the salon sale
+    // Signed-out details use the public projection; RLS governs signed-in reads.
+    const { data: sessionData } = await supabase.auth.getSession();
+    const detailColumns = sessionData.session ? '*' : PUBLIC_SALON_COLUMNS;
     const { data: salonSale, error } = await supabase
       .from('salon_sales')
-      .select('*')
+      .select(detailColumns)
       .eq('id', id)
       .single();
 
@@ -50,7 +53,7 @@ export async function fetchSalonSaleById(id: string) {
     }
 
     return {
-      ...salonSale as SalonSale,
+      ...salonSale as unknown as SalonSale,
       photos: photos || []
     };
   } catch (error) {
@@ -246,3 +249,4 @@ export function formatCurrency(value: number): string {
     maximumFractionDigits: 0,
   }).format(value);
 }
+

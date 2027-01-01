@@ -10,6 +10,7 @@ import ComprehensiveSEO from "@/components/seo/ComprehensiveSEO";
 import { buildBreadcrumbJsonLd } from "@/components/seo/jsonld";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import FAQAccordion from '@/components/faq/FAQAccordion';
+import { CITIES, ROLES } from '@/seo/locations/seed';
 
 const Artists = () => {
   const { isSignedIn } = useAuth();
@@ -48,7 +49,7 @@ const Artists = () => {
         name: "How do I hire artists on EmviApp?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Browse verified artists, view their specialties and locations, then contact or book through their profiles."
+          text: "Browse available artist profiles and review their specialties and locations."
         }
       },
       {
@@ -79,28 +80,12 @@ const Artists = () => {
     <Layout>
       <ComprehensiveSEO 
         title="Hire Top Beauty Artists - Nail Tech, Hair Stylists & More | EmviApp"
-        description="Connect with verified beauty artists offering premium services. Browse nail technicians, hair stylists, barbers with proven khách sang experience and tip cao results."
+        description="Browse nail technicians, hair stylists, barbers and other beauty professionals by location and specialty."
         canonicalUrl="https://www.emvi.app/artists"
         structuredData={[buildBreadcrumbJsonLd([
           { name: 'Home', url: 'https://www.emvi.app' },
           { name: 'Artists', url: 'https://www.emvi.app/artists' }
         ]), jsonLd, faqJsonLd, {
-          "@context": "https://schema.org",
-          "@type": "Person",
-          "name": "Premium Beauty Artists",
-          "jobTitle": "Beauty Professional",
-          "description": "Verified beauty professionals offering nail tech, hair styling, barber, and wellness services with proven expertise.",
-          "url": "https://www.emvi.app/artists",
-          "worksFor": {
-            "@type": "Organization",
-            "name": "EmviApp"
-          },
-          "hasOccupation": {
-            "@type": "Occupation",
-            "name": "Beauty Professional",
-            "experienceRequirements": "Verified expertise in beauty services"
-          }
-        }, {
           "@context": "https://schema.org",
           "@type": "FAQPage",
           "mainEntity": [
@@ -109,7 +94,7 @@ const Artists = () => {
               "name": "How do I connect with artists on EmviApp?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Browse verified artist profiles, view their specialties and portfolios, then contact them directly through our secure messaging system or request their services for immediate booking."
+                "text": "Review artist profiles, specialties and portfolios. Confirm availability and terms directly."
               }
             },
             {
@@ -117,7 +102,7 @@ const Artists = () => {
               "name": "Are all artists verified and licensed?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Every artist undergoes verification including license validation, portfolio review, and background checks to ensure you're connecting with qualified professionals who maintain khách sang standards."
+                "text": "Verification is not universal. Confirm credentials, licenses and references independently before hiring."
               }
             },
             {
@@ -125,7 +110,7 @@ const Artists = () => {
               "name": "What specialties can I find on the platform?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Our network includes nail technicians, hair stylists, barbers, massage therapists, estheticians, makeup artists, brow & lash specialists, and tattoo artists with proven tip cao results."
+                "text": "EmviApp supports nail, hair, barber, massage, skincare, makeup, brows and lashes, and tattoo specialties. Availability varies."
               }
             },
             {
@@ -162,7 +147,7 @@ const Artists = () => {
                 Top Beauty Pros — Available Now
               </h2>
             <p className="mt-3 text-white/85 text-base md:text-lg">
-              Verified beauty professionals. Contact details for verified employers.
+              Browse available profiles and confirm each professional's qualifications.
             </p>
               <div className="mt-6 flex items-center justify-center gap-3">
                 <a href="#artists-grid">
@@ -172,9 +157,7 @@ const Artists = () => {
                   <Button size="lg" variant="outline" className="backdrop-blur">Create Free Profile</Button>
                 </a>
               </div>
-              <div className="mt-6 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm mx-auto bg-white/10 text-white border-white/20">
-                <span>4.9 avg rating • 10K+ pros • 50+ cities</span>
-              </div>
+
             </div>
           </div>
         </Container>
@@ -189,10 +172,10 @@ const Artists = () => {
               <div>
                 <h2 className="text-2xl font-semibold mb-4">Connect with Elite Beauty Professionals</h2>
                 <p className="mb-4">
-                  EmviApp's artist marketplace showcases the industry's most skilled beauty professionals, each verified for expertise and commitment to delivering khách sang level service. Our curated network includes nail technicians who consistently achieve tip cao results, hair stylists with proven track records at premium salons, and specialized artists who excel in creating exceptional client experiences.
+                  EmviApp brings beauty professionals and salon owners together. Explore profiles by specialty, experience and location.
                 </p>
                 <p className="mb-4">
-                  Every professional in our network has been thoroughly vetted, with verified portfolios, client testimonials, and demonstrated expertise. Whether you need last-minute coverage for your salon or are seeking long-term partnership opportunities, our platform makes it easy to connect with artists who understand the importance of maintaining high standards and professional excellence.
+                  Review each profile and confirm licensing, qualifications and availability before hiring.
                 </p>
               </div>
               <div>
@@ -256,7 +239,7 @@ const Artists = () => {
               
               <div className="text-center mt-6">
                 <p className="text-sm text-muted-foreground">
-                  Explore professionals in 25+ cities across 6 specialties
+                  Browse by city and specialty; availability varies.
                 </p>
               </div>
             </nav>
@@ -272,15 +255,15 @@ const Artists = () => {
             <div className="space-y-6">
               <div className="bg-white rounded-lg p-6 shadow-sm">
                 <h3 className="text-lg font-semibold mb-3">How do I connect with artists on EmviApp?</h3>
-                <p className="text-gray-700">Browse verified artist profiles, view their specialties and portfolios, then contact them directly through our secure messaging system or request their services for immediate booking.</p>
+                <p className="text-gray-700">Review artist profiles, specialties and portfolios. Confirm availability and terms directly.</p>
               </div>
               <div className="bg-white rounded-lg p-6 shadow-sm">
                 <h3 className="text-lg font-semibold mb-3">Are all artists verified and licensed?</h3>
-                <p className="text-gray-700">Yes! Every artist undergoes verification including license validation, portfolio review, and background checks to ensure you're connecting with qualified professionals who maintain khách sang standards.</p>
+                <p className="text-gray-700">Verification is not universal. Confirm credentials, licenses and references independently before hiring.</p>
               </div>
               <div className="bg-white rounded-lg p-6 shadow-sm">
                 <h3 className="text-lg font-semibold mb-3">What specialties can I find on the platform?</h3>
-                <p className="text-gray-700">Our network includes nail technicians, hair stylists, barbers, massage therapists, estheticians, makeup artists, brow & lash specialists, and tattoo artists with proven tip cao results.</p>
+                <p className="text-gray-700">EmviApp supports nail, hair, barber, massage, skincare, makeup, brows and lashes, and tattoo specialties. Availability varies.</p>
               </div>
               <div className="bg-white rounded-lg p-6 shadow-sm">
                 <h3 className="text-lg font-semibold mb-3">Can I hire artists for events or temporary positions?</h3>
@@ -296,15 +279,15 @@ const Artists = () => {
         faqs={[
           {
             question: "How do I connect with artists on EmviApp?",
-            answer: "Browse verified artist profiles, view their specialties and portfolios, then contact them directly through our secure messaging system or request their services for immediate booking."
+            answer: "Review artist profiles, specialties and portfolios. Confirm availability and terms directly."
           },
           {
             question: "Are all artists verified and licensed?",
-            answer: "Yes! Every artist undergoes verification including license validation, portfolio review, and background checks to ensure you're connecting with qualified professionals who maintain khách sang standards."
+            answer: "Verification is not universal. Confirm credentials, licenses and references independently before hiring."
           },
           {
             question: "What specialties can I find on the platform?",
-            answer: "Our network includes nail technicians, hair stylists, barbers, massage therapists, estheticians, makeup artists, brow & lash specialists, and tattoo artists with proven tip cao results."
+            answer: "EmviApp supports nail, hair, barber, massage, skincare, makeup, brows and lashes, and tattoo specialties. Availability varies."
           },
           {
             question: "Can I hire artists for events or temporary positions?",
@@ -312,7 +295,7 @@ const Artists = () => {
           },
           {
             question: "How do I verify an artist's credentials?",
-            answer: "All artist profiles display verified certifications, licenses, and portfolio samples. You can also view client reviews and ratings to make informed hiring decisions."
+            answer: "Ask the artist for their current credentials and verify licenses with the appropriate licensing authority."
           },
           {
             question: "What are the typical rates for beauty artists?",
@@ -359,7 +342,6 @@ const Artists = () => {
                 <h3 className="text-lg font-semibold mb-3">Hire fast in…</h3>
                 <div className="flex flex-wrap gap-2">
                   {(() => {
-                    const { CITIES, ROLES } = require('@/seo/locations/seed');
                     const cityChips = (CITIES as any[]).slice(0,6).map((c: any) => ({ label: `${c.city}, ${c.state}`, href: `/artists/nails/${c.slug}` }));
                     const roleCity = (CITIES as any[]).slice(0,6).map((c: any, idx: number) => {
                       const r = (ROLES as string[])[idx];
@@ -418,9 +400,9 @@ const Artists = () => {
             ) : (
               <div className="text-center py-16 text-muted-foreground">
                 {isSignedIn ? (
-                  <div>No one available yet — post a job and we will notify matches.</div>
+                  <div>No matching profiles yet — you can post a job or try different filters.</div>
                 ) : (
-                  <div>Nothing to show yet — sign in to see who is available.</div>
+                  <div>No matching profiles are currently shown.</div>
                 )}
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                   <a href="/artists/hair/los-angeles-ca" className="border rounded-lg p-4 text-center">Hair Artists — Los Angeles, CA</a>
@@ -439,41 +421,12 @@ const Artists = () => {
         </Container>
       </section>
 
-      {/* Social Proof band */}
-      <section className="py-12 bg-gradient-to-br from-slate-900 via-purple-900/70 to-indigo-900/60">
-        <Container>
-          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-white mb-6">
-            <span className="bg-gradient-to-r from-amber-300 to-yellow-400 bg-clip-text text-transparent">Proven Impact:</span> Success Stories That Prove It Works
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-6 shadow animate-fade-in text-white">
-              <h3 className="font-playfair text-xl font-bold mb-3">Case Study: Magic Nails Studio, Texas</h3>
-              <ul className="list-disc pl-5 space-y-1 text-white/80">
-                <li>150% increase in new client bookings</li>
-                <li>40% reduction in service time per client</li>
-                <li>95% increase in social media engagement</li>
-                <li>$50k+ additional annual revenue</li>
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-6 shadow animate-fade-in text-white">
-              <h3 className="font-playfair text-xl font-bold mb-3">Case Study: Glamour Salon Network, California</h3>
-              <ul className="list-disc pl-5 space-y-1 text-white/80">
-                <li>300% improvement in appointment efficiency</li>
-                <li>80% reduction in customer wait times</li>
-                <li>65% increase in customer lifetime value</li>
-                <li>Opened 3 new locations in 18 months</li>
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
-
       {/* Final CTA band */}
       <section className="py-12">
         <Container>
           <div className="bg-gradient-to-r from-primary/10 to-purple-500/10 rounded-3xl border p-8 text-center">
             <h3 className="font-playfair text-2xl md:text-3xl font-bold">Need talent fast?</h3>
-            <p className="text-muted-foreground mt-2">Post a job and we’ll notify matching artists within minutes.</p>
+            <p className="text-muted-foreground mt-2">Post a job so interested professionals can find and apply to it.</p>
             <div className="mt-6 flex items-center justify-center gap-3">
               <a href="/post-job">
                 <Button size="lg">Post a Job</Button>
@@ -490,3 +443,4 @@ const Artists = () => {
 };
 
 export default Artists;
+

@@ -6,10 +6,10 @@ import { Container } from "@/components/ui/container";
 import { supabaseBypass } from '@/types/supabase-bypass';
 import { SalonSale } from '@/types/salonSale';
 import SalonSaleCard from '@/components/salons/SalonSaleCard';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import ValidatedLink from '@/components/common/ValidatedLink';
 import { useAuth } from '@/context/auth';
-import { Badge } from '@/components/ui/badge';
+import { PUBLIC_SALON_COLUMNS } from '@/lib/salons/publicSalonColumns';
 
 // Use real salon listings data
 
@@ -17,34 +17,27 @@ export default function SalonsForSale() {
   const [loading, setLoading] = useState(true);
   const [salonSales, setSalonSales] = useState<SalonSale[]>([]);
   const { isSignedIn } = useAuth();
-  const fomoEnabled = (() => { try { const flag = (window as any)?.__env?.FOMO_LISTING_MODE; if (flag === false || flag === 'false') return false; if (flag === true || flag === 'true') return true; } catch {} return undefined; })();
-  const effectiveSignedIn = fomoEnabled === false ? true : isSignedIn;
+  const navigate = useNavigate();
 
   // Fetch real salon sales from database
   useEffect(() => {
     const fetchSalonSales = async () => {
       try {
-        const cutoffIso = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-
         let query = supabaseBypass
           .from('salon_sales')
           .select(`
-            *,
+            ${PUBLIC_SALON_COLUMNS},
             salon_sale_photos(
               id,
               photo_url,
               order_number
             )
           `)
-          .eq('status', 'active');
+          .eq('status', 'active')
+          .is('seed_tag', null)
+          .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`);
 
-        if (effectiveSignedIn) {
-          // Signed-in: Active and recent
-          query = query.order('created_at', { ascending: false }).limit(4);
-        } else {
-          // Public FOMO: stale proxy (older than 30 days)
-          query = query.lte('created_at', cutoffIso).order('created_at', { ascending: false }).limit(6);
-        }
+        query = query.order('created_at', { ascending: false }).limit(6);
 
         const { data, error } = await query;
 
@@ -56,7 +49,7 @@ export default function SalonsForSale() {
         // Transform data to include photos in images array
         const transformedSales = (data || []).map((sale: any) => ({
           ...sale,
-          images: sale.salon_sale_photos 
+          images: sale.salon_sale_photos?.length 
             ? sale.salon_sale_photos
                 .sort((a: any, b: any) => (a.order_number || 0) - (b.order_number || 0))
                 .map((photo: any) => photo.photo_url)
@@ -95,7 +88,7 @@ export default function SalonsForSale() {
 
         <Card className="border-gray-200">
           <CardHeader className="pb-2">
-            <CardTitle className="text-xl font-medium">Featured Salon Listings</CardTitle>
+            <CardTitle className="text-xl font-medium">Current Salon Listings</CardTitle>
           </CardHeader>
           <CardContent>
             {loading ? (
@@ -114,13 +107,8 @@ export default function SalonsForSale() {
                   <div key={salon.id} className="space-y-2">
                     <SalonSaleCard
                       salon={salon}
-                      onViewDetails={() => {}}
+                      onViewDetails={() => navigate(`/salons?listing=${encodeURIComponent(salon.id)}`)}
                     />
-                    {!effectiveSignedIn && (
-                      <div className="flex justify-end">
-                        <Badge variant="secondary" className="text-xs bg-muted text-foreground/70">Recently sold</Badge>
-                      </div>
-                    )}
                   </div>
                 ))}
               </div>
@@ -136,3 +124,4 @@ export default function SalonsForSale() {
     </section>
   );
 }
+
