@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Container } from '@/components/ui/container';
@@ -86,81 +87,7 @@ const SpaDesignTrends2025 = () => {
   };
 
   return (
-    <>
-      <Helmet>
-        {/* Basic Meta Tags */}
-        <title>Spa Design Trends 2025: 10 Revolutionary Ideas Transforming Wellness Spaces | EmviApp</title>
-        <meta name="description" content="Discover the cutting-edge spa design trends revolutionizing wellness spaces in 2025. From biophilic design to smart technology integration, learn how to create stunning, profitable spa environments." />
-        <link rel="canonical" href={articleUrl} />
-        
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content="Spa Design Trends 2025: 10 Revolutionary Ideas Transforming Wellness Spaces" />
-        <meta property="og:description" content="Discover the cutting-edge spa design trends revolutionizing wellness spaces in 2025. From biophilic design to smart technology integration, learn how to create stunning, profitable spa environments." />
-        <meta property="og:url" content={articleUrl} />
-        <meta property="og:site_name" content="EmviApp" />
-        <meta property="og:image" content={spaDesignHeroImage} />
-        <meta property="article:published_time" content={publishedDate} />
-        <meta property="article:modified_time" content={modifiedDate} />
-        <meta property="article:author" content="Sarah Johnson" />
-        <meta property="article:tag" content="spa design" />
-        <meta property="article:tag" content="wellness trends" />
-        <meta property="article:tag" content="interior design" />
-        
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Spa Design Trends 2025: 10 Revolutionary Ideas Transforming Wellness Spaces" />
-        <meta name="twitter:description" content="Discover the cutting-edge spa design trends revolutionizing wellness spaces in 2025. From biophilic design to smart technology integration, learn how to create stunning, profitable spa environments." />
-        <meta name="twitter:image" content={spaDesignHeroImage} />
-        
-        {/* Additional SEO Tags */}
-        <meta name="keywords" content="spa design trends 2025, wellness center design, spa interior design, biophilic design, smart spa technology" />
-        <meta name="robots" content="index, follow" />
-        
-        {/* JSON-LD Structured Data */}
-        <script type="application/ld+json">
-          {JSON.stringify(articleSchema)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(breadcrumbSchema)}
-        </script>
-      </Helmet>
-
-      <article className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-purple-50/30">
-        {/* Hero Section */}
-        <div className="relative h-[60vh] min-h-[500px] overflow-hidden">
-          <img 
-            src={spaDesignHeroImage} 
-            alt="Modern luxury spa interior with cutting-edge design trends for 2025"
-            className="w-full h-full object-cover"
-            loading="eager"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-          <Container className="absolute bottom-0 left-0 right-0 text-white pb-16">
-            <div className="max-w-4xl">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 rounded-full text-sm font-bold">
-                  ✨ TRENDING NOW
-                </span>
-                <span className="flex items-center gap-2 text-white/80">
-                  <Calendar className="w-4 h-4" />
-                  January 28, 2025
-                </span>
-                <span className="flex items-center gap-2 text-white/80">
-                  <User className="w-4 h-4" />
-                  Sarah Johnson
-                </span>
-              </div>
-              <h1 className="text-4xl md:text-6xl font-playfair font-bold leading-tight mb-6">
-                Spa Design Trends 2025: 10 Revolutionary Ideas Transforming Wellness Spaces
-              </h1>
-              <p className="text-xl md:text-2xl text-white/90 leading-relaxed">
-                Discover the cutting-edge spa design trends revolutionizing wellness spaces in 2025. From biophilic design to smart technology integration.
-              </p>
-            </div>
-          </Container>
-        </div>
-
+    <JournalArticle articleId="spa-design-trends-2025">
         {/* Article Content */}
         <Container className="py-16">
           <div className="max-w-4xl mx-auto">
@@ -287,69 +214,9 @@ const SpaDesignTrends2025 = () => {
               </p>
             </div>
 
-            {/* Related Articles Section */}
-            <div className="mt-16 pt-8 border-t border-gray-200">
-              <h3 className="text-2xl font-bold text-gray-900 mb-8">Related Articles</h3>
-              <div className="grid md:grid-cols-3 gap-6">
-                <Link 
-                  to="/blog/salon-marketing-facebook-instagram" 
-                  className="group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
-                >
-                  <div className="p-6">
-                    <h4 className="font-bold text-gray-900 group-hover:text-purple-600 transition-colors mb-3">
-                      Salon Marketing on Facebook & Instagram: A 90-Day Playbook
-                    </h4>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Complete social media marketing strategy for salons with 100+ post ideas and proven campaigns.
-                    </p>
-                    <div className="flex items-center text-purple-600 text-sm font-medium">
-                      <span>Read Article</span>
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-                
-                <Link 
-                  to="/blog/career-guide/beauty-jobs-usa-2025" 
-                  className="group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
-                >
-                  <div className="p-6">
-                    <h4 className="font-bold text-gray-900 group-hover:text-purple-600 transition-colors mb-3">
-                      Beauty Jobs USA 2025: Salaries, Demand & Where to Apply
-                    </h4>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Complete guide to beauty industry careers with salary ranges and application strategies.
-                    </p>
-                    <div className="flex items-center text-purple-600 text-sm font-medium">
-                      <span>Read Article</span>
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-                
-                <Link 
-                  to="/guides/nail-tech-salary-2025" 
-                  className="group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
-                >
-                  <div className="p-6">
-                    <h4 className="font-bold text-gray-900 group-hover:text-purple-600 transition-colors mb-3">
-                      Nail Technician Salary Guide 2025
-                    </h4>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Comprehensive salary guide for nail technicians with location-based data and career tips.
-                    </p>
-                    <div className="flex items-center text-purple-600 text-sm font-medium">
-                      <span>Read Article</span>
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </div>
           </div>
         </Container>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

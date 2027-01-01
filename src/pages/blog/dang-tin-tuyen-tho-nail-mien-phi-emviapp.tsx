@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Container } from '@/components/ui/container';
@@ -9,73 +10,7 @@ import beautyProfessionalSuccessGuideImage from '@/assets/blog/beauty-profession
 
 const DangTinTuyenThoNailMienPhiEmviApp = () => {
   return (
-    <>
-      <Helmet>
-        <title>Đăng Tin Tuyển Thợ Nail Miễn Phí Ở EmviApp | Tuyển Dụng Hiệu Quả</title>
-        <meta name="description" content="Hướng dẫn chi tiết cách đăng tin tuyển thợ nail miễn phí trên EmviApp. Tìm được thợ giỏi trong 48 giờ với hơn 15,000 ứng viên chất lượng đang chờ việc." />
-        <meta property="og:title" content="Đăng Tin Tuyển Thợ Nail Miễn Phí Ở EmviApp" />
-        <meta property="og:description" content="Hướng dẫn chi tiết cách đăng tin tuyển thợ nail miễn phí trên EmviApp. Tìm được thợ giỏi trong 48 giờ." />
-        <meta property="og:image" content={beautyProfessionalSuccessGuideImage} />
-        <link rel="canonical" href="https://www.emvi.app/blog/dang-tin-tuyen-tho-nail-mien-phi-emviapp" />
-      </Helmet>
-
-      <article className="min-h-screen bg-white">
-        {/* Header */}
-        <div className="bg-gradient-to-br from-purple-50 to-pink-100 py-16">
-          <Container>
-            <div className="max-w-4xl mx-auto">
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <Badge variant="secondary" className="bg-purple-100 text-purple-800">
-                  <Megaphone className="w-4 h-4 mr-2" />
-                  Tuyển Dụng Miễn Phí
-                </Badge>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  23 tháng 1, 2025
-                </div>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <Clock className="w-4 h-4 mr-2" />
-                  10 phút đọc
-                </div>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <User className="w-4 h-4 mr-2" />
-                  EmviApp Team
-                </div>
-              </div>
-              
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-                Đăng Tin Tuyển Thợ Nail Miễn Phí Ở EmviApp
-              </h1>
-              
-              <p className="text-xl text-gray-700 leading-relaxed mb-8">
-                EmviApp là nền tảng tuyển dụng số 1 cho cộng đồng người Việt trong ngành nail tại Mỹ. Hoàn toàn miễn phí, hiệu quả cao với hơn 15,000 thợ nail đang tìm việc.
-              </p>
-
-              <div className="flex items-center gap-6 text-sm text-gray-600">
-                <div className="flex items-center">
-                  <DollarSign className="w-4 h-4 mr-2 text-green-600" />
-                  <span>100% Miễn Phí</span>
-                </div>
-                <div className="flex items-center">
-                  <Users className="w-4 h-4 mr-2 text-purple-600" />
-                  <span>15,000+ Ứng Viên</span>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </div>
-
-        {/* Featured Image */}
-        <Container className="py-8">
-          <div className="max-w-4xl mx-auto">
-            <img 
-              src={beautyProfessionalSuccessGuideImage} 
-              alt="Đăng tin tuyển thợ nail miễn phí trên EmviApp"
-              className="w-full h-96 object-cover rounded-2xl shadow-lg"
-            />
-          </div>
-        </Container>
-
+    <JournalArticle articleId="dang-tin-tuyen-tho-nail-mien-phi-emviapp">
         {/* Content */}
         <Container className="pb-16">
           <div className="max-w-4xl mx-auto prose prose-lg max-w-none">
@@ -401,8 +336,7 @@ const DangTinTuyenThoNailMienPhiEmviApp = () => {
             </p>
           </div>
         </Container>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Container } from '@/components/ui/container';
@@ -9,73 +10,7 @@ import heroImage from '@/assets/blog/emviapp-hero-vietnamese-nail-tech.jpg';
 
 const TimViecNailCaliforniaBiQuyetNguoiViet = () => {
   return (
-    <>
-      <Helmet>
-        <title>Tìm Việc Nail Ở California: Bí Quyết Cho Người Việt | EmviApp</title>
-        <meta name="description" content="Hướng dẫn chi tiết cách tìm việc nail ở California cho người Việt. Bí quyết từ cộng đồng với mức lương $1000-2000/tuần. Khám phá 10+ thành phố tuyển dụng nhiều nhất." />
-        <meta property="og:title" content="Tìm Việc Nail Ở California: Bí Quyết Cho Người Việt" />
-        <meta property="og:description" content="Hướng dẫn chi tiết cách tìm việc nail ở California cho người Việt. Bí quyết từ cộng đồng với mức lương $1000-2000/tuần." />
-        <meta property="og:image" content={heroImage} />
-        <link rel="canonical" href="https://www.emvi.app/blog/tim-viec-nail-california-bi-quyet-nguoi-viet" />
-      </Helmet>
-
-      <article className="min-h-screen bg-white">
-        {/* Header */}
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-100 py-16">
-          <Container>
-            <div className="max-w-4xl mx-auto">
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <Badge variant="secondary" className="bg-blue-100 text-blue-800">
-                  <MapPin className="w-4 h-4 mr-2" />
-                  Việc Làm California
-                </Badge>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  23 tháng 1, 2025
-                </div>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <Clock className="w-4 h-4 mr-2" />
-                  12 phút đọc
-                </div>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <User className="w-4 h-4 mr-2" />
-                  Chị Kim Nguyễn - 20 năm kinh nghiệm
-                </div>
-              </div>
-              
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-                Tìm Việc Nail Ở California: Bí Quyết Cho Người Việt
-              </h1>
-              
-              <p className="text-xl text-gray-700 leading-relaxed mb-8">
-                California là thiên đường việc làm nail cho người Việt với hơn 15,000 salon và mức lương cao nhất nước Mỹ. Đây là hướng dẫn chi tiết từ kinh nghiệm thực tế của cộng đồng.
-              </p>
-
-              <div className="flex items-center gap-6 text-sm text-gray-600">
-                <div className="flex items-center">
-                  <DollarSign className="w-4 h-4 mr-2 text-green-600" />
-                  <span>Lương $1000-2000/tuần</span>
-                </div>
-                <div className="flex items-center">
-                  <Users className="w-4 h-4 mr-2 text-blue-600" />
-                  <span>15,000+ salon tuyển dụng</span>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </div>
-
-        {/* Featured Image */}
-        <Container className="py-8">
-          <div className="max-w-4xl mx-auto">
-            <img 
-              src={heroImage} 
-              alt="Tìm việc nail ở California cho người Việt"
-              className="w-full h-96 object-cover rounded-2xl shadow-lg"
-            />
-          </div>
-        </Container>
-
+    <JournalArticle articleId="tim-viec-nail-california-bi-quyet-nguoi-viet">
         {/* Content */}
         <Container className="pb-16">
           <div className="max-w-4xl mx-auto prose prose-lg max-w-none">
@@ -236,8 +171,7 @@ const TimViecNailCaliforniaBiQuyetNguoiViet = () => {
             </p>
           </div>
         </Container>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

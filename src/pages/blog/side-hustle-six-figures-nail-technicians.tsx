@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BaseSEO from '@/components/seo/BaseSEO';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildFAQJsonLd } from '@/components/seo/jsonld';
@@ -41,44 +42,7 @@ const SideHustleSixFiguresNailTechnicians = () => {
   ];
 
   return (
-    <>
-      <BaseSEO
-        title={title}
-        description={description}
-        canonical={canonical}
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData),
-          buildFAQJsonLd(faqData)
-        ]}
-        type="article"
-        ogImage="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-      />
-
-      <article className="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-        {/* Hero Section */}
-        <div className="relative mb-12">
-          <img 
-            src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-            alt="Successful nail technician in luxury salon showcasing beautiful nail art representing career growth success"
-            className="w-full h-96 object-cover rounded-2xl shadow-2xl"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-2xl"></div>
-          <div className="absolute bottom-8 left-8 text-white">
-            <div className="flex items-center gap-2 mb-4">
-              <TrendingUp className="w-6 h-6 text-gold-400" />
-              <span className="text-lg font-semibold">Success Stories</span>
-            </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 leading-tight">
-              From Side Hustle<br />
-              <span className="text-yellow-400">to Six Figures</span>
-            </h1>
-            <p className="text-xl md:text-2xl opacity-90 max-w-2xl">
-              Real Stories of Nail Technicians Growing with EmviApp
-            </p>
-          </div>
-        </div>
-
+    <JournalArticle articleId="side-hustle-six-figures-nail-technicians">
         {/* Introduction */}
         <div className="prose prose-lg max-w-none mb-16">
           <div className="bg-gradient-to-r from-yellow-50 to-orange-50 p-8 rounded-2xl mb-12 border-l-4 border-yellow-500">
@@ -578,8 +542,7 @@ const SideHustleSixFiguresNailTechnicians = () => {
             </div>
           </div>
         </div>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

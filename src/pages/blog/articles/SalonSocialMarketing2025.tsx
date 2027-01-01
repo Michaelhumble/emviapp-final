@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BlogArticleLayout from '@/components/blog/BlogArticleLayout';
 
@@ -14,11 +15,7 @@ const SalonSocialMarketing2025 = () => {
   };
 
   return (
-    <BlogArticleLayout
-      article={articleData}
-      articleSlug="salon-marketing-facebook-instagram"
-      articleUrl="/blog/marketing/salon-marketing-facebook-instagram"
-    >
+    <JournalArticle articleId="salon-marketing-facebook-instagram-2025">
       <div className="prose prose-lg max-w-none">
         <p className="lead text-xl text-gray-600 mb-8">
           Transform your salon's social media from sporadic posts to a booking-generating machine. This proven 90-day system helps salon owners increase appointments by 40-60% through strategic content.
@@ -324,7 +321,7 @@ const SalonSocialMarketing2025 = () => {
           </a>
         </div>
       </div>
-    </BlogArticleLayout>
+    </JournalArticle>
   );
 };
 

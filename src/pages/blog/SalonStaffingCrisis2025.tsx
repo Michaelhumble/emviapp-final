@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BaseSEO from '@/components/seo/BaseSEO';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/components/seo/jsonld';
@@ -26,76 +27,7 @@ const SalonStaffingCrisis2025 = () => {
   ];
 
   return (
-    <>
-      <BaseSEO
-        title={`${postData.title} | EmviApp`}
-        description={postData.description}
-        canonical="/blog/salon-staffing-crisis-2025"
-        jsonLd={[
-          buildArticleJsonLd(postData),
-          buildBreadcrumbJsonLd(breadcrumbData)
-        ]}
-        type="article"
-      />
-
-      <article className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-purple-50">
-        {/* Hero Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="relative overflow-hidden"
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-purple-600/10 to-pink-600/10" />
-          <div className="relative max-w-4xl mx-auto px-6 pt-16 pb-12">
-            <div className="text-center mb-8">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-                className="inline-flex items-center gap-2 bg-red-100 text-red-700 px-4 py-2 rounded-full text-sm font-medium mb-6"
-              >
-                <TrendingUp className="h-4 w-4" />
-                Industry Crisis Alert
-              </motion.div>
-              
-              <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                The Salon Staffing Crisis of <span className="text-purple-600">2025</span>
-              </h1>
-              
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-                Why 73% of salon owners can't find qualified staff and how smart salon owners are solving this challenge to grow their businesses faster than ever.
-              </p>
-              
-              <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500 mb-8">
-                <span className="flex items-center gap-1">
-                  <Clock className="h-4 w-4" />
-                  8 min read
-                </span>
-                <span>•</span>
-                <span>January 4, 2025</span>
-                <span>•</span>
-                <span>Beauty Industry Analysis</span>
-              </div>
-            </div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="relative"
-            >
-              <img 
-                src={blogImage}
-                alt="Empty salon chairs representing the beauty industry staffing shortage"
-                className="w-full max-w-4xl mx-auto rounded-2xl shadow-2xl"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-2xl" />
-            </motion.div>
-          </div>
-        </motion.div>
-
+    <JournalArticle articleId="salon-staffing-crisis-2025">
         {/* Article Content */}
         <div className="max-w-4xl mx-auto px-6 py-12">
           <motion.div
@@ -399,33 +331,7 @@ const SalonStaffingCrisis2025 = () => {
           </motion.div>
         </div>
 
-        {/* Related Articles */}
-        <div className="bg-gray-50 py-12">
-          <div className="max-w-4xl mx-auto px-6">
-            <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Continue Reading</h3>
-            <div className="grid md:grid-cols-2 gap-6">
-              <Link to="/blog/salon-management/increase-salon-bookings-2024" className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow group">
-                <h4 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">
-                  How to Increase Salon Bookings by 300% in 90 Days
-                </h4>
-                <p className="text-gray-600 text-sm">
-                  Proven strategies successful salon owners use to fill their appointment books and maximize revenue.
-                </p>
-              </Link>
-              
-              <Link to="/blog/salon-management/hiring-managing-salon-staff-2025" className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow group">
-                <h4 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">
-                  The Complete Guide to Salon Staff Management
-                </h4>
-                <p className="text-gray-600 text-sm">
-                  Everything you need to know about hiring, training, and retaining top beauty talent.
-                </p>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

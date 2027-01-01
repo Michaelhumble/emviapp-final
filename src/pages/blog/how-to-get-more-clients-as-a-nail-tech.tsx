@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -46,36 +47,7 @@ const HowToGetMoreClientsAsNailTech = () => {
   ];
 
   return (
-    <Layout>
-      <BaseSEO
-        title={title}
-        description={description}
-        canonical={canonical}
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData),
-          buildFAQJsonLd(faqData)
-        ]}
-        type="article"
-      />
-
-      <article className="py-16">
-        <Container>
-          <header className="mb-12 text-center">
-            <Badge className="mb-4" variant="secondary">Business Growth</Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-primary">
-              How to Get More Clients as a Nail Tech
-            </h1>
-            <p className="text-xl text-muted-foreground mb-4">
-              12 proven strategies to build a thriving nail technician business and attract loyal clients
-            </p>
-            <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
-              <span>Published: January 15, 2025</span>
-              <span>•</span>
-              <span>12 min read</span>
-            </div>
-          </header>
-
+    <JournalArticle articleId="how-to-get-more-clients-as-a-nail-tech">
           <div className="prose prose-lg max-w-4xl mx-auto">
             <p className="text-lg leading-relaxed mb-8">
               Building a successful nail technician career requires more than technical skills. Whether you're working in <a href="/artists/nails/miami-fl" className="text-primary hover:underline">Miami nail salons</a> or operating independently in <a href="/artists/nails/denver-co" className="text-primary hover:underline">Denver</a>, attracting and retaining clients demands strategic marketing, exceptional service, and business savvy. This comprehensive guide provides actionable strategies to grow your client base and build a thriving nail business.
@@ -378,23 +350,8 @@ const HowToGetMoreClientsAsNailTech = () => {
               </div>
             </section>
 
-            <div className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-8">
-              <h3 className="text-xl font-bold mb-4">Related Articles</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <a href="/blog/why-weekly-pay-attracts-better-artists" className="block p-4 bg-card rounded-lg hover:shadow-md transition-shadow">
-                  <h4 className="font-semibold mb-2">Why Weekly Pay Attracts Better Artists</h4>
-                  <p className="text-sm text-muted-foreground">Discover how payment frequency impacts talent quality in the beauty industry.</p>
-                </a>
-                <a href="/blog/the-future-of-beauty-industry-in-2025" className="block p-4 bg-card rounded-lg hover:shadow-md transition-shadow">
-                  <h4 className="font-semibold mb-2">The Future of Beauty Industry in 2025</h4>
-                  <p className="text-sm text-muted-foreground">Explore upcoming trends and changes shaping the beauty industry landscape.</p>
-                </a>
-              </div>
-            </div>
           </div>
-        </Container>
-      </article>
-    </Layout>
+    </JournalArticle>
   );
 };
 

@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BlogSEO from '@/components/seo/BlogSEO';
 import { Card, CardContent } from '@/components/ui/card';
@@ -20,44 +21,7 @@ const ThueThoNailGioi7BuocTuyenDungHieuQua = () => {
   };
 
   return (
-    <>
-      <BlogSEO post={blogPost} />
-      
-      <article className="max-w-4xl mx-auto px-4 py-8">
-        {/* Header */}
-        <header className="mb-8">
-          <div className="flex flex-wrap gap-2 mb-4">
-            <Badge variant="secondary" className="bg-blue-100 text-blue-800">
-              <Users className="w-3 h-3 mr-1" />
-              Quản Lý Salon
-            </Badge>
-            <Badge variant="outline" className="text-orange-700 border-orange-200">
-              <Target className="w-3 h-3 mr-1" />
-              Tuyển Dụng
-            </Badge>
-            <Badge variant="outline" className="text-green-700 border-green-200">
-              <Clock className="w-3 h-3 mr-1" />
-              {blogPost.readingTime} phút đọc
-            </Badge>
-          </div>
-          
-          <h1 className="text-4xl font-bold text-gray-900 mb-4 leading-tight">
-            Thuê Thợ Nail Giỏi: 7 Bước Tuyển Dụng Hiệu Quả Cho Chủ Salon
-          </h1>
-          
-          <div className="flex items-center gap-4 text-sm text-gray-600 mb-6">
-            <span>Bởi {blogPost.author}</span>
-            <span>•</span>
-            <span>{new Date(blogPost.publishedDate).toLocaleDateString('vi-VN')}</span>
-          </div>
-          
-          <p className="text-xl text-gray-700 leading-relaxed">
-            "Tuyển được thợ giỏi là tuyển được vàng" - câu nói này tôi nghe từ thầy tôi 12 năm trước, khi mới mở salon đầu tiên. 
-            Giờ với 8 salon và hơn 60 nhân viên, tôi hiểu sâu sắc giá trị của việc <strong>thuê thợ nail giỏi</strong>. 
-            Hôm nay, tôi chia sẻ 7 bước đã giúp tôi tuyển được những người thợ xuất sắc nhất.
-          </p>
-        </header>
-
+    <JournalArticle articleId="thue-tho-nail-gioi-7-buoc-tuyen-dung-hieu-qua">
         {/* Pain Points */}
         <Card className="mb-8 bg-gradient-to-r from-red-50 to-rose-50 border-red-200">
           <CardContent className="p-6">
@@ -483,8 +447,7 @@ const ThueThoNailGioi7BuocTuyenDungHieuQua = () => {
             </p>
           </div>
         </footer>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

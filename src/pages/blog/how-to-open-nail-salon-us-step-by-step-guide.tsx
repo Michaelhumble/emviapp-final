@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -69,48 +70,7 @@ const HowToOpenNailSalonStepByStep = () => {
   };
 
   return (
-    <>
-      <BlogSEO post={articleData} />
-      <Helmet>
-        <script type="application/ld+json">
-          {JSON.stringify(articleJsonLd)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(breadcrumbJsonLd)}
-        </script>
-      </Helmet>
-      
-      <article className="max-w-4xl mx-auto px-4 py-8">
-        <header className="mb-8">
-          <div className="mb-6">
-            <img 
-              src={heroImage} 
-              alt="Comprehensive guide to opening a nail salon in the United States" 
-              className="w-full h-64 md:h-96 object-cover rounded-lg"
-            />
-          </div>
-          
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            How to Open a Nail Salon in the US (Step-by-Step Guide by State)
-          </h1>
-          
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-6">
-            <span>By {articleData.author}</span>
-            <span>•</span>
-            <span>{new Date(articleData.publishedDate).toLocaleDateString('en-US', { 
-              year: 'numeric', 
-              month: 'long', 
-              day: 'numeric' 
-            })}</span>
-            <span>•</span>
-            <span>{articleData.readingTime} min read</span>
-          </div>
-          
-          <p className="text-xl text-muted-foreground leading-relaxed">
-            Starting a nail salon business is an exciting venture, but navigating the complex web of regulations, licensing requirements, and business setup can feel overwhelming. This comprehensive guide breaks down everything you need to know to launch your nail salon successfully in 2025.
-          </p>
-        </header>
-
+    <JournalArticle articleId="how-to-open-nail-salon-us-step-by-step-guide">
         <div className="prose prose-lg max-w-none">
           <p>
             The nail industry in the United States generates over $8 billion annually, and it continues to grow as consumers increasingly prioritize self-care and professional nail services. Whether you're a licensed nail technician ready to strike out on your own or an entrepreneur looking to enter the beauty industry, opening a nail salon can be both rewarding and profitable.
@@ -506,33 +466,7 @@ const HowToOpenNailSalonStepByStep = () => {
           </p>
         </div>
 
-        <section className="mt-12 pt-8 border-t border-border">
-          <h3 className="text-2xl font-bold mb-6">Related Articles</h3>
-          <div className="grid md:grid-cols-2 gap-6">
-            <Link to="/blog/cost-of-living-vs-nail-careers-best-cities-2025" className="group">
-              <div className="p-6 border border-border rounded-lg hover:border-primary transition-colors">
-                <h4 className="text-lg font-semibold mb-2 group-hover:text-primary">
-                  Cost of Living vs Nail Careers: Best Cities for Nail Techs in 2025
-                </h4>
-                <p className="text-muted-foreground">
-                  Discover which cities offer the best combination of nail tech salaries and affordable living costs.
-                </p>
-              </div>
-            </Link>
-            <Link to="/blog/ultimate-nail-tech-salary-guide-by-state-2025" className="group">
-              <div className="p-6 border border-border rounded-lg hover:border-primary transition-colors">
-                <h4 className="text-lg font-semibold mb-2 group-hover:text-primary">
-                  Ultimate Nail Tech Salary Guide by State (2025)
-                </h4>
-                <p className="text-muted-foreground">
-                  Comprehensive breakdown of nail technician salaries across all 50 states.
-                </p>
-              </div>
-            </Link>
-          </div>
-        </section>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

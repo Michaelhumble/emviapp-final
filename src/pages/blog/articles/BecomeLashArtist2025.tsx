@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BlogArticleLayout from '@/components/blog/BlogArticleLayout';
 
@@ -14,11 +15,7 @@ const BecomeLashArtist2025 = () => {
   };
 
   return (
-    <BlogArticleLayout
-      article={articleData}
-      articleSlug="become-lash-artist-2025"
-      articleUrl="/blog/career-guide/become-lash-artist-2025"
-    >
+    <JournalArticle articleId="become-lash-artist-2025">
       <div className="prose prose-lg max-w-none">
         <p className="lead text-xl text-gray-600 mb-8">
           The lash industry is booming with skilled artists earning $50-100K+ annually. This comprehensive guide covers everything from certification requirements to building your first client base.
@@ -229,7 +226,7 @@ const BecomeLashArtist2025 = () => {
           </a>
         </div>
       </div>
-    </BlogArticleLayout>
+    </JournalArticle>
   );
 };
 

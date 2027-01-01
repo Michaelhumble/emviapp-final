@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -37,44 +38,7 @@ const NailArtistPortfolioExamples: React.FC = () => {
   };
 
   return (
-    <Layout>
-      <BaseSEO
-        title="Nail Artist Portfolio Examples: Showcase Your Best Work | EmviApp"
-        description="Professional nail artist portfolio examples and tips. Learn how to photograph, organize, and present your nail art to attract clients and employers."
-        canonical="https://www.emvi.app/blog/nail-artist-portfolio-examples"
-        ogImage="https://www.emvi.app/og-nail-portfolio.jpg"
-        jsonLd={[breadcrumbJsonLd, articleJsonLd]}
-        type="article"
-      />
-
-      <main className="w-full">
-        <article>
-          {/* Hero Section */}
-          <section className="py-12 bg-gradient-to-br from-primary/5 to-secondary/5">
-            <Container>
-              <div className="max-w-4xl mx-auto">
-                <Link to="/guides/nail-jobs-in-the-us" className="text-primary hover:underline text-sm mb-4 block">
-                  ← Back to Complete Guide
-                </Link>
-                <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                  Nail Artist Portfolio Examples: Showcase Your Best Work
-                </h1>
-                <p className="text-lg text-muted-foreground mb-6">
-                  Professional portfolio examples and expert tips to help you create a stunning showcase 
-                  that attracts clients and employers.
-                </p>
-                <div className="flex gap-4">
-                  <Link to="/jobs?category=nails">
-                    <Button>Find Nail Tech Jobs</Button>
-                  </Link>
-                  <Link to="/guides/nail-jobs-in-the-us">
-                    <Button variant="outline">Complete Career Guide</Button>
-                  </Link>
-                </div>
-              </div>
-            </Container>
-          </section>
-
+    <JournalArticle articleId="nail-artist-portfolio-examples">
           {/* Portfolio Essentials */}
           <section className="py-12 bg-white">
             <Container>
@@ -439,9 +403,7 @@ const NailArtistPortfolioExamples: React.FC = () => {
               </div>
             </Container>
           </section>
-        </article>
-      </main>
-    </Layout>
+    </JournalArticle>
   );
 };
 

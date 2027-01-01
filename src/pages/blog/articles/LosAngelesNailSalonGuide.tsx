@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BlogArticleLayout from '@/components/blog/BlogArticleLayout';
 
@@ -14,11 +15,7 @@ const LosAngelesNailSalonGuide = () => {
   };
 
   return (
-    <BlogArticleLayout
-      article={articleData}
-      articleSlug="los-angeles-nail-salon-guide"
-      articleUrl="/blog/salon-guide/los-angeles-nail-salon-guide"
-    >
+    <JournalArticle articleId="los-angeles-nail-salon-guide-2025">
       <div className="prose prose-lg max-w-none">
         <p className="lead text-xl text-gray-600 mb-8">
           Los Angeles boasts over 3,000 nail salons, from budget-friendly strip mall spots to luxury Beverly Hills destinations. This comprehensive guide helps you navigate pricing, identify quality establishments, and choose the perfect salon for your nail care needs.
@@ -242,19 +239,8 @@ const LosAngelesNailSalonGuide = () => {
           </a>
         </div>
 
-        <div className="border-t border-gray-200 pt-8">
-          <h3 className="text-lg font-semibold mb-4">Further Reading</h3>
-          <div className="grid md:grid-cols-2 gap-4">
-            <a href="/blog/become-lash-artist-2025" className="block p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-              <h4 className="font-semibold text-purple-600">Become a Lash Artist in 2025: Skills, Certificate, Kit & Income</h4>
-            </a>
-            <a href="/blog/salon-marketing-facebook-instagram" className="block p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-              <h4 className="font-semibold text-purple-600">Salon Marketing on Facebook & Instagram: A 90-Day Playbook</h4>
-            </a>
-          </div>
-        </div>
       </div>
-    </BlogArticleLayout>
+    </JournalArticle>
   );
 };
 

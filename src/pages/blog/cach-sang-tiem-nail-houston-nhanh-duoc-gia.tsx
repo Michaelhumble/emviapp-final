@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Container } from '@/components/ui/container';
@@ -9,73 +10,7 @@ import sellSalonGuideImage from '@/assets/blog/sell-salon-guide-2025.jpg';
 
 const CachSangTiemNailHoustonNhanhDuocGia = () => {
   return (
-    <>
-      <Helmet>
-        <title>Cách Sang Tiệm Nail Ở Houston Nhanh Và Được Giá | EmviApp</title>
-        <meta name="description" content="Hướng dẫn chi tiết cách sang tiệm nail ở Houston hiệu quả. Bí quyết định giá, marketing và giao dịch an toàn. Kinh nghiệm từ 200+ giao dịch thành công tại Texas." />
-        <meta property="og:title" content="Cách Sang Tiệm Nail Ở Houston Nhanh Và Được Giá" />
-        <meta property="og:description" content="Hướng dẫn chi tiết cách sang tiệm nail ở Houston hiệu quả. Bí quyết định giá, marketing và giao dịch an toàn." />
-        <meta property="og:image" content={sellSalonGuideImage} />
-        <link rel="canonical" href="https://www.emvi.app/blog/cach-sang-tiem-nail-houston-nhanh-duoc-gia" />
-      </Helmet>
-
-      <article className="min-h-screen bg-white">
-        {/* Header */}
-        <div className="bg-gradient-to-br from-green-50 to-emerald-100 py-16">
-          <Container>
-            <div className="max-w-4xl mx-auto">
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <Badge variant="secondary" className="bg-green-100 text-green-800">
-                  <Home className="w-4 h-4 mr-2" />
-                  Sang Tiệm Houston
-                </Badge>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  23 tháng 1, 2025
-                </div>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <Clock className="w-4 h-4 mr-2" />
-                  15 phút đọc
-                </div>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <User className="w-4 h-4 mr-2" />
-                  Anh Tony Nguyễn - Chuyên gia M&A
-                </div>
-              </div>
-              
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-                Cách Sang Tiệm Nail Ở Houston Nhanh Và Được Giá
-              </h1>
-              
-              <p className="text-xl text-gray-700 leading-relaxed mb-8">
-                Houston là thị trường mua bán salon nail sôi động thứ 2 ở Texas. Với hơn 3,000 salon và tỷ lệ chuyển nhượng cao, đây là cơ hội vàng cho các chủ salon muốn sang tiệm.
-              </p>
-
-              <div className="flex items-center gap-6 text-sm text-gray-600">
-                <div className="flex items-center">
-                  <DollarSign className="w-4 h-4 mr-2 text-green-600" />
-                  <span>Giá trung bình $80K-300K</span>
-                </div>
-                <div className="flex items-center">
-                  <TrendingUp className="w-4 h-4 mr-2 text-blue-600" />
-                  <span>3,000+ salon đang hoạt động</span>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </div>
-
-        {/* Featured Image */}
-        <Container className="py-8">
-          <div className="max-w-4xl mx-auto">
-            <img 
-              src={sellSalonGuideImage} 
-              alt="Cách sang tiệm nail ở Houston nhanh và được giá"
-              className="w-full h-96 object-cover rounded-2xl shadow-lg"
-            />
-          </div>
-        </Container>
-
+    <JournalArticle articleId="cach-sang-tiem-nail-houston-nhanh-duoc-gia">
         {/* Content */}
         <Container className="pb-16">
           <div className="max-w-4xl mx-auto prose prose-lg max-w-none">
@@ -381,8 +316,7 @@ const CachSangTiemNailHoustonNhanhDuocGia = () => {
             </p>
           </div>
         </Container>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

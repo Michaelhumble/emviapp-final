@@ -1,3 +1,4 @@
+import { JournalCard } from '@/components/blog/JournalRecommendations';
 import React from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock, User, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -235,49 +236,8 @@ const DynamicBlogCategory = () => {
 
         {/* Articles Grid */}
         <Container className="py-8">
-          <div className="grid gap-8 max-w-4xl mx-auto">
-            {articles.map((article, index) => (
-              <Link
-                key={article.id}
-                to={article.url}
-                className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
-              >
-                <div className="grid md:grid-cols-2 gap-0">
-                  <div className="aspect-[4/3] overflow-hidden">
-                    <BlogImage 
-                      src={article.image}
-                      alt={article.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="p-8 flex flex-col justify-center">
-                    <div className="flex items-center gap-4 mb-4 text-sm text-muted-foreground">
-                      <span className={`${categoryStyle.bg} ${categoryStyle.color} px-3 py-1 rounded-full font-medium`}>
-                        {currentCategory.name}
-                      </span>
-                      <div className="flex items-center gap-1">
-                        <Calendar className="h-4 w-4" />
-                        {new Date(article.publishedAt).toLocaleDateString()}
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Clock className="h-4 w-4" />
-                        {article.readTime}
-                      </div>
-                    </div>
-                    <h3 className="font-playfair text-2xl font-semibold mb-4 group-hover:text-primary transition-colors">
-                      {article.title}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed mb-4">
-                      {article.description}
-                    </p>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <User className="h-4 w-4" />
-                      <span>{article.author}</span>
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {articles.map(article => <JournalCard key={article.id} article={article} />)}
           </div>
           
           {/* Pagination */}

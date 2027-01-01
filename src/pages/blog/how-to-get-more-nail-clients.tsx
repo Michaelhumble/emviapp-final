@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -82,44 +83,7 @@ const HowToGetMoreNailClients: React.FC = () => {
   };
 
   return (
-    <Layout>
-      <BaseSEO
-        title="How to Get More Nail Clients: 15 Proven Marketing Strategies | EmviApp"
-        description="Proven strategies to attract new nail clients and grow your business. Marketing tips, client retention tactics, and promotion ideas that work."
-        canonical="https://www.emvi.app/blog/how-to-get-more-nail-clients"
-        ogImage="https://www.emvi.app/og-nail-clients.jpg"
-        jsonLd={[breadcrumbJsonLd, articleJsonLd, howToJsonLd]}
-        type="article"
-      />
-
-      <main className="w-full">
-        <article>
-          {/* Hero Section */}
-          <section className="py-12 bg-gradient-to-br from-primary/5 to-secondary/5">
-            <Container>
-              <div className="max-w-4xl mx-auto">
-                <Link to="/guides/nail-jobs-in-the-us" className="text-primary hover:underline text-sm mb-4 block">
-                  ← Back to Complete Guide
-                </Link>
-                <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                  How to Get More Nail Clients: 15 Proven Marketing Strategies
-                </h1>
-                <p className="text-lg text-muted-foreground mb-6">
-                  Grow your nail business with these proven strategies for attracting new clients 
-                  and keeping them coming back.
-                </p>
-                <div className="flex gap-4">
-                  <Link to="/jobs?category=nails">
-                    <Button>Find Nail Tech Jobs</Button>
-                  </Link>
-                  <Link to="/guides/nail-jobs-in-the-us">
-                    <Button variant="outline">Complete Career Guide</Button>
-                  </Link>
-                </div>
-              </div>
-            </Container>
-          </section>
-
+    <JournalArticle articleId="how-to-get-more-nail-clients">
           {/* Quick Overview */}
           <section className="py-8 bg-blue-50">
             <Container>
@@ -512,9 +476,7 @@ const HowToGetMoreNailClients: React.FC = () => {
               </div>
             </Container>
           </section>
-        </article>
-      </main>
-    </Layout>
+    </JournalArticle>
   );
 };
 

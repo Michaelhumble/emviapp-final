@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -69,48 +70,7 @@ const TopNailBeautyTrends2025 = () => {
   };
 
   return (
-    <>
-      <BlogSEO post={articleData} />
-      <Helmet>
-        <script type="application/ld+json">
-          {JSON.stringify(articleJsonLd)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(breadcrumbJsonLd)}
-        </script>
-      </Helmet>
-      
-      <article className="max-w-4xl mx-auto px-4 py-8">
-        <header className="mb-8">
-          <div className="mb-6">
-            <img 
-              src={heroImage} 
-              alt="Top nail and beauty industry trends for 2025 showcasing latest innovations" 
-              className="w-full h-64 md:h-96 object-cover rounded-lg"
-            />
-          </div>
-          
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            Top Nail & Beauty Industry Trends for 2025: What Clients Want
-          </h1>
-          
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-6">
-            <span>By {articleData.author}</span>
-            <span>•</span>
-            <span>{new Date(articleData.publishedDate).toLocaleDateString('en-US', { 
-              year: 'numeric', 
-              month: 'long', 
-              day: 'numeric' 
-            })}</span>
-            <span>•</span>
-            <span>{articleData.readingTime} min read</span>
-          </div>
-          
-          <p className="text-xl text-muted-foreground leading-relaxed">
-            The nail and beauty industry is evolving rapidly, driven by changing client expectations, technological innovations, and cultural shifts. From AI-powered color matching to sustainable practices, 2025 promises to be a transformative year for beauty professionals.
-          </p>
-        </header>
-
+    <JournalArticle articleId="top-nail-beauty-industry-trends-2025">
         <div className="prose prose-lg max-w-none">
           <p>
             As we settle into 2025, the nail and beauty industry continues to surprise us with innovative trends that blend technology, sustainability, and artistry. Whether you're a seasoned nail technician or just starting your beauty career, staying ahead of these trends is crucial for attracting and retaining clients.
@@ -495,33 +455,7 @@ const TopNailBeautyTrends2025 = () => {
           </p>
         </div>
 
-        <section className="mt-12 pt-8 border-t border-border">
-          <h3 className="text-2xl font-bold mb-6">Related Articles</h3>
-          <div className="grid md:grid-cols-2 gap-6">
-            <Link to="/blog/complete-us-beauty-licensing-guide-2025" className="group">
-              <div className="p-6 border border-border rounded-lg hover:border-primary transition-colors">
-                <h4 className="text-lg font-semibold mb-2 group-hover:text-primary">
-                  Complete US Beauty Licensing Guide (2025)
-                </h4>
-                <p className="text-muted-foreground">
-                  Everything you need to know about getting licensed in nails, hair, lashes, tattoos, and barbering.
-                </p>
-              </div>
-            </Link>
-            <Link to="/blog/cost-of-living-vs-nail-careers-best-cities-2025" className="group">
-              <div className="p-6 border border-border rounded-lg hover:border-primary transition-colors">
-                <h4 className="text-lg font-semibold mb-2 group-hover:text-primary">
-                  Cost of Living vs Nail Careers: Best Cities for Nail Techs in 2025
-                </h4>
-                <p className="text-muted-foreground">
-                  Discover which cities offer the best opportunities for nail professionals.
-                </p>
-              </div>
-            </Link>
-          </div>
-        </section>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

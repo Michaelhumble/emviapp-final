@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -111,89 +112,7 @@ const AIBeautyFuture = () => {
   };
 
   return (
-    <>
-      <Helmet>
-        <title>The Future of Beauty Business: How AI is Transforming Salons, Nail Artists & Freelancers | EmviApp</title>
-        <meta name="description" content="Discover how EmviApp's AI revolution is helping salon owners and beauty pros attract clients, save time, and earn more — all powered by smart automation and heart." />
-        <meta name="keywords" content="AI for beauty business, nail salon marketing automation, future of beauty tech, AI salon assistant, how to get more clients for nail salon, automate beauty marketing, grow salon with AI" />
-        <link rel="canonical" href="https://www.emvi.app/blog/ai-beauty-future" />
-        
-        {/* Open Graph */}
-        <meta property="og:title" content="The Future of Beauty Business: How AI is Transforming Salons" />
-        <meta property="og:description" content="Discover how EmviApp's AI is helping salon owners attract clients, save time, and earn more." />
-        <meta property="og:image" content={aiFutureHeroImage} />
-        <meta property="og:url" content="https://www.emvi.app/blog/ai-beauty-future" />
-        <meta property="og:type" content="article" />
-        
-        {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="The Future of Beauty Business: How AI is Transforming Salons" />
-        <meta name="twitter:description" content="Discover how AI is helping beauty pros attract clients, save time, and unlock freedom." />
-        <meta name="twitter:image" content={aiFutureHeroImage} />
-        
-        {/* JSON-LD Schema */}
-        <script type="application/ld+json">
-          {JSON.stringify(articleSchema)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(breadcrumbSchema)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(faqSchema)}
-        </script>
-      </Helmet>
-
-      {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
-        <div className="absolute inset-0 opacity-10">
-          <img 
-            src={aiFutureHeroImage} 
-            alt="AI helping nail artists grow their business"
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <Container className="relative z-10 py-20 text-center">
-          <div className="max-w-4xl mx-auto animate-fade-in">
-            <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full mb-6 shadow-sm">
-              <Sparkles className="w-4 h-4 text-purple-600" />
-              <span className="text-sm font-medium text-purple-600">The Future is Here</span>
-            </div>
-            
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent leading-tight">
-              The Future of Beauty Business is Human + AI
-            </h1>
-            
-            <p className="text-xl md:text-2xl text-gray-700 mb-8 font-light leading-relaxed">
-              Discover how beauty pros are using AI to attract clients, simplify work, and unlock freedom.
-            </p>
-            
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Button asChild size="lg" className="text-lg px-8 shadow-lg hover:shadow-xl transition-shadow">
-                <Link to="/signup">Try EmviApp Free</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="text-lg px-8 bg-white/80 backdrop-blur-sm">
-                <Link to="/salon-worth">Calculate Salon Value</Link>
-              </Button>
-            </div>
-            
-            <div className="mt-12 flex flex-wrap justify-center gap-8 text-sm text-gray-600">
-              <div className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-purple-600" />
-                <span>12 min read</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-purple-600" />
-                <span>10,000+ salon owners reading</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-purple-600" />
-                <span>84% saw growth in 90 days</span>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
+    <JournalArticle articleId="ai-beauty-future">
       {/* Emotional Opening Story */}
       <section className="py-20 bg-white">
         <Container>
@@ -560,7 +479,7 @@ const AIBeautyFuture = () => {
           </div>
         </Container>
       </section>
-    </>
+    </JournalArticle>
   );
 };
 

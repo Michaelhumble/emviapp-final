@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -27,37 +28,7 @@ const BiQuyetTuyenThoNailGioiNhanh: React.FC = () => {
   };
 
   return (
-    <>
-      <Helmet>
-        <title>Bí Quyết Tuyển Thợ Nail Giỏi Nhanh Cho Chủ Tiệm Người Việt | EmviApp</title>
-        <meta name="description" content="Chiến lược tuyển dụng hiệu quả giúp chủ tiệm nail tìm được thợ giỏi trong 2-4 tuần. Bao gồm tips phỏng vấn, đánh giá kỹ năng và retention strategies." />
-        <link rel="canonical" href="https://www.emvi.app/blog/bi-quyet-tuyen-tho-nail-gioi-nhanh" />
-        <meta property="og:title" content="Bí Quyết Tuyển Thợ Nail Giỏi Nhanh Cho Chủ Tiệm Người Việt" />
-        <meta property="og:description" content="Chiến lược tuyển dụng hiệu quả giúp chủ tiệm nail tìm được thợ giỏi trong 2-4 tuần. Bao gồm tips phỏng vấn, đánh giá kỹ năng và retention strategies." />
-        <meta property="og:url" content="https://www.emvi.app/blog/bi-quyet-tuyen-tho-nail-gioi-nhanh" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://www.emvi.app/og-blog.jpg" />
-        <script type="application/ld+json">
-          {JSON.stringify(jsonLd)}
-        </script>
-      </Helmet>
-
-      <main className="min-h-screen bg-background">
-        <div className="container mx-auto px-4 py-8 max-w-4xl">
-          <article className="prose prose-lg max-w-none">
-            <header className="mb-8">
-              <h1 className="text-4xl font-bold text-foreground mb-4">
-                Bí Quyết Tuyển Thợ Nail Giỏi Nhanh Cho Chủ Tiệm Người Việt
-              </h1>
-              <div className="flex items-center text-muted-foreground text-sm mb-6">
-                <span>Đăng bởi EmviApp Team</span>
-                <span className="mx-2">•</span>
-                <time dateTime="2025-01-22">22 tháng 1, 2025</time>
-                <span className="mx-2">•</span>
-                <span>9 phút đọc</span>
-              </div>
-            </header>
-
+    <JournalArticle articleId="bi-quyet-tuyen-tho-nail-nhanh-cho-chu-tiem-nguoi-viet">
             <div className="space-y-6 text-foreground">
               <p className="text-xl leading-relaxed">
                 "Khó tuyển thợ nail giỏi" - đây là câu nói chung của 95% chủ tiệm nail người Việt tại Mỹ hiện nay. Trong thị trường nhân lực khan hiếm, việc tìm được thợ nail vừa có kỹ thuật tốt, vừa có thái độ chuyên nghiệp là thách thức lớn nhất. Tuy nhiên, với 15 năm kinh nghiệm tư vấn cho hơn 500 salon, chúng tôi đã tổng hợp những bí quyết giúp bạn tuyển được thợ nail giỏi chỉ trong 2-4 tuần.
@@ -534,10 +505,7 @@ const BiQuyetTuyenThoNailGioiNhanh: React.FC = () => {
                 </div>
               </div>
             </div>
-          </article>
-        </div>
-      </main>
-    </>
+    </JournalArticle>
   );
 };
 

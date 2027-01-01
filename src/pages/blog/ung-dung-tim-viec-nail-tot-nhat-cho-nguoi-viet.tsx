@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -27,37 +28,7 @@ const UngDungTimViecNailTotNhatChoNguoiViet: React.FC = () => {
   };
 
   return (
-    <>
-      <Helmet>
-        <title>Ứng Dụng Tìm Việc Nail Tốt Nhất Cho Người Việt Tại Mỹ | EmviApp</title>
-        <meta name="description" content="Khám phá các ứng dụng tìm việc nail tốt nhất dành riêng cho người Việt tại Mỹ. So sánh chi tiết tính năng, ưu nhược điểm và cách sử dụng hiệu quả." />
-        <link rel="canonical" href="https://www.emvi.app/blog/ung-dung-tim-viec-nail-tot-nhat-cho-nguoi-viet" />
-        <meta property="og:title" content="Ứng Dụng Tìm Việc Nail Tốt Nhất Cho Người Việt Tại Mỹ" />
-        <meta property="og:description" content="Khám phá các ứng dụng tìm việc nail tốt nhất dành riêng cho người Việt tại Mỹ. So sánh chi tiết tính năng, ưu nhược điểm và cách sử dụng hiệu quả." />
-        <meta property="og:url" content="https://www.emvi.app/blog/ung-dung-tim-viec-nail-tot-nhat-cho-nguoi-viet" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://www.emvi.app/og-blog.jpg" />
-        <script type="application/ld+json">
-          {JSON.stringify(jsonLd)}
-        </script>
-      </Helmet>
-
-      <main className="min-h-screen bg-background">
-        <div className="container mx-auto px-4 py-8 max-w-4xl">
-          <article className="prose prose-lg max-w-none">
-            <header className="mb-8">
-              <h1 className="text-4xl font-bold text-foreground mb-4">
-                Ứng Dụng Tìm Việc Nail Tốt Nhất Cho Người Việt Tại Mỹ
-              </h1>
-              <div className="flex items-center text-muted-foreground text-sm mb-6">
-                <span>Đăng bởi EmviApp Team</span>
-                <span className="mx-2">•</span>
-                <time dateTime="2025-01-22">22 tháng 1, 2025</time>
-                <span className="mx-2">•</span>
-                <span>6 phút đọc</span>
-              </div>
-            </header>
-
+    <JournalArticle articleId="ung-dung-tot-nhat-cho-nguoi-viet-tim-viec-nail">
             <div className="space-y-6 text-foreground">
               <p className="text-xl leading-relaxed">
                 Trong cộng đồng người Việt tại Mỹ, nghề nail không chỉ là một công việc mà còn là con đường làm giàu cho hàng nghìn gia đình. Tuy nhiên, việc tìm kiếm cơ hội việc làm tốt trong ngành này không phải lúc nào cũng dễ dàng. Với sự phát triển của công nghệ, các ứng dụng tìm việc chuyên biệt đã trở thành công cụ không thể thiếu để kết nối thợ nail với các tiệm đang cần tuyển dụng.
@@ -266,10 +237,7 @@ const UngDungTimViecNailTotNhatChoNguoiViet: React.FC = () => {
                 </div>
               </div>
             </div>
-          </article>
-        </div>
-      </main>
-    </>
+    </JournalArticle>
   );
 };
 

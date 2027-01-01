@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Container } from '@/components/ui/container';
@@ -9,73 +10,7 @@ import globalBeautyCommunityHeroImage from '@/assets/blog/global-beauty-communit
 
 const UngDungEmviAppKetNoiNguoiVietNgheNail = () => {
   return (
-    <>
-      <Helmet>
-        <title>Ứng Dụng EmviApp: Nơi Người Việt Kết Nối Nghề Nail Ở Mỹ | EmviApp</title>
-        <meta name="description" content="Khám phá EmviApp - ứng dụng số 1 kết nối cộng đồng người Việt trong nghề nail tại Mỹ. Hơn 15,000 thành viên, tìm việc dễ dàng, networking chuyên nghiệp." />
-        <meta property="og:title" content="Ứng Dụng EmviApp: Nơi Người Việt Kết Nối Nghề Nail Ở Mỹ" />
-        <meta property="og:description" content="Khám phá EmviApp - ứng dụng số 1 kết nối cộng đồng người Việt trong nghề nail tại Mỹ. Hơn 15,000 thành viên." />
-        <meta property="og:image" content={globalBeautyCommunityHeroImage} />
-        <link rel="canonical" href="https://www.emvi.app/blog/ung-dung-emviapp-ket-noi-nguoi-viet-nghe-nail" />
-      </Helmet>
-
-      <article className="min-h-screen bg-white">
-        {/* Header */}
-        <div className="bg-gradient-to-br from-violet-50 to-purple-100 py-16">
-          <Container>
-            <div className="max-w-4xl mx-auto">
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <Badge variant="secondary" className="bg-violet-100 text-violet-800">
-                  <Smartphone className="w-4 h-4 mr-2" />
-                  Ứng Dụng EmviApp
-                </Badge>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  23 tháng 1, 2025
-                </div>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <Clock className="w-4 h-4 mr-2" />
-                  18 phút đọc
-                </div>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <User className="w-4 h-4 mr-2" />
-                  EmviApp Team
-                </div>
-              </div>
-              
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-                Ứng Dụng EmviApp: Nơi Người Việt Kết Nối Nghề Nail Ở Mỹ
-              </h1>
-              
-              <p className="text-xl text-gray-700 leading-relaxed mb-8">
-                EmviApp không chỉ là một ứng dụng tìm việc thông thường mà là cầu nối kết nối toàn bộ cộng đồng người Việt trong ngành nail tại Mỹ. Hơn 15,000 thành viên đang xây dựng sự nghiệp và tương lai tại đây.
-              </p>
-
-              <div className="flex items-center gap-6 text-sm text-gray-600">
-                <div className="flex items-center">
-                  <Users className="w-4 h-4 mr-2 text-violet-600" />
-                  <span>15,000+ Thành Viên</span>
-                </div>
-                <div className="flex items-center">
-                  <Star className="w-4 h-4 mr-2 text-yellow-600" />
-                  <span>Đánh Giá 4.9/5 Sao</span>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </div>
-
-        {/* Featured Image */}
-        <Container className="py-8">
-          <div className="max-w-4xl mx-auto">
-            <img 
-              src={globalBeautyCommunityHeroImage} 
-              alt="Ứng dụng EmviApp kết nối cộng đồng người Việt nghề nail"
-              className="w-full h-96 object-cover rounded-2xl shadow-lg"
-            />
-          </div>
-        </Container>
-
+    <JournalArticle articleId="ung-dung-emviapp-ket-noi-nguoi-viet-nghe-nail">
         {/* Content */}
         <Container className="pb-16">
           <div className="max-w-4xl mx-auto prose prose-lg max-w-none">
@@ -451,8 +386,7 @@ const UngDungEmviAppKetNoiNguoiVietNgheNail = () => {
             </p>
           </div>
         </Container>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

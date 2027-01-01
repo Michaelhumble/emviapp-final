@@ -70,8 +70,10 @@ export const generateTagLink = (tag: string): string => {
  * Extract slug from URL
  */
 export const extractSlugFromUrl = (url: string): string | null => {
-  const matches = url.match(/\/blog\/[^\/]+\/([^\/]+)$/);
-  return matches ? matches[1] : null;
+  const path = url.split(/[?#]/)[0].replace(/\/+$/, '');
+  const match = path.match(/^\/blog\/(?:[^/]+\/)?([^/]+)$/);
+  if (!match || path.startsWith('/blog/categories/')) return null;
+  return getArticleBySlug(match[1])?.slug || null;
 };
 
 /**
@@ -143,9 +145,8 @@ export const validateAllBlogLinks = (): { valid: boolean; errors: string[] } => 
     }
     
     // Check URL format consistency
-    const expectedUrl = `/blog/${article.categorySlug}/${article.slug}`;
-    if (article.url !== expectedUrl) {
-      errors.push(`Article '${article.slug}' URL mismatch. Expected: ${expectedUrl}, Got: ${article.url}`);
+    if (getArticleBySlug(article.url.split('/').pop() || '')?.id !== article.id) {
+      errors.push(`Article '${article.slug}' has an unresolved URL: ${article.url}`);
     }
   });
   

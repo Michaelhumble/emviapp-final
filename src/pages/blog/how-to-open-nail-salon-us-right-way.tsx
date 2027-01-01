@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Container } from '@/components/ui/container';
@@ -86,81 +87,7 @@ const HowToOpenNailSalonUSRightWay = () => {
   };
 
   return (
-    <>
-      <Helmet>
-        {/* Basic Meta Tags */}
-        <title>How to Open a Nail Salon in the US the Right Way: Complete Guide | EmviApp</title>
-        <meta name="description" content="Step-by-step guide to opening a successful nail salon in the US. Real costs, licensing requirements, common mistakes to avoid, and insider tips from someone who's opened three profitable salons." />
-        <link rel="canonical" href={articleUrl} />
-        
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content="How to Open a Nail Salon in the US the Right Way: Complete Guide" />
-        <meta property="og:description" content="Step-by-step guide to opening a successful nail salon in the US. Real costs, licensing requirements, common mistakes to avoid, and insider tips from someone who's opened three profitable salons." />
-        <meta property="og:url" content={articleUrl} />
-        <meta property="og:site_name" content="EmviApp" />
-        <meta property="og:image" content={openNailSalonHeroImage} />
-        <meta property="article:published_time" content={publishedDate} />
-        <meta property="article:modified_time" content={modifiedDate} />
-        <meta property="article:author" content="David Park" />
-        <meta property="article:tag" content="nail salon business" />
-        <meta property="article:tag" content="beauty business" />
-        <meta property="article:tag" content="salon licensing" />
-        
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="How to Open a Nail Salon in the US the Right Way: Complete Guide" />
-        <meta name="twitter:description" content="Step-by-step guide to opening a successful nail salon in the US. Real costs, licensing requirements, common mistakes to avoid, and insider tips from someone who's opened three profitable salons." />
-        <meta name="twitter:image" content={openNailSalonHeroImage} />
-        
-        {/* Additional SEO Tags */}
-        <meta name="keywords" content="how to open nail salon, nail salon business, beauty salon licensing, nail salon startup costs, salon business plan" />
-        <meta name="robots" content="index, follow" />
-        
-        {/* JSON-LD Structured Data */}
-        <script type="application/ld+json">
-          {JSON.stringify(articleSchema)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(breadcrumbSchema)}
-        </script>
-      </Helmet>
-
-      <article className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/30">
-        {/* Hero Section */}
-        <div className="relative h-[60vh] min-h-[500px] overflow-hidden">
-          <img 
-            src={openNailSalonHeroImage} 
-            alt="Modern nail salon interior with professional equipment, licensing documents, and business planning materials ready for opening"
-            className="w-full h-full object-cover"
-            loading="eager"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-          <Container className="absolute bottom-0 left-0 right-0 text-white pb-16">
-            <div className="max-w-4xl">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="bg-gradient-to-r from-emerald-500 to-green-500 px-4 py-2 rounded-full text-sm font-bold">
-                  🏢 BUSINESS GUIDE 2025
-                </span>
-                <span className="flex items-center gap-2 text-white/80">
-                  <Calendar className="w-4 h-4" />
-                  January 31, 2025
-                </span>
-                <span className="flex items-center gap-2 text-white/80">
-                  <User className="w-4 h-4" />
-                  David Park
-                </span>
-              </div>
-              <h1 className="text-4xl md:text-6xl font-playfair font-bold leading-tight mb-6">
-                How to Open a Nail Salon in the US the Right Way
-              </h1>
-              <p className="text-xl md:text-2xl text-white/90 leading-relaxed">
-                Complete guide from someone who's done it three times – including the mistakes that almost bankrupted me.
-              </p>
-            </div>
-          </Container>
-        </div>
-
+    <JournalArticle articleId="how-to-open-nail-salon-us-right-way">
         {/* Article Content */}
         <Container className="py-16">
           <div className="max-w-4xl mx-auto">
@@ -618,69 +545,9 @@ const HowToOpenNailSalonUSRightWay = () => {
               </div>
             </div>
 
-            {/* Related Articles Section */}
-            <div className="mt-16 pt-8 border-t border-gray-200">
-              <h3 className="text-2xl font-bold text-gray-900 mb-8">Related Articles</h3>
-              <div className="grid md:grid-cols-3 gap-6">
-                <Link 
-                  to="/blog/cost-of-living-nail-careers-every-city" 
-                  className="group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
-                >
-                  <div className="p-6">
-                    <h4 className="font-bold text-gray-900 group-hover:text-emerald-600 transition-colors mb-3">
-                      Cost of Living + Nail Careers in Every City
-                    </h4>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Analyze where nail professionals can make the most money relative to living costs across major US cities.
-                    </p>
-                    <div className="flex items-center text-emerald-600 text-sm font-medium">
-                      <span>Read Article</span>
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-                
-                <Link 
-                  to="/blog/ultimate-nail-tech-salary-guide-by-state-2025" 
-                  className="group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
-                >
-                  <div className="p-6">
-                    <h4 className="font-bold text-gray-900 group-hover:text-emerald-600 transition-colors mb-3">
-                      Ultimate Nail Tech Salary Guide by State (2025)
-                    </h4>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Comprehensive breakdown of nail technician earnings potential across all 50 states with insider tips.
-                    </p>
-                    <div className="flex items-center text-emerald-600 text-sm font-medium">
-                      <span>Read Article</span>
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-                
-                <Link 
-                  to="/blog/career-guide/beauty-jobs-usa-2025" 
-                  className="group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
-                >
-                  <div className="p-6">
-                    <h4 className="font-bold text-gray-900 group-hover:text-emerald-600 transition-colors mb-3">
-                      Beauty Jobs USA 2025: Salaries, Demand & Where to Apply
-                    </h4>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Complete guide to beauty industry careers with market analysis and strategic application advice.
-                    </p>
-                    <div className="flex items-center text-emerald-600 text-sm font-medium">
-                      <span>Read Article</span>
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </div>
           </div>
         </Container>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

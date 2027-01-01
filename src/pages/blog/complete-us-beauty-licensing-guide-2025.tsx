@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -69,48 +70,7 @@ const CompleteUSBeautyLicensingGuide = () => {
   };
 
   return (
-    <>
-      <BlogSEO post={articleData} />
-      <Helmet>
-        <script type="application/ld+json">
-          {JSON.stringify(articleJsonLd)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(breadcrumbJsonLd)}
-        </script>
-      </Helmet>
-      
-      <article className="max-w-4xl mx-auto px-4 py-8">
-        <header className="mb-8">
-          <div className="mb-6">
-            <img 
-              src={heroImage} 
-              alt="Complete guide to beauty licensing requirements across US states in 2025" 
-              className="w-full h-64 md:h-96 object-cover rounded-lg"
-            />
-          </div>
-          
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            Complete US Beauty Licensing Guide: Nails, Hair, Lash, Tattoo, Barber (2025)
-          </h1>
-          
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-6">
-            <span>By {articleData.author}</span>
-            <span>•</span>
-            <span>{new Date(articleData.publishedDate).toLocaleDateString('en-US', { 
-              year: 'numeric', 
-              month: 'long', 
-              day: 'numeric' 
-            })}</span>
-            <span>•</span>
-            <span>{articleData.readingTime} min read</span>
-          </div>
-          
-          <p className="text-xl text-muted-foreground leading-relaxed">
-            Navigating beauty licensing requirements across 50 different states can feel overwhelming. This comprehensive guide breaks down everything you need to know about getting licensed in nails, hair, lashes, tattoos, and barbering in 2025.
-          </p>
-        </header>
-
+    <JournalArticle articleId="complete-us-beauty-licensing-guide-2025">
         <div className="prose prose-lg max-w-none">
           <p>
             The beauty industry in the United States is heavily regulated to protect both practitioners and consumers. While this creates some complexity for aspiring beauty professionals, proper licensing ensures high standards and opens doors to better career opportunities.
@@ -575,33 +535,7 @@ const CompleteUSBeautyLicensingGuide = () => {
           </p>
         </div>
 
-        <section className="mt-12 pt-8 border-t border-border">
-          <h3 className="text-2xl font-bold mb-6">Related Articles</h3>
-          <div className="grid md:grid-cols-2 gap-6">
-            <Link to="/blog/ultimate-nail-tech-salary-guide-by-state-2025" className="group">
-              <div className="p-6 border border-border rounded-lg hover:border-primary transition-colors">
-                <h4 className="text-lg font-semibold mb-2 group-hover:text-primary">
-                  Ultimate Nail Tech Salary Guide by State (2025)
-                </h4>
-                <p className="text-muted-foreground">
-                  Comprehensive breakdown of nail technician salaries across all 50 states.
-                </p>
-              </div>
-            </Link>
-            <Link to="/blog/how-to-open-nail-salon-us-step-by-step-guide" className="group">
-              <div className="p-6 border border-border rounded-lg hover:border-primary transition-colors">
-                <h4 className="text-lg font-semibold mb-2 group-hover:text-primary">
-                  How to Open a Nail Salon in the US (Step-by-Step Guide)
-                </h4>
-                <p className="text-muted-foreground">
-                  Complete guide to starting your own nail salon business from planning to launch.
-                </p>
-              </div>
-            </Link>
-          </div>
-        </section>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

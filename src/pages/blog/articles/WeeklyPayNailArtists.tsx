@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -70,42 +71,7 @@ const WeeklyPayNailArtists: React.FC = () => {
   };
 
   return (
-    <Layout>
-      <BaseSEO
-        title="Why Weekly Pay Attracts the Best Nail Artists - Khách Sang Salons Lead the Way | EmviApp"
-        description="Discover why weekly pay structures are revolutionizing nail salon hiring. Top khách sang salons offer weekly payments to attract skilled nail artists with tip cao potential."
-        canonical="https://www.emvi.app/blog/career-growth/weekly-pay-nail-artists"
-        ogImage="https://www.emvi.app/og-weekly-pay-nail.jpg"
-        jsonLd={[breadcrumbJsonLd, articleJsonLd, faqJsonLd]}
-        type="article"
-      />
-
-      <main className="w-full">
-        <article>
-          <section className="py-12 bg-gradient-to-br from-primary/5 to-secondary/5">
-            <Container>
-              <div className="max-w-4xl mx-auto">
-                <Link to="/blog" className="text-primary hover:underline text-sm mb-4 block">
-                  ← Back to Blog
-                </Link>
-                <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                  Why Weekly Pay Attracts the Best Nail Artists
-                </h1>
-                <p className="text-lg text-muted-foreground mb-6">
-                  How khách sang salons are revolutionizing the industry with weekly payment structures and tip cao opportunities.
-                </p>
-                <div className="flex gap-4">
-                  <Link to="/jobs?category=nails">
-                    <Button>Find Weekly Pay Jobs</Button>
-                  </Link>
-                  <Link to="/salons">
-                    <Button variant="outline">Browse Premium Salons</Button>
-                  </Link>
-                </div>
-              </div>
-            </Container>
-          </section>
-
+    <JournalArticle articleId="weekly-pay-nail-artists">
           <section className="py-12 bg-white">
             <Container>
               <div className="max-w-4xl mx-auto prose prose-lg">
@@ -225,9 +191,7 @@ const WeeklyPayNailArtists: React.FC = () => {
               </div>
             </Container>
           </section>
-        </article>
-      </main>
-    </Layout>
+    </JournalArticle>
   );
 };
 

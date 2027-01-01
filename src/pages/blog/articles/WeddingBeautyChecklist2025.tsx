@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BlogArticleLayout from '@/components/blog/BlogArticleLayout';
 
@@ -14,11 +15,7 @@ const WeddingBeautyChecklist2025 = () => {
   };
 
   return (
-    <BlogArticleLayout
-      article={articleData}
-      articleSlug="wedding-hair-makeup-checklist"
-      articleUrl="/blog/wedding-guide/wedding-hair-makeup-checklist"
-    >
+    <JournalArticle articleId="wedding-hair-makeup-checklist-2025">
       <div className="prose prose-lg max-w-none">
         <p className="lead text-xl text-gray-600 mb-8">
           Your wedding day beauty should be flawless and stress-free. This comprehensive guide covers everything from 6-month planning timelines to day-of coordination, ensuring you look and feel incredible on your special day.
@@ -345,19 +342,8 @@ const WeddingBeautyChecklist2025 = () => {
           </a>
         </div>
 
-        <div className="border-t border-gray-200 pt-8">
-          <h3 className="text-lg font-semibold mb-4">Further Reading</h3>
-          <div className="grid md:grid-cols-2 gap-4">
-            <a href="/blog/become-lash-artist-2025" className="block p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-              <h4 className="font-semibold text-purple-600">How to Become a Lash Artist in 2025</h4>
-            </a>
-            <a href="/blog/salon-marketing-facebook-instagram" className="block p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-              <h4 className="font-semibold text-purple-600">Salon Marketing on Facebook & Instagram</h4>
-            </a>
-          </div>
-        </div>
       </div>
-    </BlogArticleLayout>
+    </JournalArticle>
   );
 };
 

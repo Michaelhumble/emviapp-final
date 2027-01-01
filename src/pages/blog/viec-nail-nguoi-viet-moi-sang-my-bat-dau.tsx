@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Container } from '@/components/ui/container';
@@ -9,73 +10,7 @@ import heroImage from '@/assets/blog/emviapp-hero-vietnamese-nail-tech.jpg';
 
 const ViecNailNguoiVietMoiSangMyBatDau = () => {
   return (
-    <>
-      <Helmet>
-        <title>Việc Nail Cho Người Việt Mới Sang Mỹ: Làm Sao Để Bắt Đầu? | EmviApp</title>
-        <meta name="description" content="Hướng dẫn chi tiết cho người Việt mới sang Mỹ tìm việc nail. Từ xin license, học tiếng Anh đến tìm việc đầu tiên. Kinh nghiệm thực tế từ cộng đồng." />
-        <meta property="og:title" content="Việc Nail Cho Người Việt Mới Sang Mỹ: Làm Sao Để Bắt Đầu?" />
-        <meta property="og:description" content="Hướng dẫn chi tiết cho người Việt mới sang Mỹ tìm việc nail. Từ xin license, học tiếng Anh đến tìm việc đầu tiên." />
-        <meta property="og:image" content={heroImage} />
-        <link rel="canonical" href="https://www.emvi.app/blog/viec-nail-nguoi-viet-moi-sang-my-bat-dau" />
-      </Helmet>
-
-      <article className="min-h-screen bg-white">
-        {/* Header */}
-        <div className="bg-gradient-to-br from-orange-50 to-red-100 py-16">
-          <Container>
-            <div className="max-w-4xl mx-auto">
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <Badge variant="secondary" className="bg-orange-100 text-orange-800">
-                  <Plane className="w-4 h-4 mr-2" />
-                  Người Mới Sang Mỹ
-                </Badge>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  23 tháng 1, 2025
-                </div>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <Clock className="w-4 h-4 mr-2" />
-                  20 phút đọc
-                </div>
-                <div className="flex items-center text-gray-600 text-sm">
-                  <User className="w-4 h-4 mr-2" />
-                  Chị Hoa Trần - Cố vấn cộng đồng
-                </div>
-              </div>
-              
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-                Việc Nail Cho Người Việt Mới Sang Mỹ: Làm Sao Để Bắt Đầu?
-              </h1>
-              
-              <p className="text-xl text-gray-700 leading-relaxed mb-8">
-                Bắt đầu cuộc sống mới ở Mỹ không dễ dàng, nhưng nghề nail đã giúp hàng nghìn người Việt xây dựng thành công. Đây là roadmap chi tiết từ những ngày đầu đến khi có việc làm ổn định.
-              </p>
-
-              <div className="flex items-center gap-6 text-sm text-gray-600">
-                <div className="flex items-center">
-                  <Heart className="w-4 h-4 mr-2 text-red-600" />
-                  <span>Từ trái tim cộng đồng</span>
-                </div>
-                <div className="flex items-center">
-                  <BookOpen className="w-4 h-4 mr-2 text-blue-600" />
-                  <span>Kinh nghiệm thực tế</span>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </div>
-
-        {/* Featured Image */}
-        <Container className="py-8">
-          <div className="max-w-4xl mx-auto">
-            <img 
-              src={heroImage} 
-              alt="Việc nail cho người Việt mới sang Mỹ"
-              className="w-full h-96 object-cover rounded-2xl shadow-lg"
-            />
-          </div>
-        </Container>
-
+    <JournalArticle articleId="viec-nail-nguoi-viet-moi-sang-my-bat-dau">
         {/* Content */}
         <Container className="pb-16">
           <div className="max-w-4xl mx-auto prose prose-lg max-w-none">
@@ -523,8 +458,7 @@ const ViecNailNguoiVietMoiSangMyBatDau = () => {
             </p>
           </div>
         </Container>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

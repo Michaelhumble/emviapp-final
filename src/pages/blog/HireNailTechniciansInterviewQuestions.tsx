@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BaseSEO from '@/components/seo/BaseSEO';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/components/seo/jsonld';
@@ -110,59 +111,7 @@ const HireNailTechniciansInterviewQuestions: React.FC = () => {
   ];
 
   return (
-    <>
-      <BaseSEO
-        title={`${title} | EmviApp Blog`}
-        description={description}
-        canonical={canonical}
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData)
-        ]}
-        type="article"
-        ogImage="https://www.emvi.app/blog/hire-nail-technicians-og.jpg"
-      />
-
-      <ArticleStructuredData
-        title={title}
-        description={description}
-        url={`https://www.emvi.app${canonical}`}
-        publishedDate={publishDate}
-        modifiedDate={publishDate}
-        author="EmviApp Editorial Team"
-        image="https://www.emvi.app/blog/hire-nail-technicians-hero.jpg"
-      />
-
-      <article className="min-h-screen bg-background">
-        {/* Hero Section */}
-        <div className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-16">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <div className="text-center mb-8">
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
-                15 Interview Questions to Hire Great Nail Technicians
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                Essential interview questions and what to look for when hiring nail technicians. Expert guidance on assessing technical skills, client service, and cultural fit for your salon.
-              </p>
-              
-              <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
-                <span className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4" />
-                  August 29, 2025
-                </span>
-                <span className="flex items-center gap-2">
-                  <User className="w-4 h-4" />
-                  EmviApp Editorial Team
-                </span>
-                <span className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4" />
-                  5 min read
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
+    <JournalArticle articleId="hire-nail-technicians-interview-questions">
         {/* Article Content */}
         <div className="container mx-auto px-4 py-16 max-w-4xl">
           <div className="prose prose-lg max-w-none">
@@ -338,8 +287,7 @@ const HireNailTechniciansInterviewQuestions: React.FC = () => {
 
           </div>
         </div>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

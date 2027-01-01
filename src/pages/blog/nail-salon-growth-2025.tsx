@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BaseSEO from '@/components/seo/BaseSEO';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/components/seo/jsonld';
@@ -24,42 +25,7 @@ const NailSalonGrowth2025 = () => {
   ];
 
   return (
-    <>
-      <BaseSEO
-        title={`${postData.title} | EmviApp`}
-        description={postData.description}
-        canonical="/blog/nail-salon-growth-2025"
-        jsonLd={[
-          buildArticleJsonLd(postData),
-          buildBreadcrumbJsonLd(breadcrumbData)
-        ]}
-        type="article"
-      />
-
-      <article className="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-        {/* Hero Section */}
-        <div className="relative mb-12">
-          <img 
-            src="https://images.unsplash.com/photo-1604654894610-df63bc536371?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-            alt="Modern nail salon interior with professional equipment and elegant design"
-            className="w-full h-96 object-cover rounded-2xl shadow-2xl"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl"></div>
-          <div className="absolute bottom-8 left-8 text-white">
-            <div className="flex items-center gap-2 mb-4">
-              <Building2 className="w-6 h-6 text-purple-400" />
-              <span className="text-lg font-semibold">Salon Growth Guide</span>
-            </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 leading-tight">
-              How to Grow a<br />
-              <span className="text-purple-400">Nail Salon in 2025</span>
-            </h1>
-            <p className="text-xl md:text-2xl opacity-90 max-w-2xl">
-              The Complete Blueprint for Scaling Your Beauty Business
-            </p>
-          </div>
-        </div>
-
+    <JournalArticle articleId="nail-salon-growth-2025">
         {/* Introduction */}
         <div className="prose prose-lg max-w-none mb-16">
           <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-2xl mb-12 border-l-4 border-purple-500">
@@ -330,51 +296,17 @@ const NailSalonGrowth2025 = () => {
             </div>
           </div>
 
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 flex items-center gap-3">
-            <Heart className="w-8 h-8 text-pink-500" />
-            Success Stories: Real Results from Real Salons
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-white p-6 rounded-xl shadow-lg">
-              <div className="flex items-center gap-3 mb-4">
-                <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Salon owner testimonial" className="w-16 h-16 rounded-full object-cover" />
-                <div>
-                  <h4 className="font-bold text-gray-800">Maria Rodriguez</h4>
-                  <p className="text-gray-600">Owner, Bella Nails Miami</p>
-                </div>
-              </div>
-              <p className="text-gray-700 italic mb-4">
-                "Following this growth framework, we increased our monthly revenue by 156% in 18 months. The key was focusing on team building and customer experience simultaneously."
-              </p>
-              <div className="flex gap-4 text-sm">
-                <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full">+156% Revenue</span>
-                <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">18 Months</span>
-              </div>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl shadow-lg">
-              <div className="flex items-center gap-3 mb-4">
-                <img src="https://images.unsplash.com/photo-1494790108755-2616c6c95858?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Salon owner testimonial" className="w-16 h-16 rounded-full object-cover" />
-                <div>
-                  <h4 className="font-bold text-gray-800">Jennifer Kim</h4>
-                  <p className="text-gray-600">Owner, Elite Nail Studio Austin</p>
-                </div>
-              </div>
-              <p className="text-gray-700 italic mb-4">
-                "The technology integration alone transformed our operations. We went from 60% capacity to 95% with a 3-week waiting list in just 8 months."
-              </p>
-              <div className="flex gap-4 text-sm">
-                <span className="bg-purple-100 text-purple-800 px-3 py-1 rounded-full">95% Capacity</span>
-                <span className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full">8 Months</span>
-              </div>
-            </div>
+          <h2>Two illustrative growth priorities</h2>
+          <p>These are examples of business questions a salon owner might consider, not verified customer results.</p>
+          <div className="grid md:grid-cols-2 gap-5 mb-10">
+            <div className="rounded-xl border border-border p-5"><h3>Team and customer experience</h3><p>Review how the team handles busy appointments, requests for help and customer feedback. Choose one process to improve.</p></div>
+            <div className="rounded-xl border border-border p-5"><h3>Technology and scheduling</h3><p>Review your appointment records and how staff communicate changes. Choose tools that support the workflow you actually use.</p></div>
           </div>
 
           <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-8 rounded-2xl text-center">
             <h2 className="text-3xl font-bold mb-4">Ready to Transform Your Salon?</h2>
             <p className="text-xl mb-8 opacity-90">
-              Join thousands of successful salon owners using EmviApp to grow their businesses
+              Explore EmviApp’s tools for salon owners and beauty professionals
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/salons" className="inline-flex items-center gap-2 bg-white text-purple-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors">
@@ -388,46 +320,8 @@ const NailSalonGrowth2025 = () => {
             </div>
           </div>
 
-          {/* Supporting Articles Links */}
-          <div className="mt-16 border-t pt-12">
-            <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Continue Reading Our Growth Series</h3>
-            <div className="grid md:grid-cols-2 gap-6">
-              <Link to="/blog/hiring-nail-artists" className="block p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all group">
-                <div className="flex items-center gap-3 mb-3">
-                  <Users className="w-6 h-6 text-purple-600" />
-                  <h4 className="font-bold text-gray-800 group-hover:text-purple-600">How to Hire Nail Artists the Right Way</h4>
-                </div>
-                <p className="text-gray-600">Master the art of finding, interviewing, and retaining top talent for your salon.</p>
-              </Link>
-
-              <Link to="/blog/5-star-reviews" className="block p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all group">
-                <div className="flex items-center gap-3 mb-3">
-                  <Star className="w-6 h-6 text-yellow-600" />
-                  <h4 className="font-bold text-gray-800 group-hover:text-yellow-600">How to Get More 5-Star Reviews</h4>
-                </div>
-                <p className="text-gray-600">Proven systems to generate authentic positive reviews that attract new customers.</p>
-              </Link>
-
-              <Link to="/blog/salon-marketing-2025" className="block p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all group">
-                <div className="flex items-center gap-3 mb-3">
-                  <TrendingUp className="w-6 h-6 text-green-600" />
-                  <h4 className="font-bold text-gray-800 group-hover:text-green-600">Salon Marketing Strategies 2025</h4>
-                </div>
-                <p className="text-gray-600">Cut-through-the-noise marketing tactics that drive real bookings and revenue.</p>
-              </Link>
-
-              <Link to="/blog/nail-artists-best-jobs" className="block p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all group">
-                <div className="flex items-center gap-3 mb-3">
-                  <Award className="w-6 h-6 text-blue-600" />
-                  <h4 className="font-bold text-gray-800 group-hover:text-blue-600">Best Jobs for Nail Artists</h4>
-                </div>
-                <p className="text-gray-600">Help your artists understand career growth opportunities and advancement paths.</p>
-              </Link>
-            </div>
-          </div>
         </div>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

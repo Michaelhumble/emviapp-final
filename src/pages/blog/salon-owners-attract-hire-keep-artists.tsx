@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BaseSEO from '@/components/seo/BaseSEO';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildFAQJsonLd } from '@/components/seo/jsonld';
@@ -41,44 +42,7 @@ const SalonOwnersAttractHireKeepArtists = () => {
   ];
 
   return (
-    <>
-      <BaseSEO
-        title={title}
-        description={description}
-        canonical={canonical}
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData),
-          buildFAQJsonLd(faqData)
-        ]}
-        type="article"
-        ogImage="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-      />
-
-      <article className="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-        {/* Hero Section */}
-        <div className="relative mb-12">
-          <img 
-            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-            alt="Successful salon owner with happy team of nail artists in modern salon environment"
-            className="w-full h-96 object-cover rounded-2xl shadow-2xl"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-2xl"></div>
-          <div className="absolute bottom-8 left-8 text-white">
-            <div className="flex items-center gap-2 mb-4">
-              <Users className="w-6 h-6 text-purple-400" />
-              <span className="text-lg font-semibold">Salon Management</span>
-            </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 leading-tight">
-              Attract, Hire & Keep<br />
-              <span className="text-purple-400">The Best Artists</span>
-            </h1>
-            <p className="text-xl md:text-2xl opacity-90 max-w-2xl">
-              The Complete Owner's Guide to Building Dream Teams
-            </p>
-          </div>
-        </div>
-
+    <JournalArticle articleId="salon-owners-attract-hire-keep-artists">
         {/* Introduction */}
         <div className="prose prose-lg max-w-none mb-16">
           <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-2xl mb-12 border-l-4 border-purple-500">
@@ -446,8 +410,7 @@ const SalonOwnersAttractHireKeepArtists = () => {
             </div>
           </div>
         </div>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

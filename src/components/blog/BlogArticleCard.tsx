@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Calendar, User, ArrowRight } from 'lucide-react';
 import { BlogArticle } from '@/data/blogArticles';
-import OptimizedBlogImage from './OptimizedBlogImage';
+import JournalCover from './JournalCover';
 import { getStableKey } from '@/utils/getStableKey';
 
 interface BlogArticleCardProps {
@@ -29,17 +29,10 @@ const BlogArticleCard: React.FC<BlogArticleCardProps> = ({
 
   return (
     <article className={`group bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100 ${className}`}>
-      {showImage && (
+      {showImage && article.image && (
         <div className={`relative overflow-hidden ${isFeatured ? 'aspect-[16/9]' : isCompact ? 'aspect-[4/3]' : 'aspect-[3/2]'}`}>
           <Link to={article.url} className="block h-full">
-            <OptimizedBlogImage
-              src={article.image}
-              alt={article.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              priority={priority}
-              aspectRatio={isFeatured ? '16/9' : isCompact ? '4/3' : '3/2'}
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            />
+            <JournalCover key={article.id} article={article} hero={priority} className="!rounded-none h-full" />
             {article.featured && (
               <div className="absolute top-4 left-4">
                 <span className="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">
@@ -60,7 +53,7 @@ const BlogArticleCard: React.FC<BlogArticleCardProps> = ({
 
       <div className={`p-6 ${isCompact ? 'p-4' : ''}`}>
         {/* Category & Meta */}
-        <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
+        <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground mb-3">
           {showCategory && (
             <Link 
               to={`/blog/categories/${article.categorySlug}`}

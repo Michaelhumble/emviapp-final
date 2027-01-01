@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -27,37 +28,7 @@ const CachBanTiemNailNhanhVaDuocGiaCao: React.FC = () => {
   };
 
   return (
-    <>
-      <Helmet>
-        <title>Cách Bán Tiệm Nail Nhanh Và Được Giá Cao Ở Mỹ | EmviApp</title>
-        <meta name="description" content="Hướng dẫn chi tiết cách bán tiệm nail nhanh chóng và đạt giá cao nhất. Bí quyết định giá, chuẩn bị hồ sơ và marketing hiệu quả cho chủ tiệm người Việt." />
-        <link rel="canonical" href="https://www.emvi.app/blog/cach-ban-tiem-nail-nhanh-va-duoc-gia-cao" />
-        <meta property="og:title" content="Cách Bán Tiệm Nail Nhanh Và Được Giá Cao Ở Mỹ" />
-        <meta property="og:description" content="Hướng dẫn chi tiết cách bán tiệm nail nhanh chóng và đạt giá cao nhất. Bí quyết định giá, chuẩn bị hồ sơ và marketing hiệu quả cho chủ tiệm người Việt." />
-        <meta property="og:url" content="https://www.emvi.app/blog/cach-ban-tiem-nail-nhanh-va-duoc-gia-cao" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://www.emvi.app/og-blog.jpg" />
-        <script type="application/ld+json">
-          {JSON.stringify(jsonLd)}
-        </script>
-      </Helmet>
-
-      <main className="min-h-screen bg-background">
-        <div className="container mx-auto px-4 py-8 max-w-4xl">
-          <article className="prose prose-lg max-w-none">
-            <header className="mb-8">
-              <h1 className="text-4xl font-bold text-foreground mb-4">
-                Cách Bán Tiệm Nail Nhanh Và Được Giá Cao Ở Mỹ
-              </h1>
-              <div className="flex items-center text-muted-foreground text-sm mb-6">
-                <span>Đăng bởi EmviApp Team</span>
-                <span className="mx-2">•</span>
-                <time dateTime="2025-01-22">22 tháng 1, 2025</time>
-                <span className="mx-2">•</span>
-                <span>7 phút đọc</span>
-              </div>
-            </header>
-
+    <JournalArticle articleId="cach-dang-ban-tiem-nail-online-nhanh-hieu-qua">
             <div className="space-y-6 text-foreground">
               <p className="text-xl leading-relaxed">
                 Bán tiệm nail không chỉ đơn giản là tìm người mua - đó là cả một nghệ thuật định giá, marketing và đàm phán. Với hơn 20 năm kinh nghiệm trong cộng đồng nail Việt Nam tại Mỹ, chúng tôi sẽ chia sẻ những bí quyết giúp bạn bán tiệm nail nhanh chóng và đạt mức giá cao nhất có thể.
@@ -381,10 +352,7 @@ const CachBanTiemNailNhanhVaDuocGiaCao: React.FC = () => {
                 </div>
               </div>
             </div>
-          </article>
-        </div>
-      </main>
-    </>
+    </JournalArticle>
   );
 };
 

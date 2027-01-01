@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -46,36 +47,7 @@ const TopSalonStaffingMistakesToAvoid = () => {
   ];
 
   return (
-    <Layout>
-      <BaseSEO
-        title={title}
-        description={description}
-        canonical={canonical}
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData),
-          buildFAQJsonLd(faqData)
-        ]}
-        type="article"
-      />
-
-      <article className="py-16">
-        <Container>
-          <header className="mb-12 text-center">
-            <Badge className="mb-4" variant="destructive">Avoid These Mistakes</Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-primary">
-              Top 7 Salon Staffing Mistakes to Avoid
-            </h1>
-            <p className="text-xl text-muted-foreground mb-4">
-              Learn from common hiring errors that cost salon owners time, money, and reputation
-            </p>
-            <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
-              <span>Published: January 16, 2025</span>
-              <span>•</span>
-              <span>10 min read</span>
-            </div>
-          </header>
-
+    <JournalArticle articleId="top-salon-staffing-mistakes-to-avoid">
           <div className="prose prose-lg max-w-4xl mx-auto">
             <p className="text-lg leading-relaxed mb-8">
               Staffing mistakes in the beauty industry can be particularly costly. Poor hiring decisions not only affect your bottom line but can also damage client relationships, hurt your reputation, and create toxic work environments. Whether you're searching for <a href="/artists/nails/atlanta-ga" className="text-primary hover:underline">nail artists in Atlanta</a> or <a href="/artists/hair/seattle-wa" className="text-primary hover:underline">hair stylists in Seattle</a>, avoiding these common pitfalls will save you time, money, and headaches.
@@ -363,23 +335,8 @@ const TopSalonStaffingMistakesToAvoid = () => {
               </div>
             </section>
 
-            <div className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-8">
-              <h3 className="text-xl font-bold mb-4">Related Articles</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <a href="/blog/why-weekly-pay-attracts-better-artists" className="block p-4 bg-card rounded-lg hover:shadow-md transition-shadow">
-                  <h4 className="font-semibold mb-2">Why Weekly Pay Attracts Better Artists</h4>
-                  <p className="text-sm text-muted-foreground">Discover how payment frequency impacts talent quality and retention in the beauty industry.</p>
-                </a>
-                <a href="/blog/the-future-of-beauty-industry-in-2025" className="block p-4 bg-card rounded-lg hover:shadow-md transition-shadow">
-                  <h4 className="font-semibold mb-2">The Future of Beauty Industry in 2025</h4>
-                  <p className="text-sm text-muted-foreground">Explore upcoming trends and changes shaping the beauty industry landscape.</p>
-                </a>
-              </div>
-            </div>
           </div>
-        </Container>
-      </article>
-    </Layout>
+    </JournalArticle>
   );
 };
 

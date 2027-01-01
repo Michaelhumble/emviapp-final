@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -82,57 +83,8 @@ const HowToFindBestBeautyProfessionals = () => {
   ];
 
   return (
-    <Layout>
-      <BaseSEO
-        title={title}
-        description={description}
-        canonical={canonical}
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData),
-          faqSchema
-        ]}
-        type="article"
-      />
-
-      <article className="py-16">
-        <Container>
-          <header className="mb-12 text-center">
-            <Badge className="mb-4" variant="secondary">Complete Guide</Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-primary">
-              How to Find the Best Beauty Professionals in the US
-            </h1>
-            <p className="text-xl text-muted-foreground mb-4">
-              Your 2025 guide to discovering, hiring, and working with top-tier beauty talent
-            </p>
-            <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
-              <span>Published: January 18, 2025</span>
-              <span>•</span>
-              <span>15 min read</span>
-            </div>
-          </header>
-
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-12">
-            <div className="lg:col-span-1">
-              <Card className="sticky top-8">
-                <CardContent className="p-6">
-                  <h3 className="font-semibold mb-4">Table of Contents</h3>
-                  <nav className="space-y-2 text-sm">
-                    {tableOfContents.map((item) => (
-                      <a
-                        key={item.id}
-                        href={`#${item.id}`}
-                        className="block text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        {item.title}
-                      </a>
-                    ))}
-                  </nav>
-                </CardContent>
-              </Card>
-            </div>
-
-            <div className="lg:col-span-3">
+    <JournalArticle articleId="how-to-find-the-best-beauty-professionals">
+          <div className="mb-12"><div>
               <div className="prose prose-lg max-w-none">
                 <section id="introduction" className="mb-10">
                   <h2 className="text-3xl font-bold mb-6">Introduction: The Beauty Professional Search Challenge</h2>
@@ -395,25 +347,10 @@ const HowToFindBestBeautyProfessionals = () => {
                   </div>
                 </section>
 
-                <div className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-8">
-                  <h3 className="text-xl font-bold mb-4">Related Articles</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <a href="/blog/why-weekly-pay-attracts-better-artists" className="block p-4 bg-card rounded-lg hover:shadow-md transition-shadow">
-                      <h4 className="font-semibold mb-2">Why Weekly Pay Attracts Better Artists</h4>
-                      <p className="text-sm text-muted-foreground">Discover how payment frequency impacts talent quality and retention in the beauty industry.</p>
-                    </a>
-                    <a href="/blog/top-salon-staffing-mistakes-to-avoid" className="block p-4 bg-card rounded-lg hover:shadow-md transition-shadow">
-                      <h4 className="font-semibold mb-2">Top Salon Staffing Mistakes to Avoid</h4>
-                      <p className="text-sm text-muted-foreground">Learn the most common hiring mistakes salon owners make and how to avoid them.</p>
-                    </a>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
-        </Container>
-      </article>
-    </Layout>
+    </JournalArticle>
   );
 };
 

@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -27,37 +28,7 @@ const Top5WebsiteDangTinTuyenThoNail: React.FC = () => {
   };
 
   return (
-    <>
-      <Helmet>
-        <title>Top 5 Website Uy Tín Cho Người Việt Đăng Tin Tuyển Dụng Nail | EmviApp</title>
-        <meta name="description" content="So sánh chi tiết 5 website tốt nhất để đăng tin tuyển dụng thợ nail. Hướng dẫn cách viết job post hiệu quả và thu hút ứng viên chất lượng." />
-        <link rel="canonical" href="https://www.emvi.app/blog/top-5-website-dang-tin-tuyen-tho-nail" />
-        <meta property="og:title" content="Top 5 Website Uy Tín Cho Người Việt Đăng Tin Tuyển Dụng Nail" />
-        <meta property="og:description" content="So sánh chi tiết 5 website tốt nhất để đăng tin tuyển dụng thợ nail. Hướng dẫn cách viết job post hiệu quả và thu hút ứng viên chất lượng." />
-        <meta property="og:url" content="https://www.emvi.app/blog/top-5-website-dang-tin-tuyen-tho-nail" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://www.emvi.app/og-blog.jpg" />
-        <script type="application/ld+json">
-          {JSON.stringify(jsonLd)}
-        </script>
-      </Helmet>
-
-      <main className="min-h-screen bg-background">
-        <div className="container mx-auto px-4 py-8 max-w-4xl">
-          <article className="prose prose-lg max-w-none">
-            <header className="mb-8">
-              <h1 className="text-4xl font-bold text-foreground mb-4">
-                Top 5 Website Uy Tín Cho Người Việt Đăng Tin Tuyển Dụng Nail
-              </h1>
-              <div className="flex items-center text-muted-foreground text-sm mb-6">
-                <span>Đăng bởi EmviApp Team</span>
-                <span className="mx-2">•</span>
-                <time dateTime="2025-01-22">22 tháng 1, 2025</time>
-                <span className="mx-2">•</span>
-                <span>8 phút đọc</span>
-              </div>
-            </header>
-
+    <JournalArticle articleId="top-5-website-uy-tin-cho-nguoi-viet-dang-tin-tuyen-dung">
             <div className="space-y-6 text-foreground">
               <p className="text-xl leading-relaxed">
                 Việc tuyển dụng thợ nail giỏi là thách thức lớn nhất mà các chủ tiệm nail người Việt đang đối mặt tại Mỹ. Với thị trường nhân lực ngày càng khan hiếm và cạnh tranh gay gắt, việc chọn đúng nền tảng đăng tin tuyển dụng có thể quyết định thành bại của tiệm bạn. Hãy cùng khám phá 5 website uy tín nhất hiện nay và cách tối ưu hóa tin đăng để thu hút nhân tài.
@@ -452,10 +423,7 @@ const Top5WebsiteDangTinTuyenThoNail: React.FC = () => {
                 </div>
               </div>
             </div>
-          </article>
-        </div>
-      </main>
-    </>
+    </JournalArticle>
   );
 };
 

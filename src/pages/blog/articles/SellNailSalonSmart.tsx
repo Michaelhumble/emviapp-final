@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -70,42 +71,7 @@ const SellNailSalonSmart: React.FC = () => {
   };
 
   return (
-    <Layout>
-      <BaseSEO
-        title="How to Sell a Nail Salon the Smart Way - Maximize Your Khách Sang Business Value | EmviApp"
-        description="Expert guide to selling your nail salon for maximum profit. Learn valuation strategies, buyer targeting, and how to showcase your khách sang clientele for tip cao returns."
-        canonical="https://www.emvi.app/blog/salon-management/sell-nail-salon-smart"
-        ogImage="https://www.emvi.app/og-sell-nail-salon.jpg"
-        jsonLd={[breadcrumbJsonLd, articleJsonLd, faqJsonLd]}
-        type="article"
-      />
-
-      <main className="w-full">
-        <article>
-          <section className="py-12 bg-gradient-to-br from-primary/5 to-secondary/5">
-            <Container>
-              <div className="max-w-4xl mx-auto">
-                <Link to="/blog" className="text-primary hover:underline text-sm mb-4 block">
-                  ← Back to Blog
-                </Link>
-                <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                  How to Sell a Nail Salon the Smart Way
-                </h1>
-                <p className="text-lg text-muted-foreground mb-6">
-                  Maximize your business value and attract serious buyers with these proven salon selling strategies.
-                </p>
-                <div className="flex gap-4">
-                  <Link to="/salons">
-                    <Button>Browse Salon Listings</Button>
-                  </Link>
-                  <Link to="/jobs?category=salon-management">
-                    <Button variant="outline">Find Salon Managers</Button>
-                  </Link>
-                </div>
-              </div>
-            </Container>
-          </section>
-
+    <JournalArticle articleId="sell-nail-salon-smart">
           <section className="py-12 bg-white">
             <Container>
               <div className="max-w-4xl mx-auto prose prose-lg">
@@ -245,9 +211,7 @@ const SellNailSalonSmart: React.FC = () => {
               </div>
             </Container>
           </section>
-        </article>
-      </main>
-    </Layout>
+    </JournalArticle>
   );
 };
 

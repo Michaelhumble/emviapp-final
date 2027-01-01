@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BaseSEO from '@/components/seo/BaseSEO';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/components/seo/jsonld';
@@ -25,45 +26,7 @@ const AISalonTools2025 = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
-      <BaseSEO
-        title={`${postData.title} | EmviApp`}
-        description={postData.description}
-        canonical="/blog/ai-salon-tools-2025"
-        jsonLd={[
-          buildArticleJsonLd(postData),
-          buildBreadcrumbJsonLd(breadcrumbData)
-        ]}
-        type="article"
-      />
-
-      {/* Hero Section */}
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-8">
-            <span className="inline-block bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
-              <Sparkles className="inline w-4 h-4 mr-2" />
-              Trending in Beauty Tech 2025
-            </span>
-            <h1 className="text-4xl md:text-5xl font-playfair font-bold text-gray-900 mb-6">
-              17 AI Tools Every Salon Owner Needs in 2025
-            </h1>
-            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Discover how forward-thinking salon owners are using AI to increase revenue by 35%, reduce no-shows by 67%, and create personalized experiences that keep clients coming back.
-            </p>
-          </div>
-
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl mb-12">
-            <img 
-              src={aiSalonImage} 
-              alt="Salon owner using AI tools for booking and scheduling management in 2025"
-              className="w-full h-auto"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-          </div>
-
-          {/* Article Content */}
-          <article className="prose prose-lg max-w-none">
+    <JournalArticle articleId="ai-salon-tools-2025">
             
             <h2 className="text-3xl font-playfair font-bold text-gray-900 mb-6 flex items-center">
               <TrendingUp className="w-8 h-8 mr-3 text-purple-600" />
@@ -363,10 +326,7 @@ const AISalonTools2025 = () => {
               </div>
             </div>
 
-          </article>
-        </div>
-      </div>
-    </div>
+    </JournalArticle>
   );
 };
 

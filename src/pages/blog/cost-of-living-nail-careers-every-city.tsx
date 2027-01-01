@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Container } from '@/components/ui/container';
@@ -86,81 +87,7 @@ const CostLivingNailCareersEveryCity = () => {
   };
 
   return (
-    <>
-      <Helmet>
-        {/* Basic Meta Tags */}
-        <title>Cost of Living + Nail Careers in Every City: Where Your Money Goes Further | EmviApp</title>
-        <meta name="description" content="Real analysis of nail tech earnings vs. living costs in 50+ cities. Discover where $45k feels like $65k and where $60k barely covers rent. Insider tips from someone who's worked coast to coast." />
-        <link rel="canonical" href={articleUrl} />
-        
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content="Cost of Living + Nail Careers in Every City: Where Your Money Goes Further" />
-        <meta property="og:description" content="Real analysis of nail tech earnings vs. living costs in 50+ cities. Discover where $45k feels like $65k and where $60k barely covers rent. Insider tips from someone who's worked coast to coast." />
-        <meta property="og:url" content={articleUrl} />
-        <meta property="og:site_name" content="EmviApp" />
-        <meta property="og:image" content={costLivingNailCareersHeroImage} />
-        <meta property="article:published_time" content={publishedDate} />
-        <meta property="article:modified_time" content={modifiedDate} />
-        <meta property="article:author" content="Jessica Chen" />
-        <meta property="article:tag" content="cost of living" />
-        <meta property="article:tag" content="nail tech careers" />
-        <meta property="article:tag" content="city comparison" />
-        
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Cost of Living + Nail Careers in Every City: Where Your Money Goes Further" />
-        <meta name="twitter:description" content="Real analysis of nail tech earnings vs. living costs in 50+ cities. Discover where $45k feels like $65k and where $60k barely covers rent. Insider tips from someone who's worked coast to coast." />
-        <meta name="twitter:image" content={costLivingNailCareersHeroImage} />
-        
-        {/* Additional SEO Tags */}
-        <meta name="keywords" content="nail tech cost of living, beauty career cities, nail technician budget, best cities nail techs, living costs beauty professionals" />
-        <meta name="robots" content="index, follow" />
-        
-        {/* JSON-LD Structured Data */}
-        <script type="application/ld+json">
-          {JSON.stringify(articleSchema)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(breadcrumbSchema)}
-        </script>
-      </Helmet>
-
-      <article className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
-        {/* Hero Section */}
-        <div className="relative h-[60vh] min-h-[500px] overflow-hidden">
-          <img 
-            src={costLivingNailCareersHeroImage} 
-            alt="Split screen comparison of expensive city skylines versus affordable towns with cost of living data charts and salary analysis"
-            className="w-full h-full object-cover"
-            loading="eager"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-          <Container className="absolute bottom-0 left-0 right-0 text-white pb-16">
-            <div className="max-w-4xl">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="bg-gradient-to-r from-blue-500 to-purple-500 px-4 py-2 rounded-full text-sm font-bold">
-                  🏙️ CITY ANALYSIS 2025
-                </span>
-                <span className="flex items-center gap-2 text-white/80">
-                  <Calendar className="w-4 h-4" />
-                  January 30, 2025
-                </span>
-                <span className="flex items-center gap-2 text-white/80">
-                  <User className="w-4 h-4" />
-                  Jessica Chen
-                </span>
-              </div>
-              <h1 className="text-4xl md:text-6xl font-playfair font-bold leading-tight mb-6">
-                Cost of Living + Nail Careers in Every City
-              </h1>
-              <p className="text-xl md:text-2xl text-white/90 leading-relaxed">
-                Where your money actually goes further – lessons learned from working in 12 cities across the country.
-              </p>
-            </div>
-          </Container>
-        </div>
-
+    <JournalArticle articleId="cost-of-living-nail-careers-every-city">
         {/* Article Content */}
         <Container className="py-16">
           <div className="max-w-4xl mx-auto">
@@ -666,69 +593,9 @@ const CostLivingNailCareersEveryCity = () => {
               </div>
             </div>
 
-            {/* Related Articles Section */}
-            <div className="mt-16 pt-8 border-t border-gray-200">
-              <h3 className="text-2xl font-bold text-gray-900 mb-8">Related Articles</h3>
-              <div className="grid md:grid-cols-3 gap-6">
-                <Link 
-                  to="/blog/ultimate-nail-tech-salary-guide-by-state-2025" 
-                  className="group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
-                >
-                  <div className="p-6">
-                    <h4 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors mb-3">
-                      Ultimate Nail Tech Salary Guide by State (2025)
-                    </h4>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Complete breakdown of nail technician salaries across all 50 states with insider tips for maximizing earnings.
-                    </p>
-                    <div className="flex items-center text-blue-600 text-sm font-medium">
-                      <span>Read Article</span>
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-                
-                <Link 
-                  to="/blog/career-guide/beauty-jobs-usa-2025" 
-                  className="group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
-                >
-                  <div className="p-6">
-                    <h4 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors mb-3">
-                      Beauty Jobs USA 2025: Salaries, Demand & Where to Apply
-                    </h4>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Comprehensive guide to beauty industry careers with market analysis and strategic application advice.
-                    </p>
-                    <div className="flex items-center text-blue-600 text-sm font-medium">
-                      <span>Read Article</span>
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-                
-                <Link 
-                  to="/guides/nail-tech-salary-2025" 
-                  className="group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
-                >
-                  <div className="p-6">
-                    <h4 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors mb-3">
-                      Nail Technician Career Resources & Guides
-                    </h4>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Essential resources for planning and advancing your nail technician career with expert guidance.
-                    </p>
-                    <div className="flex items-center text-blue-600 text-sm font-medium">
-                      <span>Read Guide</span>
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </div>
           </div>
         </Container>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

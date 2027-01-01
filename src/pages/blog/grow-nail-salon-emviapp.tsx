@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BaseSEO from '@/components/seo/BaseSEO';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/components/seo/jsonld';
@@ -26,45 +27,7 @@ const GrowNailSalonEmviApp = () => {
   ];
 
   return (
-    <>
-      <BaseSEO
-        title={`${postData.title} | EmviApp`}
-        description={postData.description}
-        canonical="/blog/grow-nail-salon-emviapp"
-        jsonLd={[
-          buildArticleJsonLd(postData),
-          buildBreadcrumbJsonLd(breadcrumbData)
-        ]}
-        type="article"
-      />
-
-      <article className="min-h-screen bg-gradient-to-b from-background to-muted/20">
-        <Container className="max-w-4xl py-12">
-          {/* Hero */}
-          <div className="mb-12">
-            <div className="flex items-center gap-2 mb-6">
-              <Link to="/blog/categories/salon-management" className="text-sm font-medium text-primary hover:underline">
-                Salon Management
-              </Link>
-              <span className="text-muted-foreground">•</span>
-              <span className="text-sm text-muted-foreground">12 min read</span>
-            </div>
-            
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-              How to Grow Your Nail Salon with EmviApp <span className="text-primary">(Real Tactics for 2025)</span>
-            </h1>
-            
-            <p className="text-xl text-muted-foreground mb-8">
-              {postData.description}
-            </p>
-
-            <div className="flex items-center gap-4 text-sm text-muted-foreground">
-              <span>{postData.author}</span>
-              <span>•</span>
-              <time dateTime={postData.datePublished}>February 15, 2025</time>
-            </div>
-          </div>
-
+    <JournalArticle articleId="grow-nail-salon-emviapp">
           {/* Vietnamese Intro */}
           <div className="bg-gradient-to-r from-purple-50 to-pink-50 border-l-4 border-primary p-6 rounded-lg mb-12">
             <p className="text-lg leading-relaxed text-gray-800 italic">
@@ -308,11 +271,7 @@ const GrowNailSalonEmviApp = () => {
             </div>
           </div>
 
-          {/* Related Posts */}
-          <RelatedPosts currentSlug="grow-nail-salon-emviapp" />
-        </Container>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

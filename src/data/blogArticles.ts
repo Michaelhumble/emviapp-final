@@ -1,3 +1,12 @@
+import movingCover from '@/assets/blog/nail-tech-budgeting-moving.jpg';
+import studioPlanningCover from '@/assets/blog/salon-business-planning.webp';
+import beautyTrendsCover from '@/assets/blog/beauty-trends-collage.webp';
+import diverseProfessionalsCover from '@/assets/blog/emviapp-community-diverse-professionals.jpg';
+import businessPlanningCover from '@/assets/blog/nail-salon-business-planning.jpg';
+import earningsLifestyleCover from '@/assets/blog/nail-tech-earnings-lifestyle.jpg';
+import careerGrowthCover from '@/assets/blog/nail-tech-career-growth.jpg';
+import heroCommunityCover from '@/assets/blog/beauty-heroes-community.jpg';
+import opportunityCover from '@/assets/blog/emviapp-opportunity-job-alert.jpg';
 import { lazy } from 'react';
 
 // Import ALL blog images as ES6 modules for proper bundling
@@ -138,7 +147,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'ai-marketing-beauty-industry',
     slug: 'ai-marketing-beauty-industry',
     title: 'How AI Marketing is Changing the Beauty Industry',
-    description: 'Discover how AI agents help salons grow visibility, bookings, and brand loyalty through smart automation. Real strategies from Vietnamese-American beauty professionals transforming their businesses with AI.',
+    description: "Explore how AI-assisted marketing can support salon visibility, appointment communication and client relationships.",
     author: 'EmviApp Team',
     publishedAt: new Date().toISOString().split('T')[0],
     readTime: '10 min read',
@@ -157,7 +166,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'ai-beauty-future',
     slug: 'ai-beauty-future',
     title: 'The Future of Beauty Business: How AI is Transforming Salons, Nail Artists & Freelancers',
-    description: 'Discover how EmviApp\'s AI revolution is helping salon owners and beauty pros attract clients, save time, and earn more — all powered by smart automation and heart.',
+    description: "Explore ways beauty businesses can use AI to organize work, communicate with clients and support their creative services.",
     author: 'Sunshine',
     publishedAt: '2025-10-28',
     readTime: '12 min read',
@@ -176,14 +185,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'grow-nail-salon-emviapp',
     slug: 'grow-nail-salon-emviapp',
     title: 'How to Grow Your Nail Salon with EmviApp (Real Tactics for 2025)',
-    description: 'Proven tactics to grow your nail salon in 2025. Vietnamese salon owners share strategies for boosting bookings, attracting talent, and maximizing revenue.',
+    description: "Ideas for organizing salon hiring, bookings, customer relationships and marketing.",
     author: 'EmviApp Editorial',
     publishedAt: '2025-02-15',
     readTime: '12 min read',
     category: 'Salon Management',
     categorySlug: 'salon-management',
     tags: ['nail salon growth', 'emviapp', 'salon marketing', 'vietnamese salons'],
-    image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1200&h=630&fit=crop',
+    image: salonBookingsIncreaseImage,
     featured: true,
     component: GrowNailSalonEmviApp,
     url: '/blog/grow-nail-salon-emviapp'
@@ -191,15 +200,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'vietnamese-salon-success-stories',
     slug: 'vietnamese-salon-success-stories',
-    title: 'Vietnamese Salon Success Stories: From Side-Hustle to Sold-Out',
-    description: 'Real success stories from Vietnamese nail salon owners. Learn strategies that transformed struggling salons into thriving businesses.',
+    title: "Three Everyday Growth Lessons for Vietnamese-American Salon Owners",
+    description: "Illustrative salon scenarios about handling a busy schedule, building a team and encouraging customers to return.",
     author: 'EmviApp Editorial',
     publishedAt: '2025-02-15',
-    readTime: '15 min read',
+    readTime: "4 min read",
     category: 'Success Stories',
     categorySlug: 'success-stories',
     tags: ['vietnamese salon', 'success stories', 'nail business', 'emvi'],
-    image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&h=630&fit=crop',
+    image: heroCommunityCover,
     featured: true,
     component: VietnameseSalonSuccessStories,
     url: '/blog/vietnamese-salon-success-stories'
@@ -207,15 +216,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'why-nail-techs-choose-emviapp',
     slug: 'why-nail-techs-choose-emviapp',
-    title: '7 Reasons Nail Techs Choose EmviApp in 2025',
-    description: 'Why thousands of nail technicians choose EmviApp: better leads, transparent jobs, Google-ranking profiles, and Vietnamese community support.',
+    title: "7 Ways to Make Your Nail Job Search More Focused",
+    description: "A practical guide to comparing salon roles, preparing your portfolio and asking better questions before your next interview.",
     author: 'EmviApp Editorial',
     publishedAt: '2025-02-15',
-    readTime: '10 min read',
+    readTime: "4 min read",
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ['nail tech jobs', 'artist profiles', 'emviapp', 'career growth'],
-    image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1200&h=630&fit=crop',
+    image: opportunityCover,
     featured: true,
     component: WhyNailTechsChooseEmviApp,
     url: '/blog/why-nail-techs-choose-emviapp'
@@ -223,15 +232,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'pricing-posting-reviews-sell-fast',
     slug: 'pricing-posting-reviews-sell-fast',
-    title: 'Pricing, Posting & Reviews: The Trio That Sells Your Salon Faster',
-    description: 'Master salon sale pricing, compelling listings, and review generation. Sell 40% faster at premium valuations with these proven tactics.',
+    title: "Preparing Your Salon Listing: Pricing, Photos and Trust",
+    description: "A clear, practical checklist for preparing a salon sale listing and helping interested buyers understand what is being offered.",
     author: 'EmviApp Editorial',
     publishedAt: '2025-02-15',
-    readTime: '13 min read',
+    readTime: "3 min read",
     category: 'Business Guide',
     categorySlug: 'business-guide',
     tags: ['sell salon', 'listing tips', 'reviews', 'salon valuation'],
-    image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=1200&h=630&fit=crop',
+    image: salonPricingStrategiesImage,
     featured: true,
     component: PricingPostingReviewsSellFast,
     url: '/blog/pricing-posting-reviews-sell-fast'
@@ -259,7 +268,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'complete-us-beauty-licensing-guide-2025',
     slug: 'complete-us-beauty-licensing-guide-2025',
     title: 'Complete US Beauty Licensing Guide: Nails, Hair, Lash, Tattoo, Barber (2025)',
-    description: 'Comprehensive guide to beauty licensing requirements across all 50 states. From nail tech to tattoo artist licensing, get everything you need to legally practice beauty services in the US.',
+    description: "An archived overview of beauty licensing topics across US states. Check current requirements with the appropriate state board.",
     author: 'Legal Beauty Team',
     publishedAt: '2025-02-01',
     readTime: '18 min read',
@@ -277,7 +286,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'how-to-open-nail-salon-us-step-by-step-guide',
     slug: 'how-to-open-nail-salon-us-step-by-step-guide',
     title: 'How to Open a Nail Salon in the US (Step-by-Step Guide by State)',
-    description: 'Complete step-by-step guide to opening a nail salon in any US state. From licensing to location selection, get insider tips from successful salon owners who have opened profitable businesses.',
+    description: "A planning overview for opening a nail salon, from location and equipment to business and licensing considerations.",
     author: 'Michael Chen',
     publishedAt: '2025-02-01',
     readTime: '16 min read',
@@ -295,7 +304,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'cost-of-living-vs-nail-careers-best-cities-2025',
     slug: 'cost-of-living-vs-nail-careers-best-cities-2025',
     title: 'Cost of Living vs Nail Careers: Best Cities for Nail Techs in 2025',
-    description: 'Discover the best cities for nail technicians in 2025 based on salary potential and cost of living. Real data analysis shows where your money goes furthest in the beauty industry.',
+    description: "An archived guide to comparing location, living costs and earning potential when planning a nail career.",
     author: 'Data Analytics Team',
     publishedAt: '2025-02-01',
     readTime: '15 min read',
@@ -331,7 +340,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'how-to-open-nail-salon-us-right-way',
     slug: 'how-to-open-nail-salon-us-right-way',
     title: 'How to Open a Nail Salon in the US the Right Way: Complete Guide from Someone Who\'s Done It 3 Times',
-    description: 'Step-by-step guide to opening a successful nail salon in the US. Real costs, licensing requirements, common mistakes to avoid, and insider tips from someone who\'s opened three profitable salons.',
+    description: "A guide to planning a nail salon, including business costs, location, equipment and questions to check before opening.",
     author: 'David Park',
     publishedAt: '2025-01-31',
     readTime: '18 min read',
@@ -349,7 +358,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'cost-of-living-nail-careers-every-city',
     slug: 'cost-of-living-nail-careers-every-city',
     title: 'Cost of Living + Nail Careers in Every City: Where Your Money Actually Goes Further',
-    description: 'Real analysis of nail tech earnings vs. living costs in 50+ cities. Discover where $45k feels like $65k and where $60k barely covers rent. Insider tips from someone who\'s worked coast to coast.',
+    description: "Explore how earnings and living expenses can vary across cities when planning a nail career.",
     author: 'Jessica Chen',
     publishedAt: '2025-01-30',
     readTime: '17 min read',
@@ -477,7 +486,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'tim-viec-nail-california-bi-quyet-nguoi-viet',
     slug: 'tim-viec-nail-california-bi-quyet-nguoi-viet',
     title: 'Tìm Việc Nail Ở California: Bí Quyết Cho Người Việt',
-    description: 'Hướng dẫn chi tiết cách tìm việc nail ở California cho người Việt. Bí quyết từ cộng đồng với mức lương $1000-2000/tuần. Khám phá 10+ thành phố tuyển dụng nhiều nhất.',
+    description: "Gợi ý cách tìm việc nail ở California, chọn khu vực phù hợp và chuẩn bị trước khi liên hệ chủ tiệm.",
     author: 'Chị Kim Nguyễn - 20 năm kinh nghiệm',
     publishedAt: '2025-01-23',
     readTime: '12 min read',
@@ -494,7 +503,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'cach-sang-tiem-nail-houston-nhanh-duoc-gia',
     slug: 'cach-sang-tiem-nail-houston-nhanh-duoc-gia',
     title: 'Cách Sang Tiệm Nail Ở Houston Nhanh Và Được Giá',
-    description: 'Hướng dẫn chi tiết cách sang tiệm nail ở Houston hiệu quả. Bí quyết định giá, marketing và giao dịch an toàn. Kinh nghiệm từ 200+ giao dịch thành công tại Texas.',
+    description: "Những điều cần chuẩn bị khi sang tiệm nail ở Houston, từ thông tin tiệm, hình ảnh đến câu hỏi của người mua.",
     author: 'Anh Tony Nguyễn - Chuyên gia M&A',
     publishedAt: '2025-01-23',
     readTime: '15 min read',
@@ -511,14 +520,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'dang-tin-tuyen-tho-nail-mien-phi-emviapp',
     slug: 'dang-tin-tuyen-tho-nail-mien-phi-emviapp',
     title: 'Đăng Tin Tuyển Thợ Nail Miễn Phí Ở EmviApp',
-    description: 'Hướng dẫn chi tiết cách đăng tin tuyển thợ nail miễn phí trên EmviApp. Tìm được thợ giỏi trong 48 giờ với hơn 15,000 ứng viên chất lượng đang chờ việc.',
+    description: "Cách chuẩn bị tin tuyển thợ nail rõ ràng, ghi công việc và giờ giấc để người tìm việc dễ hiểu.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-23',
     readTime: '10 min read',
     category: 'Tuyển Dụng',
     categorySlug: 'tuyen-dung',
     tags: ['tuyển thợ nail', 'đăng tin miễn phí', 'việc nail người Việt', 'EmviApp tuyển dụng', 'tuyển nail tech'],
-    image: beautyProfessionalSuccessGuideImage,
+    image: salonStaffManagementImage,
     featured: true,
     trending: true,
     component: DangTinTuyenThoNailMienPhiEmviApp,
@@ -528,14 +537,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'viec-nail-nguoi-viet-moi-sang-my-bat-dau',
     slug: 'viec-nail-nguoi-viet-moi-sang-my-bat-dau',  
     title: 'Việc Nail Cho Người Việt Mới Sang Mỹ: Làm Sao Để Bắt Đầu?',
-    description: 'Hướng dẫn chi tiết cho người Việt mới sang Mỹ tìm việc nail. Từ xin license, học tiếng Anh đến tìm việc đầu tiên. Kinh nghiệm thực tế từ cộng đồng.',
+    description: "Gợi ý cho người Việt mới sang Mỹ tìm hiểu nghề nail, chuẩn bị kỹ năng và tìm hiểu nơi làm việc.",
     author: 'Chị Hoa Trần - Cố vấn cộng đồng',
     publishedAt: '2025-01-23',
     readTime: '20 min read',
     category: 'Việc Làm Nail',
     categorySlug: 'viec-lam-nail',
     tags: ['việc nail người mới', 'việc nail người Việt tại Mỹ', 'tìm việc nail nhanh', 'người Việt mới sang Mỹ', 'bắt đầu nghề nail'],
-    image: heroImage,
+    image: '',
     featured: true,
     trending: true,
     component: ViecNailNguoiVietMoiSangMyBatDau,
@@ -545,7 +554,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'ung-dung-emviapp-ket-noi-nguoi-viet-nghe-nail',
     slug: 'ung-dung-emviapp-ket-noi-nguoi-viet-nghe-nail',
     title: 'Ứng Dụng EmviApp: Nơi Người Việt Kết Nối Nghề Nail Ở Mỹ',
-    description: 'Khám phá EmviApp - ứng dụng số 1 kết nối cộng đồng người Việt trong nghề nail tại Mỹ. Hơn 15,000 thành viên, tìm việc dễ dàng, networking chuyên nghiệp.',
+    description: "Tìm hiểu cách EmviApp hướng tới kết nối người tìm việc nail và chủ tiệm trong cộng đồng người Việt tại Mỹ.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-23',
     readTime: '18 min read',
@@ -563,14 +572,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'viec-lam-tho-nail-luong-cao-tai-my',
     slug: 'viec-lam-tho-nail-luong-cao-tai-my',
     title: 'Việc Làm Thợ Nail Lương Cao Tại Mỹ - Bí Quyết Tìm Việc Nhanh',
-    description: 'Khám phá cách tìm việc làm thợ nail lương cao tại Mỹ. Bí quyết từ cộng đồng người Việt với mức lương $800-1500/tuần. Hướng dẫn chi tiết từ A-Z.',
+    description: "Gợi ý cách so sánh công việc, kỹ năng, lịch làm và cách trả lương khi tìm việc nail ở Mỹ.",
     author: 'Chị Mai Nguyễn - 15 năm kinh nghiệm',
     publishedAt: '2025-01-22',
     readTime: '8 min read',
     category: 'Việc Làm Nail',
     categorySlug: 'viec-lam-nail',
     tags: ['việc làm thợ nail', 'nail tech jobs', 'lương cao', 'tìm việc nhanh', 'người việt tại mỹ'],
-    image: heroImage,
+    image: earningsLifestyleCover,
     featured: true,
     trending: true,
     component: ViecLamThoNailLuongCaoTaiMy,
@@ -580,14 +589,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'thue-tho-nail-gioi-7-buoc-tuyen-dung-hieu-qua',
     slug: 'thue-tho-nail-gioi-7-buoc-tuyen-dung-hieu-qua',
     title: 'Thuê Thợ Nail Giỏi: 7 Bước Tuyển Dụng Hiệu Quả Cho Chủ Salon',
-    description: 'Bí quyết thuê thợ nail giỏi từ chủ salon thành công. 7 bước tuyển dụng đã test với 500+ salon. Giảm 80% thời gian tuyển dụng, tăng 150% hiệu quả.',
+    description: "Các bước chuẩn bị tuyển thợ nail, từ mô tả công việc, phỏng vấn đến hướng dẫn thợ mới.",
     author: 'Anh David Trần - Chủ 8 salon',
     publishedAt: '2025-01-22',
     readTime: '10 min read',
     category: 'Quản Lý Salon',
     categorySlug: 'quan-ly-salon',
     tags: ['thuê thợ nail', 'tuyển dụng nail tech', 'quản lý salon', 'chủ salon', 'nhân sự nail salon'],
-    image: salonStaffManagementImage,
+    image: salonStaffingSolutionImage,
     featured: true,
     trending: true,
     component: ThueThoNailGioi7BuocTuyenDungHieuQua,
@@ -597,14 +606,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'sang-tiem-nail-nhanh-chong-huong-dan-tu-a-z',
     slug: 'sang-tiem-nail-nhanh-chong-huong-dan-tu-a-z',
     title: 'Sang Tiệm Nail Nhanh Chóng - Hướng Dẫn Từ A-Z Cho Chủ Salon',
-    description: 'Hướng dẫn chi tiết cách sang tiệm nail nhanh và hiệu quả. Từ định giá, pháp lý đến marketing. Kinh nghiệm thực tế từ 100+ giao dịch thành công.',
+    description: "Những bước chuẩn bị thông tin và hình ảnh khi muốn sang tiệm nail.",
     author: 'Chị Linda Võ - Chuyên gia M&A Salon',
     publishedAt: '2025-01-22',
     readTime: '12 min read',
     category: 'Mua Bán Salon',
     categorySlug: 'mua-ban-salon',
     tags: ['sang tiệm nail', 'bán salon', 'mua bán tiệm nail', 'chuyển nhượng salon', 'định giá salon'],
-    image: sellSalonGuideImage,
+    image: '',
     featured: true,
     trending: true,
     component: SangTiemNailNhanhChongHuongDanTuAZ,
@@ -615,14 +624,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'ung-dung-tot-nhat-cho-nguoi-viet-tim-viec-nail',
     slug: 'ung-dung-tot-nhat-cho-nguoi-viet-tim-viec-nail',
     title: 'Ứng Dụng Tốt Nhất Cho Người Việt Tìm Việc Nail Ở Mỹ',
-    description: 'Khám phá EmviApp - ứng dụng hàng đầu giúp người Việt tìm việc nail tại Mỹ. Hàng ngàn vị trí nail tech, lương cao, môi trường làm việc chuyên nghiệp.',
+    description: "Gợi ý cách tìm việc nail, xem tin tuyển dụng và trao đổi với chủ tiệm trên EmviApp.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-21',
     readTime: '15 min read',
     category: 'Việc Làm Nail',
     categorySlug: 'viec-lam-nail',
     tags: ['ứng dụng tìm việc nail', 'người việt tại mỹ', 'nail tech jobs', 'EmviApp', 'cộng đồng người việt'],
-    image: heroImage,
+    image: mobileFirstBeautyImage,
     featured: true,
     trending: true,
     component: UngDungTimViecNailTotNhatChoNguoiViet,
@@ -632,14 +641,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'cach-dang-ban-tiem-nail-online-nhanh-hieu-qua',
     slug: 'cach-dang-ban-tiem-nail-online-nhanh-hieu-qua',
     title: 'Cách Đăng Bán Tiệm Nail Online Nhanh Và Hiệu Quả',
-    description: 'Hướng dẫn chi tiết cách đăng bán tiệm nail online hiệu quả. Từ định giá, chụp ảnh đến đàm phán với người mua. Bán nhanh với giá tốt nhất.',
+    description: "Cách chuẩn bị thông tin, hình ảnh và những câu hỏi cần làm rõ khi đăng bán tiệm nail.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-21',
     readTime: '12 min read',
     category: 'Quản Lý Salon',
     categorySlug: 'quan-ly-salon',
     tags: ['bán tiệm nail', 'đăng tin online', 'quản lý salon', 'định giá salon', 'người việt bán salon'],
-    image: sellSalonGuideImage,
+    image: '',
     featured: true,
     trending: true,
     component: CachBanTiemNailNhanhVaDuocGiaCao,
@@ -649,14 +658,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'top-5-website-uy-tin-cho-nguoi-viet-dang-tin-tuyen-dung',
     slug: 'top-5-website-uy-tin-cho-nguoi-viet-dang-tin-tuyen-dung',
     title: 'Top 5 Website Uy Tín Cho Người Việt Đăng Tin Tuyển Dụng',
-    description: 'Khám phá 5 website tuyển dụng uy tín nhất cho người Việt tại Mỹ. So sánh chi tiết phí, tính năng và hiệu quả tuyển dụng từng platform.',
+    description: "Một bài viết lưu trữ về các kênh đăng tin tuyển dụng và những yếu tố nên so sánh.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-21',
     readTime: '18 min read',
     category: 'Tuyển Dụng',
     categorySlug: 'tuyen-dung',
     tags: ['website tuyển dụng', 'đăng tin tuyển dụng', 'người việt tại mỹ', 'tuyển thợ nail', 'so sánh platform'],
-    image: beautyProfessionalSuccessGuideImage,
+    image: '',
     featured: true,
     trending: true,
     component: Top5WebsiteDangTinTuyenThoNail,
@@ -666,14 +675,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'bi-quyet-tuyen-tho-nail-nhanh-cho-chu-tiem-nguoi-viet',
     slug: 'bi-quyet-tuyen-tho-nail-nhanh-cho-chu-tiem-nguoi-viet',
     title: 'Bí Quyết Tuyển Thợ Nail Nhanh Cho Chủ Tiệm Người Việt',
-    description: 'Học bí quyết tuyển thợ nail nhanh và hiệu quả từ các chủ salon thành công. 7 chiến lược đã được chứng minh giúp tuyển đúng người trong 72 giờ.',
+    description: "Gợi ý cho chủ tiệm nail khi viết tin tuyển dụng, tìm ứng viên và sắp xếp phỏng vấn.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-21',
     readTime: '14 min read',
     category: 'Quản Lý Salon',
     categorySlug: 'quan-ly-salon',
     tags: ['tuyển thợ nail nhanh', 'bí quyết tuyển dụng', 'chủ salon người việt', 'quản lý nhân sự', 'tuyển dụng hiệu quả'],
-    image: salonStaffManagementImage,
+    image: '',
     featured: true,
     trending: true,
     component: BiQuyetTuyenThoNailGioiNhanh,
@@ -683,14 +692,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'emviapp-cong-dong-nguoi-viet-trong-nganh-lam-dep',
     slug: 'emviapp-cong-dong-nguoi-viet-trong-nganh-lam-dep',
     title: 'EmviApp: Cộng Đồng Người Việt Trong Ngành Làm Đẹp',
-    description: 'Khám phá EmviApp - nền tảng kết nối cộng đồng người Việt trong ngành làm đẹp tại Mỹ. Hơn 15,000 thành viên đang xây dựng sự nghiệp thành công.',
+    description: "Tìm hiểu mục tiêu của EmviApp trong việc kết nối người Việt làm nghề beauty ở Mỹ.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-21',
     readTime: '16 min read',
     category: 'Cộng Đồng',
     categorySlug: 'cong-dong',
     tags: ['cộng đồng người việt', 'EmviApp community', 'ngành làm đẹp', 'kết nối người việt', 'beauty community'],
-    image: globalBeautyCommunityHeroImage,
+    image: diverseProfessionalsCover,
     featured: true,
     trending: true,
     component: EmviAppCongDongNguoiVietNganhNail,
@@ -701,7 +710,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'nail-salon-hiring-crisis-2025',
     slug: 'nail-salon-hiring-crisis-2025', 
     title: 'The Nail Salon Hiring Crisis 2025: Why Thousands of Jobs Go Unfilled (and How EmviApp Solves It)',
-    description: 'Discover why nail salons struggle to fill positions in 2025 and how EmviApp\'s targeted platform connects qualified nail technicians with salon owners, solving the industry staffing shortage.',
+    description: "Explore hiring challenges and practical ways for salon owners to communicate their staffing needs.",
     author: 'EmviApp Editorial Team',
     publishedAt: '2025-01-20',
     readTime: '12 min read',
@@ -725,7 +734,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Career Guide',
     categorySlug: 'career-guide',
     tags: ['nail technician cities', 'nail tech salary by city', 'best cities beauty careers', 'nail artist jobs 2025', 'beauty industry locations'],
-    image: beautyProfessionalSuccessGuideImage,
+    image: movingCover,
     featured: true,
     trending: true,
     component: TopCitiesNailTechnicians2025,
@@ -742,7 +751,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Salon Management',
     categorySlug: 'salon-management',
     tags: ['salon owner hiring', 'attract nail artists', 'salon staff retention', 'beauty business management', 'nail technician recruitment'],
-    image: salonStaffManagementImage,
+    image: '',
     featured: true,
     trending: true,
     component: SalonOwnersAttractHireKeepArtists,
@@ -752,7 +761,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: '500b-beauty-industry-hidden-job-market',
     slug: '500b-beauty-industry-hidden-job-market',
     title: 'The $500B Beauty Industry\'s Hidden Job Market: Inside the World of Nail, Hair, and Lash Careers',
-    description: 'Explore the massive $500 billion beauty industry job market: nail, hair, lash, and skincare careers with salary insights, growth projections, and opportunities across nail salons, spas, and beauty businesses.',
+    description: "An archived overview of career paths in nail, hair, lash and skincare services.",
     author: 'EmviApp Editorial Team',
     publishedAt: '2025-01-20',
     readTime: '18 min read', 
@@ -769,14 +778,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'side-hustle-six-figures-nail-technicians',
     slug: 'side-hustle-six-figures-nail-technicians',
     title: 'From Side Hustle to Six Figures: Real Stories of Nail Technicians Growing with EmviApp',
-    description: 'Inspiring success stories of nail technicians who built six-figure businesses: strategies, timelines, and actionable insights from real professionals who transformed their careers through EmviApp.',
+    description: "An archived discussion of independent nail careers, business planning and potential career paths.",
     author: 'EmviApp Editorial Team',
     publishedAt: '2025-01-20',
     readTime: '20 min read',
     category: 'Success Stories',
     categorySlug: 'success-stories', 
     tags: ['nail technician success stories', 'six figure nail business', 'nail artist career growth', 'beauty entrepreneur stories', 'nail tech income potential'],
-    image: heroImage,
+    image: '',
     featured: true,
     trending: true,
     component: SideHustleSixFiguresNailTechnicians,
@@ -787,14 +796,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'nail-salon-growth-2025',
     slug: 'nail-salon-growth-2025',
     title: 'How to Grow a Nail Salon in the US (2025 Guide)',
-    description: 'Complete guide to growing your nail salon business in 2025. Proven strategies for hiring, marketing, customer retention, and scaling revenue from successful salon owners.',
+    description: "Explore practical topics in salon growth, including staffing, marketing, customer care and technology.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-19',
     readTime: '15 min read',
     category: 'Salon Management',
     categorySlug: 'salon-management',
     tags: ['nail salon growth', 'salon management', 'business growth', 'hiring staff', 'salon marketing', 'customer retention'],
-    image: salonStaffManagementImage,
+    image: '',
     featured: true,
     trending: true,
     component: NailSalonGrowth2025,
@@ -811,7 +820,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Hiring & Recruitment',
     categorySlug: 'hiring-recruitment',
     tags: ['hiring nail artists', 'recruitment', 'nail technicians', 'salon staffing', 'interview process'],
-    image: beautyProfessionalSuccessGuideImage,
+    image: '',
     featured: true,
     trending: true,
     component: HiringNailArtists,
@@ -821,7 +830,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: '5-star-reviews',
     slug: '5-star-reviews',
     title: 'How to Get More 5-Star Reviews for Your Salon',
-    description: 'Proven strategies to increase 5-star reviews and build your salon reputation. Learn review generation tactics that top-rated salons use to attract more clients.',
+    description: "Ideas for asking for genuine feedback and building a thoughtful customer experience.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-20',
     readTime: '8 min read',
@@ -880,7 +889,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Hiring & Recruitment',
     categorySlug: 'hiring-recruitment',
     tags: ['hiring', 'beauty professionals', 'salon management', 'recruitment', 'nail technicians', 'hair stylists'],
-    image: beautyProfessionalSuccessGuideImage,
+    image: '',
     featured: true,
     trending: true,
     component: HowToFindBestBeautyProfessionals,
@@ -891,14 +900,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'why-weekly-pay-attracts-better-artists',
     slug: 'why-weekly-pay-attracts-better-artists',
     title: 'Why Weekly Pay Attracts Better Beauty Artists (Data-Backed)',
-    description: 'Discover why weekly pay structures attract 73% more qualified beauty professionals. See real data from top-performing salons and implementation strategies.',
+    description: "Consider how payment arrangements, clear expectations and scheduling affect salon hiring conversations.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-01',
     readTime: '8 min read',
     category: 'Salon Management',
     categorySlug: 'salon-management',
     tags: ['weekly pay', 'beauty artists', 'salon employment', 'compensation', 'hiring'],
-    image: salonStaffingSolutionImage,
+    image: '',
     featured: true,
     trending: true,
     component: WhyWeeklyPayAttractsBetterArtists,
@@ -915,7 +924,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Salon Management',
     categorySlug: 'salon-management',
     tags: ['staffing mistakes', 'salon management', 'hiring errors', 'business efficiency'],
-    image: salonStaffManagementImage,
+    image: '',
     featured: true,
     trending: true,
     component: TopSalonStaffingMistakesToAvoid,
@@ -932,7 +941,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ['nail technician', 'client acquisition', 'marketing', 'business growth'],
-    image: nailCareSecretsImage,
+    image: nailSalonSocialMediaImage,
     featured: true,
     trending: true,
     component: HowToGetMoreClientsAsNailTech,
@@ -960,7 +969,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'ai-salon-tools-2025',
     slug: 'ai-salon-tools-2025',
     title: '17 AI Tools Every Salon Owner Needs in 2025',
-    description: 'Discover the top AI tools transforming salon operations in 2025. From smart booking to predictive analytics, learn how salon owners are using AI to boost revenue by 35%.',
+    description: "An archived guide to AI tools and ideas for organizing salon appointments, marketing and daily operations.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-01',
     readTime: '15 min read',
@@ -984,7 +993,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Industry Insights',
     categorySlug: 'industry-insights',
     tags: ['staffing crisis', 'salon management', 'hiring challenges', 'employee retention'],
-    image: salonStaffingCrisisImage,
+    image: '',
     featured: false,
     trending: false,
     component: SalonStaffingCrisis2025,
@@ -1018,7 +1027,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ['nail technician salary', 'beauty careers', 'compensation', 'job market'],
-    image: nailCareSecretsImage,
+    image: nailTechSalaryGuide2025Image,
     featured: false,
     trending: false,
     component: NailTechSalaryByCity2025,
@@ -1028,7 +1037,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'nail-salon-interview-questions-answers',
     slug: 'nail-salon-interview-questions-answers',
     title: 'Nail Salon Interview Questions & Answers: Complete Guide',
-    description: 'Master your nail salon interviews with our comprehensive guide. Get insider tips on common questions and winning answers for nail tech positions.',
+    description: "Prepare for interviews with common nail technician questions and practical ways to describe your experience.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-01',
     readTime: '7 min read',
@@ -1045,14 +1054,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'nail-artist-portfolio-examples',
     slug: 'nail-artist-portfolio-examples',
     title: 'Nail Artist Portfolio Examples That Get You Hired',
-    description: 'Build a winning nail artist portfolio with our comprehensive guide. See real examples and templates that land jobs at top salons.',
+    description: "Consider ways to organize original nail work, choose portfolio photos and prepare for job conversations.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-01',
     readTime: '9 min read',
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ['nail art portfolio', 'career development', 'professional showcase', 'job applications'],
-    image: nailCareSecretsImage,
+    image: '',
     featured: false,
     trending: false,
     component: NailArtistPortfolioExamples,
@@ -1062,14 +1071,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'how-to-get-more-nail-clients',
     slug: 'how-to-get-more-nail-clients',
     title: 'How to Get More Nail Clients: The Complete Marketing Guide',
-    description: 'Double your nail clientele with proven marketing strategies. Learn social media tactics, referral programs, and retention secrets that work.',
+    description: "Explore client communication, referrals, social media and repeat-visit strategies for nail professionals.",
     author: 'EmviApp Team',
     publishedAt: '2025-01-01',
     readTime: '11 min read',
     category: 'Marketing',
     categorySlug: 'marketing',
     tags: ['client acquisition', 'nail marketing', 'social media', 'business growth'],
-    image: nailSalonSocialMediaImage,
+    image: '',
     featured: false,
     trending: false,
     component: HowToGetMoreNailClients,
@@ -1086,7 +1095,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Hiring & Recruitment',
     categorySlug: 'hiring-recruitment',
     tags: ['nail technician hiring', 'interview questions', 'recruitment', 'salon management', 'hiring process'],
-    image: beautyProfessionalSuccessGuideImage,
+    image: '',
     featured: true,
     trending: true,
     component: lazy(() => import('@/pages/blog/HireNailTechniciansInterviewQuestions')),
@@ -1104,7 +1113,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ['nail jobs USA', 'nail salon careers', 'khách sang', 'tip cao', 'nail technician salary', 'beauty jobs 2025', 'premium nail salons', 'nail tech opportunities'],
-    image: salonStaffingCrisisImage,
+    image: '',
     featured: false,
     trending: false,
     component: TopNailSalonJobsUS2025,
@@ -1121,7 +1130,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ['weekly pay', 'nail jobs', 'beauty salons', 'khách sang', 'tip cao', 'nail artist benefits', 'salon employment', 'nail tech careers'],
-    image: salonStaffingSolutionImage,
+    image: '',
     featured: false,
     trending: false,
     component: WeeklyPayNailArtists,
@@ -1138,7 +1147,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Salon Management',
     categorySlug: 'salon-management',
     tags: ['sell nail salon', 'salon for sale', 'beauty salon valuation', 'khách sang business', 'salon management', 'business sale tips', 'nail industry'],
-    image: sellSalonGuideImage,
+    image: '',
     featured: false,
     trending: false,
     component: SellNailSalonSmart,
@@ -1155,7 +1164,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Industry Insights',
     categorySlug: 'industry-insights',
     tags: ['nail trends 2025', 'beauty industry', 'nail artists', 'khách sang trends', 'glazed donut nails', 'AI beauty tech', 'nail art techniques', 'beauty salons'],
-    image: nailSalonSocialMediaImage,
+    image: '',
     featured: false,
     trending: false,
     component: NailIndustryTrends2025,
@@ -1187,8 +1196,16 @@ export const ARTICLES_BY_TAG = BLOG_ARTICLES.reduce((acc, article) => {
 }, {} as Record<string, BlogArticle[]>);
 
 // Utility functions
+const ARTICLE_ALIASES: Record<string, string> = {
+  "ung-dung-tim-viec-nail-tot-nhat-cho-nguoi-viet": "ung-dung-tot-nhat-cho-nguoi-viet-tim-viec-nail",
+  "cach-ban-tiem-nail-nhanh-va-duoc-gia-cao": "cach-dang-ban-tiem-nail-online-nhanh-hieu-qua",
+  "top-5-website-dang-tin-tuyen-tho-nail": "top-5-website-uy-tin-cho-nguoi-viet-dang-tin-tuyen-dung",
+  "bi-quyet-tuyen-tho-nail-gioi-nhanh": "bi-quyet-tuyen-tho-nail-nhanh-cho-chu-tiem-nguoi-viet",
+  "emviapp-cong-dong-nguoi-viet-nganh-nail": "emviapp-cong-dong-nguoi-viet-trong-nganh-lam-dep"
+};
+
 export const getArticleBySlug = (slug: string): BlogArticle | undefined => {
-  return ARTICLES_BY_SLUG.get(slug);
+  return ARTICLES_BY_SLUG.get(slug) || BLOG_ARTICLES.find(article => article.id === slug || article.url.split('/').pop() === slug) || ARTICLES_BY_SLUG.get(ARTICLE_ALIASES[slug]);
 };
 
 export const getArticlesByCategory = (categorySlug: string): BlogArticle[] => {
@@ -1210,30 +1227,31 @@ export const getRecentArticles = (limit?: number): BlogArticle[] => {
   return limit ? sorted.slice(0, limit) : sorted;
 };
 
+export const articleLanguage = (article: BlogArticle): 'en' | 'vi' =>
+  ['viec-lam-nail', 'mua-ban-salon', 'tuyen-dung', 'cong-dong', 'quan-ly-salon'].includes(article.categorySlug) ? 'vi' : 'en';
+
+export const getArticleById = (id: string): BlogArticle | undefined => BLOG_ARTICLES.find(article => article.id === id);
+
 export const getRelatedArticles = (currentArticle: BlogArticle, limit = 3): BlogArticle[] => {
-  // Find articles with matching tags or same category
-  const related = BLOG_ARTICLES
-    .filter(article => article.id !== currentArticle.id)
-    .map(article => {
-      let score = 0;
-      // Same category gets higher score
-      if (article.categorySlug === currentArticle.categorySlug) {
-        score += 3;
-      }
-      // Matching tags get points
-      const matchingTags = article.tags.filter(tag => 
-        currentArticle.tags.includes(tag)
-      ).length;
-      score += matchingTags;
-      
-      return { article, score };
-    })
-    .filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map(item => item.article);
-    
-  return related;
+  const language = articleLanguage(currentArticle);
+  const tags = new Set(currentArticle.tags.map(tag => tag.toLowerCase()));
+  const words = new Set(currentArticle.title.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => word.length > 3));
+  const seen = new Set<string>([currentArticle.id]);
+  const images = new Set<string>(currentArticle.image ? [currentArticle.image] : []);
+  const ranked = BLOG_ARTICLES.filter(article => article.id !== currentArticle.id && articleLanguage(article) === language)
+    .map(article => ({article, score: (article.categorySlug === currentArticle.categorySlug ? 8 : 0) +
+      article.tags.filter(tag => tags.has(tag.toLowerCase())).length * 3 +
+      article.title.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => words.has(word)).length}))
+    .sort((a, b) => b.score - a.score || a.article.id.localeCompare(b.article.id));
+  const results: BlogArticle[] = [];
+  for (const {article} of ranked) {
+    if (seen.has(article.id) || (article.image && images.has(article.image))) continue;
+    if (results.length >= Math.max(0, limit)) break;
+    seen.add(article.id);
+    if (article.image) images.add(article.image);
+    results.push(article);
+  }
+  return results;
 };
 
 export const getAllCategories = (): Array<{ name: string; slug: string; count: number }> => {

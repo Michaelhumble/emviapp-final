@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -69,48 +70,7 @@ const CostOfLivingVsNailCareers = () => {
   };
 
   return (
-    <>
-      <BlogSEO post={articleData} />
-      <Helmet>
-        <script type="application/ld+json">
-          {JSON.stringify(articleJsonLd)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(breadcrumbJsonLd)}
-        </script>
-      </Helmet>
-      
-      <article className="max-w-4xl mx-auto px-4 py-8">
-        <header className="mb-8">
-          <div className="mb-6">
-            <img 
-              src={heroImage} 
-              alt="Cost of living comparison for nail tech careers across US cities" 
-              className="w-full h-64 md:h-96 object-cover rounded-lg"
-            />
-          </div>
-          
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            Cost of Living vs Nail Careers: Best Cities for Nail Techs in 2025
-          </h1>
-          
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-6">
-            <span>By {articleData.author}</span>
-            <span>•</span>
-            <span>{new Date(articleData.publishedDate).toLocaleDateString('en-US', { 
-              year: 'numeric', 
-              month: 'long', 
-              day: 'numeric' 
-            })}</span>
-            <span>•</span>
-            <span>{articleData.readingTime} min read</span>
-          </div>
-          
-          <p className="text-xl text-muted-foreground leading-relaxed">
-            Choosing the right city for your nail tech career isn't just about salary—it's about finding the sweet spot between earning potential and living costs. Our comprehensive 2025 analysis reveals which metropolitan areas offer the best opportunities for nail professionals.
-          </p>
-        </header>
-
+    <JournalArticle articleId="cost-of-living-vs-nail-careers-best-cities-2025">
         <div className="prose prose-lg max-w-none">
           <p>
             The nail industry continues to boom across America, but not all cities are created equal when it comes to career opportunities and quality of life. While some metropolitan areas offer sky-high salaries, they often come with equally astronomical living costs that can eat into your earnings faster than you can say "gel manicure."
@@ -385,33 +345,7 @@ const CostOfLivingVsNailCareers = () => {
           </p>
         </div>
 
-        <section className="mt-12 pt-8 border-t border-border">
-          <h3 className="text-2xl font-bold mb-6">Related Articles</h3>
-          <div className="grid md:grid-cols-2 gap-6">
-            <Link to="/blog/ultimate-nail-tech-salary-guide-by-state-2025" className="group">
-              <div className="p-6 border border-border rounded-lg hover:border-primary transition-colors">
-                <h4 className="text-lg font-semibold mb-2 group-hover:text-primary">
-                  Ultimate Nail Tech Salary Guide by State (2025)
-                </h4>
-                <p className="text-muted-foreground">
-                  Comprehensive breakdown of nail technician salaries across all 50 states, including factors that influence earnings.
-                </p>
-              </div>
-            </Link>
-            <Link to="/blog/how-to-open-nail-salon-us-right-way" className="group">
-              <div className="p-6 border border-border rounded-lg hover:border-primary transition-colors">
-                <h4 className="text-lg font-semibold mb-2 group-hover:text-primary">
-                  How to Open a Nail Salon in the US the Right Way
-                </h4>
-                <p className="text-muted-foreground">
-                  Step-by-step guide to starting your own nail salon business, from planning to grand opening.
-                </p>
-              </div>
-            </Link>
-          </div>
-        </section>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

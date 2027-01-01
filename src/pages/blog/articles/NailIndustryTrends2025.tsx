@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -48,46 +49,7 @@ const NailIndustryTrends2025: React.FC = () => {
   ];
 
   return (
-    <Layout>
-      <BaseSEO
-        title={title}
-        description={description}
-        canonical={canonical}
-        ogImage="https://www.emvi.app/og-nail-trends-2025.jpg"
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData),
-          buildFAQJsonLd(faqData)
-        ]}
-        type="article"
-      />
-
-      <main className="w-full">
-        <article>
-          <section className="py-12 bg-gradient-to-br from-primary/5 to-secondary/5">
-            <Container>
-              <div className="max-w-4xl mx-auto">
-                <Link to="/blog" className="text-primary hover:underline text-sm mb-4 block">
-                  ← Back to Blog
-                </Link>
-                <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                  Nail Industry Trends 2025 — What Artists Need to Know
-                </h1>
-                <p className="text-lg text-muted-foreground mb-6">
-                  Stay ahead of the curve with the latest trends driving the nail industry forward and attracting khách sang clientele.
-                </p>
-                <div className="flex gap-4">
-                  <Link to="/artists">
-                    <Button>Connect with Artists</Button>
-                  </Link>
-                  <Link to="/jobs?category=nails">
-                    <Button variant="outline">Find Trending Jobs</Button>
-                  </Link>
-                </div>
-              </div>
-            </Container>
-          </section>
-
+    <JournalArticle articleId="nail-industry-trends-2025">
           <section className="py-12 bg-white">
             <Container>
               <div className="max-w-4xl mx-auto prose prose-lg">
@@ -225,9 +187,7 @@ const NailIndustryTrends2025: React.FC = () => {
               </div>
             </Container>
           </section>
-        </article>
-      </main>
-    </Layout>
+    </JournalArticle>
   );
 };
 

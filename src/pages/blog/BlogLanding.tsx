@@ -1,3 +1,4 @@
+import JournalCover from '@/components/blog/JournalCover';
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookOpen, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
@@ -84,26 +85,7 @@ const normalize = (value: string) =>
   value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 
 function ArticleCover({ article, hero = false }: { article: BlogArticle; hero?: boolean }) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <div className={`relative overflow-hidden bg-secondary ${hero ? 'aspect-[4/3] md:aspect-auto md:min-h-[380px]' : 'aspect-[16/10]'}`}>
-      {!failed && article.image ? (
-        <img
-          src={article.image}
-          alt=""
-          loading={hero ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchPriority={hero ? 'high' : 'auto'}
-          onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
-        />
-      ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-secondary text-muted-foreground" aria-hidden="true">
-          <BookOpen className="h-12 w-12 stroke-[1.25]" />
-        </div>
-      )}
-    </div>
-  );
+  return <JournalCover key={article.id} article={article} hero={hero} className={hero ? 'md:h-full !rounded-none' : '!rounded-none'} />;
 }
 
 // Do not display an automatically refreshed date as a genuine publication date.

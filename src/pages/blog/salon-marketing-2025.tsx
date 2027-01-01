@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BaseSEO from '@/components/seo/BaseSEO';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/components/seo/jsonld';
@@ -26,42 +27,7 @@ const SalonMarketing2025 = () => {
   ];
 
   return (
-    <>
-      <BaseSEO
-        title={title}
-        description={description}
-        canonical={canonical}
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData)
-        ]}
-        type="article"
-      />
-
-      <article className="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-        {/* Hero Section */}
-        <div className="relative mb-12">
-          <img 
-            src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-            alt="Modern salon marketing setup with social media content creation and digital campaigns"
-            className="w-full h-96 object-cover rounded-2xl shadow-2xl"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl"></div>
-          <div className="absolute bottom-8 left-8 text-white">
-            <div className="flex items-center gap-2 mb-4">
-              <TrendingUp className="w-6 h-6 text-green-400" />
-              <span className="text-lg font-semibold">Marketing Mastery</span>
-            </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 leading-tight">
-              Salon Marketing<br />
-              <span className="text-green-400">Strategies 2025</span>
-            </h1>
-            <p className="text-xl md:text-2xl opacity-90 max-w-2xl">
-              Cut Through the Noise and Drive Real Results
-            </p>
-          </div>
-        </div>
-
+    <JournalArticle articleId="salon-marketing-2025">
         {/* Introduction */}
         <div className="prose prose-lg max-w-none mb-16">
           <div className="bg-gradient-to-r from-green-50 to-blue-50 p-8 rounded-2xl mb-12 border-l-4 border-green-500">
@@ -499,52 +465,9 @@ const SalonMarketing2025 = () => {
             </div>
           </div>
 
-          {/* Back to main guide */}
-          <div className="bg-gradient-to-r from-green-50 to-blue-50 p-8 rounded-2xl">
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-blue-700 mb-4">Part of Our Complete Salon Growth Series</h3>
-              <p className="text-lg text-gray-700 mb-6">
-                This marketing guide is part of our comprehensive salon growth strategy. Get the complete roadmap:
-              </p>
-              <Link to="/blog/nail-salon-growth-2025" className="inline-flex items-center gap-2 bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors">
-                <span className="font-semibold">Read the Complete Growth Guide</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </div>
-          </div>
 
-          {/* Other articles in series */}
-          <div className="mt-12 border-t pt-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Continue the Growth Series</h3>
-            <div className="grid md:grid-cols-3 gap-6">
-              <Link to="/blog/hiring-nail-artists" className="block p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all group">
-                <div className="flex items-center gap-2 mb-2">
-                  <Target className="w-5 h-5 text-purple-600" />
-                  <h4 className="font-bold text-gray-800 group-hover:text-purple-600 text-sm">Hiring Artists</h4>
-                </div>
-                <p className="text-gray-600 text-sm">Find and retain top talent</p>
-              </Link>
-
-              <Link to="/blog/5-star-reviews" className="block p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all group">
-                <div className="flex items-center gap-2 mb-2">
-                  <Heart className="w-5 h-5 text-red-600" />
-                  <h4 className="font-bold text-gray-800 group-hover:text-red-600 text-sm">5-Star Reviews</h4>
-                </div>
-                <p className="text-gray-600 text-sm">Generate authentic positive reviews</p>
-              </Link>
-
-              <Link to="/blog/nail-artists-best-jobs" className="block p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all group">
-                <div className="flex items-center gap-2 mb-2">
-                  <TrendingUp className="w-5 h-5 text-green-600" />
-                  <h4 className="font-bold text-gray-800 group-hover:text-green-600 text-sm">Best Artist Jobs</h4>
-                </div>
-                <p className="text-gray-600 text-sm">Career growth opportunities</p>
-              </Link>
-            </div>
-          </div>
         </div>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -27,46 +28,7 @@ const NailTechSalaryGuide: React.FC = () => {
   ];
 
   return (
-    <Layout>
-      <BaseSEO
-        title={title}
-        description={description}
-        canonical={canonical}
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData)
-        ]}
-        type="article"
-      />
-
-      <main className="w-full">
-        <article>
-          {/* Hero Section */}
-          <section className="py-12 bg-gradient-to-br from-primary/5 to-secondary/5">
-            <Container>
-              <div className="max-w-4xl mx-auto">
-                  <Link to="/guides/nail-jobs-in-the-us" className="text-primary hover:underline text-sm mb-4 block">
-                    ← Back to Complete Guide
-                  </Link>
-                  <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                    Nail Tech Salary by City 2025: Complete Breakdown
-                  </h1>
-                  <p className="text-lg text-muted-foreground mb-6">
-                    Comprehensive salary data for nail technicians across major US cities. 
-                    Find out what you can earn in your location and discover <Link to="/blog/how-to-find-the-best-beauty-professionals" className="text-primary hover:underline">how to find the best beauty professionals</Link> in your market.
-                  </p>
-                <div className="flex gap-4">
-                  <Link to="/jobs?category=nails">
-                    <Button>Find Nail Tech Jobs</Button>
-                  </Link>
-                  <Link to="/artists/nails/los-angeles-ca">
-                    <Button variant="outline">Browse LA Nail Artists</Button>
-                  </Link>
-                </div>
-              </div>
-            </Container>
-          </section>
-
+    <JournalArticle articleId="nail-tech-salary-by-city-2025">
           {/* Salary Table */}
           <section className="py-12 bg-white">
             <Container>
@@ -255,9 +217,7 @@ const NailTechSalaryGuide: React.FC = () => {
               </div>
             </Container>
           </section>
-        </article>
-      </main>
-    </Layout>
+    </JournalArticle>
   );
 };
 

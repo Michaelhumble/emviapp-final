@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BlogArticleLayout from '@/components/blog/BlogArticleLayout';
 
@@ -14,11 +15,7 @@ const BeautyJobsUSA2025 = () => {
   };
 
   return (
-    <BlogArticleLayout
-      article={articleData}
-      articleSlug="beauty-jobs-usa-2025"
-      articleUrl="/blog/career-guide/beauty-jobs-usa-2025"
-    >
+    <JournalArticle articleId="beauty-jobs-usa-2025">
       <div className="prose prose-lg max-w-none">
         <p className="lead text-xl text-gray-600 mb-8">
           The US beauty industry is projected to reach $90 billion by 2025, creating thousands of new opportunities. This comprehensive guide covers salary expectations, hottest markets, and proven strategies to land your ideal beauty career.
@@ -323,7 +320,7 @@ const BeautyJobsUSA2025 = () => {
           </a>
         </div>
       </div>
-    </BlogArticleLayout>
+    </JournalArticle>
   );
 };
 

@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -70,42 +71,7 @@ const TopNailSalonJobsUS2025: React.FC = () => {
   };
 
   return (
-    <Layout>
-      <BaseSEO
-        title="Top 10 Nail Salon Jobs in the U.S. (Updated 2025) - High Pay & Premium Locations | EmviApp"
-        description="Discover the highest-paying nail salon jobs across the U.S. in 2025. From khách sang salons to tip cao locations, find your perfect nail tech career opportunity."
-        canonical="https://www.emvi.app/blog/career-growth/top-nail-salon-jobs-us-2025"
-        ogImage="https://www.emvi.app/og-nail-jobs-2025.jpg"
-        jsonLd={[breadcrumbJsonLd, articleJsonLd, faqJsonLd]}
-        type="article"
-      />
-
-      <main className="w-full">
-        <article>
-          <section className="py-12 bg-gradient-to-br from-primary/5 to-secondary/5">
-            <Container>
-              <div className="max-w-4xl mx-auto">
-                <Link to="/blog" className="text-primary hover:underline text-sm mb-4 block">
-                  ← Back to Blog
-                </Link>
-                <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                  Top 10 Nail Salon Jobs in the U.S. (Updated 2025)
-                </h1>
-                <p className="text-lg text-muted-foreground mb-6">
-                  Discover the highest-paying nail salon opportunities nationwide, from luxury khách sang locations to tip cao premium salons.
-                </p>
-                <div className="flex gap-4">
-                  <Link to="/jobs?category=nails">
-                    <Button>Browse Nail Jobs</Button>
-                  </Link>
-                  <Link to="/salons">
-                    <Button variant="outline">Find Premium Salons</Button>
-                  </Link>
-                </div>
-              </div>
-            </Container>
-          </section>
-
+    <JournalArticle articleId="top-nail-salon-jobs-us-2025">
           <section className="py-12 bg-white">
             <Container>
               <div className="max-w-4xl mx-auto prose prose-lg">
@@ -258,9 +224,7 @@ const TopNailSalonJobsUS2025: React.FC = () => {
               </div>
             </Container>
           </section>
-        </article>
-      </main>
-    </Layout>
+    </JournalArticle>
   );
 };
 

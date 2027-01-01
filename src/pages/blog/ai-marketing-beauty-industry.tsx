@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -79,66 +80,7 @@ const AIMarketingBeautyIndustry = () => {
   ];
 
   return (
-    <Layout>
-      <BaseSEO
-        title={`${title} | EmviApp`}
-        description={description}
-        canonical={canonical}
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData),
-          faqSchema
-        ]}
-        type="article"
-      />
-
-      <article className="py-16">
-        <Container>
-          <header className="mb-12 text-center max-w-4xl mx-auto">
-            <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">
-              <Sparkles className="w-3 h-3 mr-1" />
-              Featured Article • AI & Technology
-            </Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground leading-tight">
-              {title}
-            </h1>
-            <p className="text-xl text-muted-foreground mb-6 leading-relaxed">
-              {description}
-            </p>
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <Clock className="w-4 h-4" />
-                10 min read
-              </span>
-              <span>By EmviApp Team</span>
-              <time dateTime={publishedAt}>
-                {new Date(publishedAt).toLocaleDateString('en-US', { 
-                  year: 'numeric', 
-                  month: 'long', 
-                  day: 'numeric' 
-                })}
-              </time>
-            </div>
-          </header>
-
-          {/* Table of Contents */}
-          <Card className="mb-12 max-w-4xl mx-auto">
-            <CardContent className="p-6">
-              <h2 className="text-lg font-bold mb-4 text-foreground">What You'll Learn</h2>
-              <nav className="grid md:grid-cols-2 gap-2">
-                {tableOfContents.map((item) => (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    className="text-sm text-primary hover:underline py-1 transition-colors"
-                  >
-                    → {item.title}
-                  </a>
-                ))}
-              </nav>
-            </CardContent>
-          </Card>
-
+    <JournalArticle articleId="ai-marketing-beauty-industry">
           <div className="prose prose-lg max-w-4xl mx-auto">
             {/* Introduction */}
             <section id="introduction" className="mb-12">
@@ -561,48 +503,7 @@ const AIMarketingBeautyIndustry = () => {
             </div>
           </div>
 
-          {/* Related Articles */}
-          <div className="mt-16 pt-8 border-t border-border">
-            <h2 className="text-2xl font-bold mb-6 text-foreground">Continue Reading</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <Badge className="mb-3">Salon Growth</Badge>
-                  <h3 className="font-bold mb-2 text-foreground">
-                    <Link to="/blog/how-to-get-more-clients-as-a-nail-tech" className="hover:text-primary">
-                      How to Get More Clients as a Nail Tech
-                    </Link>
-                  </h3>
-                  <p className="text-sm text-muted-foreground">12 proven strategies to boost your client base</p>
-                </CardContent>
-              </Card>
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <Badge className="mb-3">Industry Insights</Badge>
-                  <h3 className="font-bold mb-2 text-foreground">
-                    <Link to="/blog/the-future-of-beauty-industry-in-2025" className="hover:text-primary">
-                      The Future of Beauty Industry in 2025
-                    </Link>
-                  </h3>
-                  <p className="text-sm text-muted-foreground">Emerging trends shaping tomorrow's salons</p>
-                </CardContent>
-              </Card>
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <Badge className="mb-3">Salon Management</Badge>
-                  <h3 className="font-bold mb-2 text-foreground">
-                    <Link to="/salon-worth" className="hover:text-primary">
-                      Calculate Your Salon's Worth
-                    </Link>
-                  </h3>
-                  <p className="text-sm text-muted-foreground">Free tool to value your beauty business</p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </Container>
-      </article>
-    </Layout>
+    </JournalArticle>
   );
 };
 

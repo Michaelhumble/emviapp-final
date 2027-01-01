@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BlogSEO from '@/components/seo/BlogSEO';
 import { Card, CardContent } from '@/components/ui/card';
@@ -20,43 +21,7 @@ const ViecLamThoNailLuongCaoTaiMy = () => {
   };
 
   return (
-    <>
-      <BlogSEO post={blogPost} />
-      
-      <article className="max-w-4xl mx-auto px-4 py-8">
-        {/* Header */}
-        <header className="mb-8">
-          <div className="flex flex-wrap gap-2 mb-4">
-            <Badge variant="secondary" className="bg-purple-100 text-purple-800">
-              <Briefcase className="w-3 h-3 mr-1" />
-              Việc Làm Nail
-            </Badge>
-            <Badge variant="outline" className="text-green-700 border-green-200">
-              <DollarSign className="w-3 h-3 mr-1" />
-              Lương Cao
-            </Badge>
-            <Badge variant="outline" className="text-blue-700 border-blue-200">
-              <Clock className="w-3 h-3 mr-1" />
-              {blogPost.readingTime} phút đọc
-            </Badge>
-          </div>
-          
-          <h1 className="text-4xl font-bold text-gray-900 mb-4 leading-tight">
-            Việc Làm Thợ Nail Lương Cao Tại Mỹ - Bí Quyết Tìm Việc Nhanh
-          </h1>
-          
-          <div className="flex items-center gap-4 text-sm text-gray-600 mb-6">
-            <span>Bởi {blogPost.author}</span>
-            <span>•</span>
-            <span>{new Date(blogPost.publishedDate).toLocaleDateString('vi-VN')}</span>
-          </div>
-          
-          <p className="text-xl text-gray-700 leading-relaxed">
-            Câu chuyện này tôi kể từ trái tim của một người đã đi hết con đường từ thợ mới vào nghề đến việc sở hữu 3 tiệm nail ở California. 
-            Nếu bạn đang tìm <strong>việc làm thợ nail lương cao</strong>, hãy nghe tôi chia sẻ những bí quyết thực tế nhất.
-          </p>
-        </header>
-
+    <JournalArticle articleId="viec-lam-tho-nail-luong-cao-tai-my">
         {/* Main Content */}
         <div className="prose prose-lg max-w-none">
           {/* Introduction Story */}
@@ -300,8 +265,7 @@ const ViecLamThoNailLuongCaoTaiMy = () => {
             </p>
           </div>
         </footer>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

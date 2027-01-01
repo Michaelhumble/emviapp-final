@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import BlogSEO from '@/components/seo/BlogSEO';
 import { Card, CardContent } from '@/components/ui/card';
@@ -20,44 +21,7 @@ const SangTiemNailNhanhChongHuongDanTuAZ = () => {
   };
 
   return (
-    <>
-      <BlogSEO post={blogPost} />
-      
-      <article className="max-w-4xl mx-auto px-4 py-8">
-        {/* Header */}
-        <header className="mb-8">
-          <div className="flex flex-wrap gap-2 mb-4">
-            <Badge variant="secondary" className="bg-emerald-100 text-emerald-800">
-              <Store className="w-3 h-3 mr-1" />
-              Mua Bán Salon
-            </Badge>
-            <Badge variant="outline" className="text-orange-700 border-orange-200">
-              <TrendingUp className="w-3 h-3 mr-1" />
-              Chuyển Nhượng
-            </Badge>
-            <Badge variant="outline" className="text-blue-700 border-blue-200">
-              <Clock className="w-3 h-3 mr-1" />
-              {blogPost.readingTime} phút đọc
-            </Badge>
-          </div>
-          
-          <h1 className="text-4xl font-bold text-gray-900 mb-4 leading-tight">
-            Sang Tiệm Nail Nhanh Chóng - Hướng Dẫn Từ A-Z Cho Chủ Salon
-          </h1>
-          
-          <div className="flex items-center gap-4 text-sm text-gray-600 mb-6">
-            <span>Bởi {blogPost.author}</span>
-            <span>•</span>
-            <span>{new Date(blogPost.publishedDate).toLocaleDateString('vi-VN')}</span>
-          </div>
-          
-          <p className="text-xl text-gray-700 leading-relaxed">
-            Sau 8 năm làm broker cho việc mua bán salon trong cộng đồng người Việt, tôi đã chứng kiến hàng trăm câu chuyện 
-            <strong> sang tiệm nail</strong> - từ những thành công rực rỡ đến những thất bại đau đớn. 
-            Hôm nay, tôi chia sẻ toàn bộ kinh nghiệm để giúp bạn sang tiệm một cách nhanh chóng và hiệu quả nhất.
-          </p>
-        </header>
-
+    <JournalArticle articleId="sang-tiem-nail-nhanh-chong-huong-dan-tu-a-z">
         {/* Emotional Hook */}
         <Card className="mb-8 bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200">
           <CardContent className="p-6">
@@ -568,8 +532,7 @@ const SangTiemNailNhanhChongHuongDanTuAZ = () => {
             </p>
           </div>
         </footer>
-      </article>
-    </>
+    </JournalArticle>
   );
 };
 

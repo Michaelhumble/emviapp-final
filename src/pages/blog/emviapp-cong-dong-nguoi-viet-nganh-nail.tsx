@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -27,37 +28,7 @@ const EmviAppCongDongNguoiVietNganhNail: React.FC = () => {
   };
 
   return (
-    <>
-      <Helmet>
-        <title>EmviApp – Cộng Đồng Người Việt Ngành Nail & Làm Đẹp Ở Mỹ | EmviApp</title>
-        <meta name="description" content="Khám phá EmviApp - nền tảng số 1 kết nối cộng đồng người Việt trong ngành nail và làm đẹp tại Mỹ. Tìm việc, tuyển thợ, mua bán salon dễ dàng." />
-        <link rel="canonical" href="https://www.emvi.app/blog/emviapp-cong-dong-nguoi-viet-nganh-nail" />
-        <meta property="og:title" content="EmviApp – Cộng Đồng Người Việt Ngành Nail & Làm Đẹp Ở Mỹ" />
-        <meta property="og:description" content="Khám phá EmviApp - nền tảng số 1 kết nối cộng đồng người Việt trong ngành nail và làm đẹp tại Mỹ. Tìm việc, tuyển thợ, mua bán salon dễ dàng." />
-        <meta property="og:url" content="https://www.emvi.app/blog/emviapp-cong-dong-nguoi-viet-nganh-nail" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://www.emvi.app/og-blog.jpg" />
-        <script type="application/ld+json">
-          {JSON.stringify(jsonLd)}
-        </script>
-      </Helmet>
-
-      <main className="min-h-screen bg-background">
-        <div className="container mx-auto px-4 py-8 max-w-4xl">
-          <article className="prose prose-lg max-w-none">
-            <header className="mb-8">
-              <h1 className="text-4xl font-bold text-foreground mb-4">
-                EmviApp – Cộng Đồng Người Việt Ngành Nail & Làm Đẹp Ở Mỹ
-              </h1>
-              <div className="flex items-center text-muted-foreground text-sm mb-6">
-                <span>Đăng bởi EmviApp Team</span>
-                <span className="mx-2">•</span>
-                <time dateTime="2025-01-22">22 tháng 1, 2025</time>
-                <span className="mx-2">•</span>
-                <span>10 phút đọc</span>
-              </div>
-            </header>
-
+    <JournalArticle articleId="emviapp-cong-dong-nguoi-viet-trong-nganh-lam-dep">
             <div className="space-y-6 text-foreground">
               <p className="text-xl leading-relaxed">
                 Từ những ngày đầu khi người Việt di cư sang Mỹ, nghề nail đã trở thành biểu tượng của sự kiên cường và khát vọng làm giàu. Hôm nay, với hơn 80% salon nail thuộc sở hữu của người Việt, cộng đồng chúng ta đã xây dựng một đế chế tỷ đô. Và giờ đây, EmviApp ra đời như một cầu nối hiện đại, kết nối toàn bộ cộng đồng nail Việt Nam trên đất Mỹ thành một mạng lưới mạnh mẽ hơn bao giờ hết.
@@ -440,10 +411,7 @@ const EmviAppCongDongNguoiVietNganhNail: React.FC = () => {
                 </p>
               </div>
             </div>
-          </article>
-        </div>
-      </main>
-    </>
+    </JournalArticle>
   );
 };
 

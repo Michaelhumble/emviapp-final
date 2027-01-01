@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -46,36 +47,7 @@ const WhyWeeklyPayAttractsBetterArtists = () => {
   ];
 
   return (
-    <Layout>
-      <BaseSEO
-        title={title}
-        description={description}
-        canonical={canonical}
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData),
-          buildFAQJsonLd(faqData)
-        ]}
-        type="article"
-      />
-
-      <article className="py-16">
-        <Container>
-          <header className="mb-12 text-center">
-            <Badge className="mb-4" variant="secondary">Salon Management</Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-primary">
-              Why Weekly Pay Attracts Better Artists
-            </h1>
-            <p className="text-xl text-muted-foreground mb-4">
-              The salon staffing secret that's transforming how beauty businesses attract and retain top talent
-            </p>
-            <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
-              <span>Published: January 17, 2025</span>
-              <span>•</span>
-              <span>8 min read</span>
-            </div>
-          </header>
-
+    <JournalArticle articleId="why-weekly-pay-attracts-better-artists">
           <div className="prose prose-lg max-w-4xl mx-auto">
             <p className="text-lg leading-relaxed mb-8">
               In today's competitive beauty industry, salon owners are discovering that traditional monthly payroll schedules may be holding them back from attracting the best talent. A growing number of successful salons are switching to weekly pay cycles, and the results are remarkable: higher-quality applicants, improved retention rates, and measurably better service quality.
@@ -257,23 +229,8 @@ const WhyWeeklyPayAttractsBetterArtists = () => {
               </div>
             </section>
 
-            <div className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-8">
-              <h3 className="text-xl font-bold mb-4">Related Articles</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <a href="/blog/top-salon-staffing-mistakes-to-avoid" className="block p-4 bg-card rounded-lg hover:shadow-md transition-shadow">
-                  <h4 className="font-semibold mb-2">Top Salon Staffing Mistakes to Avoid</h4>
-                  <p className="text-sm text-muted-foreground">Learn the most common hiring mistakes salon owners make and how to avoid them.</p>
-                </a>
-                <a href="/blog/how-to-get-more-clients-as-a-nail-tech" className="block p-4 bg-card rounded-lg hover:shadow-md transition-shadow">
-                  <h4 className="font-semibold mb-2">How to Get More Clients as a Nail Tech</h4>
-                  <p className="text-sm text-muted-foreground">Proven strategies for nail technicians to build a loyal client base and increase bookings.</p>
-                </a>
-              </div>
-            </div>
           </div>
-        </Container>
-      </article>
-    </Layout>
+    </JournalArticle>
   );
 };
 

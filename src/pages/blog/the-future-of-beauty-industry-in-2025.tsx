@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -46,36 +47,7 @@ const FutureOfBeautyIndustryIn2025 = () => {
   ];
 
   return (
-    <Layout>
-      <BaseSEO
-        title={title}
-        description={description}
-        canonical={canonical}
-        jsonLd={[
-          buildArticleJsonLd(articleData),
-          buildBreadcrumbJsonLd(breadcrumbData),
-          buildFAQJsonLd(faqData)
-        ]}
-        type="article"
-      />
-
-      <article className="py-16">
-        <Container>
-          <header className="mb-12 text-center">
-            <Badge className="mb-4" variant="outline">Industry Trends</Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-primary">
-              The Future of Beauty Industry in 2025
-            </h1>
-            <p className="text-xl text-muted-foreground mb-4">
-              Exploring the trends, technologies, and transformations shaping tomorrow's beauty landscape
-            </p>
-            <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
-              <span>Published: January 14, 2025</span>
-              <span>•</span>
-              <span>14 min read</span>
-            </div>
-          </header>
-
+    <JournalArticle articleId="the-future-of-beauty-industry-in-2025">
           <div className="prose prose-lg max-w-4xl mx-auto">
             <p className="text-lg leading-relaxed mb-8">
               The beauty industry stands at an unprecedented crossroads in 2025. Technological innovation, shifting consumer values, and evolving professional landscapes are reshaping everything from how services are delivered to what career opportunities exist for beauty professionals. Whether you're a <a href="/artists/nails/new-york-ny" className="text-primary hover:underline">nail artist in New York</a> or a <a href="/artists/hair/los-angeles-ca" className="text-primary hover:underline">hair stylist in Los Angeles</a>, understanding these trends is crucial for long-term success.
@@ -413,23 +385,8 @@ const FutureOfBeautyIndustryIn2025 = () => {
               </div>
             </section>
 
-            <div className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-8">
-              <h3 className="text-xl font-bold mb-4">Related Articles</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <a href="/blog/why-weekly-pay-attracts-better-artists" className="block p-4 bg-card rounded-lg hover:shadow-md transition-shadow">
-                  <h4 className="font-semibold mb-2">Why Weekly Pay Attracts Better Artists</h4>
-                  <p className="text-sm text-muted-foreground">Understand how payment structures impact talent attraction in the beauty industry.</p>
-                </a>
-                <a href="/blog/how-to-get-more-clients-as-a-nail-tech" className="block p-4 bg-card rounded-lg hover:shadow-md transition-shadow">
-                  <h4 className="font-semibold mb-2">How to Get More Clients as a Nail Tech</h4>
-                  <p className="text-sm text-muted-foreground">Proven strategies for building a successful nail technician business.</p>
-                </a>
-              </div>
-            </div>
           </div>
-        </Container>
-      </article>
-    </Layout>
+    </JournalArticle>
   );
 };
 

@@ -1,3 +1,4 @@
+import JournalArticle from '@/components/blog/JournalArticle';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 import BaseSEO from '@/components/seo/BaseSEO';
@@ -28,49 +29,7 @@ const UltimateNailTechSalaryGuide: React.FC = () => {
   ];
 
   return (
-    <Layout>
-      <BaseSEO
-        title={`${postData.title} | EmviApp`}
-        description={postData.description}
-        canonical="/blog/ultimate-nail-tech-salary-guide-by-state-2025"
-        jsonLd={[
-          buildArticleJsonLd(postData),
-          buildBreadcrumbJsonLd(breadcrumbData)
-        ]}
-        type="article"
-      />
-
-      <main className="w-full">
-        <article>
-          {/* Hero Section */}
-          <section className="py-12 bg-gradient-to-br from-primary/5 to-secondary/5">
-            <Container>
-              <div className="max-w-4xl mx-auto">
-                <div className="mb-8">
-                  <img 
-                    src={heroImage} 
-                    alt="Ultimate nail tech salary guide by state showing professional workspace with salary data"
-                    className="w-full h-64 md:h-80 object-cover rounded-lg shadow-lg"
-                  />
-                </div>
-                <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                  Ultimate Nail Tech Salary Guide by State (2025)
-                </h1>
-                <p className="text-lg text-muted-foreground mb-6">
-                  Planning your nail tech career? This comprehensive guide breaks down nail technician salaries across all 50 states, revealing where professionals earn the most and how to maximize your income potential in the beauty industry.
-                </p>
-                <div className="flex gap-4">
-                  <Link to="/jobs?category=nails">
-                    <Button>Find High-Paying Nail Jobs</Button>
-                  </Link>
-                  <Link to="/salons">
-                    <Button variant="outline">Browse Top Salons</Button>
-                  </Link>
-                </div>
-              </div>
-            </Container>
-          </section>
-
+    <JournalArticle articleId="ultimate-nail-tech-salary-guide-by-state-2025">
           {/* Introduction */}
           <section className="py-12 bg-white">
             <Container>
@@ -576,31 +535,7 @@ const UltimateNailTechSalaryGuide: React.FC = () => {
             </Container>
           </section>
 
-          {/* Related Articles */}
-          <section className="py-12 bg-muted/20">
-            <Container>
-              <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl font-bold mb-6">Related Articles</h2>
-                <div className="grid md:grid-cols-3 gap-6">
-                  <Link to="/blog/how-to-open-nail-salon-us-right-way" className="block bg-white p-6 rounded-lg shadow-sm border hover:shadow-md transition-shadow">
-                    <h3 className="font-semibold mb-2">How to Open a Nail Salon in the US the Right Way</h3>
-                    <p className="text-sm text-muted-foreground">Complete guide to starting your own nail salon business, from licenses to location.</p>
-                  </Link>
-                  <Link to="/blog/cost-of-living-nail-careers-every-city" className="block bg-white p-6 rounded-lg shadow-sm border hover:shadow-md transition-shadow">
-                    <h3 className="font-semibold mb-2">Cost of Living + Nail Careers in Every City</h3>
-                    <p className="text-sm text-muted-foreground">Analyze the best cities for nail professionals considering both salaries and living costs.</p>
-                  </Link>
-                  <Link to="/blog/how-to-get-more-clients-as-a-nail-tech" className="block bg-white p-6 rounded-lg shadow-sm border hover:shadow-md transition-shadow">
-                    <h3 className="font-semibold mb-2">How to Get More Clients as a Nail Tech</h3>
-                    <p className="text-sm text-muted-foreground">Proven strategies to build your client base and increase booking frequency.</p>
-                  </Link>
-                </div>
-              </div>
-            </Container>
-          </section>
-        </article>
-      </main>
-    </Layout>
+    </JournalArticle>
   );
 };
 
