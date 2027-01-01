@@ -4,7 +4,7 @@ import {pilotSummary,canApprove,consentCopy,PILOT_CONSENT_VERSION} from '../src/
 import {readFileSync} from 'node:fs'
 const now = Date.parse('2027-01-01T18:00:00Z')
 const rows = [{id:'a',decision:'saved'},{id:'b',decision:'review'},{id:'c',decision:'saved'},{id:'d',decision:'saved'}]
-const make=(lead,extra={})=>({id:lead,lead,state:'requested',language:'vi',version:PILOT_CONSENT_VERSION,until:new Date(now+60000).toISOString(),...extra})
+const make=(lead,extra={})=>({id:lead,lead,state:'requested',language:'vi',version:PILOT_CONSENT_VERSION,until:new Date(now+60000).toISOString(),preference:'soon',preferred_at:null,time_zone:null,...extra})
 test('only explicit, current requests associated with saved leads are eligible',()=>{
  const s=pilotSummary(rows,{used:1,requests:[make('a'),make('b'),make('c',{state:'closed'}),make('d',{until:new Date(now-1).toISOString()}),make('unknown'),make('a',{version:'human-v1'})]},now)
  assert.deepEqual(s.requests.map(r=>r.id),['a'])

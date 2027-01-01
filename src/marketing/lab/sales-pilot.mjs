@@ -1,3 +1,4 @@
+import {validPreference} from './callback-preference.mjs'
 // Candidate only. No transport methods, phone numbers, or automatic outreach.
 export const PILOT_CAP = 5
 export const PILOT_CONSENT_VERSION = 'sales-ai-pilot-v1'
@@ -11,14 +12,15 @@ export function pilotSummary(rows, response, now = Date.now()) {
   const saved = new Map(rows.filter(r => r.decision === 'saved').map(r => [r.id, r]))
   const requests = response.requests.filter(r => saved.has(r.lead) &&
     ['requested', 'approved'].includes(r.state) && ['en', 'vi'].includes(r.language) &&
-    r.version === PILOT_CONSENT_VERSION && Date.parse(r.until) > now)
+    r.version === PILOT_CONSENT_VERSION && Date.parse(r.until) > now && validPreference(r))
     .map(r => ({...r, salon: saved.get(r.lead)}))
-    .sort((a,b) => Date.parse(a.until) - Date.parse(b.until))
+    .sort((a,b) => (a.preferred_at?Date.parse(a.preferred_at):0)-(b.preferred_at?Date.parse(b.preferred_at):0)||Date.parse(a.until)-Date.parse(b.until))
   return { requests, used: response.used, remaining: PILOT_CAP - response.used,
     requested: requests.filter(r => r.state === 'requested').length,
     approved: requests.filter(r => r.state === 'approved').length }
 }
-export function canApprove(request, summary, checked, busy = false) {
+export function canApprove(request, summary, checked, busy = false, now = Date.now()) {
   return !!(summary && checked === true && !busy && summary.remaining > 0 &&
-    request?.state === 'requested' && summary.requests.some(r => r.id === request.id && r.state === 'requested'))
+    request?.state === 'requested' && validPreference(request) && (!request.preferred_at||Date.parse(request.preferred_at)>now) &&
+    summary.requests.some(r => r.id === request.id && r.state === 'requested'))
 }

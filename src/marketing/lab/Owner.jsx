@@ -1,5 +1,7 @@
 import {validRole,demoPhoneReply} from './phone-handoff.mjs'
-import {consentCopy,PILOT_CONSENT_VERSION} from './sales-pilot.mjs'
+import {PILOT_CONSENT_VERSION} from './sales-pilot.mjs'
+import {demoCallback,preferenceLabel} from './callback-preference.mjs'
+import CallbackOptions from './CallbackOptions'
 import {mountIntake} from './intake-ui.mjs'
 import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
@@ -29,13 +31,13 @@ async function reply(kind,details={},lang='en'){
   if(!res.ok)throw Error()
   return res.json()
 }
-async function pilotReply(operation,lang,agreed=false){
+async function pilotReply(operation,lang,agreed=false,pref=null){
   if(demo)return null
   if(!/^[0-9a-f]{64}$/.test(ticket))return null
   const res=await fetch('https://zuzjpgmmszztlcstulgd.supabase.co/rest/v1/rpc/emvi_sales_owner',{
     method:'POST',credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(12000),
     headers:{apikey:browserKey,Authorization:'Bearer '+browserKey,'Content-Type':'application/json'},
-    body:JSON.stringify({ticket,operation,lang,consent_version:PILOT_CONSENT_VERSION,agreed})})
+    body:JSON.stringify({ticket,operation,lang,consent_version:PILOT_CONSENT_VERSION,agreed,preference:pref?.preference??null,preferred_at:pref?.preferred_at??null,time_zone:pref?.time_zone??null})})
   if(!res.ok)throw Error('Unavailable')
   return res.json()
 }
@@ -69,12 +71,13 @@ function Owner(){
     }catch{fail(true)}finally{wait(false)}
   }
   useEffect(()=>{run('read')},[])
-  useEffect(()=>{if(step==='start'&&!demo&&!phoneMode){let active=true;pilotReply('read',vi?'vi':'en').then(result=>{if(active)setPilot(result)}).catch(()=>{if(active)setPilot(null)});return ()=>{active=false}}},[step,vi])
-  async function runPilot(operation){
+  useEffect(()=>{if(step==='start'&&demo){setPilot(old=>demoCallback(old,'read'));return}if(step==='start'&&!phoneMode){let active=true;pilotReply('read',vi?'vi':'en').then(result=>{if(active)setPilot(result)}).catch(()=>{if(active)setPilot(null)});return ()=>{active=false}}},[step,vi])
+  async function runPilot(operation,pref=null){
     if(busy)return
     wait(true);fail(false)
     try{
-      const result=await pilotReply(operation,vi?'vi':'en',consent)
+      const confirmed=operation==='request'||operation==='reschedule'
+      const result=demo?demoCallback(pilot,operation,pref,confirmed):await pilotReply(operation,vi?'vi':'en',confirmed,pref)
       if(!result)throw Error()
       setPilot(result);next('start')
     }catch{fail(true)}finally{wait(false)}
@@ -105,21 +108,17 @@ function Owner(){
         <p role="status">{t('One human callback requested. Confirming or declining this listing cancels the request.','Đã xin gọi lại một lần. Khi xác nhận hoặc từ chối tin, yêu cầu sẽ tự hủy.')}</p>
         {action(t('Cancel callback','Hủy yêu cầu gọi lại'),()=>run('cancel'),false,true)}
       </>:lead.callback?<p>{t('Callback request closed.','Yêu cầu gọi lại đã đóng.')}</p>:
-        action(t('Need help? Ask for a call','Cần giúp? Nhờ gọi lại'),()=>next('help'),false,true))}
-      {pilot?.state==='available'&&action(t('Join the optional AI callback pilot','Tham gia thử nghiệm AI gọi lại'),()=>next('ai-help'),false,true)}
+        !['requested','approved'].includes(pilot?.state)&&action(t('Need help? Ask for a person to call','Cần giúp? Nhờ nhân viên gọi lại'),()=>next('help'),false,true))}
+      {pilot?.state==='available'&&lead.callback!=='requested'&&action(t('Talk to Sunshine — choose a callback time','Nói chuyện với Sunshine — chọn giờ gọi lại'),()=>next('ai-help'),false,true)}
       {['requested','approved'].includes(pilot?.state)&&<>
-        <p role="status">{t('AI callback pilot request recorded. No call has been scheduled.','Đã ghi nhận yêu cầu thử AI gọi lại. Chưa có lịch gọi.')}</p>
+        <p role="status">{demo?t('Demo preference only; nothing saved.','Chỉ là giờ thử; không lưu dữ liệu.'):t('Callback preference recorded. No call has been scheduled.','Đã ghi nhận giờ mong muốn. Chưa xác nhận lịch gọi.')}</p>
+        <p><b>{preferenceLabel(pilot,vi)}</b></p>
+        {pilot.state==='requested'&&action(t('Change preferred time','Đổi giờ mong muốn'),()=>next('ai-reschedule'),false,true)}
         {action(t('Withdraw AI callback request','Hủy yêu cầu AI gọi lại'),()=>runPilot('withdraw'),false,true)}
       </>}
       {pilot?.state==='closed'&&<p>{t('AI pilot request closed.','Yêu cầu thử AI gọi lại đã đóng.')}</p>}
       <p>{t('Wrong salon? Close this page without answering.','Không phải tiệm của bạn? Đóng trang này, không cần trả lời.')}</p></>}
-    {step==='ai-help'&&<>
-      <h1>{t('Sunshine AI callback pilot','Thử nghiệm Sunshine AI gọi lại')}</h1>
-      <p>{t('This is separate from a human callback or listing approval. You can still use the free listing preview without participating. No calls are being made by this preview.','Yêu cầu này riêng với việc nhờ nhân viên gọi lại hay duyệt tin. Anh chị vẫn có thể dùng bản thử miễn phí mà không cần tham gia. Bản xem trước này chưa thực hiện cuộc gọi.')}</p>
-      <label className="check"><input type="checkbox" checked={consent} disabled={busy} onChange={e=>agree(e.target.checked)}/>{consentCopy[vi?'vi':'en']}</label>
-      {action(t('Request optional AI callback','Đăng ký thử AI gọi lại'),()=>runPilot('request'),!consent)}
-      {action(t('Back','Quay lại'),()=>next('start'),false,true)}
-    </>}
+    {['ai-help','ai-reschedule'].includes(step)&&<CallbackOptions key={step} vi={vi} busy={busy} until={lead?.until} reschedule={step==='ai-reschedule'} onBack={()=>next('start')} onSubmit={pref=>runPilot(step==='ai-reschedule'?'reschedule':'request',pref)}/>}
     {step==='help'&&<>
       <h1>{t('Talk to a person','Nhờ nhân viên gọi lại')}</h1>
       <p>{t('If this invitation came by phone or text, request one call from the EmviApp team at that same number about this job. No automated calls or advertising.','Nếu nhận lời mời qua điện thoại hoặc tin nhắn, anh chị có thể nhờ nhân viên EmviApp gọi lại một lần vào số đó về tin này. Không gọi tự động hay quảng cáo.')}</p>

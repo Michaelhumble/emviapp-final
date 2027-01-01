@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {pilotSummary,canApprove,PILOT_CAP} from './sales-pilot.mjs'
+import {preferenceLabel} from './callback-preference.mjs'
 
 export default function SalesPilot({client,epoch,rows,version}){
   const [summary,setSummary]=useState(null),[busy,setBusy]=useState(false)
@@ -41,6 +42,9 @@ export default function SalesPilot({client,epoch,rows,version}){
         <b>{request.salon.business} · {request.salon.city}</b>
         <p className="text-sm">{request.salon.role_name} · {request.language==='vi'?'Tiếng Việt':'English'}</p>
         <p className="text-sm">{request.state==='approved'?'Selected for pilot':'Awaiting founder review'} · Until {new Date(request.until).toLocaleString()}</p>
+        <p className="text-sm font-medium">Owner preference: {preferenceLabel(request)}</p>
+        {request.preferred_at&&Date.parse(request.preferred_at)<=Date.now()&&<p role="status" className="text-sm">Requested time has passed. No automatic retry. Wait for a fresh owner request or close.</p>}
+        <p className="text-xs text-muted-foreground">Preference only · no call booked or sent</p>
         {request.state==='requested'&&<>
           <label className="flex gap-2 text-sm"><input type="checkbox" checked={checked[request.id]===true} disabled={busy} onChange={e=>setChecked({...checked,[request.id]:e.target.checked})}/>I verified the original business invitation channel and the recipient’s authority to hire. I understand the phone number will require separate verification before calling.</label>
           <button className={button} disabled={!canApprove(request,summary,checked[request.id],busy)} onClick={()=>load(request.id,'approve')}>Select for pilot</button>
