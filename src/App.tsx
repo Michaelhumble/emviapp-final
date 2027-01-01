@@ -550,7 +550,7 @@ function App() {
                        
                        </FirstTimeVisitorRedirect>
         {/* Global Sunshine Chat Widget - renders on all routes and breakpoints */}
-        <div id="sunshine-root" className="fixed bottom-4 right-4 z-[10000] md:bottom-6 md:right-6">
+        <div id="sunshine-root">
           <ChatSystem />
         </div>
         

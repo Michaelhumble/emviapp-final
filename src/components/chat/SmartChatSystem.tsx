@@ -52,7 +52,10 @@ const SunshineSession: React.FC = () => {
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [chatPreference, setChatPreference] = useState<'left' | 'right' | 'auto'>(() => {
-    return (localStorage.getItem('chat-button-preference') as 'left' | 'right' | 'auto') || 'auto';
+    try {
+      const saved = localStorage.getItem('chat-button-preference');
+      return saved === 'left' || saved === 'right' ? saved : 'auto';
+    } catch { return 'auto'; }
   });
   const [showSettings, setShowSettings] = useState(false);
   
@@ -155,8 +158,8 @@ const SunshineSession: React.FC = () => {
   const pageButtons = getInitialCTAs(location.pathname, isSignedIn, userRole ?? undefined);
   const greeting: Message = {
     id: 'welcome', isUser: false, timestamp: new Date(),
-    text: vi ? 'Dạ, Sunshine đây! Mình đang tìm việc hay cần tuyển thợ?'
-      : 'Hi, I’m Little Sunshine! Looking for work or hiring?',
+    text: vi ? 'Dạ, Sunshine đây! Hôm nay mình cần tìm việc, tuyển thợ hay mua bán tiệm? Kể Sunshine nghe nha!'
+      : 'Hi, I’m Little Sunshine! Tell me what you’re looking for — work, wonderful people for your team, or your next salon. Let’s find your next step together.',
     suggestions: vi ? ['Tìm việc', 'Tuyển thợ'] : ['Find work', 'Hire staff'],
     ctaButtons: !vi && pageButtons.length ? pageButtons : starterButtons(language).slice(2),
   };
@@ -170,7 +173,7 @@ const SunshineSession: React.FC = () => {
 
   // Save preference changes
   useEffect(() => {
-    localStorage.setItem('chat-button-preference', chatPreference);
+    try { localStorage.setItem('chat-button-preference', chatPreference); } catch { /* Storage may be unavailable in private browsing. */ }
   }, [chatPreference]);
   const reset = () => {
     session.current++;
@@ -228,6 +231,7 @@ const SunshineSession: React.FC = () => {
         onClick={() => setIsOpen(true)}
         isOpen={isOpen}
         userPreferredSide={chatPreference}
+        language={language}
       />
 
       {/* Professional Chat Window */}
@@ -241,7 +245,7 @@ const SunshineSession: React.FC = () => {
             exit={{ scale: 0.8, opacity: 0, y: 20 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             role="dialog" aria-label="Little Sunshine"
-            className={`fixed flex flex-col overflow-hidden ${isMobile ? 'emvi-sunshine-mobile inset-x-2 w-auto' : 'bottom-6 right-6 w-96 h-[600px]'} z-[10000] max-h-[calc(100dvh-1rem)]`}
+            className={`fixed flex flex-col overflow-hidden ${isMobile ? 'emvi-sunshine-mobile inset-x-2 w-auto' : 'emvi-sunshine-desktop bottom-6 right-6 w-96 h-[600px]'} z-[10000]`}
             style={{
               background: 'linear-gradient(145deg, #ffffff 0%, #fefefe 100%)',
               borderRadius: '28px',

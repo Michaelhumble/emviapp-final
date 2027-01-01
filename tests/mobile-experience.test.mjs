@@ -68,3 +68,25 @@ test('hero keeps the existing photos but only mounts the active and adjacent sli
   assert.match(hero,/index === \(currentImageIndex \+ 1\) % allImages.length/);
   assert.match(hero,/<PrimaryJourneys language=\{language\}/);
 });
+test('Sunshine floats visibly above the dock and consent banner on every regular page', () => {
+  const css = read('src/index.css');
+  assert.doesNotMatch(css, /\.sunshine-launcher-wrap\s*\{[^}]*display:\s*none/);
+  assert.match(css, /\.sunshine-launcher-wrap\s*\{\s*position: fixed;/);
+  assert.match(css, /body:has\(\.emvi-mobile-dock-layout\) \.sunshine-launcher-wrap\s*\{\s*bottom: calc\(88px \+ env\(safe-area-inset-bottom, 0px\) \+ var\(--emvi-consent-lift, 0px\)\)/);
+  assert.match(css, /\.sunshine-launcher-wrap\[data-side="left"\]/);
+  const button=read('src/components/chat/SmartChatButton.tsx');
+  assert.match(button,/data-sunshine-launcher aria-haspopup="dialog"/);
+  assert.match(button,/userPreferredSide === 'left' \? 'left' : 'right'/);
+  assert.doesNotMatch(button,/touchstart|touchmove|localStorage|pointermove/);
+  assert.match(button,/<Sun strokeWidth/);
+});
+test('Sunshine panel is bottom aligned within the current visual viewport', () => {
+  const css = read('src/index.css');
+  const chat = read('src/components/chat/SmartChatSystem.tsx');
+  assert.match(css, /--sunshine-panel-height: min\(650px, calc\(var\(--sunshine-height, 100dvh\)/);
+  assert.match(css, /top: calc\(var\(--sunshine-top, 0px\) \+ var\(--sunshine-height, 100dvh\) - var\(--sunshine-panel-height\) - var\(--sunshine-bottom-gap\)\)/);
+  assert.match(chat,/viewport\.offsetTop/);
+  assert.match(chat,/viewport\.height/);
+  assert.match(chat,/try \{ localStorage\.setItem/);
+  assert.match(chat,/language=\{language\}/);
+});
