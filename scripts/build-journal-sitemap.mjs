@@ -74,7 +74,12 @@ if (!process.argv.includes('--public')) {
       const name = imports.get(imported);
       assert.ok(name, 'Unknown cover import: '+imported);
       const dot = name.lastIndexOf('.'), stem = name.slice(0,dot), ext = name.slice(dot);
-      const matches = assets.filter(f => f.startsWith(stem+'-') && f.endsWith(ext));
+      // A shorter article name may be the prefix of another cover name.
+      // Match the longest declared source stem, rather than treating the
+      // other article's hashed asset as a second candidate.
+      const declaredStems = [...imports.values()].filter(n => n.endsWith(ext)).map(n => n.slice(0,-ext.length));
+      const matches = assets.filter(f => f.startsWith(stem+'-') && f.endsWith(ext) &&
+        !declaredStems.some(other => other.length > stem.length && f.startsWith(other+'-')));
       if (matches.length === 1) cover = '/assets/'+matches[0];
       else console.warn('Journal static head: using branded fallback for '+id);
     }

@@ -1,3 +1,18 @@
+import catchupCover1 from '@/assets/blog/journal-how-to-get-more-esthetician-clients.webp';
+import catchupCover2 from '@/assets/blog/journal-how-to-get-more-hair-salon-clients.webp';
+import catchupCover3 from '@/assets/blog/journal-how-to-get-repeat-barbershop-clients.webp';
+import catchupCover4 from '@/assets/blog/journal-massage-therapist-work-schedule.webp';
+import catchupCover5 from '@/assets/blog/journal-lash-artist-client-retention.webp';
+import catchupCover6 from '@/assets/blog/journal-makeup-artist-jobs-beyond-weddings.webp';
+import catchupCover7 from '@/assets/blog/journal-tho-nail-it-gio-lam-phai-lam-sao.webp';
+import catchupCover8 from '@/assets/blog/journal-beauty-industry-resume-no-experience.webp';
+import catchupCover9 from '@/assets/blog/journal-beauty-job-offer-red-flags.webp';
+import catchupCover10 from '@/assets/blog/journal-salon-part-time-vs-full-time-hiring.webp';
+import catchupCover11 from '@/assets/blog/journal-why-salon-job-posts-get-no-applications.webp';
+import catchupCover12 from '@/assets/blog/journal-salon-cancellations-waitlist.webp';
+import catchupCover13 from '@/assets/blog/journal-tho-nail-hen-phong-van-khong-toi.webp';
+import catchupCover14 from '@/assets/blog/journal-should-i-sell-my-salon.webp';
+import catchupCover15 from '@/assets/blog/journal-salon-booth-rental-near-me.webp';
 import growthCover1 from '@/assets/blog/journal-my-salon-is-slow.webp';
 import growthCover2 from '@/assets/blog/journal-tiem-nail-vang-khach-phai-lam-sao.webp';
 import growthCover3 from '@/assets/blog/journal-salon-for-sale-near-me.webp';
@@ -213,7 +228,324 @@ const GrowthArticle1 = lazy(() => import('@/pages/blog/my-salon-is-slow'));
 const GrowthArticle2 = lazy(() => import('@/pages/blog/tiem-nail-vang-khach-phai-lam-sao'));
 const GrowthArticle3 = lazy(() => import('@/pages/blog/salon-for-sale-near-me'));
 
+const CatchupArticle1 = lazy(() => import('@/pages/blog/how-to-get-more-esthetician-clients'));
+const CatchupArticle2 = lazy(() => import('@/pages/blog/how-to-get-more-hair-salon-clients'));
+const CatchupArticle3 = lazy(() => import('@/pages/blog/how-to-get-repeat-barbershop-clients'));
+const CatchupArticle4 = lazy(() => import('@/pages/blog/massage-therapist-work-schedule'));
+const CatchupArticle5 = lazy(() => import('@/pages/blog/lash-artist-client-retention'));
+const CatchupArticle6 = lazy(() => import('@/pages/blog/makeup-artist-jobs-beyond-weddings'));
+const CatchupArticle7 = lazy(() => import('@/pages/blog/tho-nail-it-gio-lam-phai-lam-sao'));
+const CatchupArticle8 = lazy(() => import('@/pages/blog/beauty-industry-resume-no-experience'));
+const CatchupArticle9 = lazy(() => import('@/pages/blog/beauty-job-offer-red-flags'));
+const CatchupArticle10 = lazy(() => import('@/pages/blog/salon-part-time-vs-full-time-hiring'));
+const CatchupArticle11 = lazy(() => import('@/pages/blog/why-salon-job-posts-get-no-applications'));
+const CatchupArticle12 = lazy(() => import('@/pages/blog/salon-cancellations-waitlist'));
+const CatchupArticle13 = lazy(() => import('@/pages/blog/tho-nail-hen-phong-van-khong-toi'));
+const CatchupArticle14 = lazy(() => import('@/pages/blog/should-i-sell-my-salon'));
+const CatchupArticle15 = lazy(() => import('@/pages/blog/salon-booth-rental-near-me'));
+
 export const BLOG_ARTICLES: BlogArticle[] = [
+  {
+    id: 'how-to-get-more-esthetician-clients',
+    slug: 'how-to-get-more-esthetician-clients',
+    title: "How to Get More Clients as an Esthetician Without Relying on Discounts",
+    description: "Build a skincare clientele through clear service descriptions, consultations, respectful follow-up and a simple system for tracking repeat visits.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/skincare-specialists.htm","label":"U.S. Bureau of Labor Statistics — Skincare specialists"},{"url":"https://support.google.com/business/answer/7091","label":"Google Business Profile — Local ranking guidance"}],
+    category: 'Skincare & Esthetics',
+    categorySlug: 'skincare-esthetics',
+    tags: ["esthetician clients","skincare business","client retention","esthetician marketing"],
+    image: catchupCover1,
+    imageIllustration: true,
+    imageAlt: "An esthetician discusses a cosmetic service with a client in a warm, quiet studio.",
+    component: CatchupArticle1,
+    url: '/blog/how-to-get-more-esthetician-clients'
+  },
+  {
+    id: 'how-to-get-more-hair-salon-clients',
+    slug: 'how-to-get-more-hair-salon-clients',
+    title: "How to Get More Hair Clients as a Hairstylist: Start With Your Chair",
+    description: "A practical hairstylist marketing plan to attract suitable clients through an honest portfolio, consultations, local discovery and consistent rebooking.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"U.S. Bureau of Labor Statistics — Barbers, hairstylists and cosmetologists"},{"url":"https://support.google.com/business/answer/7091","label":"Google Business Profile — Local ranking guidance"}],
+    category: 'Hair & Styling',
+    categorySlug: 'hair-styling',
+    tags: ["hairstylist clients","hair salon marketing","hair portfolio","client retention"],
+    image: catchupCover2,
+    imageIllustration: true,
+    imageAlt: "A hairstylist checks a finished brunette hairstyle in a salon mirror with her client.",
+    component: CatchupArticle2,
+    url: '/blog/how-to-get-more-hair-salon-clients'
+  },
+  {
+    id: 'how-to-get-repeat-barbershop-clients',
+    slug: 'how-to-get-repeat-barbershop-clients',
+    title: "How Barbers Can Build a Loyal Clientele, One Haircut at a Time",
+    description: "Learn how a barber can make repeat appointments easy, communicate consistently, improve local visibility and evaluate where their clientele is growing.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"U.S. Bureau of Labor Statistics — Barbers, hairstylists and cosmetologists"},{"url":"https://support.google.com/business/answer/7091","label":"Google Business Profile — Local ranking guidance"}],
+    category: 'Barbering',
+    categorySlug: 'barbering',
+    tags: ["barber clientele","barbershop marketing","repeat clients","local discovery"],
+    image: catchupCover3,
+    imageIllustration: true,
+    imageAlt: "A barber greets a returning client in a warmly lit barbershop.",
+    component: CatchupArticle3,
+    url: '/blog/how-to-get-repeat-barbershop-clients'
+  },
+  {
+    id: 'massage-therapist-work-schedule',
+    slug: 'massage-therapist-work-schedule',
+    title: "Massage Therapist Jobs: How to Choose a Sustainable Work Schedule",
+    description: "Compare massage job schedules, appointment length, turnover time, support and expectations so you can assess whether a spa role fits your workload.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/healthcare/massage-therapists.htm","label":"U.S. Bureau of Labor Statistics — Massage therapists"}],
+    category: 'Spa & Wellness',
+    categorySlug: 'spa-wellness',
+    tags: ["massage therapist jobs","spa schedule","appointment workload","career growth"],
+    image: catchupCover4,
+    imageIllustration: true,
+    imageAlt: "A massage therapist reviews an appointment planner in a peaceful spa reception area.",
+    component: CatchupArticle4,
+    url: '/blog/massage-therapist-work-schedule'
+  },
+  {
+    id: 'lash-artist-client-retention',
+    slug: 'lash-artist-client-retention',
+    title: "Lash and Brow Artists: How to Encourage Clients to Come Back",
+    description: "A thoughtful client-retention plan for lash and brow professionals centered on expectations, welcoming consultations and simple, permission-based booking.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://www.zenoti.com/beauty-and-wellness-benchmark-report-2026","label":"Zenoti — 2026 Beauty and Wellness Benchmark Report"}],
+    category: 'Lash & Brow',
+    categorySlug: 'lash-brow',
+    tags: ["lash artist","brow artist","client retention","rebooking"],
+    image: catchupCover5,
+    imageIllustration: true,
+    imageAlt: "A lash artist discusses service choices with a client beside a sample palette.",
+    component: CatchupArticle5,
+    url: '/blog/lash-artist-client-retention'
+  },
+  {
+    id: 'makeup-artist-jobs-beyond-weddings',
+    slug: 'makeup-artist-jobs-beyond-weddings',
+    title: "Makeup Artist Jobs Beyond Weddings: Where to Look and What to Prepare",
+    description: "Explore commercial, event, retail and production makeup opportunities, build a relevant portfolio and compare real assignments beyond bridal work.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://www.onetonline.org/link/summary/39-5091.00","label":"O*NET OnLine — Makeup artists, theatrical and performance"},{"url":"https://consumer.ftc.gov/articles/job-scams","label":"Federal Trade Commission — Job scams"}],
+    category: 'Makeup Artistry',
+    categorySlug: 'makeup-artistry',
+    tags: ["makeup artist jobs","commercial makeup","makeup portfolio","beauty careers"],
+    image: catchupCover6,
+    imageIllustration: true,
+    imageAlt: "A makeup artist organizes cosmetics beside an illuminated mirror on a small production set.",
+    component: CatchupArticle6,
+    url: '/blog/makeup-artist-jobs-beyond-weddings'
+  },
+  {
+    id: 'tho-nail-it-gio-lam-phai-lam-sao',
+    slug: 'tho-nail-it-gio-lam-phai-lam-sao',
+    title: "Thợ nail ít giờ làm phải làm sao? Cách tìm chỗ làm phù hợp hơn",
+    description: "Khi lịch làm nail ít giờ hoặc thiếu ổn định, hãy xem lại thời gian làm việc, trao đổi với chủ tiệm và so sánh cơ hội khác trước khi quyết định.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Manicurists and pedicurists"}],
+    category: 'Việc Làm Nail',
+    categorySlug: 'viec-lam-nail',
+    tags: ["thợ nail ít giờ","tìm việc nail","lịch làm nail","việc làm nail"],
+    image: catchupCover7,
+    imageIllustration: true,
+    imageAlt: "A Vietnamese-American nail technician reviews her schedule at a manicure workstation.",
+    component: CatchupArticle7,
+    url: '/blog/tho-nail-it-gio-lam-phai-lam-sao'
+  },
+  {
+    id: 'beauty-industry-resume-no-experience',
+    slug: 'beauty-industry-resume-no-experience',
+    title: "Beauty Industry Resume With No Experience: Make Your Skills Visible",
+    description: "Create an honest entry-level beauty resume with relevant training, practice examples, availability and proof of skills instead of invented experience.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"U.S. Bureau of Labor Statistics — Barbers, hairstylists and cosmetologists"},{"url":"https://www.bls.gov/ooh/personal-care-and-service/skincare-specialists.htm","label":"U.S. Bureau of Labor Statistics — Skincare specialists"},{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Manicurists and pedicurists"},{"url":"https://consumer.ftc.gov/articles/job-scams","label":"Federal Trade Commission — Job scams"}],
+    category: 'Career Growth',
+    categorySlug: 'career-growth',
+    tags: ["beauty resume","entry level beauty jobs","beauty portfolio","first job"],
+    image: catchupCover8,
+    imageIllustration: true,
+    imageAlt: "A new beauty professional prepares a small portfolio of work samples and a resume folder.",
+    component: CatchupArticle8,
+    url: '/blog/beauty-industry-resume-no-experience'
+  },
+  {
+    id: 'beauty-job-offer-red-flags',
+    slug: 'beauty-job-offer-red-flags',
+    title: "Beauty Job Offer Red Flags: What to Verify Before You Accept",
+    description: "Check whether a beauty job is real, confirm its location and duties, protect personal information and ask for clear written details before accepting.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://consumer.ftc.gov/articles/job-scams","label":"Federal Trade Commission — Job scams"}],
+    category: 'Career Growth',
+    categorySlug: 'career-growth',
+    tags: ["beauty job scams","job offer red flags","job search","verify employer"],
+    image: catchupCover9,
+    imageIllustration: true,
+    imageAlt: "Two beauty professionals discuss a job offer and notebook at a quiet table.",
+    component: CatchupArticle9,
+    url: '/blog/beauty-job-offer-red-flags'
+  },
+  {
+    id: 'salon-part-time-vs-full-time-hiring',
+    slug: 'salon-part-time-vs-full-time-hiring',
+    title: "Salon Hiring: When to Recruit Part-Time or Full-Time Beauty Professionals",
+    description: "Use real appointment capacity, service demand and coverage gaps to decide how to describe a full-time or part-time beauty job before posting.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'hire',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"U.S. Bureau of Labor Statistics — Barbers, hairstylists and cosmetologists"},{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Manicurists and pedicurists"}],
+    category: 'Salon Management',
+    categorySlug: 'salon-management',
+    tags: ["salon hiring","part time","full time","staff schedules"],
+    image: catchupCover10,
+    imageIllustration: true,
+    imageAlt: "A salon owner and employee discuss schedule coverage at a salon counter.",
+    component: CatchupArticle10,
+    url: '/blog/salon-part-time-vs-full-time-hiring'
+  },
+  {
+    id: 'why-salon-job-posts-get-no-applications',
+    slug: 'why-salon-job-posts-get-no-applications',
+    title: "Why Your Salon Job Post Gets No Applications: Fix the Hiring Funnel",
+    description: "Diagnose where a salon hiring process loses applicants, from vague job titles and missing details to confusing instructions and delayed follow-up.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'hire',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"U.S. Bureau of Labor Statistics — Barbers, hairstylists and cosmetologists"},{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Manicurists and pedicurists"}],
+    category: 'Hiring & Recruitment',
+    categorySlug: 'hiring-recruitment',
+    tags: ["salon hiring","job post","recruit beauty talent","applications"],
+    image: catchupCover11,
+    imageIllustration: true,
+    imageAlt: "A beauty studio owner reviews a hiring draft on a laptop at a salon workstation.",
+    component: CatchupArticle11,
+    url: '/blog/why-salon-job-posts-get-no-applications'
+  },
+  {
+    id: 'salon-cancellations-waitlist',
+    slug: 'salon-cancellations-waitlist',
+    title: "Salon Cancellations and Empty Appointments: Build a Waitlist That Respects Clients",
+    description: "Create a simple salon waitlist and cancellation-handling routine to turn confirmed openings into useful options without pressure or false urgency.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'hire',
+    sources: [{"url":"https://www.zenoti.com/beauty-and-wellness-benchmark-report-2026","label":"Zenoti — 2026 Beauty and Wellness Benchmark Report"}],
+    category: 'Salon Management',
+    categorySlug: 'salon-management',
+    tags: ["salon cancellations","salon waitlist","appointment capacity","client retention"],
+    image: catchupCover12,
+    imageIllustration: true,
+    imageAlt: "A tidy salon reception desk with a blank planner, appointment cards and clock.",
+    component: CatchupArticle12,
+    url: '/blog/salon-cancellations-waitlist'
+  },
+  {
+    id: 'tho-nail-hen-phong-van-khong-toi',
+    slug: 'tho-nail-hen-phong-van-khong-toi',
+    title: "Hẹn thợ nail phỏng vấn mà thợ không tới: Chủ tiệm nên làm gì?",
+    description: "Cách chủ tiệm nail xác nhận lịch hẹn, nói rõ chỗ làm và theo dõi tuyển thợ một cách lịch sự khi ứng viên không tới phỏng vấn.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'hire',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Manicurists and pedicurists"}],
+    category: 'Tuyển Dụng',
+    categorySlug: 'tuyen-dung',
+    tags: ["tuyển thợ nail","phỏng vấn nail","ứng viên","lịch hẹn"],
+    image: catchupCover13,
+    imageIllustration: true,
+    imageAlt: "A Vietnamese-American nail salon owner shows a candidate an available workstation.",
+    component: CatchupArticle13,
+    url: '/blog/tho-nail-hen-phong-van-khong-toi'
+  },
+  {
+    id: 'should-i-sell-my-salon',
+    slug: 'should-i-sell-my-salon',
+    title: "Should I Sell My Salon? Questions to Ask Before Making a Big Decision",
+    description: "A calm owner decision checklist for evaluating salon operations, personal goals, records and adviser discussions before considering a sale.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'salons',
+    sources: [{"url":"https://www.sba.gov/counseling/manage-your-business/","label":"U.S. Small Business Administration — Managing your business"}],
+    category: 'Business Guide',
+    categorySlug: 'business-guide',
+    tags: ["sell a salon","salon ownership","salon sale preparation","business records"],
+    image: catchupCover14,
+    imageIllustration: true,
+    imageAlt: "A salon owner looks thoughtfully across her styling stations in soft afternoon light.",
+    component: CatchupArticle14,
+    url: '/blog/should-i-sell-my-salon'
+  },
+  {
+    id: 'salon-booth-rental-near-me',
+    slug: 'salon-booth-rental-near-me',
+    title: "Salon Booth Rental Near Me: What Beauty Professionals Should Compare",
+    description: "Compare available salon chairs and suites with staff roles, ask about day-to-day operations, visit the actual space and verify details before committing.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "3 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"U.S. Bureau of Labor Statistics — Barbers, hairstylists and cosmetologists"}],
+    category: 'Career Growth',
+    categorySlug: 'career-growth',
+    tags: ["salon booth rental","chair rental","salon suites","beauty careers"],
+    image: catchupCover15,
+    imageIllustration: true,
+    imageAlt: "A beauty professional tours a clean independent rental suite with another person.",
+    component: CatchupArticle15,
+    url: '/blog/salon-booth-rental-near-me'
+  },
+
   {
     id: 'my-salon-is-slow',
     slug: 'my-salon-is-slow',

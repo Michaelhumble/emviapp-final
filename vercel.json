@@ -652,6 +652,66 @@
       "destination": "/journal-html/salon-for-sale-near-me.html"
     },
     {
+      "source": "/blog/how-to-get-more-esthetician-clients",
+      "destination": "/journal-html/how-to-get-more-esthetician-clients.html"
+    },
+    {
+      "source": "/blog/how-to-get-more-hair-salon-clients",
+      "destination": "/journal-html/how-to-get-more-hair-salon-clients.html"
+    },
+    {
+      "source": "/blog/how-to-get-repeat-barbershop-clients",
+      "destination": "/journal-html/how-to-get-repeat-barbershop-clients.html"
+    },
+    {
+      "source": "/blog/massage-therapist-work-schedule",
+      "destination": "/journal-html/massage-therapist-work-schedule.html"
+    },
+    {
+      "source": "/blog/lash-artist-client-retention",
+      "destination": "/journal-html/lash-artist-client-retention.html"
+    },
+    {
+      "source": "/blog/makeup-artist-jobs-beyond-weddings",
+      "destination": "/journal-html/makeup-artist-jobs-beyond-weddings.html"
+    },
+    {
+      "source": "/blog/tho-nail-it-gio-lam-phai-lam-sao",
+      "destination": "/journal-html/tho-nail-it-gio-lam-phai-lam-sao.html"
+    },
+    {
+      "source": "/blog/beauty-industry-resume-no-experience",
+      "destination": "/journal-html/beauty-industry-resume-no-experience.html"
+    },
+    {
+      "source": "/blog/beauty-job-offer-red-flags",
+      "destination": "/journal-html/beauty-job-offer-red-flags.html"
+    },
+    {
+      "source": "/blog/salon-part-time-vs-full-time-hiring",
+      "destination": "/journal-html/salon-part-time-vs-full-time-hiring.html"
+    },
+    {
+      "source": "/blog/why-salon-job-posts-get-no-applications",
+      "destination": "/journal-html/why-salon-job-posts-get-no-applications.html"
+    },
+    {
+      "source": "/blog/salon-cancellations-waitlist",
+      "destination": "/journal-html/salon-cancellations-waitlist.html"
+    },
+    {
+      "source": "/blog/tho-nail-hen-phong-van-khong-toi",
+      "destination": "/journal-html/tho-nail-hen-phong-van-khong-toi.html"
+    },
+    {
+      "source": "/blog/should-i-sell-my-salon",
+      "destination": "/journal-html/should-i-sell-my-salon.html"
+    },
+    {
+      "source": "/blog/salon-booth-rental-near-me",
+      "destination": "/journal-html/salon-booth-rental-near-me.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
