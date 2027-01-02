@@ -1,3 +1,24 @@
+import journalCover21 from '@/assets/blog/journal-interview-preparation.webp';
+import journalCover1 from '@/assets/blog/journal-nail-training.webp';
+import journalCover2 from '@/assets/blog/journal-salon-sale-preparation.webp';
+import journalCover3 from '@/assets/blog/journal-salon-listing-photography.webp';
+import journalCover4 from '@/assets/blog/journal-recruitment-channels.webp';
+import journalCover5 from '@/assets/blog/journal-shift-vacancy.webp';
+import journalCover6 from '@/assets/blog/journal-artist-onboarding.webp';
+import journalCover7 from '@/assets/blog/journal-independent-nail-career.webp';
+import journalCover8 from '@/assets/blog/journal-salon-capacity.webp';
+import journalCover9 from '@/assets/blog/journal-nail-skills-assessment.webp';
+import journalCover10 from '@/assets/blog/journal-beauty-specialties.webp';
+import journalCover11 from '@/assets/blog/journal-payment-schedule-discussion.webp';
+import journalCover12 from '@/assets/blog/journal-team-briefing.webp';
+import journalCover13 from '@/assets/blog/journal-weekly-coverage.webp';
+import journalCover14 from '@/assets/blog/journal-nail-art-portfolio.webp';
+import journalCover15 from '@/assets/blog/journal-client-photography.webp';
+import journalCover16 from '@/assets/blog/journal-nail-interview.webp';
+import journalCover17 from '@/assets/blog/journal-salon-job-roles.webp';
+import journalCover18 from '@/assets/blog/journal-compare-job-offers.webp';
+import journalCover19 from '@/assets/blog/journal-salon-buyer-tour.webp';
+import journalCover20 from '@/assets/blog/journal-nail-design-practice.webp';
 import movingCover from '@/assets/blog/nail-tech-budgeting-moving.jpg';
 import studioPlanningCover from '@/assets/blog/salon-business-planning.webp';
 import beautyTrendsCover from '@/assets/blog/beauty-trends-collage.webp';
@@ -62,6 +83,8 @@ export interface BlogArticle {
   categorySlug: string;
   tags: string[];
   image: string;
+  imageIllustration?: boolean;
+  imageAlt?: string;
   updatedAt?: string;
   sources?: {url: string; label: string}[];
   journey?: 'jobs' | 'hire' | 'salons';
@@ -612,7 +635,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Việc Làm Nail',
     categorySlug: 'viec-lam-nail',
     tags: ["việc làm nail","học nghề nail","người mới"],
-    image: '',
+    image: journalCover1,
+    imageIllustration: true,
+    imageAlt: "Người học nghề nail tập làm móng mẫu tại bàn học.",
     featured: true,
     trending: true,
     component: ViecNailNguoiVietMoiSangMyBatDau,
@@ -692,7 +717,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Mua Bán Salon',
     categorySlug: 'mua-ban-salon',
     tags: ["sang tiệm nail","rao bán","chuyển nhượng"],
-    image: '',
+    image: journalCover2,
+    imageIllustration: true,
+    imageAlt: "Chủ tiệm nail chuẩn bị hồ sơ sang tiệm tại quầy tiếp tân.",
     featured: true,
     trending: true,
     component: SangTiemNailNhanhChongHuongDanTuAZ,
@@ -733,7 +760,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Quản Lý Salon',
     categorySlug: 'quan-ly-salon',
     tags: ["sang tiệm nail","hình tiệm","tin rao"],
-    image: '',
+    image: journalCover3,
+    imageIllustration: true,
+    imageAlt: "Chủ tiệm chụp hình không gian tiệm nail bằng điện thoại.",
     featured: true,
     trending: true,
     component: CachBanTiemNailNhanhVaDuocGiaCao,
@@ -752,7 +781,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Tuyển Dụng',
     categorySlug: 'tuyen-dung',
     tags: ["tuyển thợ nail","đăng tin tuyển","kênh tuyển dụng"],
-    image: '',
+    image: journalCover4,
+    imageIllustration: true,
+    imageAlt: "Chủ tiệm xem các kênh tuyển thợ trên máy tính.",
     featured: true,
     trending: true,
     component: Top5WebsiteDangTinTuyenThoNail,
@@ -772,7 +803,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Quản Lý Salon',
     categorySlug: 'quan-ly-salon',
     tags: ["cần thợ nail","ca làm","tuyển thợ"],
-    image: '',
+    image: journalCover5,
+    imageIllustration: true,
+    imageAlt: "Chủ tiệm xem lịch ca làm bên ghế pedicure.",
     featured: true,
     trending: true,
     component: BiQuyetTuyenThoNailGioiNhanh,
@@ -851,7 +884,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Salon Management',
     categorySlug: 'salon-management',
     tags: ["salon hiring","onboarding","staff retention"],
-    image: '',
+    image: journalCover6,
+    imageIllustration: true,
+    imageAlt: "A senior artist showing a new colleague a salon workstation.",
     featured: true,
     trending: true,
     component: SalonOwnersAttractHireKeepArtists,
@@ -891,7 +926,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Career Growth',
     categorySlug: 'career-growth', 
     tags: ['nail technician career', 'independent nail work', 'career planning', 'beauty business'],
-    image: '',
+    image: journalCover7,
+    imageIllustration: true,
+    imageAlt: "Nail technician planning appointments at an independent workstation.",
     featured: true,
     trending: true,
     component: SideHustleSixFiguresNailTechnicians,
@@ -911,7 +948,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Salon Management',
     categorySlug: 'salon-management',
     tags: ["salon growth","appointment capacity","nail salon hiring"],
-    image: '',
+    image: journalCover8,
+    imageIllustration: true,
+    imageAlt: "Salon manager reviewing an appointment planner in a manicure studio.",
     featured: true,
     trending: true,
     component: NailSalonGrowth2025,
@@ -931,7 +970,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Hiring & Recruitment',
     categorySlug: 'hiring-recruitment',
     tags: ["hiring nail artists","interviews","portfolio"],
-    image: '',
+    image: journalCover9,
+    imageIllustration: true,
+    imageAlt: "Nail artist demonstrating a technique during a skills assessment.",
     featured: true,
     trending: true,
     component: HiringNailArtists,
@@ -1012,7 +1053,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Hiring & Recruitment',
     categorySlug: 'hiring-recruitment',
     tags: ["beauty recruitment","job descriptions","interviews"],
-    image: '',
+    image: journalCover10,
+    imageIllustration: true,
+    imageAlt: "Beauty studio team discussing different professional roles.",
     featured: true,
     trending: true,
     component: HowToFindBestBeautyProfessionals,
@@ -1033,7 +1076,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Salon Management',
     categorySlug: 'salon-management',
     tags: ["pay schedule","salon hiring","compensation questions"],
-    image: '',
+    image: journalCover11,
+    imageIllustration: true,
+    imageAlt: "Beauty professionals discussing a work schedule over a planner.",
     featured: true,
     trending: true,
     component: WhyWeeklyPayAttractsBetterArtists,
@@ -1052,7 +1097,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Salon Management',
     categorySlug: 'salon-management',
     tags: ["salon staffing","job descriptions","onboarding"],
-    image: '',
+    image: journalCover12,
+    imageIllustration: true,
+    imageAlt: "Salon staff discussing their plan before opening.",
     featured: true,
     trending: true,
     component: TopSalonStaffingMistakesToAvoid,
@@ -1132,7 +1179,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Industry Insights',
     categorySlug: 'industry-insights',
     tags: ["salon staffing","shift coverage","job descriptions"],
-    image: '',
+    image: journalCover13,
+    imageIllustration: true,
+    imageAlt: "A weekly coverage planner with manicure samples and a pen.",
     featured: false,
     trending: false,
     component: SalonStaffingCrisis2025,
@@ -1191,7 +1240,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ['job interviews', 'nail technician', 'career tips', 'interview preparation'],
-    image: beautyProfessionalSuccessGuideImage,
+    image: journalCover21,
+    imageIllustration: true,
+    imageAlt: "A nail technician preparing work samples and interview notes at a manicure station.",
     featured: false,
     trending: false,
     component: NailSalonInterviewQuestionsAnswers,
@@ -1210,7 +1261,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ["nail portfolio","work samples","career growth"],
-    image: '',
+    image: journalCover14,
+    imageIllustration: true,
+    imageAlt: "An organized portfolio of nail art samples and a phone camera.",
     featured: false,
     trending: false,
     component: NailArtistPortfolioExamples,
@@ -1230,7 +1283,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Marketing',
     categorySlug: 'marketing',
     tags: ["nail marketing","local discovery","portfolio"],
-    image: '',
+    image: journalCover15,
+    imageIllustration: true,
+    imageAlt: "Nail technician photographing a finished manicure.",
     featured: false,
     trending: false,
     component: HowToGetMoreNailClients,
@@ -1250,7 +1305,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Hiring & Recruitment',
     categorySlug: 'hiring-recruitment',
     tags: ['nail technician hiring', 'interview questions', 'recruitment', 'salon management', 'hiring process'],
-    image: '',
+    image: journalCover16,
+    imageIllustration: true,
+    imageAlt: "Salon owner interviewing a nail technician across a table.",
     featured: true,
     trending: true,
     component: lazy(() => import('@/pages/blog/HireNailTechniciansInterviewQuestions')),
@@ -1271,7 +1328,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ["nail jobs","pedicure","career growth"],
-    image: '',
+    image: journalCover17,
+    imageIllustration: true,
+    imageAlt: "Nail artist preparing a manicure and pedicure workspace.",
     featured: false,
     trending: false,
     component: TopNailSalonJobsUS2025,
@@ -1291,7 +1350,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Career Growth',
     categorySlug: 'career-growth',
     tags: ["pay schedule","nail jobs","compensation questions"],
-    image: '',
+    image: journalCover18,
+    imageIllustration: true,
+    imageAlt: "Beauty professional comparing work arrangements in a notebook.",
     featured: false,
     trending: false,
     component: WeeklyPayNailArtists,
@@ -1311,7 +1372,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Salon Management',
     categorySlug: 'salon-management',
     tags: ["sell salon","buyer questions","business valuation"],
-    image: '',
+    image: journalCover19,
+    imageIllustration: true,
+    imageAlt: "Salon owner showing a prospective buyer equipment and workstations.",
     featured: false,
     trending: false,
     component: SellNailSalonSmart,
@@ -1330,7 +1393,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'Industry Insights',
     categorySlug: 'industry-insights',
     tags: ["nail art","beauty trends","portfolio"],
-    image: '',
+    image: journalCover20,
+    imageIllustration: true,
+    imageAlt: "Nail artist practicing a contemporary design on sample tips.",
     featured: false,
     trending: false,
     component: NailIndustryTrends2025,

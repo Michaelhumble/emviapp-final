@@ -85,7 +85,7 @@ const normalize = (value: string) =>
   value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 
 function ArticleCover({ article, hero = false }: { article: BlogArticle; hero?: boolean }) {
-  return <JournalCover key={article.id} article={article} hero={hero} className={hero ? 'md:h-full !rounded-none' : '!rounded-none'} />;
+  return <JournalCover key={article.id} article={article} hero={hero} feature={hero} className="!rounded-none" />;
 }
 
 // Do not display an automatically refreshed date as a genuine publication date.
@@ -258,11 +258,13 @@ const BlogLanding = () => {
           {hero && (
             <section aria-label={t.featured} className="mb-10">
               <article>
-                <Link to={hero.url} className={`group grid overflow-hidden rounded-3xl border border-border bg-obsidian shadow-lg md:grid-cols-[1.12fr_1fr] ${focus}`}>
-                  <ArticleCover key={hero.image} article={hero} hero />
-                  <div className="flex min-w-0 flex-col items-start justify-center gap-5 p-7 text-pearl sm:p-10 lg:p-12">
+                <Link to={hero.url} className={`group grid overflow-hidden rounded-3xl border border-border bg-obsidian shadow-lg md:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] ${focus}`}>
+                  <div className="relative w-full min-w-0 overflow-hidden md:min-h-[340px]">
+                    <ArticleCover key={hero.image} article={hero} hero />
+                  </div>
+                  <div className="relative z-10 flex min-w-0 flex-col items-start justify-center gap-5 bg-obsidian p-7 text-pearl sm:p-10 lg:p-12">
                     <p className="border-b border-sunshine pb-2 text-sm font-semibold tracking-wide text-sunshine">{t.featured}</p>
-                    <h2 lang={articleLanguage(hero)} className="font-playfair text-3xl font-semibold leading-[1.16] text-pearl sm:text-4xl lg:text-5xl">
+                    <h2 lang={articleLanguage(hero)} className="max-w-full break-words font-playfair text-3xl font-semibold leading-[1.16] text-pearl sm:text-4xl lg:text-5xl">
                       {hero.title}
                     </h2>
                     <div className="flex flex-wrap items-center gap-2 text-sm text-platinum">
