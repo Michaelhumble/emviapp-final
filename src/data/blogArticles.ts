@@ -1,3 +1,6 @@
+import suiteGuideCover1 from '@/assets/blog/journal-salon-suite-rental-cost-independent-beauty-business.webp';
+import suiteGuideCover2 from '@/assets/blog/journal-how-salon-suite-owners-fill-vacant-studios.webp';
+import suiteGuideCover3 from '@/assets/blog/journal-tho-nail-thue-phong-rieng-salon-suite.webp';
 import catchupCover1 from '@/assets/blog/journal-how-to-get-more-esthetician-clients.webp';
 import catchupCover2 from '@/assets/blog/journal-how-to-get-more-hair-salon-clients.webp';
 import catchupCover3 from '@/assets/blog/journal-how-to-get-repeat-barbershop-clients.webp';
@@ -244,7 +247,72 @@ const CatchupArticle13 = lazy(() => import('@/pages/blog/tho-nail-hen-phong-van-
 const CatchupArticle14 = lazy(() => import('@/pages/blog/should-i-sell-my-salon'));
 const CatchupArticle15 = lazy(() => import('@/pages/blog/salon-booth-rental-near-me'));
 
+const SuiteGuideArticle1 = lazy(() => import('@/pages/blog/salon-suite-rental-cost-independent-beauty-business'));
+const SuiteGuideArticle2 = lazy(() => import('@/pages/blog/how-salon-suite-owners-fill-vacant-studios'));
+const SuiteGuideArticle3 = lazy(() => import('@/pages/blog/tho-nail-thue-phong-rieng-salon-suite'));
+
 export const BLOG_ARTICLES: BlogArticle[] = [
+  {
+    id: 'salon-suite-rental-cost-independent-beauty-business',
+    slug: 'salon-suite-rental-cost-independent-beauty-business',
+    title: "Salon Suite Rental: What It Really Costs to Go Independent",
+    description: "Compare salon suite rental and employment, calculate break-even appointments and decide whether a private studio fits your beauty business.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "6 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"U.S. Bureau of Labor Statistics — Barbers, hairstylists and cosmetologists"},{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Manicurists and pedicurists"},{"url":"https://www.solasalonstudios.com/locations/santa-clara","label":"Sola Salons Santa Clara — advertised starting rent, checked January 1, 2027"},{"url":"https://www.sba.gov/counseling/plan-your-business/","label":"U.S. Small Business Administration — Planning costs and break-even"},{"url":"https://www.osha.gov/nail-salons/chemical-hazards","label":"OSHA — Chemical hazards in nail salons"}],
+    category: 'Business Guide',
+    categorySlug: 'business-guide',
+    tags: ["salon suite rental cost","how salon suites work","independent beauty business","break-even","salon rent"],
+    image: suiteGuideCover1,
+    imageIllustration: true,
+    imageAlt: "A beauty professional reviews her budget in a private styling studio.",
+    component: SuiteGuideArticle1,
+    url: '/blog/salon-suite-rental-cost-independent-beauty-business'
+  },
+  {
+    id: 'how-salon-suite-owners-fill-vacant-studios',
+    slug: 'how-salon-suite-owners-fill-vacant-studios',
+    title: "How Salon Suite Owners Can Fill Vacant Studios With the Right Beauty Professionals",
+    description: "Attract suitable independent beauty professionals with accurate salon suite listings, clear tours and responsible leasing metrics.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "5 min read",
+    journey: 'hire',
+    sources: [{"url":"https://www.solasalonstudios.com/locations/rose-garden1","label":"Sola Salons — San Jose Rose Garden studio example"},{"url":"https://www.imagestudiosfranchise.com/about-image/image-blog/blog/about-image-studios/image-studios-named-to-franchise-business-review/","label":"IMAGE Studios — June 2026 company update"},{"url":"https://phenixsalonsuites.com/locations/","label":"Phenix Salon Suites — company location directory, checked January 1, 2027"},{"url":"https://squareup.com/us/en/press/my-salon-suite","label":"Square — November 2026 My Salon Suite partnership"},{"url":"https://www.ftc.gov/business-guidance/resources/consumers-guide-buying-franchise","label":"Federal Trade Commission — Consumer guide to buying a franchise"}],
+    category: 'Salon Management',
+    categorySlug: 'salon-management',
+    tags: ["salon suite operators","fill vacant salons","suite leasing","beauty professionals","salon occupancy"],
+    image: suiteGuideCover2,
+    imageIllustration: true,
+    imageAlt: "Two salon suite managers review the corridor of a multi-studio beauty facility.",
+    component: SuiteGuideArticle2,
+    url: '/blog/how-salon-suite-owners-fill-vacant-studios'
+  },
+  {
+    id: 'tho-nail-thue-phong-rieng-salon-suite',
+    slug: 'tho-nail-thue-phong-rieng-salon-suite',
+    title: "Thợ nail muốn thuê phòng riêng ở Mỹ: Nên chuẩn bị gì trước khi ra riêng?",
+    description: "Tìm hiểu salon suite, so sánh tiền thuê và khách quen, kiểm tra phòng nail cùng những điều cần hỏi trước khi quyết định tự làm chủ.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "6 min read",
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/manicurists-and-pedicurists.htm","label":"U.S. Bureau of Labor Statistics — Manicurists and pedicurists"},{"url":"https://www.solasalonstudios.com/locations/santa-clara","label":"Sola Salons Santa Clara — advertised starting rent, checked January 1, 2027"},{"url":"https://www.osha.gov/nail-salons/chemical-hazards","label":"OSHA — Chemical hazards in nail salons"},{"url":"https://barbercosmo.ca.gov/forms_pubs/publications/ib_salonsuites.pdf","label":"California Board of Barbering and Cosmetology — Salon suites industry bulletin"},{"url":"https://barbercosmo.ca.gov/forms_pubs/publications/faqs","label":"California Board of Barbering and Cosmetology — Establishment licensing FAQs"},{"url":"https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration/register-for-a-business-tax-certificate","label":"City of San Jose — Business tax registration"}],
+    category: 'Việc Làm Nail',
+    categorySlug: 'viec-lam-nail',
+    tags: ["thuê phòng nail riêng","salon suite","tự làm chủ nghề nail","thuê chỗ làm nail","chi phí thuê phòng nail"],
+    image: suiteGuideCover3,
+    imageIllustration: true,
+    imageAlt: "A nail technician examines the equipment in a small private manicure studio.",
+    component: SuiteGuideArticle3,
+    url: '/blog/tho-nail-thue-phong-rieng-salon-suite'
+  },
+
   {
     id: 'how-to-get-more-esthetician-clients',
     slug: 'how-to-get-more-esthetician-clients',

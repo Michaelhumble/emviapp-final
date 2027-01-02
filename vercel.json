@@ -712,6 +712,18 @@
       "destination": "/journal-html/salon-booth-rental-near-me.html"
     },
     {
+      "source": "/blog/salon-suite-rental-cost-independent-beauty-business",
+      "destination": "/journal-html/salon-suite-rental-cost-independent-beauty-business.html"
+    },
+    {
+      "source": "/blog/how-salon-suite-owners-fill-vacant-studios",
+      "destination": "/journal-html/how-salon-suite-owners-fill-vacant-studios.html"
+    },
+    {
+      "source": "/blog/tho-nail-thue-phong-rieng-salon-suite",
+      "destination": "/journal-html/tho-nail-thue-phong-rieng-salon-suite.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
