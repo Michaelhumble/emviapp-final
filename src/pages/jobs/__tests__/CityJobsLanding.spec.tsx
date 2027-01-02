@@ -54,11 +54,11 @@ describe('CityJobsLanding SEO & structure', () => {
     const types = scripts.map(s => {
       try { return JSON.parse(s.textContent || '{}')['@type']; } catch { return undefined; }
     });
-    // Exactly one JSON-LD for BreadcrumbList, ItemList, FAQPage
+    // Exactly one JSON-LD for BreadcrumbList and ItemList
     const typeCounts = types.reduce((acc: Record<string, number>, t: any) => { if (!t) return acc; acc[t] = (acc[t] || 0) + 1; return acc; }, {} as any);
     expect(typeCounts['BreadcrumbList']).toBe(1);
     expect(typeCounts['ItemList']).toBe(1);
-    expect(typeCounts['FAQPage']).toBe(1);
+    expect(typeCounts['FAQPage']).toBeUndefined();
   });
 
   it('redirects saint/fort aliases to canonical in jobs city', () => {

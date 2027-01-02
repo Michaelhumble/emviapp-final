@@ -24,7 +24,7 @@ const JobsPageSEO: React.FC<JobsPageSEOProps> = ({
   const pageText = currentPage > 1 ? ` - Page ${currentPage}` : '';
   
   const title = `${categoryText}Jobs${locationText} | EmviApp${pageText}`;
-  const description = `Find ${categoryText.toLowerCase()}jobs${locationText} on EmviApp. Connect with top salons and beauty professionals. ${jobs.length} active opportunities available.`;
+  const description = `Find ${categoryText.toLowerCase()}jobs${locationText} on EmviApp. Browse current listings and compare opportunities.`;
 
   // Generate ItemList structured data for visible jobs
   const itemListSchema = {
@@ -36,37 +36,7 @@ const JobsPageSEO: React.FC<JobsPageSEOProps> = ({
     "itemListElement": jobs.slice(0, 20).map((job, index) => ({
       "@type": "ListItem",
       "position": index + 1,
-      "item": {
-        "@type": "JobPosting",
-        "title": job.title,
-        "description": job.description || `${job.title} position in ${job.location || 'multiple locations'}`,
-        "url": `${baseUrl}/jobs/${job.id}`,
-        "datePosted": job.created_at,
-        "jobLocation": {
-          "@type": "Place",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": job.location || "Various Locations"
-          }
-        },
-        "hiringOrganization": {
-          "@type": "Organization",
-          "name": job.salonName || "Beauty Salon"
-        }
-      }
-    }))
-  };
-
-  // Generate JobCollection structured data
-  const jobCollectionSchema = {
-    "@context": "https://schema.org",
-    "@type": "Collection",
-    "name": `${categoryText}Job Listings`,
-    "description": `Collection of ${categoryText.toLowerCase()}job opportunities${locationText}`,
-    "url": `${baseUrl}/jobs`,
-    "hasPart": jobs.slice(0, 10).map(job => ({
-      "@type": "JobPosting",
-      "title": job.title,
+      "name": job.title,
       "url": `${baseUrl}/jobs/${job.id}`
     }))
   };
@@ -86,7 +56,7 @@ const JobsPageSEO: React.FC<JobsPageSEOProps> = ({
     ],
   };
 
-  const structuredData = [itemListSchema, jobCollectionSchema, breadcrumbSchema];
+  const structuredData = [itemListSchema, breadcrumbSchema];
 
   return (
     <ComprehensiveSEO

@@ -5,8 +5,8 @@ import { buildOrganizationJsonLd, buildWebsiteJsonLd } from './jsonld';
 const GlobalSEOInjection: React.FC = () => {
   return (
     <BaseSEO 
-      title="EmviApp - The Beauty Industry's Missing Piece"
-      description="Discover premium beauty opportunities, connect with top salons, and grow your career. Join thousands of nail technicians, hair stylists, barbers, and beauty professionals."
+      title="EmviApp | Beauty Jobs, Salons & Career Resources"
+      description="Explore nail, hair, barber, skincare, lash and other beauty jobs, salon business listings and career resources on EmviApp."
       canonical="https://www.emvi.app"
       jsonLd={[buildOrganizationJsonLd(), buildWebsiteJsonLd()]} 
     />

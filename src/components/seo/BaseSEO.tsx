@@ -48,8 +48,8 @@ const getCleanCanonical = (canonical?: string) => {
 };
 
 const BaseSEO: React.FC<BaseSEOProps> = ({
-  title = "EmviApp - The Beauty Industry's Missing Piece",
-  description = "Discover premium beauty opportunities, connect with top salons, and grow your career. Join thousands of nail technicians, hair stylists, barbers, and beauty professionals.",
+  title = "EmviApp | Beauty Jobs, Salons & Career Resources",
+  description = "Explore nail, hair, barber, skincare, lash and other beauty jobs, salon business listings and career resources on EmviApp.",
   canonical,
   ogImage,
   ogImageWidth = "1200",
@@ -115,7 +115,7 @@ const BaseSEO: React.FC<BaseSEOProps> = ({
       {jsonLd.filter(obj => obj && typeof obj === 'object').map((obj, idx) => {
         try {
           // Validate that the object can be stringified
-          const jsonString = JSON.stringify(obj);
+          const jsonString = JSON.stringify(obj).replace(/</g, '\\u003c');
           return <script key={idx} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonString }} />;
         } catch (error) {
           console.warn('Invalid JSON-LD object skipped:', error, obj);

@@ -41,6 +41,6 @@ describe('RoleCityJobsLanding SEO & structure', () => {
     const typeCounts = types.reduce((acc: Record<string, number>, t: any) => { if (!t) return acc; acc[t] = (acc[t] || 0) + 1; return acc; }, {} as any);
     expect(typeCounts['BreadcrumbList']).toBe(1);
     expect(typeCounts['ItemList']).toBe(1);
-    expect(typeCounts['FAQPage']).toBe(1);
+    expect(typeCounts['FAQPage']).toBeUndefined();
   });
 });

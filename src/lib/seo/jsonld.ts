@@ -1,3 +1,4 @@
+import { buildPublicJobPosting } from './jobPosting';
 import { SITE_BASE_URL } from '@/config/seo';
 import { BRAND_CONFIG, getLogoUrl, getOpeningHoursSpecification } from '@/config/brand';
 
@@ -87,6 +88,8 @@ export interface JobPostingData {
   salary_range?: string;
   company?: string;
   salonName?: string;
+  status?: string;
+  seed_tag?: unknown;
   created_at?: string;
   expires_at?: string;
   employment_type?: string;
@@ -101,125 +104,18 @@ export interface JobPostingData {
   is_remote?: boolean;
 }
 
-export const jobPostingJsonLd = (job: JobPostingData) => {
-  const validThrough = job.expires_at || new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-  const description = job.description 
-    ? stripHtml(job.description)
-    : `${job.title} position available at ${job.company || job.salonName || 'EmviApp partner'}.`;
+export const jobPostingJsonLd = (job: JobPostingData) => buildPublicJobPosting(job, SITE_BASE_URL);
 
-  return {
-    "@context": "https://schema.org",
-    "@type": "JobPosting",
-    "title": job.title,
-    "description": description,
-    "identifier": {
-      "@type": "PropertyValue",
-      "name": "EmviApp Job ID",
-      "value": job.id
-    },
-    "datePosted": job.created_at || new Date().toISOString(),
-    "validThrough": validThrough,
-    "employmentType": job.employment_type || "FULL_TIME",
-    "hiringOrganization": {
-      "@type": "Organization",
-      "name": job.company || job.salonName || job.contact_info?.owner_name || "Beauty Salon",
-      "sameAs": SITE_BASE_URL,
-      "logo": `${SITE_BASE_URL}/android-chrome-512x512.png`
-    },
-    "jobLocation": job.is_remote ? {
-      "@type": "Place",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "US"
-      },
-      "name": "Remote"
-    } : {
-      "@type": "Place",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": job.location || "Various Locations",
-        "addressRegion": "US",
-        "addressCountry": "US"
-      }
-    },
-    // Google requires a numeric baseSalary. Free-text pay ("$1,000/week", "commission")
-    // produces invalid structured data, so only emit when a number can be parsed.
-    "baseSalary": parseNumericSalary(job.salary_range || job.compensation_details),
-    "workHours": job.employment_type === 'PART_TIME' ? "Part-time hours" : "Full-time hours",
-    "qualifications": job.requirements || `Experience in ${job.category || 'beauty industry'} preferred`,
-    "responsibilities": description,
-    "url": `${SITE_BASE_URL}/jobs/${job.id}`,
-    // NOTE: never expose poster email/phone in public structured data (PII).
-    // Applications happen on-site via the free Apply flow.
-    "directApply": true,
-    "applicationContact": {
-      "@type": "ContactPoint",
-      "contactType": "HR",
-      "url": `${SITE_BASE_URL}/jobs/${job.id}`
-    },
-    "industry": "Beauty and Personal Care",
-    "occupationalCategory": job.category || "Beauty Professional"
-  };
-};
-
-// Parses a numeric USD amount out of free-text pay strings. Returns undefined
-// when no reliable number exists so we omit baseSalary entirely.
-const parseNumericSalary = (raw?: string) => {
-  if (!raw) return undefined;
-  const text = String(raw).toLowerCase();
-  const match = text.replace(/,/g, '').match(/\$?\s*(\d{2,7})(?:\s*(?:-|–|to)\s*\$?\s*(\d{2,7}))?/);
-  if (!match) return undefined;
-  const min = Number(match[1]);
-  const max = match[2] ? Number(match[2]) : undefined;
-  if (!Number.isFinite(min) || min <= 0) return undefined;
-
-  let unitText: 'HOUR' | 'WEEK' | 'MONTH' | 'YEAR' = 'YEAR';
-  if (/hour|\/hr|hr\b|per hour/.test(text)) unitText = 'HOUR';
-  else if (/week|\/wk|weekly/.test(text)) unitText = 'WEEK';
-  else if (/month|monthly/.test(text)) unitText = 'MONTH';
-  else if (/year|annual|\/yr/.test(text)) unitText = 'YEAR';
-  else if (min < 200) unitText = 'HOUR';
-  else if (min < 5000) unitText = 'WEEK';
-
-  return {
-    "@type": "MonetaryAmount",
-    "currency": "USD",
-    "value": {
-      "@type": "QuantitativeValue",
-      ...(max && max > min ? { minValue: min, maxValue: max } : { value: min }),
-      "unitText": unitText
-    }
-  };
-};
-
-// ItemList schema for job listings
+// Collection pages describe the linked items, not individual JobPosting markup.
 export const jobListingsJsonLd = (jobs: JobPostingData[], listName: string = "Beauty Jobs") => ({
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": listName,
-  "description": `Collection of ${listName.toLowerCase()} on EmviApp`,
-  "numberOfItems": jobs.length,
   "itemListElement": jobs.slice(0, 20).map((job, index) => ({
     "@type": "ListItem",
     "position": index + 1,
-    "item": {
-      "@type": "JobPosting",
-      "title": job.title,
-      "description": job.description ? stripHtml(job.description) : `${job.title} position in ${job.location || 'multiple locations'}`,
-      "url": `${SITE_BASE_URL}/jobs/${job.id}`,
-      "datePosted": job.created_at,
-      "jobLocation": {
-        "@type": "Place",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": job.location || "Various Locations"
-        }
-      },
-      "hiringOrganization": {
-        "@type": "Organization",
-        "name": job.salonName || job.company || "Beauty Salon"
-      }
-    }
+    "name": job.title,
+    "url": `${SITE_BASE_URL}/jobs/${job.id}`
   }))
 });
 

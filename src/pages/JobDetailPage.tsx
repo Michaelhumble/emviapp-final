@@ -21,6 +21,7 @@ import { parseEmploymentType, parseSalaryInfo, parseJobLocation } from '@/utils/
 import { Helmet } from 'react-helmet-async';
 import { jobPostingJsonLd, type JobPostingData } from "@/lib/seo/jsonld";
 import { SITE_BASE_URL } from '@/config/seo';
+import { cityFromLocation } from '@/lib/seo/localJobs';
 import { PUBLIC_JOB_COLUMNS } from '@/lib/jobs/publicJobColumns';
 import { isPublicFeedEligible, mapPublicJob } from '@/lib/jobs/publicJobFeed';
 import ApplyFreeDialog from '@/components/jobs/ApplyFreeDialog';
@@ -118,7 +119,7 @@ const JobDetailPage = () => {
   const photos = useMemo(() => (job ? normalizeJobPhotos(job) : []), [job]);
 
   if (loading || (job && job.id !== jobId)) {
-    return <JobLoadingState />;
+    return <><Helmet><meta name="robots" content="noindex, follow"/><meta name="googlebot" content="noindex, follow"/></Helmet><JobLoadingState /></>;
   }
 
   if (!job) {
@@ -129,6 +130,7 @@ const JobDetailPage = () => {
           <title>Job Not Found | EmviApp</title>
           <meta name="description" content="This job listing may have expired or been removed." />
           <meta name="robots" content="noindex, follow" />
+          <meta name="googlebot" content="noindex, follow" />
           <link rel="canonical" href={canonicalUrl} />
         </Helmet>
         <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white">
@@ -152,25 +154,16 @@ const JobDetailPage = () => {
     );
   }
 
-  // Derive active/expired state per spec
-  const now = new Date();
-  const createdAt = job.created_at ? new Date(job.created_at) : new Date(0);
-  const expiresAt = job.expires_at ? new Date(job.expires_at as any) : null;
-  const activeWindow = new Date(createdAt.getTime() + 30 * 24 * 60 * 60 * 1000);
-  const isActive = job.status === 'active' && ((expiresAt && expiresAt > now) || (!expiresAt && activeWindow > now));
+  // Use the same freshness rule as the reviewed public feed and sitemap.
+  const isActive = isPublicFeedEligible(job);
   const isExpired = !isActive;
-  const isFilled = job.status === 'filled' || job.status === 'closed';
 
   // City / role context used for breadcrumbs, internal links and the
   // "this job expired — see current jobs" experience.
-  const roleSlug = (job.category || '').trim().toLowerCase().replace(/\s+/g, '-');
-  const cityStateSlug = (() => {
-    const loc = (job.location || '').trim();
-    const m = loc.match(/^([^,]+),\s*([A-Za-z]{2})\b/);
-    if (!m) return '';
-    return `${m[1].trim().toLowerCase().replace(/\s+/g, '-')}-${m[2].toLowerCase()}`;
-  })();
-  const cityLabel = (job.location || '').split(',')[0]?.trim() || '';
+  const roleSlug = specialty(job.category);
+  const place = cityFromLocation(job.location);
+  const cityStateSlug = place?.slug || '';
+  const cityLabel = place?.city || '';
   // Canonical city hub is /jobs/{city-state} (see CityJobsLanding canonical).
   const cityJobsHref = cityStateSlug ? `/jobs/${cityStateSlug}` : '/jobs';
   const roleCityJobsHref = roleSlug && cityStateSlug ? `/jobs/${roleSlug}/${cityStateSlug}` : cityJobsHref;
@@ -203,12 +196,12 @@ const JobDetailPage = () => {
     salary_range: job.salary_range || job.compensation_details,
     company: job.company,
     salonName: (job as any).salonName,
+    status: job.status,
     created_at: job.created_at,
     expires_at: job.expires_at,
     employment_type: job.employment_type,
     requirements: job.requirements,
     compensation_details: job.compensation_details,
-    contact_info: job.contact_info,
     category: job.category,
     is_remote: (job as any).is_remote
   };
@@ -221,6 +214,7 @@ const JobDetailPage = () => {
         <title>{title}</title>
         <meta name="description" content={description} />
         <meta name="robots" content={isExpired ? "noindex, follow" : "index, follow"} />
+        <meta name="googlebot" content={isExpired ? "noindex, follow" : "index, follow"} />
         <link rel="canonical" href={canonicalUrl} />
         
         {/* Open Graph */}
@@ -236,10 +230,10 @@ const JobDetailPage = () => {
         
         {/* Only emit JobPosting structured data for jobs that are genuinely open.
             Expired postings must not be presented to Google as currently hiring. */}
-        {!isExpired && (
+        {!isExpired && jobSchema && (
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema) }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema).replace(/</g, '\\u003c') }}
           />
         )}
       </Helmet>
@@ -291,6 +285,7 @@ const JobDetailPage = () => {
                 <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
                   {job.title}
                 </h1>
+                {(job.company || job.salonName) && <p className="mt-2 text-muted-foreground">{job.company || job.salonName}</p>}
 
                 <div className="flex flex-wrap gap-4 text-gray-600">
                   {job.location && (

@@ -1,30 +1,5 @@
-/** Keep the existing 30-day legacy listing window; expiry takes precedence.
- * Seed-tagged listings are held from the live feed pending provenance review.
- * Eligibility is not evidence of owner verification. */
-export const LEGACY_JOB_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
-
-type Listing = { id?: unknown; title?: unknown; status?: unknown; seed_tag?: unknown; created_at?: unknown; expires_at?: unknown };
-
-const dateMillis = (value: unknown): number =>
-  typeof value === 'string' && value.trim() !== '' ? Date.parse(value) : NaN;
-
-export function isPublicFeedEligible(job: Listing, now = Date.now()): boolean {
-  if (typeof job.id !== 'string' || !job.id || job.status !== 'active' || job.seed_tag != null) return false;
-  if (typeof job.title === 'string' && /^\s*QA([\s_-]|$)/i.test(job.title)) return false;
-  const created = dateMillis(job.created_at);
-  if (!Number.isFinite(created) || created > now) return false;
-  if (job.expires_at != null) {
-    const expiry = dateMillis(job.expires_at);
-    return Number.isFinite(expiry) && expiry > now;
-  }
-  return created > now - LEGACY_JOB_WINDOW_MS;
-}
-
-export function freshnessFilter(now = Date.now()): string {
-  const current = new Date(now).toISOString();
-  const cutoff = new Date(now - LEGACY_JOB_WINDOW_MS).toISOString();
-  return `expires_at.gt.${current},and(expires_at.is.null,created_at.gt.${cutoff})`;
-}
+import { isPublicFeedEligible } from '../../../supabase/functions/_shared/localJobPolicy';
+export { LEGACY_JOB_WINDOW_MS, isPublicFeedEligible, freshnessFilter, jobExpiry } from '../../../supabase/functions/_shared/localJobPolicy';
 
 /** Only map fields returned by the existing public-safe column projection.
  * Do not copy contact_info, raw metadata, or arbitrary row attributes. */

@@ -1,18 +1,13 @@
 // Comprehensive sitemap generator for EmviApp
 // Generates main sitemap index that references all sub-sitemaps
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const SUPABASE_URL = 'https://wwhqbjrhbajpabfdwnip.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3aHFianJoYmFqcGFiZmR3bmlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDE5OTk2OTMsImV4cCI6MjA1NzU3NTY5M30.1YGaLgfnwqmzn3f28IzmTxDKKX5NoJ1V8IbI3V4-WmM';
 const BASE_URL = 'https://www.emvi.app';
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 function xmlHeader() {
   return '<?xml version="1.0" encoding="UTF-8"?>';
@@ -21,62 +16,6 @@ function xmlHeader() {
 function formatDate(d: string | Date) {
   const date = typeof d === 'string' ? new Date(d) : d;
   return date.toISOString().split('T')[0];
-}
-
-// Update dynamic sitemap generation to include jobs and salons
-async function generateDynamicSitemaps() {
-  const today = formatDate(new Date());
-  
-  try {
-    // Fetch active jobs
-    const { data: jobs } = await supabase
-      .from('jobs')
-      .select('id, title, location, category, updated_at')
-      .eq('status', 'active')
-      .limit(1000);
-
-    // Fetch salon sales  
-    const { data: salons } = await supabase
-      .from('salon_sales')
-      .select('id, salon_name, city, state, updated_at')
-      .eq('status', 'active')
-      .limit(1000);
-
-    const allUrls: Array<{ url: string; lastmod: string; priority: number; changefreq: string }> = [];
-
-    // Add job URLs
-    if (jobs) {
-      jobs.forEach((job: any) => {
-        if (job.id && job.title && job.location) {
-          allUrls.push({
-            url: `${BASE_URL}/jobs/${job.id}`,
-            lastmod: formatDate(job.updated_at || new Date()),
-            priority: 0.7,
-            changefreq: 'weekly'
-          });
-        }
-      });
-    }
-
-    // Add salon URLs
-    if (salons) {
-      salons.forEach((salon: any) => {
-        if (salon.id && salon.salon_name) {
-          allUrls.push({
-            url: `${BASE_URL}/salons/${salon.id}`,
-            lastmod: formatDate(salon.updated_at || new Date()),
-            priority: 0.7,
-            changefreq: 'weekly'
-          });
-        }
-      });
-    }
-
-    return allUrls;
-  } catch (error) {
-    console.error('Error fetching dynamic URLs:', error);
-    return [];
-  }
 }
 
 async function generateCompleteSitemap() {
@@ -108,24 +47,12 @@ async function generateCompleteSitemap() {
     { url: '/cookies', priority: 0.3, changeFreq: 'yearly' }
   ];
 
-  // Get dynamic URLs
-  const dynamicUrls = await generateDynamicSitemaps();
-
-  // Combine static and dynamic URLs
-  const allUrls = [
-    ...staticPages.map(page => ({
-      url: `${BASE_URL}${page.url}`,
-      lastmod: formatDate(new Date()),
-      changefreq: page.changeFreq,
-      priority: page.priority
-    })),
-    ...dynamicUrls.map(url => ({
-      url: url.url,
-      lastmod: url.lastmod,
-      changefreq: url.changefreq,
-      priority: url.priority
-    }))
-  ];
+  // Dynamic listings belong only in their dedicated, reviewed sitemaps.
+  const allUrls = staticPages.map(page => ({
+    url: `${BASE_URL}${page.url}`,
+    changefreq: page.changeFreq,
+    priority: page.priority
+  }));
 
   const xml = [
     xmlHeader(),
@@ -133,7 +60,6 @@ async function generateCompleteSitemap() {
     ...allUrls.map(url => 
       `  <url>
     <loc>${url.url}</loc>
-    <lastmod>${url.lastmod}</lastmod>
     <changefreq>${url.changefreq}</changefreq>
     <priority>${url.priority}</priority>
   </url>`
@@ -164,10 +90,8 @@ async function generateSitemapIndex() {
       loc: `${BASE_URL}/artists-sitemap.xml`,
       lastmod: today
     },
-    {
-      loc: `${BASE_URL}/blog-sitemap.xml`,
-      lastmod: today
-    }
+    { loc: `${BASE_URL}/blog-sitemap.xml`, lastmod: today },
+    { loc: `${BASE_URL}/city-sitemap.xml`, lastmod: today }
   ];
 
   const sitemapEntries = sitemaps.map(sitemap => 

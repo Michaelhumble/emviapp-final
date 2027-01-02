@@ -42,7 +42,6 @@ const OptimizedJobsPage = lazy(() => import("@/pages/OptimizedJobsPage"));
 const GlobalJobsPage = lazy(() => import("@/pages/GlobalJobsPage"));
 const JobDetailOrCity = lazy(() => import("@/components/jobs/JobDetailOrCity"));
 const CityJobsLanding = lazy(() => import("@/pages/jobs/CityJobsLanding"));
-const RoleCityJobsLanding = lazy(() => import("@/pages/jobs/RoleCityJobsLanding"));
 const CityRoleJobLanding = lazy(() => import("@/pages/jobs/CityRoleJobLanding"));
 const StateHubLanding = lazy(() => import("@/pages/jobs/StateHubLanding"));
 const SalaryCalculator = lazy(() => import("@/pages/SalaryCalculator"));
@@ -335,7 +334,6 @@ function App() {
                       
                       {/* City/Role SEO Landing Pages (must come before generic :id route) */}
                       <Route path="/jobs/:roleSlug/:citySlug" element={<Layout><Suspense fallback={<SimpleLoadingFallback />}><CityRoleJobLanding /></Suspense></Layout>} />
-                      <Route path="/jobs/:role/:cityState" element={<Layout><RoleCityJobsLanding /></Layout>} />
                      {/* Single dynamic segment: wrapper renders JobDetailPage for UUIDs, CityJobsLanding otherwise */}
                      <Route path="/jobs/:cityState" element={<Layout><JobDetailOrCity /></Layout>} />
                      <Route path="/job/:jobId" element={<Navigate to="/jobs/:jobId" replace />} />

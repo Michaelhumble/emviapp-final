@@ -2,20 +2,21 @@
 // Routes:
 //  - /jobs-sitemap.xml (index)
 //  - /jobs-sitemaps/sitemap-YYYY-MM-DD.xml (daily shard)
-// Also supports optional ?ping=1 to notify search engines.
+// No external ping side effects.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { fetchReviewedCurrentJobs } from '../_shared/reviewedJobSitemap.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const SUPABASE_URL = 'https://wwhqbjrhbajpabfdwnip.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3aHFianJoYmFqcGFiZmR3bmlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDE5OTk2OTMsImV4cCI6MjA1NzU3NTY5M30.1YGaLgfnwqmzn3f28IzmTxDKKX5NoJ1V8IbI3V4-WmM';
 const BASE_URL = 'https://www.emvi.app';
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+function publicClient() {
+  return createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!);
+}
 
 function xmlHeader() {
   return '<?xml version="1.0" encoding="UTF-8"?>';
@@ -26,39 +27,7 @@ function formatDate(d: string | Date) {
   return date.toISOString();
 }
 
-async function fetchActiveJobsUpdatedOn(_dateStr?: string) {
-  // NOTE: We intentionally ignore the date filter. The previous behavior
-  // returned only jobs whose updated_at fell on TODAY's UTC date, which
-  // produced an empty sitemap whenever no jobs were edited that day.
-  // Google needs a stable index of ALL currently-active job URLs.
-  const nowIso = new Date().toISOString();
-  const query = supabase
-    .from('jobs')
-    .select('id, updated_at, expires_at, status, title, location, category')
-    .eq('status', 'active')
-    .or('expires_at.is.null,expires_at.gt.' + nowIso)
-    .order('updated_at', { ascending: false })
-    .limit(50000);
-
-  const { data, error } = await query;
-  if (error) throw error;
-
-  // NOTE (SEO audit 2026-08-31): every job currently in this sitemap has a NULL
-  // expires_at and was created >30 days ago, so the detail page renders them as
-  // expired + noindex. Tightening this filter to match that rule would drop the
-  // sitemap to 0 URLs, so it is deliberately NOT applied yet — see the SEO report.
-
-  // Only return jobs that have required fields for valid URLs
-  return (data || []).filter(job => 
-    job.id && 
-    job.title && 
-    job.title.trim() !== '' &&
-    job.location && 
-    job.location.trim() !== ''
-  );
-}
-
-async function handleIndex(url: URL) {
+async function handleIndex() {
   const today = new Date();
   const y = today.getUTCFullYear();
   const m = String(today.getUTCMonth() + 1).padStart(2, '0');
@@ -75,23 +44,16 @@ async function handleIndex(url: URL) {
     '</sitemapindex>'
   ].join('\n');
 
-  // Optional ping
-  if (url.searchParams.get('ping') === '1') {
-    const encoded = encodeURIComponent(shardPath);
-    try { await fetch(`https://www.google.com/ping?sitemap=${encoded}`); } catch {}
-    try { await fetch(`https://www.bing.com/ping?sitemap=${encoded}`); } catch {}
-  }
-
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300, s-maxage=600', ...corsHeaders } });
 }
 
 async function handleDaily(dateStr: string) {
-  const jobs = await fetchActiveJobsUpdatedOn(dateStr);
+  const jobs = await fetchReviewedCurrentJobs(publicClient());
 
   const urls = jobs.map((j: any) => {
     const loc = `${BASE_URL}/jobs/${j.id}`;
-    const lastmod = formatDate(j.updated_at || new Date());
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`;
+    const lastmod = Number.isFinite(Date.parse(j.updated_at)) ? `<lastmod>${formatDate(j.updated_at)}</lastmod>` : '';
+    return `  <url>\n    <loc>${loc}</loc>\n    ${lastmod}\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`;
   });
 
   const xml = [
@@ -135,7 +97,7 @@ Deno.serve(async (req) => {
     }
 
     if (isIndex) {
-      return await handleIndex(url);
+      return await handleIndex();
     }
 
     if (dateMatch) {

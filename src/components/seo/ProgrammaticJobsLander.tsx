@@ -1,9 +1,11 @@
 import React, { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import { specialty } from '@/lib/marketplace/reviewedListings';
+import { parseCityStateSlug, isPublicSpecialty } from '@/lib/seo/localJobs';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MapPin, Briefcase, ArrowRight, Home } from 'lucide-react';
-import ProgrammaticLander from './ProgrammaticLander';
 import { 
   parseCity, 
   parseRole, 
@@ -27,15 +29,11 @@ const ProgrammaticJobsLander: React.FC = () => {
     }
   }, [city, role, citySlug, roleSlug]);
 
-  // If both city and role are valid, render the full lander
-  if (city && role && citySlug && roleSlug) {
-    return (
-      <ProgrammaticLander 
-        roleSlug={roleSlug}
-        citySlug={citySlug}
-        pageType="jobs"
-      />
-    );
+  // Consolidate old city/role URLs into the reviewed marketplace page.
+  const canonicalCity = parseCityStateSlug(citySlug);
+  const canonicalRole = specialty(roleSlug);
+  if (canonicalCity && isPublicSpecialty(canonicalRole)) {
+    return <Navigate replace to={`/jobs/${canonicalRole}/${canonicalCity.slug}`} />;
   }
 
   // Invalid slugs - render 404-safe fallback
@@ -43,6 +41,7 @@ const ProgrammaticJobsLander: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
+      <Helmet><title>Explore beauty jobs | EmviApp</title><meta name="robots" content="noindex, follow"/><meta name="googlebot" content="noindex, follow"/></Helmet>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <Card className="text-center">
           <CardHeader className="pb-4">
