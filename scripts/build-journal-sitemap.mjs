@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
@@ -39,3 +39,71 @@ const out = resolve(root, process.argv.includes('--public') ? 'public/blog-sitem
 mkdirSync(dirname(out), {recursive: true});
 writeFileSync(out, xml);
 console.log('Journal sitemap: ' + rows.length + ' articles, ' + categories.size + ' categories, ' + urls.length + ' unique URLs.');
+
+// Serve article-specific first-response metadata for the same SPA. Keep a single
+// source of truth with the rendered JournalArticle; mark tags for Helmet to own.
+if (!process.argv.includes('--public')) {
+  const dist = resolve(root, 'dist');
+  const html = readFileSync(resolve(dist, 'index.html'), 'utf8');
+  const config = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8'));
+  const rewrites = config.rewrites.filter(r => r.destination?.startsWith('/journal-html/'));
+  assert.equal(rewrites.length, blocks.length, 'Every article must have a static head rewrite');
+  const assets = readdirSync(resolve(dist, 'assets'));
+  const imports = new Map([...registry.matchAll(/^import (\w+) from ['"]@\/assets\/blog\/([^'"]+)['"];/gm)].map(m => [m[1], m[2]]));
+  const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const value = (block, key) => {
+    const raw = block.match(new RegExp('^    ' + key + ': (.*?),\\s*$', 'm'))?.[1];
+    assert.ok(raw, 'Missing metadata ' + key);
+    return JSON.parse(raw);
+  };
+  const meta = (attr, key, content) => '<meta data-rh="true" '+attr+'="'+esc(key)+'" content="'+esc(content)+'" />';
+  const langs = new Set(['viec-lam-nail','mua-ban-salon','tuyen-dung','cong-dong','quan-ly-salon']);
+  const paths = new Set();
+  for (const b of blocks) {
+    const id = field(b, 'id'), url = field(b, 'url'), category = field(b, 'categorySlug');
+    assert.ok(rewrites.some(r => r.source === url && r.destination === '/journal-html/'+id+'.html'), 'Missing article rewrite: '+url);
+    const title = value(b, 'title'), description = value(b, 'description'), author = value(b, 'author');
+    assert.ok(title.length > 5 && description.length > 20 && author === 'EmviApp Journal', 'Incomplete editorial metadata: '+id);
+    const canonical = base+url, fullTitle = title.includes('EmviApp') ? title : title+' | EmviApp';
+    const vi = langs.has(category);
+    const published = id === 'ai-marketing-beauty-industry' ? undefined : field(b, 'publishedAt');
+    const modified = field(b, 'updatedAt');
+    let cover = '/emvi-heart-og.png';
+    const imported = b.match(/^    image: (\w+),?$/m)?.[1];
+    if (imported) {
+      const name = imports.get(imported);
+      assert.ok(name, 'Unknown cover import: '+imported);
+      const dot = name.lastIndexOf('.'), stem = name.slice(0,dot), ext = name.slice(dot);
+      const matches = assets.filter(f => f.startsWith(stem+'-') && f.endsWith(ext));
+      if (matches.length === 1) cover = '/assets/'+matches[0];
+      else console.warn('Journal static head: using branded fallback for '+id);
+    }
+    const tags = [
+      '<title>'+esc(fullTitle)+'</title>',
+      meta('name','description',description),meta('name','author',author),
+      '<link data-rh="true" rel="canonical" href="'+esc(canonical)+'" />',
+      meta('property','og:title',fullTitle),meta('property','og:description',description),
+      meta('property','og:type','article'),meta('property','og:url',canonical),
+      meta('property','og:site_name','EmviApp'),meta('property','og:locale',vi?'vi_VN':'en_US'),
+      meta('property','og:image',base+cover),
+      meta('name','twitter:card','summary_large_image'),meta('name','twitter:title',fullTitle),
+      meta('name','twitter:description',description),meta('name','twitter:image',base+cover),
+      ...(published?[meta('property','article:published_time',published)]:[]),
+      ...(modified?[meta('property','article:modified_time',modified)]:[]),
+      meta('property','article:author',author)
+    ].join('\n    ');
+    let page = html.replace(/<html lang="en">/,'<html lang="'+(vi?'vi':'en')+'">')
+      .replace(/<title>[\s\S]*?<\/title>/i,'')
+      .replace(/<meta\s+(?:name|property)="(?:description|author|og:[^"]+|twitter:[^"]+|article:[^"]+)"[^>]*>/gi,'')
+      .replace(/<link\s+rel="canonical"[^>]*>/gi,'')
+      .replace('</head>',tags+'\n  </head>');
+    assert.equal((page.match(/<title>/g)||[]).length,1,'Duplicate title: '+id);
+    assert.equal((page.match(/rel="canonical"/g)||[]).length,1,'Duplicate canonical: '+id);
+    assert.ok(page.includes('href="'+esc(canonical)+'"')&&page.includes('content="'+esc(description)+'"'),'Missing initial metadata: '+id);
+    assert.ok(!paths.has(id));paths.add(id);
+    const dest = resolve(dist,'journal-html',id+'.html');
+    mkdirSync(dirname(dest), {recursive:true});
+    writeFileSync(dest,page);
+  }
+  console.log('Journal static metadata: '+paths.size+' article entry pages.');
+}

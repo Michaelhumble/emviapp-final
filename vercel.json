@@ -4,66 +4,287 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/favicon.ico", "destination": "/emvi-heart-icon.png", "permanent": true },
+    {
+      "source": "/favicon.ico",
+      "destination": "/emvi-heart-icon.png",
+      "permanent": true
+    },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "emvi.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "emvi.app"
+        }
+      ],
       "destination": "https://www.emvi.app/$1",
       "permanent": true
     },
-    { "source": "/sign-in", "destination": "/signin", "permanent": true },
-    { "source": "/sign-in/(.*)", "destination": "/signin/$1", "permanent": true },
-    { "source": "/login", "destination": "/signin", "permanent": true },
-    { "source": "/auth/signup", "destination": "/signup", "permanent": true },
-    { "source": "/auth/signin", "destination": "/signin", "permanent": true },
-    { "source": "/blog/emviapp-vision/emviapp-mission-vision", "destination": "/emviapp-mission-vision", "permanent": true },
-    { "source": "/jobs/in/saint-:rest", "destination": "/jobs/in/st-:rest", "permanent": true },
-    { "source": "/jobs/in/fort-:rest", "destination": "/jobs/in/ft-:rest", "permanent": true },
-    { "source": "/jobs/saint-:rest", "destination": "/jobs/st-:rest", "permanent": true },
-    { "source": "/jobs/:role/saint-:rest", "destination": "/jobs/:role/st-:rest", "permanent": true },
-    { "source": "/jobs/:role/fort-:rest", "destination": "/jobs/:role/ft-:rest", "permanent": true },
-    { "source": "/artists/:specialty/saint-:rest", "destination": "/artists/:specialty/st-:rest", "permanent": true },
-    { "source": "/artists/:specialty/fort-:rest", "destination": "/artists/:specialty/ft-:rest", "permanent": true },
-    { "source": "/blog/:slug.html", "destination": "/blog/:slug", "permanent": true },
-    { "source": "/jobs/search", "destination": "/jobs", "permanent": true },
-    { "source": "/jobs/find", "destination": "/jobs", "permanent": true },
-    { "source": "/artists/search", "destination": "/artists", "permanent": true },
-    { "source": "/artists/find", "destination": "/artists", "permanent": true },
-    { "source": "/salons/search", "destination": "/salons", "permanent": true },
-    { "source": "/u/:username.html", "destination": "/u/:username", "permanent": true },
-    { "source": "/profile/:username", "destination": "/u/:username", "permanent": true },
-    { "source": "/artist/:id", "destination": "/u/:id", "permanent": true },
-    { "source": "/job/:jobId", "destination": "/jobs/:jobId", "permanent": true },
-    { "source": "/artits/:rest*", "destination": "/artists/:rest*", "permanent": true },
-    { "source": "/salon", "destination": "/salons", "permanent": true },
-    { "source": "/Jobs", "destination": "/jobs", "permanent": true },
-    { "source": "/Jobs/:rest*", "destination": "/jobs/:rest*", "permanent": true },
-    { "source": "/signup/artist", "destination": "/signup", "permanent": true },
-    { "source": "/signup/customer", "destination": "/signup", "permanent": true },
-    { "source": "/signup/salon", "destination": "/signup", "permanent": true },
-    { "source": "/join", "destination": "/signup", "permanent": true },
-    { "source": "/register", "destination": "/signup", "permanent": true },
-    { "source": "/careers", "destination": "/jobs", "permanent": true },
-    { "source": "/opportunities", "destination": "/jobs", "permanent": true },
-    { "source": "/job-listings", "destination": "/jobs", "permanent": true },
-    { "source": "/find-jobs", "destination": "/jobs", "permanent": true },
-    { "source": "/salon-jobs", "destination": "/salons", "permanent": true },
-    { "source": "/beauty-salons", "destination": "/salons", "permanent": true },
-    { "source": "/find-artists", "destination": "/artists", "permanent": true },
-    { "source": "/beauty-artists", "destination": "/artists", "permanent": true },
-    { "source": "/freelancers", "destination": "/artists", "permanent": true },
-    { "source": "/nail-artists", "destination": "/nails", "permanent": true },
-    { "source": "/hair-stylists", "destination": "/hair", "permanent": true },
-    { "source": "/barbers", "destination": "/barber", "permanent": true },
-    { "source": "/makeup-artists", "destination": "/makeup", "permanent": true },
-    { "source": "/estheticians", "destination": "/skincare", "permanent": true },
-    { "source": "/massage-therapists", "destination": "/massage", "permanent": true },
-    { "source": "/lash-artists", "destination": "/brows-lashes", "permanent": true },
-    { "source": "/tattoo-artists", "destination": "/tattoo", "permanent": true },
-    { "source": "/help", "destination": "/contact", "permanent": true },
-    { "source": "/support", "destination": "/contact", "permanent": true },
-    { "source": "/contact-us", "destination": "/contact", "permanent": true },
-    { "source": "/get-in-touch", "destination": "/contact", "permanent": true }
+    {
+      "source": "/sign-in",
+      "destination": "/signin",
+      "permanent": true
+    },
+    {
+      "source": "/sign-in/(.*)",
+      "destination": "/signin/$1",
+      "permanent": true
+    },
+    {
+      "source": "/login",
+      "destination": "/signin",
+      "permanent": true
+    },
+    {
+      "source": "/auth/signup",
+      "destination": "/signup",
+      "permanent": true
+    },
+    {
+      "source": "/auth/signin",
+      "destination": "/signin",
+      "permanent": true
+    },
+    {
+      "source": "/blog/emviapp-vision/emviapp-mission-vision",
+      "destination": "/emviapp-mission-vision",
+      "permanent": true
+    },
+    {
+      "source": "/jobs/in/saint-:rest",
+      "destination": "/jobs/in/st-:rest",
+      "permanent": true
+    },
+    {
+      "source": "/jobs/in/fort-:rest",
+      "destination": "/jobs/in/ft-:rest",
+      "permanent": true
+    },
+    {
+      "source": "/jobs/saint-:rest",
+      "destination": "/jobs/st-:rest",
+      "permanent": true
+    },
+    {
+      "source": "/jobs/:role/saint-:rest",
+      "destination": "/jobs/:role/st-:rest",
+      "permanent": true
+    },
+    {
+      "source": "/jobs/:role/fort-:rest",
+      "destination": "/jobs/:role/ft-:rest",
+      "permanent": true
+    },
+    {
+      "source": "/artists/:specialty/saint-:rest",
+      "destination": "/artists/:specialty/st-:rest",
+      "permanent": true
+    },
+    {
+      "source": "/artists/:specialty/fort-:rest",
+      "destination": "/artists/:specialty/ft-:rest",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug.html",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/jobs/search",
+      "destination": "/jobs",
+      "permanent": true
+    },
+    {
+      "source": "/jobs/find",
+      "destination": "/jobs",
+      "permanent": true
+    },
+    {
+      "source": "/artists/search",
+      "destination": "/artists",
+      "permanent": true
+    },
+    {
+      "source": "/artists/find",
+      "destination": "/artists",
+      "permanent": true
+    },
+    {
+      "source": "/salons/search",
+      "destination": "/salons",
+      "permanent": true
+    },
+    {
+      "source": "/u/:username.html",
+      "destination": "/u/:username",
+      "permanent": true
+    },
+    {
+      "source": "/profile/:username",
+      "destination": "/u/:username",
+      "permanent": true
+    },
+    {
+      "source": "/artist/:id",
+      "destination": "/u/:id",
+      "permanent": true
+    },
+    {
+      "source": "/job/:jobId",
+      "destination": "/jobs/:jobId",
+      "permanent": true
+    },
+    {
+      "source": "/artits/:rest*",
+      "destination": "/artists/:rest*",
+      "permanent": true
+    },
+    {
+      "source": "/salon",
+      "destination": "/salons",
+      "permanent": true
+    },
+    {
+      "source": "/Jobs",
+      "destination": "/jobs",
+      "permanent": true
+    },
+    {
+      "source": "/Jobs/:rest*",
+      "destination": "/jobs/:rest*",
+      "permanent": true
+    },
+    {
+      "source": "/signup/artist",
+      "destination": "/signup",
+      "permanent": true
+    },
+    {
+      "source": "/signup/customer",
+      "destination": "/signup",
+      "permanent": true
+    },
+    {
+      "source": "/signup/salon",
+      "destination": "/signup",
+      "permanent": true
+    },
+    {
+      "source": "/join",
+      "destination": "/signup",
+      "permanent": true
+    },
+    {
+      "source": "/register",
+      "destination": "/signup",
+      "permanent": true
+    },
+    {
+      "source": "/careers",
+      "destination": "/jobs",
+      "permanent": true
+    },
+    {
+      "source": "/opportunities",
+      "destination": "/jobs",
+      "permanent": true
+    },
+    {
+      "source": "/job-listings",
+      "destination": "/jobs",
+      "permanent": true
+    },
+    {
+      "source": "/find-jobs",
+      "destination": "/jobs",
+      "permanent": true
+    },
+    {
+      "source": "/salon-jobs",
+      "destination": "/salons",
+      "permanent": true
+    },
+    {
+      "source": "/beauty-salons",
+      "destination": "/salons",
+      "permanent": true
+    },
+    {
+      "source": "/find-artists",
+      "destination": "/artists",
+      "permanent": true
+    },
+    {
+      "source": "/beauty-artists",
+      "destination": "/artists",
+      "permanent": true
+    },
+    {
+      "source": "/freelancers",
+      "destination": "/artists",
+      "permanent": true
+    },
+    {
+      "source": "/nail-artists",
+      "destination": "/nails",
+      "permanent": true
+    },
+    {
+      "source": "/hair-stylists",
+      "destination": "/hair",
+      "permanent": true
+    },
+    {
+      "source": "/barbers",
+      "destination": "/barber",
+      "permanent": true
+    },
+    {
+      "source": "/makeup-artists",
+      "destination": "/makeup",
+      "permanent": true
+    },
+    {
+      "source": "/estheticians",
+      "destination": "/skincare",
+      "permanent": true
+    },
+    {
+      "source": "/massage-therapists",
+      "destination": "/massage",
+      "permanent": true
+    },
+    {
+      "source": "/lash-artists",
+      "destination": "/brows-lashes",
+      "permanent": true
+    },
+    {
+      "source": "/tattoo-artists",
+      "destination": "/tattoo",
+      "permanent": true
+    },
+    {
+      "source": "/help",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/support",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/get-in-touch",
+      "destination": "/contact",
+      "permanent": true
+    }
   ],
   "rewrites": [
     {
@@ -111,6 +332,242 @@
       "destination": "https://wwhqbjrhbajpabfdwnip.functions.supabase.co/city-sitemap"
     },
     {
+      "source": "/blog/ai-marketing-beauty-industry",
+      "destination": "/journal-html/ai-marketing-beauty-industry.html"
+    },
+    {
+      "source": "/blog/ai-beauty-future",
+      "destination": "/journal-html/ai-beauty-future.html"
+    },
+    {
+      "source": "/blog/grow-nail-salon-emviapp",
+      "destination": "/journal-html/grow-nail-salon-emviapp.html"
+    },
+    {
+      "source": "/blog/vietnamese-salon-success-stories",
+      "destination": "/journal-html/vietnamese-salon-success-stories.html"
+    },
+    {
+      "source": "/blog/why-nail-techs-choose-emviapp",
+      "destination": "/journal-html/why-nail-techs-choose-emviapp.html"
+    },
+    {
+      "source": "/blog/pricing-posting-reviews-sell-fast",
+      "destination": "/journal-html/pricing-posting-reviews-sell-fast.html"
+    },
+    {
+      "source": "/blog/top-nail-beauty-industry-trends-2025",
+      "destination": "/journal-html/top-nail-beauty-industry-trends-2025.html"
+    },
+    {
+      "source": "/blog/complete-us-beauty-licensing-guide-2025",
+      "destination": "/journal-html/complete-us-beauty-licensing-guide-2025.html"
+    },
+    {
+      "source": "/blog/how-to-open-nail-salon-us-step-by-step-guide",
+      "destination": "/journal-html/how-to-open-nail-salon-us-step-by-step-guide.html"
+    },
+    {
+      "source": "/blog/cost-of-living-vs-nail-careers-best-cities-2025",
+      "destination": "/journal-html/cost-of-living-vs-nail-careers-best-cities-2025.html"
+    },
+    {
+      "source": "/blog/ultimate-nail-tech-salary-guide-by-state-2025",
+      "destination": "/journal-html/ultimate-nail-tech-salary-guide-by-state-2025.html"
+    },
+    {
+      "source": "/blog/how-to-open-nail-salon-us-right-way",
+      "destination": "/journal-html/how-to-open-nail-salon-us-right-way.html"
+    },
+    {
+      "source": "/blog/cost-of-living-nail-careers-every-city",
+      "destination": "/journal-html/cost-of-living-nail-careers-every-city.html"
+    },
+    {
+      "source": "/blog/spa-design-trends-2025",
+      "destination": "/journal-html/spa-design-trends-2025.html"
+    },
+    {
+      "source": "/blog/salon-guide/los-angeles-nail-salon-guide",
+      "destination": "/journal-html/los-angeles-nail-salon-guide-2025.html"
+    },
+    {
+      "source": "/blog/career-guide/become-lash-artist-2025",
+      "destination": "/journal-html/become-lash-artist-2025.html"
+    },
+    {
+      "source": "/blog/marketing/salon-marketing-facebook-instagram",
+      "destination": "/journal-html/salon-marketing-facebook-instagram-2025.html"
+    },
+    {
+      "source": "/blog/career-guide/beauty-jobs-usa-2025",
+      "destination": "/journal-html/beauty-jobs-usa-2025.html"
+    },
+    {
+      "source": "/blog/wedding-guide/wedding-hair-makeup-checklist",
+      "destination": "/journal-html/wedding-hair-makeup-checklist-2025.html"
+    },
+    {
+      "source": "/blog/tim-viec-nail-california-bi-quyet-nguoi-viet",
+      "destination": "/journal-html/tim-viec-nail-california-bi-quyet-nguoi-viet.html"
+    },
+    {
+      "source": "/blog/cach-sang-tiem-nail-houston-nhanh-duoc-gia",
+      "destination": "/journal-html/cach-sang-tiem-nail-houston-nhanh-duoc-gia.html"
+    },
+    {
+      "source": "/blog/dang-tin-tuyen-tho-nail-mien-phi-emviapp",
+      "destination": "/journal-html/dang-tin-tuyen-tho-nail-mien-phi-emviapp.html"
+    },
+    {
+      "source": "/blog/viec-nail-nguoi-viet-moi-sang-my-bat-dau",
+      "destination": "/journal-html/viec-nail-nguoi-viet-moi-sang-my-bat-dau.html"
+    },
+    {
+      "source": "/blog/ung-dung-emviapp-ket-noi-nguoi-viet-nghe-nail",
+      "destination": "/journal-html/ung-dung-emviapp-ket-noi-nguoi-viet-nghe-nail.html"
+    },
+    {
+      "source": "/blog/viec-lam-tho-nail-luong-cao-tai-my",
+      "destination": "/journal-html/viec-lam-tho-nail-luong-cao-tai-my.html"
+    },
+    {
+      "source": "/blog/thue-tho-nail-gioi-7-buoc-tuyen-dung-hieu-qua",
+      "destination": "/journal-html/thue-tho-nail-gioi-7-buoc-tuyen-dung-hieu-qua.html"
+    },
+    {
+      "source": "/blog/sang-tiem-nail-nhanh-chong-huong-dan-tu-a-z",
+      "destination": "/journal-html/sang-tiem-nail-nhanh-chong-huong-dan-tu-a-z.html"
+    },
+    {
+      "source": "/blog/ung-dung-tot-nhat-cho-nguoi-viet-tim-viec-nail",
+      "destination": "/journal-html/ung-dung-tot-nhat-cho-nguoi-viet-tim-viec-nail.html"
+    },
+    {
+      "source": "/blog/cach-dang-ban-tiem-nail-online-nhanh-hieu-qua",
+      "destination": "/journal-html/cach-dang-ban-tiem-nail-online-nhanh-hieu-qua.html"
+    },
+    {
+      "source": "/blog/top-5-website-uy-tin-cho-nguoi-viet-dang-tin-tuyen-dung",
+      "destination": "/journal-html/top-5-website-uy-tin-cho-nguoi-viet-dang-tin-tuyen-dung.html"
+    },
+    {
+      "source": "/blog/bi-quyet-tuyen-tho-nail-nhanh-cho-chu-tiem-nguoi-viet",
+      "destination": "/journal-html/bi-quyet-tuyen-tho-nail-nhanh-cho-chu-tiem-nguoi-viet.html"
+    },
+    {
+      "source": "/blog/emviapp-cong-dong-nguoi-viet-trong-nganh-lam-dep",
+      "destination": "/journal-html/emviapp-cong-dong-nguoi-viet-trong-nganh-lam-dep.html"
+    },
+    {
+      "source": "/blog/nail-salon-hiring-crisis-2025",
+      "destination": "/journal-html/nail-salon-hiring-crisis-2025.html"
+    },
+    {
+      "source": "/blog/top-10-cities-nail-technicians-2025",
+      "destination": "/journal-html/top-10-cities-nail-technicians-2025.html"
+    },
+    {
+      "source": "/blog/salon-owners-attract-hire-keep-artists",
+      "destination": "/journal-html/salon-owners-attract-hire-keep-artists.html"
+    },
+    {
+      "source": "/blog/500b-beauty-industry-hidden-job-market",
+      "destination": "/journal-html/500b-beauty-industry-hidden-job-market.html"
+    },
+    {
+      "source": "/blog/side-hustle-six-figures-nail-technicians",
+      "destination": "/journal-html/side-hustle-six-figures-nail-technicians.html"
+    },
+    {
+      "source": "/blog/nail-salon-growth-2025",
+      "destination": "/journal-html/nail-salon-growth-2025.html"
+    },
+    {
+      "source": "/blog/hiring-nail-artists",
+      "destination": "/journal-html/hiring-nail-artists.html"
+    },
+    {
+      "source": "/blog/5-star-reviews",
+      "destination": "/journal-html/5-star-reviews.html"
+    },
+    {
+      "source": "/blog/salon-marketing-2025",
+      "destination": "/journal-html/salon-marketing-2025.html"
+    },
+    {
+      "source": "/blog/nail-artists-best-jobs",
+      "destination": "/journal-html/nail-artists-best-jobs.html"
+    },
+    {
+      "source": "/blog/how-to-find-the-best-beauty-professionals",
+      "destination": "/journal-html/how-to-find-the-best-beauty-professionals.html"
+    },
+    {
+      "source": "/blog/why-weekly-pay-attracts-better-artists",
+      "destination": "/journal-html/why-weekly-pay-attracts-better-artists.html"
+    },
+    {
+      "source": "/blog/top-salon-staffing-mistakes-to-avoid",
+      "destination": "/journal-html/top-salon-staffing-mistakes-to-avoid.html"
+    },
+    {
+      "source": "/blog/how-to-get-more-clients-as-a-nail-tech",
+      "destination": "/journal-html/how-to-get-more-clients-as-a-nail-tech.html"
+    },
+    {
+      "source": "/blog/the-future-of-beauty-industry-in-2025",
+      "destination": "/journal-html/the-future-of-beauty-industry-in-2025.html"
+    },
+    {
+      "source": "/blog/ai-salon-tools-2025",
+      "destination": "/journal-html/ai-salon-tools-2025.html"
+    },
+    {
+      "source": "/blog/salon-staffing-crisis-2025",
+      "destination": "/journal-html/salon-staffing-crisis-2025.html"
+    },
+    {
+      "source": "/blog/the-beauty-revolution",
+      "destination": "/journal-html/the-beauty-revolution.html"
+    },
+    {
+      "source": "/blog/nail-tech-salary-by-city-2025",
+      "destination": "/journal-html/nail-tech-salary-by-city-2025.html"
+    },
+    {
+      "source": "/blog/nail-salon-interview-questions-answers",
+      "destination": "/journal-html/nail-salon-interview-questions-answers.html"
+    },
+    {
+      "source": "/blog/nail-artist-portfolio-examples",
+      "destination": "/journal-html/nail-artist-portfolio-examples.html"
+    },
+    {
+      "source": "/blog/how-to-get-more-nail-clients",
+      "destination": "/journal-html/how-to-get-more-nail-clients.html"
+    },
+    {
+      "source": "/blog/hire-nail-technicians-interview-questions",
+      "destination": "/journal-html/hire-nail-technicians-interview-questions.html"
+    },
+    {
+      "source": "/blog/career-growth/top-nail-salon-jobs-us-2025",
+      "destination": "/journal-html/top-nail-salon-jobs-us-2025.html"
+    },
+    {
+      "source": "/blog/career-growth/weekly-pay-nail-artists",
+      "destination": "/journal-html/weekly-pay-nail-artists.html"
+    },
+    {
+      "source": "/blog/salon-management/sell-nail-salon-smart",
+      "destination": "/journal-html/sell-nail-salon-smart.html"
+    },
+    {
+      "source": "/blog/industry-insights/nail-industry-trends-2025",
+      "destination": "/journal-html/nail-industry-trends-2025.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -119,116 +576,214 @@
     {
       "source": "/favicon.ico",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(), camera=()" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://js.hs-analytics.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.supabase.co https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: wss: https://*.supabase.co https://www.google-analytics.com https://js.hs-analytics.net https://track.hubspot.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; report-uri /api/csp-report" }
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://js.hs-analytics.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.supabase.co https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: wss: https://*.supabase.co https://www.google-analytics.com https://js.hs-analytics.net https://track.hubspot.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; report-uri /api/csp-report"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/:all*.(jpg|jpeg|png|webp|avif|svg|gif|ico)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/sw.js",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache, max-age=0, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, max-age=0, must-revalidate"
+        }
+      ]
     },
     {
       "source": "/site.webmanifest",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     },
     {
       "source": "/:all*.(woff|woff2|ttf|otf)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/jobs-sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=600"
+        }
       ]
     },
     {
       "source": "/jobs-sitemaps/(.*)",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=600"
+        }
       ]
     },
     {
       "source": "/locations-sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=900, s-maxage=900" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=900, s-maxage=900"
+        }
       ]
     },
     {
       "source": "/salons-sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=600"
+        }
       ]
     },
     {
       "source": "/salons-sitemaps/(.*)",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=600"
+        }
       ]
     },
     {
       "source": "/artists-sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=600"
+        }
       ]
     },
     {
       "source": "/artists-sitemaps/(.*)",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=600"
+        }
       ]
     },
     {
       "source": "/city-sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=3600"
+        }
       ]
     },
     {
       "source": "/salons-sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=3600"
+        }
       ]
     },
     {
       "source": "/artists-sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=3600"
+        }
       ]
     }
   ]

@@ -1,16 +1,18 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import JournalArticle from '@/components/blog/JournalArticle';
 
-export default function VietnameseSalonSuccessStories() {
-  return <JournalArticle articleId="vietnamese-salon-success-stories">
-    <div className="prose prose-lg max-w-none">
-      <p>Running a salon means making many small decisions in a busy day. The following examples are fictional illustrations of common business challenges, not EmviApp customer testimonials or promised results.</p>
-      <h2>When the appointment book fills up</h2><p>Imagine a salon owner who sees the same rush each weekend. Instead of posting a vague request for help, she identifies which services need coverage and which shifts are hardest to fill.</p><p><strong>Try this:</strong> Write a job description with the specific skills and schedule that you need. This gives applicants a clearer picture before they reach out.</p>
-      <h2>When a new technician joins the team</h2><p>In another salon, an owner notices a new technician has excellent technique but is still learning the shop's routines. A brief introduction to appointment flow, supplies and service expectations helps them get started.</p><p><strong>Try this:</strong> Make a simple first-week checklist. Invite questions and give clear, respectful feedback.</p>
-      <h2>When a regular customer returns</h2><p>Imagine a customer who remembers being treated kindly on their last visit. The salon makes it easy to rebook, listens carefully and asks for honest feedback rather than pressing for praise.</p><p><strong>Try this:</strong> Ask customers whether they would like a reminder, and respect their choice. A reliable experience is more important than a flashy promise.</p>
-      <p>Small improvements often begin with a conversation. If you need to add to your team, explore <Link to="/jobs">beauty jobs and hiring options</Link> on EmviApp.</p>
-      <div className="rounded-xl border border-border p-5 mt-6" lang="vi"><h3>Góc chia sẻ cho chủ tiệm</h3><p>Tiệm đông khách thì mình xem lại ca nào thiếu người. Tiệm có thợ mới thì dành chút thời gian hướng dẫn. Với khách quen, mình cứ chăm sóc chu đáo và tôn trọng lựa chọn của khách. Những việc nhỏ này giúp công việc mỗi ngày rõ ràng hơn.</p></div>
-    </div>
-  </JournalArticle>;
+export default function Article() {
+  return (
+    <JournalArticle articleId="vietnamese-salon-success-stories">
+      <p>{"The following moments are fictional examples, not accounts of real businesses. Each illustrates a decision a salon owner can make before the day becomes too busy."}</p>
+      <h2 id="journal-section-1">{"When Saturday fills up"}</h2>
+      <p>{"An owner sees three requests for pedicures and has only enough staff for two. Rather than asking everyone to work faster, she records which hours are difficult to cover and writes an opening for the specific service and shift. That makes the staffing need easier for an applicant to understand."}</p>
+      <h2 id="journal-section-2">{"When a new technician joins"}</h2>
+      <p>{"The team gives a new colleague a short tour of the station, supply storage and appointment process. They agree on who answers questions during a rush. A clear introduction can prevent the newcomer from guessing how the shop works."}</p>
+      <h2 id="journal-section-3">{"When a customer returns"}</h2>
+      <p>{"A returning customer asks for the same style. The artist confirms what the customer wants rather than assuming. An owner can encourage staff to ask the same thoughtful questions and record preferences only with appropriate permission."}</p>
+      <h2 id="journal-section-4">{"Góc chia sẻ cho chủ tiệm"}</h2>
+      <p>{"Tiệm đông khách mà thiếu người thì mình nên coi lại khung giờ nào thiếu thợ, thiếu thợ làm món gì. Viết tin tuyển rõ ràng rồi mới đăng. Đừng hứa quá khả năng của tiệm."}</p>
+    </JournalArticle>
+  );
 }

@@ -62,7 +62,7 @@ export default function JournalArticle({articleId, children}: {articleId: string
   };
 
   const owner = article.journey === 'hire' || (!article.journey && ['hiring-recruitment', 'salon-management', 'tuyen-dung', 'quan-ly-salon'].includes(article.categorySlug));
-  const salon = article.journey === 'salons' || ['mua-ban-salon', 'business-guide'].includes(article.categorySlug);
+  const salon = article.journey === 'salons' || (!article.journey && ['mua-ban-salon', 'business-guide'].includes(article.categorySlug));
   const primary = owner ? {path: '/post-job', label: vi ? 'Đăng tin tuyển thợ' : 'Post a job'} : salon ? {path: '/salons', label: vi ? 'Xem tiệm' : 'Explore salons'} : {path: '/jobs', label: vi ? 'Tìm việc' : 'Find beauty jobs'};
   const secondary = owner ? {path: '/jobs', label: vi ? 'Xem tin tuyển dụng' : 'Browse jobs'} : salon ? {path: '/sell-salon', label: vi ? 'Đăng bán tiệm' : 'List a salon'} : {path: '/blog', label: vi ? 'Đọc thêm hướng dẫn' : 'Explore more guides'};
 
