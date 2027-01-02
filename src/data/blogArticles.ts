@@ -1,3 +1,21 @@
+import expansionCover1 from '@/assets/blog/journal-hair-stylist-jobs.webp';
+import expansionCover2 from '@/assets/blog/journal-barber-jobs.webp';
+import expansionCover3 from '@/assets/blog/journal-esthetician-jobs.webp';
+import expansionCover4 from '@/assets/blog/journal-lash-artist-jobs.webp';
+import expansionCover5 from '@/assets/blog/journal-massage-therapist-jobs.webp';
+import expansionCover6 from '@/assets/blog/journal-makeup-artist-jobs.webp';
+import expansionCover7 from '@/assets/blog/journal-hiring-hair-stylists.webp';
+import expansionCover8 from '@/assets/blog/journal-barber-chair-rental-questions.webp';
+import expansionCover9 from '@/assets/blog/journal-esthetician-studio-workstation.webp';
+import expansionCover10 from '@/assets/blog/journal-lash-artist-portfolio.webp';
+import expansionCover11 from '@/assets/blog/journal-spa-treatment-room-checklist.webp';
+import expansionCover12 from '@/assets/blog/journal-makeup-artist-kit-checklist.webp';
+import expansionCover13 from '@/assets/blog/journal-hair-colorist-portfolio.webp';
+import expansionCover14 from '@/assets/blog/journal-hire-barbers.webp';
+import expansionCover15 from '@/assets/blog/journal-hire-estheticians.webp';
+import expansionCover16 from '@/assets/blog/journal-hire-lash-brow-artists.webp';
+import expansionCover17 from '@/assets/blog/journal-hire-spa-professionals.webp';
+import expansionCover18 from '@/assets/blog/journal-hire-makeup-artists.webp';
 import journalCover21 from '@/assets/blog/journal-interview-preparation.webp';
 import journalCover1 from '@/assets/blog/journal-nail-training.webp';
 import journalCover2 from '@/assets/blog/journal-salon-sale-preparation.webp';
@@ -169,7 +187,387 @@ const WhyNailTechsChooseEmviApp = lazy(() => import('@/pages/blog/why-nail-techs
 const PricingPostingReviewsSellFast = lazy(() => import('@/pages/blog/pricing-posting-reviews-sell-fast'));
 
 // Central registry of all blog articles
+const ExpansionArticle1 = lazy(() => import('@/pages/blog/hair-stylist-jobs'));
+const ExpansionArticle2 = lazy(() => import('@/pages/blog/barber-jobs'));
+const ExpansionArticle3 = lazy(() => import('@/pages/blog/esthetician-jobs'));
+const ExpansionArticle4 = lazy(() => import('@/pages/blog/lash-artist-jobs'));
+const ExpansionArticle5 = lazy(() => import('@/pages/blog/massage-therapist-jobs'));
+const ExpansionArticle6 = lazy(() => import('@/pages/blog/makeup-artist-jobs'));
+const ExpansionArticle7 = lazy(() => import('@/pages/blog/hiring-hair-stylists'));
+const ExpansionArticle8 = lazy(() => import('@/pages/blog/barber-chair-rental-questions'));
+const ExpansionArticle9 = lazy(() => import('@/pages/blog/esthetician-studio-workstation'));
+const ExpansionArticle10 = lazy(() => import('@/pages/blog/lash-artist-portfolio'));
+const ExpansionArticle11 = lazy(() => import('@/pages/blog/spa-treatment-room-checklist'));
+const ExpansionArticle12 = lazy(() => import('@/pages/blog/makeup-artist-kit-checklist'));
+const ExpansionArticle13 = lazy(() => import('@/pages/blog/hair-colorist-portfolio'));
+const ExpansionArticle14 = lazy(() => import('@/pages/blog/hire-barbers'));
+const ExpansionArticle15 = lazy(() => import('@/pages/blog/hire-estheticians'));
+const ExpansionArticle16 = lazy(() => import('@/pages/blog/hire-lash-brow-artists'));
+const ExpansionArticle17 = lazy(() => import('@/pages/blog/hire-spa-professionals'));
+const ExpansionArticle18 = lazy(() => import('@/pages/blog/hire-makeup-artists'));
+
 export const BLOG_ARTICLES: BlogArticle[] = [
+  {
+    id: 'hair-stylist-jobs',
+    slug: 'hair-stylist-jobs',
+    title: "Hair Stylist Jobs: How to Find the Salon That Fits You",
+    description: "Compare salon roles, schedules, clientele and support before deciding where to work as a hairstylist.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"BLS — Barbers, hairstylists and cosmetologists"},{"url":"https://www.onetonline.org/link/summary/39-5012.00","label":"O*NET — Hairdressers, hairstylists and cosmetologists"}],
+    category: 'Hair & Styling',
+    categorySlug: 'hair-styling',
+    tags: ["hair stylist","hair salon","hairstylist careers","beauty career","hair stylist jobs"],
+    image: expansionCover1,
+    imageIllustration: true,
+    imageAlt: "A stylist and client discuss a haircut in a light-filled salon.",
+    component: ExpansionArticle1,
+    url: '/blog/hair-stylist-jobs'
+  },
+  {
+    id: 'barber-jobs',
+    slug: 'barber-jobs',
+    title: "Barber Jobs: What to Look For Before Joining a Shop",
+    description: "Compare a barbershop's service mix, customer flow, schedule and workstation expectations before accepting a role.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"BLS — Barbers, hairstylists and cosmetologists"},{"url":"https://www.onetonline.org/link/summary/39-5011.00","label":"O*NET — Barbers"}],
+    category: 'Barbering',
+    categorySlug: 'barbering',
+    tags: ["barber jobs","barbershop","barber careers","beauty career","barber jobs"],
+    image: expansionCover2,
+    imageIllustration: true,
+    imageAlt: "A barber carefully trims a client's hair in a modern barbershop.",
+    component: ExpansionArticle2,
+    url: '/blog/barber-jobs'
+  },
+  {
+    id: 'esthetician-jobs',
+    slug: 'esthetician-jobs',
+    title: "Esthetician Jobs: Questions to Ask Before You Accept",
+    description: "Compare skincare studio roles, service expectations, appointment support and training before choosing an esthetician job.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/skincare-specialists.htm","label":"BLS — Skincare specialists"},{"url":"https://www.onetonline.org/link/summary/39-5094.00","label":"O*NET — Skincare specialists"}],
+    category: 'Skincare & Esthetics',
+    categorySlug: 'skincare-esthetics',
+    tags: ["esthetician","skincare studio","esthetician jobs","beauty career","esthetician jobs"],
+    image: expansionCover3,
+    imageIllustration: true,
+    imageAlt: "An esthetician consults with a client in a serene skincare studio.",
+    component: ExpansionArticle3,
+    url: '/blog/esthetician-jobs'
+  },
+  {
+    id: 'lash-artist-jobs',
+    slug: 'lash-artist-jobs',
+    title: "Lash Artist Jobs: What Makes a Studio a Good Fit?",
+    description: "Compare lash studio opportunities by service menu, booking workflow, credentials, consultation time and professional support.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.barbercosmo.ca.gov/forms_pubs/ib_lashbrowserv","label":"California Board of Barbering and Cosmetology — Lash and brow services"}],
+    category: 'Lash & Brow',
+    categorySlug: 'lash-brow',
+    tags: ["lash artist","brow artist","lash studio","beauty career","lash artist jobs"],
+    image: expansionCover4,
+    imageIllustration: true,
+    imageAlt: "A lash artist discusses appointment preferences with a client in a bright studio.",
+    component: ExpansionArticle4,
+    url: '/blog/lash-artist-jobs'
+  },
+  {
+    id: 'massage-therapist-jobs',
+    slug: 'massage-therapist-jobs',
+    title: "Massage Therapist Jobs: How to Compare Spa Opportunities",
+    description: "Compare massage therapy workplaces, appointment schedules, room support and credential expectations before interviewing.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/healthcare/massage-therapists.htm","label":"BLS — Massage therapists"}],
+    category: 'Spa & Wellness',
+    categorySlug: 'spa-wellness',
+    tags: ["spa careers","massage therapist","spa hiring","beauty career","massage therapist jobs"],
+    image: expansionCover5,
+    imageIllustration: true,
+    imageAlt: "A spa therapist greets a visitor at a refined reception desk.",
+    component: ExpansionArticle5,
+    url: '/blog/massage-therapist-jobs'
+  },
+  {
+    id: 'makeup-artist-jobs',
+    slug: 'makeup-artist-jobs',
+    title: "Makeup Artist Jobs: Find Work That Matches Your Specialty",
+    description: "Choose makeup artistry opportunities by service focus, portfolio, event expectations, travel needs and communication.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.onetonline.org/link/summary/39-5091.00","label":"O*NET — Makeup artists, theatrical and performance"}],
+    category: 'Makeup Artistry',
+    categorySlug: 'makeup-artistry',
+    tags: ["makeup artist","beauty makeup","makeup careers","beauty career","makeup artist jobs"],
+    image: expansionCover6,
+    imageIllustration: true,
+    imageAlt: "A makeup artist applies blush to a client at a bright vanity.",
+    component: ExpansionArticle6,
+    url: '/blog/makeup-artist-jobs'
+  },
+  {
+    id: 'hiring-hair-stylists',
+    slug: 'hiring-hair-stylists',
+    title: "Hiring Hair Stylists: Make Your Job Post More Specific",
+    description: "Write a hair salon job listing that explains services, schedule, support, portfolio expectations and how candidates should apply.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'hire',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"BLS — Barbers, hairstylists and cosmetologists"},{"url":"https://www.onetonline.org/link/summary/39-5012.00","label":"O*NET — Hairdressers, hairstylists and cosmetologists"}],
+    category: 'Hair & Styling',
+    categorySlug: 'hair-styling',
+    tags: ["hair stylist","hair salon","hairstylist careers","beauty hiring","hiring hair stylists"],
+    image: expansionCover7,
+    imageIllustration: true,
+    imageAlt: "A salon manager and stylist talk at a small desk with hair color swatches.",
+    component: ExpansionArticle7,
+    url: '/blog/hiring-hair-stylists'
+  },
+  {
+    id: 'barber-chair-rental-questions',
+    slug: 'barber-chair-rental-questions',
+    title: "Barber Chair Rental: Questions to Ask Before Choosing a Shop",
+    description: "Prepare a practical checklist to clarify chair access, supplies, bookings, costs and written arrangements before deciding where to work.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"BLS — Barbers, hairstylists and cosmetologists"},{"url":"https://www.onetonline.org/link/summary/39-5011.00","label":"O*NET — Barbers"}],
+    category: 'Barbering',
+    categorySlug: 'barbering',
+    tags: ["barber jobs","barbershop","barber careers","beauty career","barber chair rental questions"],
+    image: expansionCover8,
+    imageIllustration: true,
+    imageAlt: "Two barbers discuss work arrangements at a walnut reception counter.",
+    component: ExpansionArticle8,
+    url: '/blog/barber-chair-rental-questions'
+  },
+  {
+    id: 'esthetician-studio-workstation',
+    slug: 'esthetician-studio-workstation',
+    title: "Esthetician Studio Workstation: A Better Appointment Routine",
+    description: "Organize a skincare studio workstation, client records, appointment transitions and team handoffs with a practical checklist.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'hire',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/skincare-specialists.htm","label":"BLS — Skincare specialists"},{"url":"https://www.onetonline.org/link/summary/39-5094.00","label":"O*NET — Skincare specialists"}],
+    category: 'Skincare & Esthetics',
+    categorySlug: 'skincare-esthetics',
+    tags: ["esthetician","skincare studio","esthetician jobs","beauty hiring","esthetician studio workstation"],
+    image: expansionCover9,
+    imageIllustration: true,
+    imageAlt: "An esthetician organizes clean towels and unbranded supplies on a studio trolley.",
+    component: ExpansionArticle9,
+    url: '/blog/esthetician-studio-workstation'
+  },
+  {
+    id: 'lash-artist-portfolio',
+    slug: 'lash-artist-portfolio',
+    title: "Lash Artist Portfolio: Build Trust With Your Own Work",
+    description: "Curate permission-based lash and brow examples, with consistent photos and accurate context, for your next studio interview.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.barbercosmo.ca.gov/forms_pubs/ib_lashbrowserv","label":"California Board of Barbering and Cosmetology — Lash and brow services"}],
+    category: 'Lash & Brow',
+    categorySlug: 'lash-brow',
+    tags: ["lash artist","brow artist","lash studio","beauty career","lash artist portfolio"],
+    image: expansionCover10,
+    imageIllustration: true,
+    imageAlt: "Close-up of a styled set of lashes in natural light, an illustrative image.",
+    component: ExpansionArticle10,
+    url: '/blog/lash-artist-portfolio'
+  },
+  {
+    id: 'spa-treatment-room-checklist',
+    slug: 'spa-treatment-room-checklist',
+    title: "Spa Treatment Room Checklist: Prepare for a Smooth Day",
+    description: "Plan spa room readiness, appointment transitions, supplies and private customer handoffs with a practical operations checklist.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'hire',
+    sources: [{"url":"https://www.bls.gov/ooh/healthcare/massage-therapists.htm","label":"BLS — Massage therapists"}],
+    category: 'Spa & Wellness',
+    categorySlug: 'spa-wellness',
+    tags: ["spa careers","massage therapist","spa hiring","beauty hiring","spa treatment room checklist"],
+    image: expansionCover11,
+    imageIllustration: true,
+    imageAlt: "A massage room with a neatly covered treatment table and warm wood furnishings.",
+    component: ExpansionArticle11,
+    url: '/blog/spa-treatment-room-checklist'
+  },
+  {
+    id: 'makeup-artist-kit-checklist',
+    slug: 'makeup-artist-kit-checklist',
+    title: "Makeup Artist Kit Checklist: Prepare for the Next Booking",
+    description: "Plan a professional makeup kit around the assignment, product inventory, workspace, travel and a clear booking handoff.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.onetonline.org/link/summary/39-5091.00","label":"O*NET — Makeup artists, theatrical and performance"}],
+    category: 'Makeup Artistry',
+    categorySlug: 'makeup-artistry',
+    tags: ["makeup artist","beauty makeup","makeup careers","beauty career","makeup artist kit checklist"],
+    image: expansionCover12,
+    imageIllustration: true,
+    imageAlt: "An organized makeup kit with unbranded brushes and palettes on a dark counter.",
+    component: ExpansionArticle12,
+    url: '/blog/makeup-artist-kit-checklist'
+  },
+  {
+    id: 'hair-colorist-portfolio',
+    slug: 'hair-colorist-portfolio',
+    title: "Hair Colorist Portfolio: Show Your Work With Honesty",
+    description: "Build a focused hair color portfolio using permission-based photos, accurate lighting, service notes and clearly explained techniques.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'jobs',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"BLS — Barbers, hairstylists and cosmetologists"},{"url":"https://www.onetonline.org/link/summary/39-5012.00","label":"O*NET — Hairdressers, hairstylists and cosmetologists"}],
+    category: 'Hair & Styling',
+    categorySlug: 'hair-styling',
+    tags: ["hair stylist","hair salon","hairstylist careers","beauty career","hair colorist portfolio"],
+    image: expansionCover13,
+    imageIllustration: true,
+    imageAlt: "A hair colorist arranges sample hair swatches and professional tools on a salon counter.",
+    component: ExpansionArticle13,
+    url: '/blog/hair-colorist-portfolio'
+  },
+  {
+    id: 'hire-barbers',
+    slug: 'hire-barbers',
+    title: "How to Hire Barbers: A Barbershop Owner's Checklist",
+    description: "Define services, busy shifts, shop support and a clear application process when recruiting a barber.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'hire',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"BLS — Barbers, hairstylists and cosmetologists"},{"url":"https://www.onetonline.org/link/summary/39-5011.00","label":"O*NET — Barbers"}],
+    category: 'Barbering',
+    categorySlug: 'barbering',
+    tags: ["barber jobs","barbershop","barber careers","beauty hiring","hire barbers"],
+    image: expansionCover14,
+    imageIllustration: true,
+    imageAlt: "Three empty leather barber chairs in a warm morning-lit barbershop.",
+    component: ExpansionArticle14,
+    url: '/blog/hire-barbers'
+  },
+  {
+    id: 'hire-estheticians',
+    slug: 'hire-estheticians',
+    title: "How to Hire Estheticians: A Skincare Studio Owner's Guide",
+    description: "Describe your esthetician vacancy, service scope, schedule, professional support and application process with clear hiring criteria.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'hire',
+    sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/skincare-specialists.htm","label":"BLS — Skincare specialists"},{"url":"https://www.onetonline.org/link/summary/39-5094.00","label":"O*NET — Skincare specialists"}],
+    category: 'Skincare & Esthetics',
+    categorySlug: 'skincare-esthetics',
+    tags: ["esthetician","skincare studio","esthetician jobs","beauty hiring","hire estheticians"],
+    image: expansionCover15,
+    imageIllustration: true,
+    imageAlt: "Two skincare professionals speak in a bright treatment studio.",
+    component: ExpansionArticle15,
+    url: '/blog/hire-estheticians'
+  },
+  {
+    id: 'hire-lash-brow-artists',
+    slug: 'hire-lash-brow-artists',
+    title: "How to Hire Lash and Brow Artists for Your Beauty Studio",
+    description: "Plan a lash or brow studio vacancy around the exact services, credentials, appointment schedule and onboarding process.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'hire',
+    sources: [{"url":"https://www.barbercosmo.ca.gov/forms_pubs/ib_lashbrowserv","label":"California Board of Barbering and Cosmetology — Lash and brow services"}],
+    category: 'Lash & Brow',
+    categorySlug: 'lash-brow',
+    tags: ["lash artist","brow artist","lash studio","beauty hiring","hire lash brow artists"],
+    image: expansionCover16,
+    imageIllustration: true,
+    imageAlt: "A lash and brow professional reviews a tablet portfolio at a tidy desk.",
+    component: ExpansionArticle16,
+    url: '/blog/hire-lash-brow-artists'
+  },
+  {
+    id: 'hire-spa-professionals',
+    slug: 'hire-spa-professionals',
+    title: "Hiring Spa Professionals: Build the Team Around Service Capacity",
+    description: "Create a spa staffing plan that matches real room availability, appointment needs, credentials and onboarding responsibilities.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'hire',
+    sources: [{"url":"https://www.bls.gov/ooh/healthcare/massage-therapists.htm","label":"BLS — Massage therapists"}],
+    category: 'Spa & Wellness',
+    categorySlug: 'spa-wellness',
+    tags: ["spa careers","massage therapist","spa hiring","beauty hiring","hire spa professionals"],
+    image: expansionCover17,
+    imageIllustration: true,
+    imageAlt: "A spa manager and practitioner discuss their work schedule at reception.",
+    component: ExpansionArticle17,
+    url: '/blog/hire-spa-professionals'
+  },
+  {
+    id: 'hire-makeup-artists',
+    slug: 'hire-makeup-artists',
+    title: "Hiring Makeup Artists: A Clear Brief for Your Next Project",
+    description: "Define the looks, booking schedule, location, portfolio requirements and communication process before recruiting a makeup artist.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    readTime: "2 min read",
+    updatedAt: '2027-01-01',
+    journey: 'hire',
+    sources: [{"url":"https://www.onetonline.org/link/summary/39-5091.00","label":"O*NET — Makeup artists, theatrical and performance"}],
+    category: 'Makeup Artistry',
+    categorySlug: 'makeup-artistry',
+    tags: ["makeup artist","beauty makeup","makeup careers","beauty hiring","hire makeup artists"],
+    image: expansionCover18,
+    imageIllustration: true,
+    imageAlt: "Makeup artists discuss a bridal portfolio in a warmly lit beauty studio.",
+    component: ExpansionArticle18,
+    url: '/blog/hire-makeup-artists'
+  },
+
   // PINNED FEATURED ARTICLE - AI Marketing (Latest)
   {
     id: 'ai-marketing-beauty-industry',

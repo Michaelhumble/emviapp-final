@@ -568,6 +568,78 @@
       "destination": "/journal-html/nail-industry-trends-2025.html"
     },
     {
+      "source": "/blog/hair-stylist-jobs",
+      "destination": "/journal-html/hair-stylist-jobs.html"
+    },
+    {
+      "source": "/blog/barber-jobs",
+      "destination": "/journal-html/barber-jobs.html"
+    },
+    {
+      "source": "/blog/esthetician-jobs",
+      "destination": "/journal-html/esthetician-jobs.html"
+    },
+    {
+      "source": "/blog/lash-artist-jobs",
+      "destination": "/journal-html/lash-artist-jobs.html"
+    },
+    {
+      "source": "/blog/massage-therapist-jobs",
+      "destination": "/journal-html/massage-therapist-jobs.html"
+    },
+    {
+      "source": "/blog/makeup-artist-jobs",
+      "destination": "/journal-html/makeup-artist-jobs.html"
+    },
+    {
+      "source": "/blog/hiring-hair-stylists",
+      "destination": "/journal-html/hiring-hair-stylists.html"
+    },
+    {
+      "source": "/blog/barber-chair-rental-questions",
+      "destination": "/journal-html/barber-chair-rental-questions.html"
+    },
+    {
+      "source": "/blog/esthetician-studio-workstation",
+      "destination": "/journal-html/esthetician-studio-workstation.html"
+    },
+    {
+      "source": "/blog/lash-artist-portfolio",
+      "destination": "/journal-html/lash-artist-portfolio.html"
+    },
+    {
+      "source": "/blog/spa-treatment-room-checklist",
+      "destination": "/journal-html/spa-treatment-room-checklist.html"
+    },
+    {
+      "source": "/blog/makeup-artist-kit-checklist",
+      "destination": "/journal-html/makeup-artist-kit-checklist.html"
+    },
+    {
+      "source": "/blog/hair-colorist-portfolio",
+      "destination": "/journal-html/hair-colorist-portfolio.html"
+    },
+    {
+      "source": "/blog/hire-barbers",
+      "destination": "/journal-html/hire-barbers.html"
+    },
+    {
+      "source": "/blog/hire-estheticians",
+      "destination": "/journal-html/hire-estheticians.html"
+    },
+    {
+      "source": "/blog/hire-lash-brow-artists",
+      "destination": "/journal-html/hire-lash-brow-artists.html"
+    },
+    {
+      "source": "/blog/hire-spa-professionals",
+      "destination": "/journal-html/hire-spa-professionals.html"
+    },
+    {
+      "source": "/blog/hire-makeup-artists",
+      "destination": "/journal-html/hire-makeup-artists.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

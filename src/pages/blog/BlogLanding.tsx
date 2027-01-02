@@ -12,7 +12,7 @@ import { getRecentArticles, getAllCategories, getAllTags, type BlogArticle } fro
 const POSTS_PER_PAGE = 12;
 const BLOG_URL = 'https://www.emvi.app/blog';
 const VIETNAMESE_CATEGORIES = new Set(['viec-lam-nail', 'mua-ban-salon', 'tuyen-dung', 'cong-dong', 'quan-ly-salon']);
-const FEATURED_URL = '/blog/nail-salon-interview-questions-answers';
+const FEATURED_URL = '/blog/hair-stylist-jobs';
 const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
 const copy = {
