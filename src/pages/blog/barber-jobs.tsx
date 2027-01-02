@@ -5,6 +5,8 @@ export default function EditorialGuide() {
   return (
     <JournalArticle articleId="barber-jobs">
       <p>{"The best-looking shop in town is not automatically the best place for your next chapter. A barber joining a new team needs to understand the customers, the pace and the way work is organized before making a decision."}</p>
+      <h2>{"Find barber jobs near you"}</h2>
+      <p>{"Search for barber jobs in your city and the nearby neighborhoods you can reach. Separate staff openings from chair or booth rentals; ask the shop to explain which it offers. Confirm the shop is currently hiring, how it handles walk-ins and bookings, and which shifts are open before you arrange a visit. Keep a simple shortlist of confirmed opportunities and the details you still need."}</p>
       <h2>{"Look for a shop that needs your skills"}</h2>
       <p>{"O*NET's barber profile includes communicating with clients about desired styles, cutting hair, facial hair services and maintaining workstations. Use that broad description as a starting point rather than assuming every opening needs the same service mix. Ask whether the business mainly handles appointments, walk-ins or both, and which services account for the busiest periods."}</p>
       <h2>{"Understand the ordinary day"}</h2>

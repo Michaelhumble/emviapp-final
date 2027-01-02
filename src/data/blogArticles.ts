@@ -1,3 +1,6 @@
+import growthCover1 from '@/assets/blog/journal-my-salon-is-slow.webp';
+import growthCover2 from '@/assets/blog/journal-tiem-nail-vang-khach-phai-lam-sao.webp';
+import growthCover3 from '@/assets/blog/journal-salon-for-sale-near-me.webp';
 import expansionCover1 from '@/assets/blog/journal-hair-stylist-jobs.webp';
 import expansionCover2 from '@/assets/blog/journal-barber-jobs.webp';
 import expansionCover3 from '@/assets/blog/journal-esthetician-jobs.webp';
@@ -206,7 +209,72 @@ const ExpansionArticle16 = lazy(() => import('@/pages/blog/hire-lash-brow-artist
 const ExpansionArticle17 = lazy(() => import('@/pages/blog/hire-spa-professionals'));
 const ExpansionArticle18 = lazy(() => import('@/pages/blog/hire-makeup-artists'));
 
+const GrowthArticle1 = lazy(() => import('@/pages/blog/my-salon-is-slow'));
+const GrowthArticle2 = lazy(() => import('@/pages/blog/tiem-nail-vang-khach-phai-lam-sao'));
+const GrowthArticle3 = lazy(() => import('@/pages/blog/salon-for-sale-near-me'));
+
 export const BLOG_ARTICLES: BlogArticle[] = [
+  {
+    id: 'my-salon-is-slow',
+    slug: 'my-salon-is-slow',
+    title: "My Salon Is Slow: A Seven-Day Plan to Bring Clients Back",
+    description: "A practical seven-day salon recovery plan to diagnose empty appointments, reconnect with clients, improve local discovery and decide whether you need more staff.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "4 min read",
+    journey: 'hire',
+    sources: [{"url":"https://www.probeauty.org/pro-beauty-pulse-november-2026-insights/","label":"Professional Beauty Association — November 2026 industry insights"},{"url":"https://www.zenoti.com/beauty-and-wellness-benchmark-report-2026","label":"Zenoti — 2026 Beauty and Wellness Benchmark Report"},{"url":"https://support.google.com/business/answer/7091","label":"Google Business Profile — Local ranking guidance"}],
+    category: 'Salon Management',
+    categorySlug: 'salon-management',
+    tags: ["slow salon","salon client retention","salon marketing","beauty business"],
+    image: growthCover1,
+    imageIllustration: true,
+    imageAlt: "A hairstylist studies an appointment book in a warm salon on a quiet morning.",
+    component: GrowthArticle1,
+    url: '/blog/my-salon-is-slow'
+  },
+  {
+    id: 'tiem-nail-vang-khach-phai-lam-sao',
+    slug: 'tiem-nail-vang-khach-phai-lam-sao',
+    title: "Tiệm nail vắng khách phải làm sao? Kế hoạch bảy ngày cho chủ tiệm",
+    description: "Tiệm nail ít khách? Xem lại lịch hẹn, thông tin trên Google, cách giữ khách cũ và nhu cầu tuyển thợ trước khi tốn thêm chi phí.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "5 min read",
+    journey: 'hire',
+    sources: [{"url":"https://www.zenoti.com/beauty-and-wellness-benchmark-report-2026","label":"Zenoti — 2026 Beauty and Wellness Benchmark Report"},{"url":"https://support.google.com/business/answer/7091","label":"Google Business Profile — Local ranking guidance"}],
+    category: 'Quản Lý Salon',
+    categorySlug: 'quan-ly-salon',
+    tags: ["tiệm nail vắng khách","tiệm nail ít khách","giữ khách nail","quản lý tiệm nail"],
+    image: growthCover2,
+    imageIllustration: true,
+    imageAlt: "A Vietnamese-American salon owner reviews an appointment planner at a manicure station.",
+    component: GrowthArticle2,
+    url: '/blog/tiem-nail-vang-khach-phai-lam-sao'
+  },
+  {
+    id: 'salon-for-sale-near-me',
+    slug: 'salon-for-sale-near-me',
+    title: "Salon for Sale Near Me: What to Check Before You Visit",
+    description: "Compare existing hair salons, nail salons, barbershops and spas for sale with a practical pre-visit checklist for space, records, equipment and next steps.",
+    author: "EmviApp Journal",
+    publishedAt: '2027-01-01',
+    updatedAt: '2027-01-01',
+    readTime: "4 min read",
+    journey: 'salons',
+    sources: [{"url":"https://www.sba.gov/counseling/plan-your-business/","label":"U.S. Small Business Administration — Planning and buying an existing business"}],
+    category: 'Business Guide',
+    categorySlug: 'business-guide',
+    tags: ["salon for sale","buy a salon","salon listings","beauty business"],
+    image: growthCover3,
+    imageIllustration: true,
+    imageAlt: "Two people tour a warm, modern beauty salon with styling stations and natural daylight.",
+    component: GrowthArticle3,
+    url: '/blog/salon-for-sale-near-me'
+  },
+
   {
     id: 'hair-stylist-jobs',
     slug: 'hair-stylist-jobs',
@@ -234,7 +302,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description: "Compare a barbershop's service mix, customer flow, schedule and workstation expectations before accepting a role.",
     author: "EmviApp Journal",
     publishedAt: '2027-01-01',
-    readTime: "2 min read",
+    readTime: "3 min read",
     updatedAt: '2027-01-01',
     journey: 'jobs',
     sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm","label":"BLS — Barbers, hairstylists and cosmetologists"},{"url":"https://www.onetonline.org/link/summary/39-5011.00","label":"O*NET — Barbers"}],
@@ -254,7 +322,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description: "Compare skincare studio roles, service expectations, appointment support and training before choosing an esthetician job.",
     author: "EmviApp Journal",
     publishedAt: '2027-01-01',
-    readTime: "2 min read",
+    readTime: "3 min read",
     updatedAt: '2027-01-01',
     journey: 'jobs',
     sources: [{"url":"https://www.bls.gov/ooh/personal-care-and-service/skincare-specialists.htm","label":"BLS — Skincare specialists"},{"url":"https://www.onetonline.org/link/summary/39-5094.00","label":"O*NET — Skincare specialists"}],
@@ -294,7 +362,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description: "Compare massage therapy workplaces, appointment schedules, room support and credential expectations before interviewing.",
     author: "EmviApp Journal",
     publishedAt: '2027-01-01',
-    readTime: "2 min read",
+    readTime: "3 min read",
     updatedAt: '2027-01-01',
     journey: 'jobs',
     sources: [{"url":"https://www.bls.gov/ooh/healthcare/massage-therapists.htm","label":"BLS — Massage therapists"}],

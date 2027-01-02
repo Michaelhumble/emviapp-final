@@ -5,6 +5,8 @@ export default function EditorialGuide() {
   return (
     <JournalArticle articleId="massage-therapist-jobs">
       <p>{"An appealing spa room can tell you a lot about a business's atmosphere. It cannot tell you whether its schedule, equipment, professional expectations and support will work for you. Those are worthwhile questions to investigate before an interview."}</p>
+      <h2>{"Find massage therapist jobs near you"}</h2>
+      <p>{"Look for current spa or massage therapist openings by city and compare settings, schedules, appointment structure and qualifications. An attractive photo of a treatment room does not establish that a job remains open. Check the employer’s official posting or confirm availability before traveling to an interview. If you are changing workplaces because your schedule is quiet, ask how appointments are assigned and what support is available for building a returning clientele."}</p>
       <h2>{"Choose the environment that suits your practice"}</h2>
       <p>{"The Bureau of Labor Statistics identifies a range of massage therapy workplaces, from spas to other professional settings, and notes that some therapists work independently or travel. Define the setting you are qualified for and want to work in. Ask the employer which services the position actually involves. Check applicable education, credential and licensing requirements with the relevant state or local authority."}</p>
       <h2>{"Understand the appointment schedule"}</h2>

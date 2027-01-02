@@ -640,6 +640,18 @@
       "destination": "/journal-html/hire-makeup-artists.html"
     },
     {
+      "source": "/blog/my-salon-is-slow",
+      "destination": "/journal-html/my-salon-is-slow.html"
+    },
+    {
+      "source": "/blog/tiem-nail-vang-khach-phai-lam-sao",
+      "destination": "/journal-html/tiem-nail-vang-khach-phai-lam-sao.html"
+    },
+    {
+      "source": "/blog/salon-for-sale-near-me",
+      "destination": "/journal-html/salon-for-sale-near-me.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
