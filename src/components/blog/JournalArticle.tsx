@@ -109,6 +109,7 @@ export default function JournalArticle({articleId, children}: {articleId: string
               </div>
             </header>
             <JournalCover key={article.id} article={article} hero className="journal-hero" />
+            {article.imageCredit && article.imageSource && <p className="mb-6 mt-2 text-right text-xs leading-relaxed text-muted-foreground">{vi ? 'Ảnh minh họa: ' : 'Illustrative photo: '}<a href={article.imageSource} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary">{article.imageCredit} / Pexels</a></p>}
             <div className={`journal-reading-layout ${headings.length > 2 ? 'has-toc' : ''}`}>
               {headings.length > 2 && (
                 <aside className="journal-toc">
