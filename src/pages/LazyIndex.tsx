@@ -1,3 +1,4 @@
+import entryPages from "@/config/publicEntryPages.json";
 import React, { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { useLanguagePreference } from "@/hooks/useLanguagePreference";
@@ -40,8 +41,8 @@ const LazyIndex = () => {
   return (
     <Layout>
       <ComprehensiveSEO
-        title="EmviApp – The Beauty Industry's Missing Piece"
-        description="A community where talent, dreams, and opportunity meet—for every beauty professional, everywhere."
+        title={entryPages.home.title}
+        description={entryPages.home.description}
         canonicalUrl="https://www.emvi.app/"
         image="https://www.emvi.app/og-image.jpg"
         tags={[

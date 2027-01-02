@@ -1,3 +1,4 @@
+import entryPages from '@/config/publicEntryPages.json';
 import JournalCover from '@/components/blog/JournalCover';
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -193,7 +194,7 @@ const BlogLanding = () => {
     { key: 'en', heading: t.english, items: categories.filter(c => !VIETNAMESE_CATEGORIES.has(c.slug)) },
     { key: 'vi', heading: t.vietnamese, items: categories.filter(c => VIETNAMESE_CATEGORIES.has(c.slug)) },
   ];
-  const seoDescription = 'Explore EmviApp’s beauty industry articles on careers, hiring, salon management, marketing and business ownership in English and Vietnamese.';
+  const seoDescription = entryPages.journal.description;
 
   return (
     <>
@@ -202,7 +203,7 @@ const BlogLanding = () => {
         {!filtered && page < totalPages && <link rel="next" href={`${BLOG_URL}?page=${page + 1}`} />}
       </Helmet>
       <DynamicSEO
-        title={page === 1 ? 'EmviApp Blog | Beauty Careers & Salon Business' : `EmviApp Blog | Page ${page}`}
+        title={page === 1 ? entryPages.journal.title : `EmviApp Blog | Page ${page}`}
         description={seoDescription}
         url={canonical}
         canonicalUrl={canonical}
@@ -369,3 +370,4 @@ const BlogLanding = () => {
 };
 
 export default BlogLanding;
+

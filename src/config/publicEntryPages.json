@@ -1,0 +1,94 @@
+{
+  "home": {
+    "path": "/",
+    "title": "EmviApp | Beauty Jobs, Hiring & Salons for Sale",
+    "description": "Find nail, hair, barber, lash and skincare jobs, post salon jobs, or explore salons for sale. EmviApp serves beauty professionals in English and Vietnamese.",
+    "heading": "Where beauty meets ambition.",
+    "intro": "Find work, build your team, or buy and sell a salon — all in one place.",
+    "links": [
+      [
+        "/jobs",
+        "Find a job"
+      ],
+      [
+        "/post-job",
+        "Hire talent"
+      ],
+      [
+        "/salons",
+        "Buy a salon"
+      ],
+      [
+        "/sell-salon",
+        "Sell a salon"
+      ],
+      [
+        "/blog",
+        "Read the EmviApp Journal"
+      ]
+    ]
+  },
+  "hire": {
+    "path": "/post-job",
+    "title": "Post a Nail or Beauty Salon Job Free | EmviApp",
+    "description": "Hiring nail technicians, hair stylists, barbers or estheticians? Draft and submit a salon job on EmviApp for free during our growth stage.",
+    "heading": "Post a Job — Free",
+    "intro": "No payment, no credit card. You only need an account when you submit.",
+    "links": [
+      [
+        "/jobs",
+        "Browse jobs"
+      ],
+      [
+        "/blog/hiring-nail-artists",
+        "Hiring nail artists"
+      ],
+      [
+        "/blog/why-salon-job-posts-get-no-applications",
+        "Improve your job post"
+      ]
+    ]
+  },
+  "valuation": {
+    "path": "/salon-worth",
+    "title": "Free Hair & Nail Salon Valuation Calculator | EmviApp",
+    "description": "Explore an illustrative valuation of your hair or nail salon based on profit and business details. Free to use; an estimate, not a formal appraisal.",
+    "heading": "Calculate Your Salon’s Worth",
+    "intro": "Explore an illustrative valuation using profit and business details. This estimate is not a formal appraisal or a guaranteed sale price.",
+    "links": [
+      [
+        "/salons",
+        "Explore salons for sale"
+      ],
+      [
+        "/sell-salon",
+        "List a salon"
+      ],
+      [
+        "/blog/should-i-sell-my-salon",
+        "Should I sell my salon?"
+      ]
+    ]
+  },
+  "journal": {
+    "path": "/blog",
+    "title": "EmviApp Blog | Beauty Careers & Salon Business",
+    "description": "Explore EmviApp’s beauty industry articles on careers, hiring, salon management, marketing and business ownership in English and Vietnamese.",
+    "heading": "The EmviApp Journal.",
+    "intro": "Ideas for a stronger beauty career and a better salon business.",
+    "links": [
+      [
+        "/jobs",
+        "Find beauty jobs"
+      ],
+      [
+        "/post-job",
+        "Hire talent"
+      ],
+      [
+        "/salons",
+        "Explore salons"
+      ]
+    ]
+  }
+}

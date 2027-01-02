@@ -21,7 +21,7 @@ vi.mock('@/hooks/useArtistsSearch', () => ({
 }));
 
 describe('SpecialtyCityLanding SEO & structure', () => {
-  it('renders H1, canonical, and single JSON-LD scripts (ItemList/FAQ/Breadcrumb)', () => {
+  it('renders H1, canonical, and one truthful breadcrumb schema', () => {
     render(
       <HelmetProvider>
         <MemoryRouter initialEntries={["/artists/nails/houston-tx"]}>
@@ -34,7 +34,7 @@ describe('SpecialtyCityLanding SEO & structure', () => {
 
     const h1 = document.querySelector('h1');
     expect(h1).not.toBeNull();
-    expect(h1!.textContent).toContain('Hire Nails in Houston, TX');
+    expect(h1!.textContent).toContain('Hire Nail Technicians in Houston, TX');
 
     const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     expect(canonical).not.toBeNull();
@@ -44,7 +44,8 @@ describe('SpecialtyCityLanding SEO & structure', () => {
     const types = scripts.map(s => { try { return JSON.parse(s.textContent || '{}')['@type']; } catch { return undefined; } });
     const typeCounts = types.reduce((acc: Record<string, number>, t: any) => { if (!t) return acc; acc[t] = (acc[t] || 0) + 1; return acc; }, {} as any);
     expect(typeCounts['BreadcrumbList']).toBe(1);
-    expect(typeCounts['ItemList']).toBe(1);
-    expect(typeCounts['FAQPage']).toBe(1);
+    expect(typeCounts['ItemList']).toBeUndefined();
+    expect(typeCounts['FAQPage']).toBeUndefined();
   });
 });
+

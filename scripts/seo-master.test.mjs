@@ -17,6 +17,7 @@ test('multiword cities, state and aliases', () => {
   assert.equal(parseCityStateSlug('saint-louis-mo').slug, 'st-louis-mo');
   assert.equal(parseCityStateSlug('some-city-xx'), null);
   assert.equal(parseCityStateSlug('city'), null);
+  assert.equal(parseCityStateSlug('x-tx'), null);
   assert.equal(citySearchText(parseCityStateSlug('san-jose-ca')), 'San%Jose');
 });
 test('location parsing does not confuse state, ZIP or neighboring municipality', () => {

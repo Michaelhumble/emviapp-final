@@ -1,6 +1,7 @@
+import entryPages from '@/config/publicEntryPages.json';
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { FAQSection } from '@/components/calculator/FAQSection';
 import { MapPin, Loader2, DollarSign, Calendar, Users, Star, Building2, TrendingUp, HelpCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -138,10 +139,10 @@ const SalonWorth = () => {
   return (
     <TooltipProvider>
       <Helmet>
-        <title>Salon Valuation Calculator — What Is My Salon Worth? | EmviApp</title>
+        <title>{entryPages.valuation.title}</title>
         <meta 
           name="description" 
-          content="Free salon valuation calculator. Find out what your nail or hair salon is worth in 2 minutes using SDE methodology — profit, location, reviews and market data. No signup to see your estimate."
+          content={entryPages.valuation.description}
         />
         <meta name="keywords" content="salon valuation, nail salon worth, business calculator, salon for sale, beauty business value, SDE valuation" />
         <link rel="canonical" href="https://www.emvi.app/salon-worth" />
@@ -173,7 +174,7 @@ const SalonWorth = () => {
                 "name": "What factors affect my salon's value?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Key factors include: monthly profit (not just revenue), location tier, years in business, loyal client base, Google reviews, and remaining lease term. Premium locations like NYC or LA can increase value by 40%."
+                  "text": "Key factors include: monthly profit (not just revenue), location tier, years in business, loyal client base, Google reviews, and remaining lease term. The calculator uses assumptions about these factors; actual sale prices may differ."
                 }
               }
             ]
@@ -206,13 +207,16 @@ const SalonWorth = () => {
           <div className="max-w-3xl mx-auto relative z-10">
             <div className="text-center mb-8">
               <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 bg-clip-text text-transparent leading-tight">
-                💰 Calculate Your Salon's Worth
+                {entryPages.valuation.heading}
               </h1>
               <p className="text-lg md:text-xl text-foreground/80 font-medium max-w-2xl mx-auto">
-                Get a realistic estimate using industry-standard SDE methodology. Based on profit, not just revenue.
+                {entryPages.valuation.intro}
               </p>
             </div>
             
+            <nav className="flex justify-center flex-wrap gap-x-5 gap-y-2 mb-8 text-sm" aria-label="Salon ownership resources">
+              {entryPages.valuation.links.map(([path, label]) => <Link key={path} to={path} className="text-primary underline underline-offset-4">{label}</Link>)}
+            </nav>
             {/* Calculator Form */}
             <form onSubmit={handleCalculate} className="bg-white rounded-2xl shadow-2xl border-2 border-purple-100 p-6 md:p-8 space-y-6">
               
@@ -472,3 +476,4 @@ const SalonWorth = () => {
 };
 
 export default SalonWorth;
+

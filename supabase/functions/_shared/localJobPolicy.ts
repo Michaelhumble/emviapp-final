@@ -30,7 +30,7 @@ export function parseCityStateSlug(input?: string | null): City | null {
   const slug = input.trim().toLowerCase().replace(/\s+/g, '-').replace(/-+/g, '-')
     .replace(/\bsaint\b/g, 'st').replace(/\bfort\b/g, 'ft');
   const match = slug.match(/^([a-z]+(?:-[a-z]+)*)-([a-z]{2})$/);
-  if (!match || !STATES.has(match[2].toUpperCase())) return null;
+  if (!match || match[1].length < 2 || !STATES.has(match[2].toUpperCase())) return null;
   const city = match[1].replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).replace(/^Ft /, 'Fort ');
   const state = match[2].toUpperCase();
   return { city, state, label: `${city}, ${state}`, slug };

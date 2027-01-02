@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
+import { entryBody, injectEntryBody, schemaTag, findArticleBodies, writePublicEntryPages } from './public-entry-html.mjs';
 
 // The article registry is intentionally declarative. Read literals, never execute app
 // code or import the browser bundles into the build process.
@@ -59,6 +60,9 @@ if (!process.argv.includes('--public')) {
   const meta = (attr, key, content) => '<meta data-rh="true" '+attr+'="'+esc(key)+'" content="'+esc(content)+'" />';
   const langs = new Set(['viec-lam-nail','mua-ban-salon','tuyen-dung','cong-dong','quan-ly-salon']);
   const paths = new Set();
+  const articleBodies = findArticleBodies(resolve(root, 'src/pages/blog'));
+  const journalLinks = [];
+  let fullBodyCount = 0;
   for (const b of blocks) {
     const id = field(b, 'id'), url = field(b, 'url'), category = field(b, 'categorySlug');
     assert.ok(rewrites.some(r => r.source === url && r.destination === '/journal-html/'+id+'.html'), 'Missing article rewrite: '+url);
@@ -83,6 +87,7 @@ if (!process.argv.includes('--public')) {
       if (matches.length === 1) cover = '/assets/'+matches[0];
       else console.warn('Journal static head: using branded fallback for '+id);
     }
+    const schema = {'@context':'https://schema.org','@type':'BlogPosting',headline:title,description,url:canonical,mainEntityOfPage:{'@type':'WebPage','@id':canonical},inLanguage:vi?'vi':'en',articleSection:field(b,'category'),image:base+cover,...(published?{datePublished:published}:{}),...(modified?{dateModified:modified}:{}),author:{'@type':'Organization',name:author},publisher:{'@type':'Organization',name:'EmviApp',url:base}};
     const tags = [
       '<title>'+esc(fullTitle)+'</title>',
       meta('name','description',description),meta('name','author',author),
@@ -95,13 +100,20 @@ if (!process.argv.includes('--public')) {
       meta('name','twitter:description',description),meta('name','twitter:image',base+cover),
       ...(published?[meta('property','article:published_time',published)]:[]),
       ...(modified?[meta('property','article:modified_time',modified)]:[]),
-      meta('property','article:author',author)
+      meta('property','article:author',author),schemaTag(schema)
     ].join('\n    ');
     let page = html.replace(/<html lang="en">/,'<html lang="'+(vi?'vi':'en')+'">')
       .replace(/<title>[\s\S]*?<\/title>/i,'')
       .replace(/<meta\s+(?:name|property)="(?:description|author|og:[^"]+|twitter:[^"]+|article:[^"]+)"[^>]*>/gi,'')
       .replace(/<link\s+rel="canonical"[^>]*>/gi,'')
       .replace('</head>',tags+'\n  </head>');
+    const body = articleBodies.get(id) || '';
+    if (body) fullBodyCount++;
+    const journey = field(b,'journey');
+    const target = journey === 'hire' || (!journey && ['hiring-recruitment','salon-management','tuyen-dung','quan-ly-salon'].includes(category)) ? ['/post-job',vi?'Đăng tin tuyển thợ':'Post a job'] :
+      journey === 'salons' || (!journey && ['mua-ban-salon','business-guide'].includes(category)) ? ['/salons',vi?'Xem tiệm':'Explore salons'] : ['/jobs',vi?'Tìm việc':'Find beauty jobs'];
+    page = injectEntryBody(page,entryBody({heading:title,intro:description,author,lang:vi?'vi':'en',body,links:[['/blog',vi?'Tạp chí EmviApp':'EmviApp Journal'],['/blog/categories/'+category,field(b,'category')],target]}));
+    journalLinks.push({url,title,date:modified||published||''});
     assert.equal((page.match(/<title>/g)||[]).length,1,'Duplicate title: '+id);
     assert.equal((page.match(/rel="canonical"/g)||[]).length,1,'Duplicate canonical: '+id);
     assert.ok(page.includes('href="'+esc(canonical)+'"')&&page.includes('content="'+esc(description)+'"'),'Missing initial metadata: '+id);
@@ -110,5 +122,8 @@ if (!process.argv.includes('--public')) {
     mkdirSync(dirname(dest), {recursive:true});
     writeFileSync(dest,page);
   }
-  console.log('Journal static metadata: '+paths.size+' article entry pages.');
+  const recentLinks=journalLinks.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(a=>[a.url,a.title]);
+  writePublicEntryPages(root,html,config,recentLinks);
+  console.log('Journal static entry: '+paths.size+' article pages; '+fullBodyCount+' with exact literal article bodies.');
 }
+

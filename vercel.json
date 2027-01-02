@@ -724,11 +724,40 @@
       "destination": "/journal-html/tho-nail-thue-phong-rieng-salon-suite.html"
     },
     {
+      "source": "/",
+      "destination": "/entry-html/home.html"
+    },
+    {
+      "source": "/post-job",
+      "destination": "/entry-html/hire.html"
+    },
+    {
+      "source": "/post-job/nails",
+      "destination": "/entry-html/hire.html"
+    },
+    {
+      "source": "/salon-worth",
+      "destination": "/entry-html/valuation.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/entry-html/journal.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
+    {
+      "source": "/artists/nails/x-tx",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
     {
       "source": "/favicon.ico",
       "headers": [

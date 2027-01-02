@@ -1,16 +1,12 @@
 import React from 'react';
-import BaseSEO from './BaseSEO';
+import { Helmet } from 'react-helmet-async';
 import { buildOrganizationJsonLd, buildWebsiteJsonLd } from './jsonld';
 
-const GlobalSEOInjection: React.FC = () => {
-  return (
-    <BaseSEO 
-      title="EmviApp | Beauty Jobs, Salons & Career Resources"
-      description="Explore nail, hair, barber, skincare, lash and other beauty jobs, salon business listings and career resources on EmviApp."
-      canonical="https://www.emvi.app"
-      jsonLd={[buildOrganizationJsonLd(), buildWebsiteJsonLd()]} 
-    />
-  );
-};
-
+// Page-level components own their title, canonical and robots directives.
+const GlobalSEOInjection: React.FC = () => (
+  <Helmet>
+    <script type="application/ld+json">{JSON.stringify(buildOrganizationJsonLd())}</script>
+    <script type="application/ld+json">{JSON.stringify(buildWebsiteJsonLd())}</script>
+  </Helmet>
+);
 export default GlobalSEOInjection;

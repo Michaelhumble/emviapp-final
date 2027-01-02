@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import entryPages from '@/config/publicEntryPages.json';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
@@ -204,11 +205,12 @@ const PostJobFree: React.FC = () => {
   return (
     <Layout>
       <Helmet>
-        <title>Post a Job — Free | EmviApp</title>
-        <meta
-          name="description"
-          content="Post a beauty industry job for free on EmviApp. No payment, no credit card — reach nail techs, hair stylists, barbers and estheticians."
-        />
+        <title>{entryPages.hire.title}</title>
+        <meta name="description" content={entryPages.hire.description} />
+        <link rel="canonical" href="https://www.emvi.app/post-job" />
+        <meta property="og:title" content={entryPages.hire.title} />
+        <meta property="og:description" content={entryPages.hire.description} />
+        <meta property="og:url" content="https://www.emvi.app/post-job" />
       </Helmet>
 
       <PremiumServiceIntro service="hire" />
@@ -217,10 +219,9 @@ const PostJobFree: React.FC = () => {
           <div className="inline-flex items-center gap-2 text-sm font-medium text-primary mb-3">
             <Sparkles className="h-4 w-4" /> Free during our growth stage
           </div>
-          <h1 className="text-3xl md:text-4xl font-semibold mb-2">Post a Job — Free</h1>
+          <h1 className="text-3xl md:text-4xl font-semibold mb-2">{entryPages.hire.heading}</h1>
           <p className="text-muted-foreground">
-            Takes about two minutes. No payment, no credit card. You only need an account when
-            you submit.
+            {entryPages.hire.intro}
           </p>
         </div>
 
@@ -406,9 +407,16 @@ const PostJobFree: React.FC = () => {
             No payment, no credit card, no subscription.
           </span>
         </div>
+        <nav className="mt-10 border-t border-border pt-5 text-sm" aria-label="Hiring resources">
+          <h2 className="font-semibold mb-3">Make your next hire with a clearer job post.</h2>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            {entryPages.hire.links.map(([path, label]) => <Link className="text-primary underline underline-offset-4" to={path} key={path}>{label}</Link>)}
+          </div>
+        </nav>
       </div>
     </Layout>
   );
 };
 
 export default PostJobFree;
+
