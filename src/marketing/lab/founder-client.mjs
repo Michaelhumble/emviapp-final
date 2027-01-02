@@ -1,5 +1,6 @@
 import {simulation} from './simulation.mjs'
 import {control} from '../control.mjs'
+import {checkedStageReadiness} from './stage-readiness.mjs'
 
 // Only use the designated Prelaunch project, even if the main app is reconfigured.
 export const project='https://zuzjpgmmszztlcstulgd.supabase.co'
@@ -15,6 +16,7 @@ export function founderClient(db,browserKey){
       return response.json()
     },
     hqReports(expected,signal){return db.rpc('emvi_hq_reports',{expected}).abortSignal(signal)},
+    stageReadiness(expected,signal){return checkedStageReadiness(db,expected,signal,requestSignal=>control(db,'status',{},requestSignal))},
     phoneInbox(expected,chosen,decision){return db.rpc("emvi_phone_inbox",{expected,chosen,decision})},
     intakeAudio(expected){return db.rpc('emvi_intake_audio',{expected})},
     communications(expected,request_id,decision){return db.rpc('emvi_communications',{expected,request_id,decision})},

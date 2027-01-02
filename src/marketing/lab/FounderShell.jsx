@@ -4,6 +4,7 @@ import './founder-dashboard.css'
 import {buildExecutiveSummary} from './executive-summary.mjs'
 import {FounderReports,useFounderReports} from './FounderReports.jsx'
 import {formatMoney} from './report-metrics.mjs'
+import FounderStageStatus from './FounderStageStatus.jsx'
 
 const groups=[
   {label:'Workspace',items:[['overview','Overview',LayoutDashboard],['leads','Job discovery',BriefcaseBusiness],['communications','Calls & invitations',Phone]]},
@@ -114,6 +115,7 @@ export function DashboardOverview({day,policy,localPaused,leadSummary,communicat
       <div className="fd-pipeline-grid">{x.pipeline.map((stage,i)=><button key={stage.label} type="button" onClick={()=>navigate(stage.id)} className="fd-stage"><span className="fd-stage-top"><span>{stage.label}</span>{i<3?<ChevronRight size={16}/>:<CheckCircle2 size={16}/>}</span><strong>{stage.number??'—'}</strong><small>{stage.number===null?'Not available':stage.detail}</small></button>)}</div>
       <div className="fd-panel-foot"><span>{last?'Last discovery: '+last.day+' Pacific · '+(Number.isSafeInteger(last.added)&&last.added>=0?last.added+' new':'Count unavailable'):'Discovery check unavailable'}</span><span>Saved includes invited and confirmed previews. Not public listings or customers.</span></div>
     </section>
+    <FounderStageStatus key={reviewMode&&policy.permissions.includes('review')?policy.epoch:'stage-locked'} client={reportClient} epoch={reviewMode&&policy.permissions.includes('review')?policy.epoch:null} allowed={!!(reviewMode&&policy.permissions.includes('review'))}/>
     <FounderReports snapshot={reportState.snapshot} status={reportState.status} day={day} navigate={navigate}/>
     <div className="fd-overview-grid">
       <section className="fd-panel fd-operations">

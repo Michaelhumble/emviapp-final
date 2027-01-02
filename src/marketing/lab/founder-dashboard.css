@@ -243,3 +243,25 @@
 .fd-report-empty p{font-size:13px;color:var(--fd-muted)}
 @media(max-width:1120px){.fd-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.fd-growth-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fd-source-grid{gap:8px}.fd-source-card{padding:11px}.fd-report-number{padding:11px}.fd-report-number strong{font-size:28px}.fd-source-card header{display:block}.fd-source-card .fd-work-icon{margin-bottom:8px}.fd-team-panel .fd-panel-head{flex-wrap:wrap}.fd-team-panel .fd-panel-head p{max-width:38ch}.fd-priority-row{gap:8px;align-items:flex-start}.fd-priority-row .fd-text-action{font-size:11px}.fd-growth-panel .fd-panel-head{flex-wrap:wrap}}
+
+/* Sunshine infrastructure: real read-only staging state, isolated to Founder HQ */
+.fd-shell .fd-stage-status{padding:22px;min-width:0}
+.fd-shell .fd-stage-heading{align-items:flex-start}
+.fd-shell .fd-stage-heading h2{font-size:18px}
+.fd-shell .fd-stage-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fd-shell .fd-stage-actions button{min-height:40px;padding:9px 13px;border-radius:9px;font:inherit;font-weight:650;line-height:1.2}
+.fd-shell .fd-stage-language{border:1px solid var(--fd-line);background:white;color:var(--fd-accent)}
+.fd-shell .fd-stage-check{border:1px solid var(--fd-accent);background:var(--fd-accent);color:#fff}
+.fd-shell .fd-stage-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f4f3f9;color:#4f4967;border:1px solid #e5e2ed;border-radius:11px;padding:14px;margin:16px 0}
+.fd-shell .fd-stage-dot{width:9px;height:9px;border-radius:50%;background:#8e87a5;flex:0 0 auto}
+.fd-shell .fd-stage-banner[data-state=ready]{color:#18543b;background:#eef8f2;border-color:#cce9d7}
+.fd-shell .fd-stage-banner[data-state=ready] .fd-stage-dot{background:#24885a}
+.fd-shell .fd-stage-banner[data-state=failed],.fd-shell .fd-stage-banner[data-state=locked]{color:#84512d;background:#fff7ed;border-color:#f0dfc8}
+.fd-shell .fd-stage-banner[data-state=failed] .fd-stage-dot,.fd-shell .fd-stage-banner[data-state=locked] .fd-stage-dot{background:#bd773f}
+.fd-shell .fd-stage-version{margin-left:auto;font-size:12px;color:inherit;font-weight:500}
+.fd-shell .fd-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.fd-shell .fd-stage-grid>div{border:1px solid var(--fd-line);background:#f9f9fc;border-radius:12px;padding:14px;min-width:0}
+.fd-shell .fd-stage-grid dt{color:var(--fd-muted);font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.fd-shell .fd-stage-grid dd{font-weight:700;font-size:27px;margin:5px 0 0;color:var(--fd-ink);font-variant-numeric:tabular-nums}
+.fd-shell .fd-stage-foot{font-size:13px;color:var(--fd-muted);margin:0;line-height:1.5}
+@media(max-width:640px){.fd-shell .fd-stage-status{padding:16px}.fd-shell .fd-stage-heading{display:flex;flex-direction:column;gap:12px}.fd-shell .fd-stage-actions{width:100%}.fd-shell .fd-stage-check{flex:1}.fd-shell .fd-stage-grid{grid-template-columns:1fr;gap:8px}.fd-shell .fd-stage-grid>div{display:flex;align-items:center;justify-content:space-between;gap:12px}.fd-shell .fd-stage-grid dd{margin:0;font-size:23px}.fd-shell .fd-stage-version{width:100%;margin-left:19px}}
